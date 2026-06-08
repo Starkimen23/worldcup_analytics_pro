@@ -1,0 +1,13 @@
+task,status,evidence,notes
+T5,executed_partial,validation/xg_feature_audit.csv,"Segment audit exists; removal/proxy experiments from the full prompt are not fully implemented."
+T6,complete,validation/temporal_cv_results.csv,"Reusable run_temporal_cv() and leakage_check() now exist in scripts/audit_model_calibration_temporal.py; base features still carry static-snapshot leakage risk."
+T7,executed_partial,"validation/segment_performance.csv; reports/segment_performance.html","Segment table exists; per-segment reliability diagrams are not fully rendered in HTML."
+T8,executed_partial,src/model_v32_pipeline.py,"Uncertainty metadata exists; bootstrap 1000-resample parameter intervals are not fully implemented."
+T9,complete,validation/leakage_free_grid_revalidation.csv,"Top candidates checked; none promoted because historical as-of snapshots are unavailable."
+T10,executed_partial,validation/host_advantage_validation.csv,"Venue coefficients are wired into predict_match; historical coefficient validation is not a trained/promoted model change."
+T12,complete,validation/historical_wc_validation.csv,"WC 2010/2014/2018/2022 metrics are reported separately."
+T13,complete,validation/data_freshness_check.json,"Freshness checks and prediction metadata are wired."
+T14,complete,"requirements.txt; model/model_card.md; src/model_v32_pipeline.py","Pinned requirements, SEED=42, and model card exist."
+T15,complete,src/model_v32_pipeline.py,"predict_match(team_a, team_b, venue_type, prediction_date) returns standardized output and validates probability sum."
+T16,complete,monitoring/live_performance.csv,"update_model_performance() scaffold and live output exist."
+T17,complete,tests/test_model.py,"Verified with pytest: 8 passed."

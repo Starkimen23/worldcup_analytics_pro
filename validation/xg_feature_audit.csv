@@ -1,0 +1,4 @@
+segment,n_matches,total_matches,evaluated_matches,accuracy,log_loss,brier_score,calibration_error,average_predicted_max_probability,observed_favorite_win_rate,draw_rate,upset_rate,average_entropy
+both_teams_have_xg,555,555,555,0.531532,0.989434,0.588568,0.033976,0.532819,0.675057,0.212613,0.324943,0.989626
+one_team_has_xg,332,332,332,0.51506,1.004067,0.601054,0.106558,0.608468,0.673228,0.23494,0.326772,0.905654
+no_team_has_xg,77,77,77,0.506494,0.998061,0.600408,0.101953,0.524514,0.661017,0.233766,0.338983,0.983172

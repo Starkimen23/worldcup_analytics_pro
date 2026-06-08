@@ -1,0 +1,404 @@
+"""V4 softmax match prediction service.
+
+This service powers the v4_trained_softmax_elo_form candidate model.
+It does not generate score matrices. For scorelines/heatmaps, the app can
+reuse the Poisson v3.1 payload as a fallback while v4 supplies 1X2 probabilities.
+"""
+
+from __future__ import annotations
+
+import math
+from collections import defaultdict
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pandas as pd
+
+
+V4_MODEL_VERSION = "v4_trained_softmax_elo_form"
+V4_MODEL_NAME = "SoftmaxEloFormModel"
+LABELS = ["home_win", "draw", "away_win"]
+
+FEATURE_ORDER = [
+    "elo_diff",
+    "form_points_diff",
+    "form_goal_diff",
+    "opponent_elo_diff",
+    "rest_diff",
+    "is_neutral",
+    "is_friendly",
+    "is_qualifier",
+    "is_major_tournament",
+]
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+V4_DATA_DIR = PROJECT_ROOT / "data" / "processed" / "v4"
+MATCHES_PATH = V4_DATA_DIR / "international_matches_clean.csv"
+ELO_PATH = V4_DATA_DIR / "team_dynamic_elo_asof.csv"
+WEIGHTS_PATH = V4_DATA_DIR / "diagnostics" / "v4_trained_softmax_weights.csv"
+
+
+def predict_match_v4(
+    team_a: str,
+    team_b: str,
+    *,
+    forecast_date: str = "2026-06-11",
+    neutral: bool = True,
+    match_importance: str = "major_tournament",
+    symmetrize_neutral: bool = True,
+) -> dict[str, Any]:
+    """Return v4 1X2 probabilities for one match.
+
+    For neutral matches, probabilities are symmetrized by averaging:
+    A vs B and reversed B vs A mapped back to A/B perspective.
+    This removes residual order/home-team bias.
+    """
+
+    state = _load_v4_state()
+    forecast_ts = pd.Timestamp(forecast_date)
+
+    probs_ab, features_ab = _predict_ordered(
+        state,
+        team_a,
+        team_b,
+        forecast_ts=forecast_ts,
+        neutral=neutral,
+        match_importance=match_importance,
+    )
+
+    if neutral and symmetrize_neutral:
+        probs_ba, _ = _predict_ordered(
+            state,
+            team_b,
+            team_a,
+            forecast_ts=forecast_ts,
+            neutral=neutral,
+            match_importance=match_importance,
+        )
+        probs_ba_mapped = np.array([probs_ba[2], probs_ba[1], probs_ba[0]], dtype=float)
+        probs = (probs_ab + probs_ba_mapped) / 2.0
+        probs = probs / probs.sum()
+        probability_mode = "neutral_symmetrized"
+    else:
+        probs = probs_ab
+        probability_mode = "ordered"
+
+    pred_idx = int(np.argmax(probs))
+    draw_risk = _draw_risk(float(probs[1]))
+    uncertainty = _uncertainty_label(float(probs.max()), abs(float(features_ab["elo_gap"])))
+
+    return {
+        "team_a": team_a,
+        "team_b": team_b,
+        "prob_team_a_win": round(float(probs[0]), 4),
+        "prob_draw": round(float(probs[1]), 4),
+        "prob_team_b_win": round(float(probs[2]), 4),
+        "predicted_result": LABELS[pred_idx],
+        "prediction_label": _prediction_label(LABELS[pred_idx], team_a, team_b),
+        "confidence": round(float(probs.max()), 4),
+        "draw_risk": draw_risk,
+        "uncertainty_label": uncertainty,
+        "model_name": V4_MODEL_NAME,
+        "model_version": V4_MODEL_VERSION,
+        "model_family": "multinomial_softmax",
+        "probability_mode": probability_mode,
+        "is_neutral": bool(neutral),
+        "match_importance": match_importance,
+        "v4_features": {
+            key: _round_safe(value)
+            for key, value in features_ab.items()
+        },
+        "v4_feature_summary": _feature_summary(features_ab, team_a, team_b),
+        "v4_methodology_note": (
+            "Modelo v4 entrenado sobre partidos internacionales historicos con Elo dinamico, "
+            "forma reciente, fuerza de rivales, descanso y tipo de partido. Para partidos neutrales "
+            "usa simetrizacion para evitar sesgo por orden de equipos."
+        ),
+        "v4_disclaimer": (
+            "Las probabilidades son estimaciones prepartido y no garantizan resultados. "
+            "En partidos parejos, el modelo debe interpretarse con mayor incertidumbre."
+        ),
+    }
+
+
+def _predict_ordered(
+    state: dict[str, Any],
+    team_a: str,
+    team_b: str,
+    *,
+    forecast_ts: pd.Timestamp,
+    neutral: bool,
+    match_importance: str,
+) -> tuple[np.ndarray, dict[str, float]]:
+    a = _team_state(state, team_a, forecast_ts)
+    b = _team_state(state, team_b, forecast_ts)
+
+    home_advantage = 0.0 if neutral else 50.0
+
+    raw = np.array(
+        [
+            ((a["elo"] + home_advantage) - b["elo"]) / 400.0,
+            (a["last_10_points"] - b["last_10_points"]) / 30.0,
+            (a["goal_diff_last_10"] - b["goal_diff_last_10"]) / 30.0,
+            (a["average_opponent_elo_last_10"] - b["average_opponent_elo_last_10"]) / 400.0,
+            (
+                math.log1p(max(a["days_since_last_match"], 0))
+                - math.log1p(max(b["days_since_last_match"], 0))
+            )
+            / 4.0,
+            1.0 if neutral else 0.0,
+            1.0 if match_importance == "friendly" else 0.0,
+            1.0 if match_importance == "qualifier" else 0.0,
+            1.0 if match_importance == "major_tournament" else 0.0,
+        ],
+        dtype=float,
+    )
+
+    x = (raw - state["means"]) / state["stds"]
+    x = np.concatenate([[1.0], x])
+    probs = _softmax(x @ state["weights_matrix"])
+
+    features = {
+        "elo_team_a": a["elo"],
+        "elo_team_b": b["elo"],
+        "elo_gap": a["elo"] - b["elo"],
+        "last_10_points_team_a": a["last_10_points"],
+        "last_10_points_team_b": b["last_10_points"],
+        "goal_diff_last_10_team_a": a["goal_diff_last_10"],
+        "goal_diff_last_10_team_b": b["goal_diff_last_10"],
+        "average_opponent_elo_last_10_team_a": a["average_opponent_elo_last_10"],
+        "average_opponent_elo_last_10_team_b": b["average_opponent_elo_last_10"],
+        "days_since_last_match_team_a": a["days_since_last_match"],
+        "days_since_last_match_team_b": b["days_since_last_match"],
+        "matches_available_team_a": a["matches_available"],
+        "matches_available_team_b": b["matches_available"],
+    }
+
+    return probs, features
+
+
+@lru_cache(maxsize=1)
+def _load_v4_state() -> dict[str, Any]:
+    _require_file(MATCHES_PATH)
+    _require_file(ELO_PATH)
+    _require_file(WEIGHTS_PATH)
+
+    matches = pd.read_csv(MATCHES_PATH, low_memory=False)
+    elo = pd.read_csv(ELO_PATH, low_memory=False)
+    weights = pd.read_csv(WEIGHTS_PATH)
+
+    matches["match_date"] = pd.to_datetime(matches["match_date"], errors="coerce")
+    elo["match_date"] = pd.to_datetime(elo["match_date"], errors="coerce")
+
+    history: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    latest_date: dict[str, pd.Timestamp] = {}
+    latest_elo: dict[str, float] = defaultdict(lambda: 1500.0)
+
+    elo_lookup: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for row in elo.to_dict("records"):
+        key = (
+            pd.to_datetime(row["match_date"]).strftime("%Y-%m-%d"),
+            str(row["home_team"]),
+            str(row["away_team"]),
+        )
+        elo_lookup[key] = row
+
+    ordered = matches.dropna(subset=["match_date"]).sort_values(
+        ["match_date", "home_team", "away_team"]
+    )
+
+    for row in ordered.to_dict("records"):
+        date = pd.to_datetime(row["match_date"])
+        date_key = date.strftime("%Y-%m-%d")
+        home = str(row["home_team"])
+        away = str(row["away_team"])
+        home_key = _norm(home)
+        away_key = _norm(away)
+
+        elo_row = elo_lookup.get((date_key, home, away), {})
+        home_pre = float(elo_row.get("elo_pre_home", latest_elo[home_key]))
+        away_pre = float(elo_row.get("elo_pre_away", latest_elo[away_key]))
+        home_post = float(elo_row.get("elo_post_home", home_pre))
+        away_post = float(elo_row.get("elo_post_away", away_pre))
+
+        home_score = int(row["home_score"])
+        away_score = int(row["away_score"])
+        importance = str(row.get("match_importance", "other"))
+
+        history[home_key].append(
+            {
+                "date": date,
+                "points": _points_for(home_score, away_score),
+                "goals_for": home_score,
+                "goals_against": away_score,
+                "opponent": away,
+                "opponent_elo": away_pre,
+                "importance": importance,
+            }
+        )
+        history[away_key].append(
+            {
+                "date": date,
+                "points": _points_for(away_score, home_score),
+                "goals_for": away_score,
+                "goals_against": home_score,
+                "opponent": home,
+                "opponent_elo": home_pre,
+                "importance": importance,
+            }
+        )
+
+        latest_date[home_key] = date
+        latest_date[away_key] = date
+        latest_elo[home_key] = home_post
+        latest_elo[away_key] = away_post
+
+    weight_table = weights.set_index("feature")
+    means = np.array([float(weight_table.loc[f, "train_mean"]) for f in FEATURE_ORDER])
+    stds = np.array(
+        [
+            float(weight_table.loc[f, "train_std"])
+            if float(weight_table.loc[f, "train_std"]) != 0
+            else 1.0
+            for f in FEATURE_ORDER
+        ]
+    )
+
+    weights_matrix = np.vstack(
+        [
+            [float(weight_table.loc["intercept", label]) for label in LABELS],
+            *[
+                [float(weight_table.loc[f, label]) for label in LABELS]
+                for f in FEATURE_ORDER
+            ],
+        ]
+    )
+
+    return {
+        "history": history,
+        "latest_date": latest_date,
+        "latest_elo": latest_elo,
+        "means": means,
+        "stds": stds,
+        "weights_matrix": weights_matrix,
+    }
+
+
+def _team_state(state: dict[str, Any], team: str, forecast_ts: pd.Timestamp) -> dict[str, float]:
+    team_key = _norm(team)
+    history = state["history"].get(team_key, [])
+    if not history:
+        raise ValueError(f"No v4 history available for team: {team}")
+
+    last_10 = history[-10:]
+    latest_date = state["latest_date"][team_key]
+
+    return {
+        "elo": float(state["latest_elo"][team_key]),
+        "last_10_points": sum(float(row["points"]) for row in last_10),
+        "goal_diff_last_10": sum(
+            float(row["goals_for"]) - float(row["goals_against"]) for row in last_10
+        ),
+        "average_opponent_elo_last_10": _average(
+            [float(row["opponent_elo"]) for row in last_10],
+            default=1500.0,
+        ),
+        "days_since_last_match": int((forecast_ts - latest_date).days),
+        "matches_available": len(history),
+    }
+
+
+def _feature_summary(features: dict[str, float], team_a: str, team_b: str) -> list[str]:
+    bullets: list[str] = []
+
+    elo_gap = float(features["elo_gap"])
+    if abs(elo_gap) >= 75:
+        leader = team_a if elo_gap > 0 else team_b
+        bullets.append(f"{leader} tiene ventaja en Elo dinamico reciente.")
+
+    gd_gap = float(features["goal_diff_last_10_team_a"]) - float(features["goal_diff_last_10_team_b"])
+    if abs(gd_gap) >= 4:
+        leader = team_a if gd_gap > 0 else team_b
+        bullets.append(f"{leader} llega con mejor diferencia de goles en sus ultimos 10 partidos.")
+
+    opp_gap = float(features["average_opponent_elo_last_10_team_a"]) - float(
+        features["average_opponent_elo_last_10_team_b"]
+    )
+    if abs(opp_gap) >= 75:
+        leader = team_a if opp_gap > 0 else team_b
+        bullets.append(f"{leader} ha enfrentado rivales recientes de mayor fuerza promedio.")
+
+    if abs(elo_gap) < 100:
+        bullets.append("El cruce se clasifica como partido parejo; la incertidumbre es alta.")
+
+    if not bullets:
+        bullets.append("El modelo combina Elo dinamico, forma reciente y fuerza de rivales.")
+
+    return bullets
+
+
+def _prediction_label(predicted_result: str, team_a: str, team_b: str) -> str:
+    if predicted_result == "home_win":
+        return team_a
+    if predicted_result == "away_win":
+        return team_b
+    return "Empate"
+
+
+def _draw_risk(prob_draw: float) -> str:
+    if prob_draw >= 0.30:
+        return "muy_relevante"
+    if prob_draw >= 0.25:
+        return "relevante"
+    if prob_draw >= 0.20:
+        return "posible"
+    return "bajo"
+
+
+def _uncertainty_label(confidence: float, abs_elo_gap: float) -> str:
+    if abs_elo_gap <= 100 or confidence < 0.50:
+        return "alta"
+    if confidence < 0.65:
+        return "media"
+    return "baja"
+
+
+def _softmax(values: np.ndarray) -> np.ndarray:
+    values = values - np.max(values)
+    exp_values = np.exp(values)
+    return exp_values / exp_values.sum()
+
+
+def _points_for(goals_for: int, goals_against: int) -> int:
+    if goals_for > goals_against:
+        return 3
+    if goals_for == goals_against:
+        return 1
+    return 0
+
+
+def _average(values: list[float], default: float = 1500.0) -> float:
+    clean = [float(v) for v in values if pd.notna(v)]
+    return sum(clean) / len(clean) if clean else default
+
+
+def _norm(value: str) -> str:
+    return str(value).strip().lower()
+
+
+def _round_safe(value: Any) -> float | int | None:
+    try:
+        parsed = float(value)
+    except (TypeError, ValueError):
+        return None
+    if parsed.is_integer():
+        return int(parsed)
+    return round(parsed, 4)
+
+
+def _require_file(path: Path) -> None:
+    if not path.exists():
+        raise FileNotFoundError(f"Required v4 file not found: {path}")

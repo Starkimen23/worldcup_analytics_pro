@@ -1,0 +1,80 @@
+"""Knockout advancement probabilities from regular-time Poisson output."""
+
+from __future__ import annotations
+
+from typing import Any
+
+
+def compute_knockout_advance_probabilities(
+    team_a: str,
+    team_b: str,
+    regular_time_probabilities: dict[str, float],
+    rating_a: float,
+    rating_b: float,
+    competitive_gap: dict[str, Any] | None = None,
+) -> dict[str, float | str]:
+    """Split draw mass by relative strength to estimate advancement odds."""
+    team_a_win = float(regular_time_probabilities.get("team_a_win_probability", 0.0))
+    draw = float(regular_time_probabilities.get("draw_probability", 0.0))
+    team_b_win = float(regular_time_probabilities.get("team_b_win_probability", 0.0))
+    rating_a = max(float(rating_a or 50.0), 1.0)
+    rating_b = max(float(rating_b or 50.0), 1.0)
+    split_a = rating_a / (rating_a + rating_b)
+    split_b = rating_b / (rating_a + rating_b)
+
+    if competitive_gap:
+        label = competitive_gap.get("dominance_label")
+        favorite_side = competitive_gap.get("favorite_side")
+        bonus = {
+            "Favorito claro": 0.03,
+            "Favorito fuerte": 0.06,
+            "Favorito elite": 0.09,
+            "Favorito élite": 0.09,
+            "Mismatch extremo": 0.12,
+        }.get(label, 0.0)
+        if favorite_side == "team_a":
+            split_a = min(split_a + bonus, 0.92)
+            split_b = 1.0 - split_a
+        elif favorite_side == "team_b":
+            split_b = min(split_b + bonus, 0.92)
+            split_a = 1.0 - split_b
+
+    advance_a = team_a_win + draw * split_a
+    advance_b = team_b_win + draw * split_b
+    total = advance_a + advance_b
+    if total <= 0:
+        advance_a = advance_b = 0.5
+    else:
+        advance_a /= total
+        advance_b /= total
+    return {
+        "team_a": team_a,
+        "team_b": team_b,
+        "team_a_regular_win_probability": round(team_a_win, 6),
+        "draw_probability": round(draw, 6),
+        "team_b_regular_win_probability": round(team_b_win, 6),
+        "team_a_extra_time_penalty_probability": round(split_a, 6),
+        "team_b_extra_time_penalty_probability": round(split_b, 6),
+        "team_a_advance_probability": round(advance_a, 6),
+        "team_b_advance_probability": round(advance_b, 6),
+    }
+
+
+def label_knockout_result_surprise(
+    advancing_team: str,
+    team_a: str,
+    team_b: str,
+    advance_probabilities: dict[str, float],
+) -> str:
+    """Label knockout advancement surprise from final advancement probability."""
+    if advancing_team == team_a:
+        probability = float(advance_probabilities.get("team_a_advance_probability", 0.0))
+    elif advancing_team == team_b:
+        probability = float(advance_probabilities.get("team_b_advance_probability", 0.0))
+    else:
+        return "Empate poco frecuente"
+    if probability >= 0.55:
+        return "Resultado esperado"
+    if probability >= 0.30:
+        return "Sorpresa moderada"
+    return "Alta sorpresa"

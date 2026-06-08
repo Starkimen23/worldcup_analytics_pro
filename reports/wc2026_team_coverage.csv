@@ -1,0 +1,49 @@
+team,group_name,confederation,is_host,data_tier,uncertainty_tier,wc2026_possible_fallback_x_fallback_matchups,wc2026_possible_fallback_x_partial_matchups,historical_fallback_only_brier
+Mexico,Group A,CONCACAF,True,full,LOW,15,72,0.41591
+South Africa,Group A,CAF,False,partial,MEDIUM,15,72,0.41591
+South Korea,Group A,AFC,False,full,LOW,15,72,0.41591
+Czechia,Group A,UEFA,False,partial,MEDIUM,15,72,0.41591
+Canada,Group B,CONCACAF,True,full,LOW,15,72,0.41591
+Bosnia and Herzegovina,Group B,UEFA,False,fallback,VERY_HIGH,15,72,0.41591
+Qatar,Group B,AFC,False,full,LOW,15,72,0.41591
+Switzerland,Group B,UEFA,False,full,LOW,15,72,0.41591
+Brazil,Group C,CONMEBOL,False,full,LOW,15,72,0.41591
+Morocco,Group C,CAF,False,full,LOW,15,72,0.41591
+Haiti,Group C,CONCACAF,False,fallback,VERY_HIGH,15,72,0.41591
+Scotland,Group C,UEFA,False,partial,MEDIUM,15,72,0.41591
+USA,Group D,CONCACAF,True,full,LOW,15,72,0.41591
+Paraguay,Group D,CONMEBOL,False,partial,MEDIUM,15,72,0.41591
+Australia,Group D,AFC,False,full,LOW,15,72,0.41591
+Turkey,Group D,UEFA,False,partial,MEDIUM,15,72,0.41591
+Germany,Group E,UEFA,False,full,LOW,15,72,0.41591
+Curacao,Group E,CONCACAF,False,fallback,VERY_HIGH,15,72,0.41591
+Ivory Coast,Group E,CAF,False,fallback,VERY_HIGH,15,72,0.41591
+Ecuador,Group E,CONMEBOL,False,full,LOW,15,72,0.41591
+Netherlands,Group F,UEFA,False,full,LOW,15,72,0.41591
+Japan,Group F,AFC,False,full,LOW,15,72,0.41591
+Sweden,Group F,UEFA,False,full,LOW,15,72,0.41591
+Tunisia,Group F,CAF,False,full,LOW,15,72,0.41591
+Belgium,Group G,UEFA,False,full,LOW,15,72,0.41591
+Egypt,Group G,CAF,False,full,LOW,15,72,0.41591
+IR Iran,Group G,AFC,False,full,LOW,15,72,0.41591
+New Zealand,Group G,OFC,False,partial,MEDIUM,15,72,0.41591
+Spain,Group H,UEFA,False,full,LOW,15,72,0.41591
+Cape Verde,Group H,CAF,False,fallback,VERY_HIGH,15,72,0.41591
+Saudi Arabia,Group H,AFC,False,full,LOW,15,72,0.41591
+Uruguay,Group H,CONMEBOL,False,full,LOW,15,72,0.41591
+France,Group I,UEFA,False,full,LOW,15,72,0.41591
+Senegal,Group I,CAF,False,full,LOW,15,72,0.41591
+Iraq,Group I,AFC,False,partial,MEDIUM,15,72,0.41591
+Norway,Group I,UEFA,False,partial,MEDIUM,15,72,0.41591
+Argentina,Group J,CONMEBOL,False,full,LOW,15,72,0.41591
+Algeria,Group J,CAF,False,partial,MEDIUM,15,72,0.41591
+Austria,Group J,UEFA,False,partial,MEDIUM,15,72,0.41591
+Jordan,Group J,AFC,False,partial,MEDIUM,15,72,0.41591
+Portugal,Group K,UEFA,False,full,LOW,15,72,0.41591
+DR Congo,Group K,CAF,False,fallback,VERY_HIGH,15,72,0.41591
+Uzbekistan,Group K,AFC,False,partial,MEDIUM,15,72,0.41591
+Colombia,Group K,CONMEBOL,False,full,LOW,15,72,0.41591
+England,Group L,UEFA,False,full,LOW,15,72,0.41591
+Croatia,Group L,UEFA,False,full,LOW,15,72,0.41591
+Ghana,Group L,CAF,False,full,LOW,15,72,0.41591
+Panama,Group L,CONCACAF,False,full,LOW,15,72,0.41591

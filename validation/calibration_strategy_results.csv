@@ -1,0 +1,5 @@
+candidate,folds,brier,log_loss,ece,delta_brier,delta_log_loss,delta_ece,accepted
+v3_1_base,16,0.556321,0.941468,0.110511,0.0,0.0,0.0,False
+temperature_scaling,16,0.562629,0.951739,0.11396,0.006308,0.010271,0.003449,False
+isotonic_binned,16,0.617077,1.027479,0.169712,0.060756,0.086012,0.059201,False
+platt_multiclass,16,0.619911,1.029418,0.168805,0.06359,0.08795,0.058295,False

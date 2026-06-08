@@ -1,0 +1,9 @@
+axis,segment,n_matches,brier_score,log_loss,draw_rate,predicted_draw_rate
+ranking_gap,tier_1_gap_le_15,389,0.620736,1.032647,0.22365,0.249985
+ranking_gap,tier_2_gap_16_40,435,0.569511,0.959175,0.234483,0.215603
+ranking_gap,tier_3_gap_gt_40,140,0.594525,1.002829,0.178571,0.185041
+data_richness,full,512,0.586063,0.984512,0.214844,0.232093
+data_richness,partial,440,0.607686,1.014566,0.236364,0.216742
+data_richness,fallback,12,0.41591,0.738126,0.0,0.228317
+phase_proxy,group_stage,718,0.598047,0.999588,0.243733,0.224543
+phase_proxy,knockout,246,0.58146,0.982248,0.158537,0.226485

@@ -1,0 +1,14 @@
+[project]
+name = "wc2026-analytics-pro"
+version = "0.1.0"
+description = "Portable foundation for WC2026 Analytics Pro."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+addopts = "-q --basetemp=.tmp/pytest"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 88
+target-version = ["py310"]

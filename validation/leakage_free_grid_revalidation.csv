@@ -1,0 +1,6 @@
+candidate_rank,base_v3_weight,xg_weight,market_weight,strict_leakage_check_passed,result,reason
+1,0.66,0.16,0.18,False,not_promoted,Candidate depends on current xG/market/FIFA snapshots; no leakage-free training snapshots available.
+2,0.66,0.14,0.2,False,not_promoted,Candidate depends on current xG/market/FIFA snapshots; no leakage-free training snapshots available.
+3,0.66,0.18,0.16,False,not_promoted,Candidate depends on current xG/market/FIFA snapshots; no leakage-free training snapshots available.
+4,0.66,0.2,0.14,False,not_promoted,Candidate depends on current xG/market/FIFA snapshots; no leakage-free training snapshots available.
+5,0.66,0.22,0.12,False,not_promoted,Candidate depends on current xG/market/FIFA snapshots; no leakage-free training snapshots available.

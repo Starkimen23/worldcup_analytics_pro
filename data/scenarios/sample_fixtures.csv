@@ -1,0 +1,6 @@
+match_id,tournament_name,stage_name,group_name,team_a,team_b,neutral_site
+M001,Test Tournament,Group Stage,Group A,Brazil,Germany,True
+M002,Test Tournament,Group Stage,Group A,Argentina,France,True
+M003,Test Tournament,Group Stage,Group B,Mexico,United States,True
+M004,Test Tournament,Group Stage,Group B,Spain,Portugal,True
+M005,Test Tournament,Group Stage,Group C,England,Netherlands,True

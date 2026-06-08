@@ -1,0 +1,13 @@
+strategy,parameter,folds,draw_precision,draw_recall,draw_f1,brier_score,brier_delta_vs_baseline,log_loss,ece,home_f1,home_f1_delta_vs_baseline,away_f1,away_f1_delta_vs_baseline,non_draw_accuracy,non_draw_accuracy_delta_vs_baseline,degrades_home_away_prediction,passes_session_gate
+B2_threshold_adjustment,threshold=0.25,16,0.298709,0.357677,0.323719,0.556321,0.0,0.941468,0.122345,0.663365,-0.016173,0.531102,-0.069152,0.594217,-0.150039,True,False
+B3_draw_isotonic_column,crossfit_train_split,16,0.369792,0.080738,0.131148,0.556924,0.000603,0.960768,0.099494,0.67992,0.000383,0.594688,-0.005566,0.723945,-0.020311,True,False
+B2_threshold_adjustment,threshold=0.27,16,0.395833,0.042192,0.074702,0.556321,0.0,0.941468,0.116212,0.68412,0.004582,0.585688,-0.014566,0.731448,-0.012808,True,False
+B2_threshold_adjustment,threshold=0.29,16,0.125,0.008333,0.015625,0.556321,0.0,0.941468,0.111193,0.680917,0.001379,0.600253,0.0,0.744256,0.0,False,False
+B2_threshold_adjustment,threshold=0.31,16,0.125,0.008333,0.015625,0.556321,0.0,0.941468,0.111193,0.680917,0.001379,0.600253,0.0,0.744256,0.0,False,False
+B1_draw_boost_additive,delta=0.08,16,0.125,0.007812,0.014706,0.562864,0.006543,0.950681,0.111531,0.680999,0.001461,0.600253,0.0,0.744256,0.0,False,False
+B1_draw_boost_additive,delta=0.10,16,0.125,0.007812,0.014706,0.565829,0.009508,0.954827,0.11359,0.680999,0.001461,0.600253,0.0,0.744256,0.0,False,False
+B2_threshold_adjustment,threshold=0.33,16,0.0,0.0,0.0,0.556321,0.0,0.941468,0.110511,0.679538,0.0,0.600253,0.0,0.744256,0.0,False,False
+baseline_argmax,,16,0.0,0.0,0.0,0.556321,0.0,0.941468,0.110511,0.679538,0.0,0.600253,0.0,0.744256,0.0,False,False
+B1_draw_boost_additive,delta=0.02,16,0.0,0.0,0.0,0.557021,0.0007,0.942353,0.110822,0.679538,0.0,0.600253,0.0,0.744256,0.0,False,False
+B1_draw_boost_additive,delta=0.04,16,0.0,0.0,0.0,0.558395,0.002074,0.944307,0.105283,0.679538,0.0,0.600253,0.0,0.744256,0.0,False,False
+B1_draw_boost_additive,delta=0.06,16,0.0,0.0,0.0,0.560365,0.004044,0.947134,0.104053,0.679538,0.0,0.600253,0.0,0.744256,0.0,False,False

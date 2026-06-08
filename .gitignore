@@ -1,0 +1,38 @@
+__pycache__/
+.pytest_cache/
+.env
+.env.local
+.env.production.local
+.venv/
+venv/
+data/beta_users.json
+data/feedback/beta_feedback.jsonl
+data/processed/
+data/external/
+data/ratings/
+data/reports/
+*.pyc
+.DS_Store
+
+# Frontend / Next.js
+node_modules/
+.next/
+out/
+dist/
+build/
+.vercel/
+
+# Temp
+.tmp/
+tmp/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS / editor
+.vscode/
+.idea/

@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.git/
+frontend/react_app/node_modules/
+frontend/react_app/.next/
+frontend/react_app/tsconfig.tsbuildinfo
+frontend/react_app/.env.local
+frontend/react_app/.env.*.local
+data/reports/exports/
+data/reports/simulations/
+*.pyc
+.DS_Store
+.env

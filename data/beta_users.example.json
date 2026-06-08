@@ -1,0 +1,14 @@
+[
+  {
+    "username": "harold",
+    "display_name": "Harold",
+    "role": "admin",
+    "password_hash": "pbkdf2_sha256$260000$example_salt_replace_me$example_hash_replace_me"
+  },
+  {
+    "username": "beta1",
+    "display_name": "Usuario Beta 1",
+    "role": "beta",
+    "password_hash": "pbkdf2_sha256$260000$example_salt_replace_me$example_hash_replace_me"
+  }
+]

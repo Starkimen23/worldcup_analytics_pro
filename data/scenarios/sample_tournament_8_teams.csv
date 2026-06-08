@@ -1,0 +1,9 @@
+tournament_id,tournament_name,group_name,team_name,seed
+T_SAMPLE_8,Sample 8-Team Tournament,Group A,Brazil,1
+T_SAMPLE_8,Sample 8-Team Tournament,Group A,Germany,2
+T_SAMPLE_8,Sample 8-Team Tournament,Group A,Mexico,3
+T_SAMPLE_8,Sample 8-Team Tournament,Group A,United States,4
+T_SAMPLE_8,Sample 8-Team Tournament,Group B,Argentina,1
+T_SAMPLE_8,Sample 8-Team Tournament,Group B,France,2
+T_SAMPLE_8,Sample 8-Team Tournament,Group B,Spain,3
+T_SAMPLE_8,Sample 8-Team Tournament,Group B,Portugal,4

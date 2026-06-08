@@ -1,0 +1,4 @@
+venue_type,coefficient,n_host_proxy_matches,validation_note
+neutral,0.0,209,Coefficient available in predict_match; not promoted as a trained model weight.
+near_home,0.02,209,Coefficient available in predict_match; not promoted as a trained model weight.
+true_home,0.04,209,Coefficient available in predict_match; not promoted as a trained model weight.
