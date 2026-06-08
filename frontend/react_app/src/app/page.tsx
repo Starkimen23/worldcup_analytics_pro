@@ -22,23 +22,27 @@ const audiences = [
 export default function HomePage() {
   return (
     <main className="min-h-screen overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.26),transparent_34%),radial-gradient(circle_at_bottom_right,rgba(196,168,75,0.14),transparent_32%),#020617] text-white">
-      <header className="mx-auto flex max-w-7xl items-center justify-between px-5 py-6">
-        <Link href="/" className="group">
+      <header className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-6">
+        <Link href="/" className="group min-w-0">
           <p className="text-xs font-black uppercase tracking-[0.28em] text-cyan-200">
             Draft Analytica
           </p>
+          <p className="mt-1 hidden text-xs text-slate-400 sm:block">
+            Inteligencia futbolística
+          </p>
         </Link>
 
-        <nav className="hidden items-center gap-3 md:flex">
+        <nav className="flex shrink-0 items-center gap-2">
           <Link
-            href="/wc2026-pass"
-            className="rounded-full border border-white/10 px-4 py-2 text-sm font-bold text-slate-200 transition hover:border-cyan-200/40 hover:text-white"
+            href="/register?next=/pricing"
+            className="rounded-full border border-cyan-200/30 px-3 py-2 text-xs font-black text-cyan-100 transition hover:border-cyan-200/60 hover:bg-cyan-200/10 sm:px-4 sm:text-sm"
           >
-            Pase WC2026
+            Registrarse
           </Link>
+
           <Link
             href="/login"
-            className="rounded-full bg-white px-4 py-2 text-sm font-black text-slate-950 transition hover:bg-cyan-100"
+            className="rounded-full bg-white px-3 py-2 text-xs font-black text-slate-950 transition hover:bg-cyan-100 sm:px-4 sm:text-sm"
           >
             Iniciar sesión
           </Link>
@@ -56,17 +60,26 @@ export default function HomePage() {
           </h1>
 
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-            Draft Analytica transforma datos, modelos estadísticos y visualizaciones interactivas
-            en una forma más clara, profunda y profesional de leer el Mundial 2026.
+            Draft Analytica transforma datos, modelos estadísticos y visualizaciones
+            interactivas en una forma más clara, profunda y profesional de leer el
+            Mundial 2026.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
-              href="/wc2026-pass"
+              href="/register?next=/pricing"
               className="rounded-full bg-gold px-6 py-3 text-center text-sm font-black text-slate-950 shadow-lg shadow-gold/20 transition hover:scale-[1.01]"
             >
               Comprar pase WC2026
             </Link>
+
+            <Link
+              href="/wc2026-pass"
+              className="rounded-full border border-white/15 px-6 py-3 text-center text-sm font-black text-white transition hover:border-cyan-200/50 hover:bg-white/5"
+            >
+              Ver qué incluye
+            </Link>
+
             <Link
               href="/login"
               className="rounded-full border border-white/15 px-6 py-3 text-center text-sm font-black text-white transition hover:border-cyan-200/50 hover:bg-white/5"
@@ -75,10 +88,10 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <p className="mt-4 text-xs leading-6 text-slate-500">
-            Draft Analytica no garantiza resultados deportivos ni ofrece servicios de apuestas.
-            Las probabilidades y simulaciones se generan con modelos estadísticos para análisis,
-            educación y comprensión del fútbol.
+          <p className="mt-4 max-w-2xl text-xs leading-6 text-slate-500">
+            Draft Analytica no garantiza resultados deportivos ni ofrece servicios de
+            apuestas. Las probabilidades y simulaciones se generan con modelos
+            estadísticos para análisis, educación y comprensión del fútbol.
           </p>
         </div>
 
@@ -87,6 +100,7 @@ export default function HomePage() {
             <p className="text-xs font-bold uppercase tracking-[0.24em] text-gold">
               WC2026 Intelligence Board
             </p>
+
             <div className="mt-5 grid gap-3">
               {[
                 ["Modelo predictivo", "Probabilidades por partido y escenarios"],
@@ -94,9 +108,14 @@ export default function HomePage() {
                 ["Rankings", "Selecciones ordenadas por señales de rendimiento"],
                 ["Exploradores", "Datos históricos, jugadores y comparativos"]
               ].map(([title, description]) => (
-                <div key={title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div
+                  key={title}
+                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-4"
+                >
                   <p className="font-black text-white">{title}</p>
-                  <p className="mt-1 text-sm leading-6 text-slate-400">{description}</p>
+                  <p className="mt-1 text-sm leading-6 text-slate-400">
+                    {description}
+                  </p>
                 </div>
               ))}
             </div>
@@ -111,21 +130,25 @@ export default function HomePage() {
               El problema
             </p>
             <h2 className="mt-3 text-3xl font-black text-white md:text-4xl">
-                Menos narrativa vacía. Más contexto, datos y fútbol real.
+              Menos narrativa vacía. Más contexto, datos y fútbol real.
             </h2>
           </div>
+
           <p className="text-base leading-8 text-slate-300">
-  Durante años, muchos aficionados han esperado análisis y han recibido narrativas repetidas:
-  frases hechas, juicios sin contexto, opiniones lanzadas sin revisar el partido completo y
-  debates donde se habla más para defender una postura que para explicar lo que realmente
-  ocurrió en la cancha.
-  <br />
-  <br />
-  Draft Analytica nace para ir más allá de la opinión disfrazada de análisis. La plataforma
-  busca darle al aficionado, al creador de contenido, al periodista y al analista una base más
-  sólida para entender el fútbol moderno: datos, modelos, comparativos, rankings, escenarios y
-  visualizaciones que ayuden a discutir el juego con más claridad, evidencia y contexto.
-</p>
+            Durante años, muchos aficionados han esperado análisis y han recibido
+            narrativas repetidas: frases hechas, juicios sin contexto, opiniones
+            lanzadas sin revisar el partido completo y debates donde se habla más para
+            defender una postura que para explicar lo que realmente ocurrió en la
+            cancha.
+            <br />
+            <br />
+            Draft Analytica nace para ir más allá de la opinión disfrazada de análisis.
+            La plataforma busca darle al aficionado, al creador de contenido, al
+            periodista y al analista una base más sólida para entender el fútbol
+            moderno: datos, modelos, comparativos, rankings, escenarios y
+            visualizaciones que ayuden a discutir el juego con más claridad, evidencia
+            y contexto.
+          </p>
         </div>
       </section>
 
@@ -134,19 +157,24 @@ export default function HomePage() {
           <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">
             Qué es Draft Analytica
           </p>
+
           <h2 className="mt-3 text-3xl font-black text-white md:text-5xl">
             Una plataforma para leer el fútbol con datos.
           </h2>
+
           <p className="mt-4 text-base leading-8 text-slate-300">
             Draft Analytica combina datos históricos, modelos predictivos, rankings,
-            visualizaciones y simuladores para convertir el fútbol en una experiencia más clara,
-            estratégica y profesional.
+            visualizaciones y simuladores para convertir el fútbol en una experiencia
+            más clara, estratégica y profesional.
           </p>
         </div>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {analysisItems.map((item) => (
-            <div key={item} className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+            <div
+              key={item}
+              className="rounded-2xl border border-white/10 bg-white/[0.04] p-5"
+            >
               <div className="mb-4 h-1.5 w-10 rounded-full bg-cyan-200" />
               <p className="text-sm font-bold leading-6 text-slate-100">{item}</p>
             </div>
@@ -161,13 +189,18 @@ export default function HomePage() {
               <p className="text-xs font-black uppercase tracking-[0.24em] text-cyan-200">
                 Para quién es
               </p>
+
               <h2 className="mt-3 text-3xl font-black text-white md:text-4xl">
                 Diseñado para quienes quieren entender mejor el juego.
               </h2>
             </div>
+
             <div className="grid gap-3">
               {audiences.map((item) => (
-                <div key={item} className="rounded-2xl border border-white/10 bg-slate-950/40 px-4 py-3 text-sm font-bold text-slate-200">
+                <div
+                  key={item}
+                  className="rounded-2xl border border-white/10 bg-slate-950/40 px-4 py-3 text-sm font-bold text-slate-200"
+                >
                   {item}
                 </div>
               ))}
@@ -181,20 +214,31 @@ export default function HomePage() {
           <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">
             Empieza con el pase WC2026
           </p>
+
           <h2 className="mx-auto mt-3 max-w-3xl text-3xl font-black text-white md:text-5xl">
             Accede a herramientas interactivas para analizar el Mundial 2026.
           </h2>
+
           <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-slate-300">
-            Una perspectiva más profunda, visual y basada en datos para seguir selecciones,
-            partidos, escenarios y jugadores.
+            Una perspectiva más profunda, visual y basada en datos para seguir
+            selecciones, partidos, escenarios y jugadores.
           </p>
+
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               href="/wc2026-pass"
+              className="rounded-full border border-white/15 px-6 py-3 text-center text-sm font-black text-white transition hover:border-white/40"
+            >
+              Ver qué incluye
+            </Link>
+
+            <Link
+              href="/register?next=/pricing"
               className="rounded-full bg-gold px-6 py-3 text-center text-sm font-black text-slate-950 transition hover:scale-[1.01]"
             >
-              Ver pase WC2026
+              Registrarse
             </Link>
+
             <Link
               href="/login"
               className="rounded-full border border-white/15 px-6 py-3 text-center text-sm font-black text-white transition hover:border-white/40"
@@ -211,9 +255,13 @@ export default function HomePage() {
             <p className="font-black text-white">Draft Analytica</p>
             <p>El fútbol no solo debe sentirse, también debe entenderse.</p>
           </div>
-          <div className="flex gap-4">
+
+          <div className="flex flex-wrap gap-4">
             <Link href="/wc2026-pass" className="hover:text-white">
               Pase WC2026
+            </Link>
+            <Link href="/register?next=/pricing" className="hover:text-white">
+              Registrarse
             </Link>
             <Link href="/login" className="hover:text-white">
               Login

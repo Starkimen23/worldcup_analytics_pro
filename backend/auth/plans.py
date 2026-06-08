@@ -12,7 +12,7 @@ from fastapi.security import HTTPAuthorizationCredentials
 from backend.auth.dependencies import bearer, is_beta_auth_enabled
 from backend.auth.security import decode_access_token
 from backend.auth.supabase_users import is_user_access_active, public_user_from_token_payload
-from backend.billing.repository import WORLD_CUP_PASS_PLAN, has_active_pro_access
+from backend.billing.repository import WORLD_CUP_PASS_PLAN, get_user_by_id, has_active_pro_access
 
 PlanName = str
 
@@ -104,15 +104,29 @@ def require_feature(feature: str) -> Callable[[Request, HTTPAuthorizationCredent
                     "active_plan": plan,
                 },
             )
+
         if credentials is None:
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Missing bearer token.")
+
         try:
             payload = decode_access_token(credentials.credentials)
         except ValueError as exc:
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=str(exc)) from exc
+
         user = public_user_from_token_payload(payload)
+
+        # Important:
+        # The JWT may still contain plan="free" right after Stripe upgrades the user.
+        # Refresh the user from Supabase before checking paid feature access.
+        user_id = str(user.get("user_id") or "").strip()
+        if user_id:
+            current_user = get_user_by_id(user_id)
+            if current_user:
+                user = current_user
+
         if has_user_feature_access(user, feature):
             return
+
         required = FEATURE_MIN_PLAN.get(feature, "premium")
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
@@ -123,5 +137,7 @@ def require_feature(feature: str) -> Callable[[Request, HTTPAuthorizationCredent
                 "active_plan": user.get("plan", "free"),
             },
         )
+
+    return dependency
 
     return dependency
