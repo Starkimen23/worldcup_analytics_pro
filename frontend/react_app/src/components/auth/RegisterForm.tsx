@@ -1,0 +1,143 @@
+"use client";
+
+import Link from "next/link";
+import { Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { UserPlus } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
+import { registerBeta } from "@/lib/auth";
+import { PRODUCT_NAME } from "@/lib/brand";
+
+export function RegisterForm() {
+  return (
+    <Suspense fallback={<div className="text-sm text-slate-400">Cargando registro...</div>}>
+      <RegisterFormInner />
+    </Suspense>
+  );
+}
+
+function RegisterFormInner() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const next = searchParams.get("next") || "/pricing";
+
+  const [displayName, setDisplayName] = useState("");
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError(null);
+    setSubmitting(true);
+
+    try {
+      await registerBeta(username, email, password, displayName);
+      router.push(next);
+      router.refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "No se pudo crear la cuenta.");
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <div className="w-full max-w-md rounded-[2rem] border border-white/10 bg-slate-950/80 p-6 shadow-2xl shadow-black/40 backdrop-blur">
+      <div className="mb-6">
+        <p className="text-xs font-black uppercase tracking-[0.24em] text-cyan-200">
+          {PRODUCT_NAME}
+        </p>
+        <h1 className="mt-3 text-3xl font-black text-white">Crear cuenta</h1>
+        <p className="mt-2 text-sm leading-6 text-slate-400">
+          Crea tu cuenta para comprar el pase WC2026 y acceder a la plataforma.
+        </p>
+      </div>
+
+      {error ? (
+        <div className="mb-4 rounded-2xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-100">
+          {error}
+        </div>
+      ) : null}
+
+      <form className="space-y-4" onSubmit={onSubmit}>
+        <label className="block">
+          <span className="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
+            Nombre
+          </span>
+          <Input
+            value={displayName}
+            onChange={(event) => setDisplayName(event.target.value)}
+            placeholder="Tu nombre"
+            autoComplete="name"
+          />
+        </label>
+
+        <label className="block">
+          <span className="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
+            Usuario
+          </span>
+          <Input
+            value={username}
+            onChange={(event) => setUsername(event.target.value)}
+            placeholder="usuario"
+            autoComplete="username"
+            required
+          />
+          <p className="mt-2 text-xs text-slate-500">
+            Usa letras, números, punto, guion o guion bajo.
+          </p>
+        </label>
+
+        <label className="block">
+          <span className="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
+            Correo
+          </span>
+          <Input
+            type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="tu@email.com"
+            autoComplete="email"
+            required
+          />
+        </label>
+
+        <label className="block">
+          <span className="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
+            Contraseña
+          </span>
+          <Input
+            type="password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            placeholder="Mínimo 8 caracteres"
+            autoComplete="new-password"
+            required
+            minLength={8}
+          />
+        </label>
+
+        <Button type="submit" className="w-full" variant="gold" disabled={submitting}>
+          <UserPlus className="h-4 w-4" />
+          {submitting ? "Creando cuenta..." : "Crear cuenta"}
+        </Button>
+      </form>
+
+      <p className="mt-6 text-center text-sm text-slate-400">
+        ¿Ya tienes cuenta?{" "}
+        <Link href={`/login?next=${encodeURIComponent(next)}`} className="font-bold text-cyan-200 hover:text-white">
+          Inicia sesión
+        </Link>
+      </p>
+
+      <p className="mt-5 text-center text-xs leading-5 text-slate-500">
+        Draft Analytica no ofrece servicios de apuestas. El pase da acceso a herramientas de análisis,
+        visualización y comprensión del fútbol.
+      </p>
+    </div>
+  );
+}

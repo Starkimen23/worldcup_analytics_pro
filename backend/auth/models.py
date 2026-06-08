@@ -8,6 +8,13 @@ class LoginRequest(BaseModel):
     password: str
 
 
+class RegisterRequest(BaseModel):
+    username: str
+    email: str
+    password: str
+    display_name: str | None = None
+
+
 class BetaUserPublic(BaseModel):
     user_id: str | None = None
     username: str

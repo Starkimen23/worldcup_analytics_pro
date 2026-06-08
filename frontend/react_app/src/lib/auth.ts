@@ -92,6 +92,49 @@ export async function loginBeta(username: string, password: string): Promise<Bet
   return payload.user;
 }
 
+
+export async function registerBeta(
+  username: string,
+  email: string,
+  password: string,
+  displayName?: string
+): Promise<BetaUser> {
+  const url = `${API_BASE_URL}/auth/register`;
+  let response: Response;
+
+  try {
+    response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        username,
+        email,
+        password,
+        display_name: displayName || username
+      })
+    });
+  } catch (error) {
+    logApiDiagnostic("register_fetch_error", { path: "/auth/register", url, error });
+    throw new Error(`No se pudo conectar con FastAPI en ${API_BASE_URL}.`);
+  }
+
+  if (!response.ok) {
+    let detail = "No se pudo crear la cuenta.";
+    try {
+      const payload = await response.json();
+      detail = payload.detail || detail;
+    } catch {
+      // Keep fallback.
+    }
+    throw new Error(detail);
+  }
+
+  const payload = await response.json();
+  storeSession(payload.access_token, payload.user);
+  return payload.user;
+}
+
+
 export async function fetchCurrentUser(): Promise<BetaUser | null> {
   const token = getStoredToken();
   if (!token) {

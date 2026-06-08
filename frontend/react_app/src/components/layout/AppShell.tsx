@@ -9,9 +9,12 @@ import { DraftAnalyticaWatermark } from "@/components/brand/DraftAnalyticaWaterm
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  if (pathname === "/" || pathname === "/login" || pathname === "/pricing" || pathname === "/billing/cancel") {
+  const publicRoutes = ["/", "/login", "/register", "/pricing", "/wc2026-pass", "/billing/cancel"];
+
+  if (publicRoutes.includes(pathname)) {
     return <div className="min-h-screen">{children}</div>;
   }
+
   return (
     <AuthGuard>
       <div className="min-h-screen">

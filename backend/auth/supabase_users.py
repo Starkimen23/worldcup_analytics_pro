@@ -1,7 +1,7 @@
 """Supabase-backed beta user authentication."""
 
 from __future__ import annotations
-
+import re
 from datetime import UTC, datetime
 from typing import Any
 
@@ -23,6 +23,12 @@ class AppUserAuthError(ValueError):
 class AppUserAccessError(ValueError):
     """Raised when credentials are valid but access is inactive or expired."""
 
+class AppUserAlreadyExistsError(ValueError):
+    """Raised when trying to register an existing username or email."""
+
+
+class AppUserRegistrationError(ValueError):
+    """Raised when registration data is invalid."""
 
 def get_app_user_by_username(username: str, client: Any | None = None) -> dict[str, Any] | None:
     """Fetch an app user from public.app_users by username."""
@@ -46,6 +52,68 @@ def get_app_user_by_username(username: str, client: Any | None = None) -> dict[s
         )
         data = list(response.data or [])
     return dict(data[0]) if data else None
+
+
+def get_app_user_by_email(email: str, client: Any | None = None) -> dict[str, Any] | None:
+    """Fetch an app user from public.app_users by email."""
+    email = email.strip().lower()
+    if not email:
+        return None
+    client = client or get_supabase_admin_client()
+    response = _execute(
+        client.table(APP_USERS_TABLE)
+        .select(APP_USER_COLUMNS)
+        .eq("email", email)
+        .limit(1)
+    )
+    data = list(response.data or [])
+    return dict(data[0]) if data else None
+
+
+def create_app_user(
+    username: str,
+    email: str,
+    password: str,
+    display_name: str | None = None,
+) -> dict[str, Any]:
+    """Create a Supabase app user and return the public user payload."""
+    client = get_supabase_admin_client()
+
+    normalized_username = _normalize_username(username)
+    normalized_email = _normalize_email(email)
+    clean_display_name = _normalize_display_name(display_name, normalized_username)
+    _validate_registration_payload(normalized_username, normalized_email, password)
+
+    if get_app_user_by_username(normalized_username, client=client):
+        raise AppUserAlreadyExistsError("Ese nombre de usuario ya esta registrado.")
+
+    if get_app_user_by_email(normalized_email, client=client):
+        raise AppUserAlreadyExistsError("Ese correo ya esta registrado.")
+
+    now = datetime.now(UTC).isoformat()
+    payload = {
+    "username": normalized_username,
+    "email": normalized_email,
+    "display_name": clean_display_name,
+    "role": "user",
+    "plan": "free",
+    "plan_status": "active",
+    "access_expires_at": None,
+    "password_hash": hash_password(password),
+    "created_at": now,
+    "updated_at": now,
+}
+
+    response = _execute(
+        client.table(APP_USERS_TABLE)
+        .insert(payload)
+        .select(APP_USER_COLUMNS)
+    )
+    data = list(response.data or [])
+    if not data:
+        raise SupabaseConfigError("Supabase user registration failed: no user was returned.")
+
+    return public_app_user(dict(data[0]))
 
 
 def authenticate_app_user(username: str, password: str) -> dict[str, Any]:
@@ -116,6 +184,32 @@ def _successful_login_updates(user: dict[str, Any], plain_password: str) -> dict
         updates["password_hash"] = hash_password(plain_password)
     return updates
 
+
+def _normalize_username(username: str) -> str:
+    return str(username or "").strip().lower()
+
+
+def _normalize_email(email: str) -> str:
+    return str(email or "").strip().lower()
+
+
+def _normalize_display_name(display_name: str | None, username: str) -> str:
+    value = str(display_name or "").strip()
+    return value if value else username
+
+
+def _validate_registration_payload(username: str, email: str, password: str) -> None:
+    if not re.fullmatch(r"[a-z0-9._-]{3,32}", username):
+        raise AppUserRegistrationError(
+            "El usuario debe tener entre 3 y 32 caracteres y solo puede usar letras, numeros, punto, guion o guion bajo."
+        )
+
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+        raise AppUserRegistrationError("Ingresa un correo valido.")
+
+    if len(password) < 8:
+        raise AppUserRegistrationError("La contrasena debe tener al menos 8 caracteres.")
+    
 
 def _execute(query: Any) -> Any:
     try:
