@@ -1,0 +1,10 @@
+{
+  "dataset": "api_football_pre_match_status",
+  "output_path": "data/processed/v4/api_football_pre_match_status.csv",
+  "source": "api_football",
+  "source_url": "https://www.api-football.com/documentation",
+  "rows": 1,
+  "generated_at": "2026-06-06T20:12:26+00:00",
+  "dry_run": false,
+  "notes": "Missing API key; this is a safe diagnostic, not a failure."
+}

@@ -1,0 +1,10 @@
+{
+  "dataset": "match_feature_store_asof",
+  "output_path": "data/processed/v4/match_feature_store_asof.csv",
+  "source": "local_v4_asof_features",
+  "source_url": "data/processed/v4",
+  "rows": 49339,
+  "generated_at": "2026-06-06T20:54:00+00:00",
+  "dry_run": false,
+  "notes": "Leakage-safe candidate features use pre-match dynamic Elo, prior rolling form, and historical FIFA as-of when available; current market snapshots are flagged forecast-only."
+}

@@ -1,0 +1,7 @@
+split_scheme,split_id,model,train_start_year,train_end_year,test_year,test_tournament_id,train_matches,test_matches,has_temporal_train_test,base_feature_leakage_risk,total_matches,evaluated_matches,accuracy,log_loss,brier_score,calibration_error
+expanding_window,train_to_1998_test_2002,v31_current,,1998,2002,,580,64,True,high_static_current_ratings,64,64,0.5625,0.968642,0.582056,0.145628
+expanding_window,train_to_2002_test_2006,v31_current,,2002,2006,,644,64,True,high_static_current_ratings,64,64,0.671875,0.813929,0.470241,0.121114
+expanding_window,train_to_2006_test_2010,v31_current,,2006,2010,,708,64,True,high_static_current_ratings,64,64,0.53125,0.9799,0.585481,0.105314
+expanding_window,train_to_2010_test_2014,v31_current,,2010,2014,,772,64,True,high_static_current_ratings,64,64,0.546875,0.964838,0.575125,0.129136
+expanding_window,train_to_2014_test_2018,v31_current,,2014,2018,,836,64,True,high_static_current_ratings,64,64,0.5625,0.940451,0.558187,0.025045
+expanding_window,train_to_2018_test_2022,v31_current,,2018,2022,,900,64,True,high_static_current_ratings,64,64,0.59375,0.9476,0.548757,0.146372

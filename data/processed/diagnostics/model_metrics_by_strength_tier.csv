@@ -1,0 +1,5 @@
+strength_tier,n_matches,total_matches,evaluated_matches,accuracy,log_loss,brier_score,calibration_error,average_predicted_max_probability,observed_favorite_win_rate,draw_rate,upset_rate,average_entropy
+top_teams_by_rating,384,384,384,0.515625,1.001681,0.598959,0.050766,0.507498,0.666667,0.226562,0.333333,1.015401
+underdogs,505,505,505,0.554455,0.971763,0.57667,0.100135,0.639905,0.694789,0.20198,0.305211,0.881599
+balanced_matchups,252,252,252,0.416667,1.073097,0.650169,0.075554,0.420332,0.564516,0.261905,0.435484,1.074672
+heavy_favorites,422,422,422,0.592417,0.931991,0.548241,0.091128,0.665127,0.737463,0.196682,0.262537,0.851266

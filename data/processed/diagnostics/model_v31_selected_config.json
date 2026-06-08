@@ -1,0 +1,25 @@
+{
+  "selected_variant": "audit_keep_current",
+  "weights": {
+    "base_v3_weight": 0.78,
+    "xg_weight": 0.14,
+    "market_weight": 0.08
+  },
+  "audit_best_candidate": {
+    "base_v3_weight": 0.66,
+    "xg_weight": 0.16,
+    "market_weight": 0.18,
+    "accuracy": 0.518429,
+    "log_loss": 1.017377,
+    "brier_score": 0.600987,
+    "calibration_error": 0.048272
+  },
+  "current_metrics": {
+    "accuracy": 0.526442,
+    "log_loss": 1.01934,
+    "brier_score": 0.602482,
+    "calibration_error": 0.053964
+  },
+  "production_change_recommended": false,
+  "reason": "Static-rating backtests have temporal leakage risk; no production weight change without temporal-safe validation."
+}

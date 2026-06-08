@@ -1,0 +1,20 @@
+{
+  "v3": {
+    "evaluated_matches": 1248,
+    "skipped_matches": 0,
+    "accuracy": 0.5152,
+    "log_loss": 1.024682,
+    "brier_score": 0.606088,
+    "calibration_error": 0.0491
+  },
+  "v31": {
+    "evaluated_matches": 1248,
+    "skipped_matches": 0,
+    "accuracy": 0.5264,
+    "log_loss": 1.01934,
+    "brier_score": 0.602482,
+    "calibration_error": 0.037001
+  },
+  "accepted": true,
+  "acceptance_rule": "Accept v3.1 only when calibration_error <= v3 + 0.02 and log_loss <= v3 + 0.03."
+}

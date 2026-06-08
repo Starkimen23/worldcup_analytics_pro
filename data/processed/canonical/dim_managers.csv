@@ -1,0 +1,476 @@
+manager_id,manager_name,manager_slug,country_name,source_files
+M-001,Nelson Acosta,nelson-acosta,Uruguay,managers.csv
+M-002,Otto Addo,otto-addo,Ghana,managers.csv
+M-003,John Adshead,john-adshead,England,managers.csv
+M-004,Dick Advocaat,dick-advocaat,Netherlands,managers.csv
+M-005,Emmanual Kwasi Afranie,emmanual-kwasi-afranie,Ghana,managers.csv
+M-006,Javier Aguirre,javier-aguirre,Mexico,managers.csv
+M-007,Mahmoud Al-Gohari,mahmoud-al-gohari,Egypt,managers.csv
+M-008,Nasser Al-Johar,nasser-al-johar,Saudi Arabia,managers.csv
+M-009,Mohammed Al-Kharashy,mohammed-al-kharashy,Brazil,managers.csv
+M-010,Luis Álamos,luis-alamos,Chile,managers.csv
+M-011,Gustavo Alfaro,gustavo-alfaro,Argentina,managers.csv
+M-012,Diego Alonso,diego-alonso,Uruguay,managers.csv
+M-013,Jong-goan An,jong-goan-an,South Korea,managers.csv
+M-014,Janne Andersson,janne-andersson,Sweden,managers.csv
+M-015,Franco Andreoli,franco-andreoli,Switzerland,managers.csv
+M-016,Radomir Antić,radomir-antic,Serbia,managers.csv
+M-017,James Kwesi Appiah,james-kwesi-appiah,Ghana,managers.csv
+M-018,Luis Aragonés,luis-aragones,Spain,managers.csv
+M-019,Vanessa Arauz,vanessa-arauz,Ecuador,managers.csv
+M-020,Bruce Arena,bruce-arena,United States,managers.csv
+M-021,Karl Argauer,karl-argauer,Austria,managers.csv
+M-022,Graham Arnold,graham-arnold,Australia,managers.csv
+M-023,Milorad Arsenijević,milorad-arsenijevic,Yugoslavia,managers.csv
+M-024,Oko Aryee,oko-aryee,Ghana,managers.csv
+M-025,Xabier Azkargorta,xabier-azkargorta,Spain,managers.csv
+M-026,Jorge Barcellos,jorge-barcellos,Brazil,managers.csv
+M-027,Lajos Baróti,lajos-baroti,Hungary,managers.csv
+M-028,Gaston Barreau,gaston-barreau,France,managers.csv
+M-029,Alfio Basile,alfio-basile,Argentina,managers.csv
+M-030,Albert Batteux,albert-batteux,France,managers.csv
+M-031,Enzo Bearzot,enzo-bearzot,Italy,managers.csv
+M-032,Andy Beattie,andy-beattie,Scotland,managers.csv
+M-033,Franz Beckenbauer,franz-beckenbauer,Germany,managers.csv
+M-034,Leo Beenhakker,leo-beenhakker,Netherlands,managers.csv
+M-035,Sylvie Béliveau,sylvie-beliveau,Canada,managers.csv
+M-036,Paulo Bento,paulo-bento,Portugal,managers.csv
+M-037,Philippe Bergeroo,philippe-bergeroo,France,managers.csv
+M-038,Orvar Bergmark,orvar-bergmark,Sweden,managers.csv
+M-039,Gregg Berhalter,gregg-berhalter,United States,managers.csv
+M-040,Bjarne Berntsen,bjarne-berntsen,Norway,managers.csv
+M-041,Milena Bertolini,milena-bertolini,Italy,managers.csv
+M-042,Konstantin Beskov,konstantin-beskov,Soviet Union,managers.csv
+M-043,Marcelo Bielsa,marcelo-bielsa,Argentina,managers.csv
+M-044,Carlos Bilardo,carlos-bilardo,Argentina,managers.csv
+M-045,Billy Bingham,billy-bingham,Northern Ireland,managers.csv
+M-046,Bruno Bini,bruno-bini,France,managers.csv
+M-047,Gero Bisanz,gero-bisanz,Germany,managers.csv
+M-048,Miroslav Blažević,miroslav-blazevic,Croatia,managers.csv
+M-049,Abdellah Blinda,abdellah-blinda,Morocco,managers.csv
+M-050,Oleg Blokhin,oleg-blokhin,Ukraine,managers.csv
+M-051,Dave Boardman,dave-boardman,England,managers.csv
+M-052,Hristo Bonev,hristo-bonev,Bulgaria,managers.csv
+M-053,Jo Bonfrère,jo-bonfrere,Netherlands,managers.csv
+M-054,Karol Borhy,karol-borhy,Czechoslovakia,managers.csv
+M-055,Omar Borrás,omar-borras,Uruguay,managers.csv
+M-056,Carlos Borrello,carlos-borrello,Argentina,managers.csv
+M-057,Stefan Bozhkov,stefan-bozhkov,Bulgaria,managers.csv
+M-058,Bob Bradley,bob-bradley,United States,managers.csv
+M-059,Craig Brown,craig-brown,Scotland,managers.csv
+M-060,Greg Brown,greg-brown,Australia,managers.csv
+M-061,Francisco Bru,francisco-bru,Spain,managers.csv
+M-062,Karel Brückner,karel-bruckner,Czech Republic,managers.csv
+M-063,Alberto Buccicardi,alberto-buccicardi,Chile,managers.csv
+M-064,Matt Busby,matt-busby,Scotland,managers.csv
+M-065,Georg Buschner,georg-buschner,East Germany,managers.csv
+M-066,Jack Butler,jack-butler,England,managers.csv
+M-067,Yuri Bystritsky,yuri-bystritsky,Russia,managers.csv
+M-068,Marcos Calderón,marcos-calderon,Peru,managers.csv
+M-069,José Antonio Camacho,jose-antonio-camacho,Spain,managers.csv
+M-070,Vladislao Cap,vladislao-cap,Argentina,managers.csv
+M-071,Fabio Capello,fabio-capello,Italy,managers.csv
+M-072,Raúl Cárdenas,raul-cardenas,Mexico,managers.csv
+M-073,Paulo César Carpegiani,paulo-cesar-carpegiani,Brazil,managers.csv
+M-074,Hernán Carrasco,hernan-carrasco,Chile,managers.csv
+M-075,Raoul Caudron,raoul-caudron,France,managers.csv
+M-076,Bum-kun Cha,bum-kun-cha,South Korea,managers.csv
+M-077,Jack Charlton,jack-charlton,England,managers.csv
+M-078,Stanislav Cherchesov,stanislav-cherchesov,Russia,managers.csv
+M-079,Abdelmajid Chetali,abdelmajid-chetali,Tunisia,managers.csv
+M-080,Tsu-pin Chong,tsu-pin-chong,Chinese Taipei,managers.csv
+M-081,Aliou Cissé,aliou-cisse,Senegal,managers.csv
+M-082,Javier Clemente,javier-clemente,Spain,managers.csv
+M-083,Ted Copeland,ted-copeland,England,managers.csv
+M-084,Juan Carlos Corazzo,juan-carlos-corazzo,Uruguay,managers.csv
+M-085,Flávio Costa,flavio-costa,Brazil,managers.csv
+M-086,Cláudio Coutinho,claudio-coutinho,Brazil,managers.csv
+M-087,Leonardo Cuéllar,leonardo-cuellar,Mexico,managers.csv
+M-088,Héctor Cúper,hector-cuper,Argentina,managers.csv
+M-089,Lajos Czeizler,lajos-czeizler,Hungary,managers.csv
+M-090,Zlatko Dalić,zlatko-dalic,Croatia,managers.csv
+M-091,Píndaro de Carvalho Rodrigues,pindaro-de-carvalho-rodrigues,Brazil,managers.csv
+M-092,José de la Paz Herrera,jose-de-la-paz-herrera,Honduras,managers.csv
+M-093,Evaristo de Macedo,evaristo-de-macedo,Brazil,managers.csv
+M-094,Vicente del Bosque,vicente-del-bosque,Spain,managers.csv
+M-095,Thomas Dennerby,thomas-dennerby,Sweden,managers.csv
+M-096,Jupp Derwall,jupp-derwall,Germany,managers.csv
+M-097,Didier Deschamps,didier-deschamps,France,managers.csv
+M-098,Corinne Diacre,corinne-diacre,France,managers.csv
+M-099,Tony DiCicco,tony-dicicco,United States,managers.csv
+M-100,Didi,didi,Brazil,managers.csv
+M-101,Károly Dietz,karoly-dietz,Hungary,managers.csv
+M-102,Alain Djeumfa,alain-djeumfa,Cameroon,managers.csv
+M-103,Peter Doherty,peter-doherty,Northern Ireland,managers.csv
+M-104,Marika Domanski-Lyfors,marika-domanski-lyfors,Sweden,managers.csv
+M-105,Raymond Domenech,raymond-domenech,France,managers.csv
+M-106,Anson Dorrance,anson-dorrance,United States,managers.csv
+M-107,Ratomir Dujković,ratomir-dujkovic,Serbia,managers.csv
+M-108,Dunga,dunga,Brazil,managers.csv
+M-109,José Durand Laguna,jose-durand-laguna,Argentina,managers.csv
+M-110,Ntiero Effiom,ntiero-effiom,Nigeria,managers.csv
+M-111,Guillermo Eizaguirre,guillermo-eizaguirre,Spain,managers.csv
+M-112,Desiree Ellis,desiree-ellis,South Africa,managers.csv
+M-113,Jill Ellis,jill-ellis,United States,managers.csv
+M-114,Jerzy Engel,jerzy-engel,Poland,managers.csv
+M-115,Carl Enow,carl-enow,Cameroon,managers.csv
+M-116,Luis Enrique,luis-enrique,Spain,managers.csv
+M-117,Georg Ericson,georg-ericson,Sweden,managers.csv
+M-118,Sven-Göran Eriksson,sven-goran-eriksson,Sweden,managers.csv
+M-119,Edmondo Fabbri,edmondo-fabbri,Italy,managers.csv
+M-120,Carlo Facchin,carlo-facchin,Italy,managers.csv
+M-121,José Faria,jose-faria,Brazil,managers.csv
+M-122,Vicente Feola,vicente-feola,Brazil,managers.csv
+M-123,Alex Ferguson,alex-ferguson,Scotland,managers.csv
+M-124,Giovanni Ferrari,giovanni-ferrari,Italy,managers.csv
+M-125,Volker Finke,volker-finke,Germany,managers.csv
+M-126,Manuel Fleitas Solich,manuel-fleitas-solich,Paraguay,managers.csv
+M-127,Hansi Flick,hansi-flick,Germany,managers.csv
+M-128,Alfredo Foni,alfredo-foni,Italy,managers.csv
+M-129,Ademar Fonseca,ademar-fonseca,Brazil,managers.csv
+M-130,Marcello Frigério,marcello-frigerio,Italy,managers.csv
+M-131,Bob Gansler,bob-gansler,United States,managers.csv
+M-132,Keld Gantzhorn,keld-gantzhorn,Denmark,managers.csv
+M-133,Amadeo García,amadeo-garcia,Spain,managers.csv
+M-134,Ricardo Gareca,ricardo-gareca,Argentina,managers.csv
+M-135,Peter Gerhardsson,peter-gerhardsson,Sweden,managers.csv
+M-136,Bob Glendenning,bob-glendenning,England,managers.csv
+M-137,Otto Glória,otto-gloria,Brazil,managers.csv
+M-138,Jacek Gmoch,jacek-gmoch,Poland,managers.csv
+M-139,Raymond Goethals,raymond-goethals,Belgium,managers.csv
+M-140,Hector Goetinck,hector-goetinck,Belgium,managers.csv
+M-141,Hernán Darío Gómez,hernan-dario-gomez,Colombia,managers.csv
+M-142,Oliveira Gonçalves,oliveira-goncalves,Angola,managers.csv
+M-143,Paulo Gonçalves,paulo-goncalves,Brazil,managers.csv
+M-144,Aurelio González,aurelio-gonzalez,Paraguay,managers.csv
+M-145,Kazimierz Górski,kazimierz-gorski,Poland,managers.csv
+M-146,David Gould,david-gould,United States,managers.csv
+M-147,Ron Greenwood,ron-greenwood,England,managers.csv
+M-148,Sergio Guenza,sergio-guenza,Italy,managers.csv
+M-149,Henri Guérin,henri-guerin,France,managers.csv
+M-150,Alexandre Guimarães,alexandre-guimaraes,Costa Rica,managers.csv
+M-151,Şenol Güneş,senol-gunes,Turkey,managers.csv
+M-152,Vahid Halilhodžić,vahid-halilhodzic,Bosnia and Herzegovina,managers.csv
+M-153,Heimir Hallgrímsson,heimir-hallgrimsson,Iceland,managers.csv
+M-154,Asbjørn Halvorsen,asbjrn-halvorsen,Norway,managers.csv
+M-155,Paul Hamilton,paul-hamilton,Nigeria,managers.csv
+M-156,Wei Hao,wei-hao,China,managers.csv
+M-157,Ernst Happel,ernst-happel,Austria,managers.csv
+M-158,Åge Hareide,age-hareide,Norway,managers.csv
+M-159,Kenneth Heiner-Møller,kenneth-heiner-mller,Denmark,managers.csv
+M-160,April Heinrichs,april-heinrichs,United States,managers.csv
+M-161,Sepp Herberger,sepp-herberger,Germany,managers.csv
+M-162,Ricki Herbert,ricki-herbert,New Zealand,managers.csv
+M-163,John Herdman,john-herdman,England,managers.csv
+M-164,Helenio Herrera,helenio-herrera,Argentina,managers.csv
+M-165,Miguel Herrera,miguel-herrera,Mexico,managers.csv
+M-166,Josef Hickersberger,josef-hickersberger,Austria,managers.csv
+M-167,Michel Hidalgo,michel-hidalgo,France,managers.csv
+M-168,Guus Hiddink,guus-hiddink,Netherlands,managers.csv
+M-169,Fernando Hierro,fernando-hierro,Spain,managers.csv
+M-170,Ottmar Hitzfeld,ottmar-hitzfeld,Germany,managers.csv
+M-171,Kasper Hjulmand,kasper-hjulmand,Denmark,managers.csv
+M-172,Glenn Hoddle,glenn-hoddle,England,managers.csv
+M-173,Roy Hodgson,roy-hodgson,England,managers.csv
+M-174,Per-Mathias Høgmo,per-mathias-hgmo,Norway,managers.csv
+M-175,Juan Hohberg,juan-hohberg,Uruguay,managers.csv
+M-176,Myung-bo Hong,myung-bo-hong,South Korea,managers.csv
+M-177,Jung-moo Huh,jung-moo-huh,South Korea,managers.csv
+M-178,Jørgen Hvidemose,jrgen-hvidemose,Denmark,managers.csv
+M-179,Anghel Iordănescu,anghel-iordanescu,Romania,managers.csv
+M-180,Mabo Ismaila,mabo-ismaila,Nigeria,managers.csv
+M-181,Branko Ivanković,branko-ivankovic,Croatia,managers.csv
+M-182,Aimé Jacquet,aime-jacquet,France,managers.csv
+M-183,Paweł Janas,pawe-janas,Poland,managers.csv
+M-184,William Jeffrey,william-jeffrey,United States,managers.csv
+M-185,Emerich Jenei,emerich-jenei,Romania,managers.csv
+M-186,Xiuquan Jia,xiuquan-jia,China,managers.csv
+M-187,Bo Johansson,bo-johansson,Sweden,managers.csv
+M-188,Mirko Jozić,mirko-jozic,Croatia,managers.csv
+M-189,Gavriil Kachalin,gavriil-kachalin,Soviet Union,managers.csv
+M-190,Jalel Kadri,jalel-kadri,Tunisia,managers.csv
+M-191,Józef Kałuża,jozef-kauza,Poland,managers.csv
+M-192,Henryk Kasperczak,henryk-kasperczak,Poland,managers.csv
+M-193,Srečko Katanec,srecko-katanec,Slovenia,managers.csv
+M-194,Matjaž Kek,matjaz-kek,Slovenia,managers.csv
+M-195,Shelley Kerr,shelley-kerr,Scotland,managers.csv
+M-196,Stephen Keshi,stephen-keshi,Nigeria,managers.csv
+M-197,Mahieddine Khalef,mahieddine-khalef,Algeria,managers.csv
+M-198,Ho Kim,ho-kim,South Korea,managers.csv
+M-199,Jong-hun Kim,jong-hun-kim,North Korea,managers.csv
+M-200,Jung-nam Kim,jung-nam-kim,South Korea,managers.csv
+M-201,Kwang-min Kim,kwang-min-kim,North Korea,managers.csv
+M-202,Yong-sik Kim,yong-sik-kim,South Korea,managers.csv
+M-203,George Kimpton,george-kimpton,England,managers.csv
+M-204,Jürgen Klinsmann,jurgen-klinsmann,Germany,managers.csv
+M-205,Karel Kolský,karel-kolsky,Czechoslovakia,managers.csv
+M-206,Niko Kovač,niko-kovac,Croatia,managers.csv
+M-207,Zlatko Kranjčar,zlatko-kranjcar,Croatia,managers.csv
+M-208,Mladen Krstajić,mladen-krstajic,Serbia,managers.csv
+M-209,Ladislao Kubala,ladislao-kubala,Spain,managers.csv
+M-210,Köbi Kuhn,kobi-kuhn,Switzerland,managers.csv
+M-211,Ricardo La Volpe,ricardo-la-volpe,Argentina,managers.csv
+M-212,Lars Lagerbäck,lars-lagerback,Sweden,managers.csv
+M-213,Sabri Lamouchi,sabri-lamouchi,France,managers.csv
+M-214,Eli Landsem,eli-landsem,Norway,managers.csv
+M-215,Manuel Lapuente,manuel-lapuente,Mexico,managers.csv
+M-216,Felix Latzke,felix-latzke,Austria,managers.csv
+M-217,Sebastião Lazaroni,sebastiao-lazaroni,Brazil,managers.csv
+M-218,Paul Le Guen,paul-le-guen,France,managers.csv
+M-219,Claude Le Roy,claude-le-roy,France,managers.csv
+M-220,Hoe-taik Lee,hoe-taik-lee,South Korea,managers.csv
+M-221,Georges Leekens,georges-leekens,Belgium,managers.csv
+M-222,Roger Lemerre,roger-lemerre,France,managers.csv
+M-223,José Letelier,jose-letelier,Chile,managers.csv
+M-224,Kleiton lima,kleiton-lima,Brazil,managers.csv
+M-225,Marcello Lippi,marcello-lippi,Italy,managers.csv
+M-226,Doug Livingstone,doug-livingstone,Scotland,managers.csv
+M-227,Valeri Lobanovsky,valeri-lobanovsky,Soviet Union,managers.csv
+M-228,Valeriy Lobanovskyi,valeriy-lobanovskyi,Soviet Union,managers.csv
+M-229,Élisabeth Loisel,elisabeth-loisel,France,managers.csv
+M-230,Juan López,juan-lopez,Uruguay,managers.csv
+M-231,Antonio López Herranz,antonio-lopez-herranz,Spain,managers.csv
+M-232,Juan Carlos Lorenzo,juan-carlos-lorenzo,Argentina,managers.csv
+M-233,Ljubomir Lovrić,ljubomir-lovric,Yugoslavia,managers.csv
+M-234,Joachim Löw,joachim-low,Germany,managers.csv
+M-235,Juan Luque de Serrallonga,juan-luque-de-serrallonga,Mexico,managers.csv
+M-236,Liangxing Ma,liangxing-ma,China,managers.csv
+M-237,Yuanan Ma,yuanan-ma,China,managers.csv
+M-238,Nabil Maâloul,nabil-maaloul,Tunisia,managers.csv
+M-239,Ally MacLeod,ally-macleod,Scotland,managers.csv
+M-240,Cesare Maldini,cesare-maldini,Italy,managers.csv
+M-241,Diego Maradona,diego-maradona,Argentina,managers.csv
+M-242,Jozef Marko,jozef-marko,Czechoslovakia,managers.csv
+M-243,Roberto Martínez,roberto-martinez,Spain,managers.csv
+M-244,Gerardo Martino,gerardo-martino,Argentina,managers.csv
+M-245,Johan Mastenbroek,johan-mastenbroek,Netherlands,managers.csv
+M-246,Francisco Maturana,francisco-maturana,Colombia,managers.csv
+M-247,Paolo Mazza,paolo-mazza,Italy,managers.csv
+M-248,Mick McCarthy,mick-mccarthy,Republic of Ireland,managers.csv
+M-249,James McCrae,james-mccrae,Scotland,managers.csv
+M-250,Hugo Meisl,hugo-meisl,Austria,managers.csv
+M-251,Josef Meissner,josef-meissner,Czechoslovakia,managers.csv
+M-252,Miguel Mejía Barón,miguel-mejia-baron,Mexico,managers.csv
+M-253,Rachid Mekhloufi,rachid-mekhloufi,Algeria,managers.csv
+M-254,César Luis Menotti,cesar-luis-menotti,Argentina,managers.csv
+M-255,Hue Menzies,hue-menzies,Jamaica,managers.csv
+M-256,Kálmán Mészöly,kalman-meszoly,Hungary,managers.csv
+M-257,Bruno Metsu,bruno-metsu,France,managers.csv
+M-258,György Mezey,gyorgy-mezey,Hungary,managers.csv
+M-259,Henri Michel,henri-michel,France,managers.csv
+M-260,Rinus Michels,rinus-michels,Netherlands,managers.csv
+M-261,Czesław Michniewicz,czesaw-michniewicz,Poland,managers.csv
+M-262,Prvoslav Mihajlović,prvoslav-mihajlovic,Yugoslavia,managers.csv
+M-263,Ante Milicic,ante-milicic,Australia,managers.csv
+M-264,Miljan Miljanić,miljan-miljanic,Yugoslavia,managers.csv
+M-265,Robert Millar,robert-millar,Scotland,managers.csv
+M-266,Bora Milutinović,bora-milutinovic,Yugoslavia,managers.csv
+M-267,Satoshi Miyauchi,satoshi-miyauchi,Japan,managers.csv
+M-268,Hristo Mladenov,hristo-mladenov,Bulgaria,managers.csv
+M-269,Heshmat Mohajerani,heshmat-mohajerani,Iran,managers.csv
+M-270,Carolina Morace,carolina-morace,Italy,managers.csv
+M-271,Aymoré Moreira,aymore-moreira,Brazil,managers.csv
+M-272,Zezé Moreira,zeze-moreira,Brazil,managers.csv
+M-273,Hajime Moriyasu,hajime-moriyasu,Japan,managers.csv
+M-274,Nikolai Morozov,nikolai-morozov,Soviet Union,managers.csv
+M-275,Heinrich Müller,heinrich-muller,Switzerland,managers.csv
+M-276,Miguel Muñoz,miguel-munoz,Spain,managers.csv
+M-277,Jimmy Murphy,jimmy-murphy,Wales,managers.csv
+M-278,Dong-chan Myong,dong-chan-myong,North Korea,managers.csv
+M-279,Rye-hyun Myung,rye-hyun-myung,North Korea,managers.csv
+M-280,Ödön Nádas,odon-nadas,Hungary,managers.csv
+M-281,József Nagy,jozsef-nagy,Hungary,managers.csv
+M-282,Walter Nausch,walter-nausch,Austria,managers.csv
+M-283,Adam Nawałka,adam-nawaka,Poland,managers.csv
+M-284,Silvia Neid,silvia-neid,Germany,managers.csv
+M-285,Valery Nepomnyashchy,valery-nepomnyashchy,Soviet Union,managers.csv
+M-286,Otto Nerz,otto-nerz,Germany,managers.csv
+M-287,Phil Neville,phil-neville,England,managers.csv
+M-288,Angelo Niculescu,angelo-niculescu,Romania,managers.csv
+M-289,Akira Nishino,akira-nishino,Japan,managers.csv
+M-290,Olle Nordin,olle-nordin,Sweden,managers.csv
+M-291,Ferruccio Novo,ferruccio-novo,Italy,managers.csv
+M-292,Hiroshi Ohashi,hiroshi-ohashi,Japan,managers.csv
+M-293,Takeshi Okada,takeshi-okada,Japan,managers.csv
+M-294,Edwin Okon,edwin-okon,Nigeria,managers.csv
+M-295,Samuel Okpodu,samuel-okpodu,Nigeria,managers.csv
+M-296,Francisco Olazar,francisco-olazar,Argentina,managers.csv
+M-297,António Oliveira,antonio-oliveira,Portugal,managers.csv
+M-298,Egil Olsen,egil-olsen,Norway,managers.csv
+M-299,Morten Olsen,morten-olsen,Denmark,managers.csv
+M-300,Festus Onigbinde,festus-onigbinde,Nigeria,managers.csv
+M-301,Willie Ormond,willie-ormond,Scotland,managers.csv
+M-302,György Orth,gyorgy-orth,Hungary,managers.csv
+M-303,Ivica Osim,ivica-osim,Yugoslavia,managers.csv
+M-304,Juan Carlos Osorio,juan-carlos-osorio,Colombia,managers.csv
+M-305,Georgi Pachedzhiev,georgi-pachedzhiev,Bulgaria,managers.csv
+M-306,Rob Page,rob-page,Wales,managers.csv
+M-307,Isaac Paha,isaac-paha,Ghana,managers.csv
+M-308,Gunilla Paijkull,gunilla-paijkull,Sweden,managers.csv
+M-309,Alketas Panagoulias,alketas-panagoulias,Greece,managers.csv
+M-310,Marcos Paquetá,marcos-paqueta,Brazil,managers.csv
+M-311,Carlos Alberto Parreira,carlos-alberto-parreira,Brazil,managers.csv
+M-312,Felipe Pascucci,felipe-pascucci,Italy,managers.csv
+M-313,Daniel Passarella,daniel-passarella,Argentina,managers.csv
+M-314,Adolfo Pedernera,adolfo-pedernera,Argentina,managers.csv
+M-315,José Pékerman,jose-pekerman,Argentina,managers.csv
+M-316,Even Pellerud,even-pellerud,Norway,managers.csv
+M-317,Dimitar Penev,dimitar-penev,Bulgaria,managers.csv
+M-318,Ilija Petković,ilija-petkovic,Serbia and Montenegro,managers.csv
+M-319,Vladimir Petković,vladimir-petkovic,Switzerland,managers.csv
+M-320,Karel Petrů,karel-petru,Czechoslovakia,managers.csv
+M-321,John Pettersson,john-pettersson,Sweden,managers.csv
+M-322,Otto Pfister,otto-pfister,Germany,managers.csv
+M-323,Pierre Pibarot,pierre-pibarot,France,managers.csv
+M-324,Antoni Piechniczek,antoni-piechniczek,Poland,managers.csv
+M-325,Adhemar Pimenta,adhemar-pimenta,Brazil,managers.csv
+M-326,Jorge Luis Pinto,jorge-luis-pinto,Colombia,managers.csv
+M-327,Sepp Piontek,sepp-piontek,Germany,managers.csv
+M-328,Fernando Pires,fernando-pires,Brazil,managers.csv
+M-329,Juan Antonio Pizzi,juan-antonio-pizzi,Spain,managers.csv
+M-330,Roberto Porta,roberto-porta,Uruguay,managers.csv
+M-331,Ange Postecoglou,ange-postecoglou,Australia,managers.csv
+M-332,Hope Powell,hope-powell,England,managers.csv
+M-333,Vittorio Pozzo,vittorio-pozzo,Italy,managers.csv
+M-334,Cesare Prandelli,cesare-prandelli,Italy,managers.csv
+M-335,Mario Pretto,mario-pretto,Italy,managers.csv
+M-336,Herbert Prohaska,herbert-prohaska,Austria,managers.csv
+M-337,Víctor Púa,victor-pua,Uruguay,managers.csv
+M-338,Sandro Puppo,sandro-puppo,Italy,managers.csv
+M-339,Carlos Queiroz,carlos-queiroz,Portugal,managers.csv
+M-340,Ignacio Quereda,ignacio-quereda,Spain,managers.csv
+M-341,Costel Rădulescu,costel-radulescu,Romania,managers.csv
+M-342,Milovan Rajevac,milovan-rajevac,Serbia,managers.csv
+M-343,Óscar Ramírez,oscar-ramirez,Costa Rica,managers.csv
+M-344,Alf Ramsey,alf-ramsey,England,managers.csv
+M-345,Karl Rappan,karl-rappan,Austria,managers.csv
+M-346,Rale Rasic,rale-rasic,Yugoslavia,managers.csv
+M-347,George Raynor,george-raynor,England,managers.csv
+M-348,Cayetano Ré,cayetano-re,Paraguay,managers.csv
+M-349,Tony Readings,tony-readings,England,managers.csv
+M-350,Walid Regragui,walid-regragui,Morocco,managers.csv
+M-351,Otto Rehhagel,otto-rehhagel,Germany,managers.csv
+M-352,Roger Reijners,roger-reijners,Netherlands,managers.csv
+M-353,Hervé Renard,herve-renard,France,managers.csv
+M-354,Song-gun Ri,song-gun-ri,North Korea,managers.csv
+M-355,Fernando Riera,fernando-riera,Chile,managers.csv
+M-356,Bobby Robson,bobby-robson,England,managers.csv
+M-357,José Antonio Roca,jose-antonio-roca,Mexico,managers.csv
+M-358,Mauricio Rodríguez,mauricio-rodriguez,El Salvador,managers.csv
+M-359,Gernot Rohr,gernot-rohr,Germany,managers.csv
+M-360,Oleg Romantsev,oleg-romantsev,Russia,managers.csv
+M-361,Andy Roxburgh,andy-roxburgh,Scotland,managers.csv
+M-362,Ricardo Rozo,ricardo-rozo,Colombia,managers.csv
+M-363,Reinaldo Rueda,reinaldo-rueda,Colombia,managers.csv
+M-364,Aníbal Ruiz,anibal-ruiz,Uruguay,managers.csv
+M-365,Greg Ryan,greg-ryan,United States,managers.csv
+M-366,Rabah Saâdane,rabah-saadane,Algeria,managers.csv
+M-367,Alejandro Sabella,alejandro-sabella,Argentina,managers.csv
+M-368,Arrigo Sacchi,arrigo-sacchi,Italy,managers.csv
+M-369,Pavel Sadyrin,pavel-sadyrin,Russia,managers.csv
+M-370,Jorge Sampaoli,jorge-sampaoli,Argentina,managers.csv
+M-371,Mark Sampson,mark-sampson,Wales,managers.csv
+M-372,Steve Sampson,steve-sampson,United States,managers.csv
+M-373,Félix Sánchez,felix-sanchez,Spain,managers.csv
+M-374,José Santamaría,jose-santamaria,Uruguay,managers.csv
+M-375,Telê Santana,tele-santana,Brazil,managers.csv
+M-376,Luis Santibáñez,luis-santibanez,Chile,managers.csv
+M-377,Fernando Santos,fernando-santos,Portugal,managers.csv
+M-378,Adrian Santrac,adrian-santrac,Australia,managers.csv
+M-379,Slobodan Santrač,slobodan-santrac,Yugoslavia,managers.csv
+M-380,Norio Sasaki,norio-sasaki,Japan,managers.csv
+M-381,Ulises Saucedo,ulises-saucedo,Bolivia,managers.csv
+M-382,Alexandru Săvulescu,alexandru-savulescu,Romania,managers.csv
+M-383,Lionel Scaloni,lionel-scaloni,Argentina,managers.csv
+M-384,Winfried Schäfer,winfried-schafer,Germany,managers.csv
+M-385,Alfréd Schaffer,alfred-schaffer,Hungary,managers.csv
+M-386,Emmanuel Scheffer,emmanuel-scheffer,Israel,managers.csv
+M-387,Georg Schmidt,georg-schmidt,Austria,managers.csv
+M-388,Helmut Schön,helmut-schon,Germany,managers.csv
+M-389,Luiz Felipe Scolari,luiz-felipe-scolari,Brazil,managers.csv
+M-390,Gusztáv Sebes,gusztav-sebes,Hungary,managers.csv
+M-391,Ali Selmi,ali-selmi,Poland,managers.csv
+M-392,Helmut Senekowitsch,helmut-senekowitsch,Austria,managers.csv
+M-393,Tom Sermanni,tom-sermanni,Scotland,managers.csv
+M-394,Ruihua Shang,ruihua-shang,China,managers.csv
+M-395,Tae-yong Shin,tae-yong-shin,South Korea,managers.csv
+M-396,Renê Simões,rene-simoes,Brazil,managers.csv
+M-397,Boško Simonović,bosko-simonovic,Yugoslavia,managers.csv
+M-398,Bengt Simonsson,bengt-simonsson,Sweden,managers.csv
+M-399,Martin Sjögren,martin-sjogren,Sweden,managers.csv
+M-400,Tommy Söderberg,tommy-soderberg,Sweden,managers.csv
+M-401,Jorge Solari,jorge-solari,Argentina,managers.csv
+M-402,Rigobert Song,rigobert-song,Cameroon,managers.csv
+M-403,Jomo Sono,jomo-sono,South Africa,managers.csv
+M-404,Ammar Souayah,ammar-souayah,Tunisia,managers.csv
+M-405,Gareth Southgate,gareth-southgate,England,managers.csv
+M-406,Nuengrutai Srathongvian,nuengrutai-srathongvian,Thailand,managers.csv
+M-407,Guillermo Stábile,guillermo-stabile,Argentina,managers.csv
+M-408,Alen Stajcic,alen-stajcic,Australia,managers.csv
+M-409,Åge Steen,age-steen,Norway,managers.csv
+M-410,Jock Stein,jock-stein,Scotland,managers.csv
+M-411,Dragan Stojković,dragan-stojkovic,Serbia,managers.csv
+M-412,Luis Suárez,luis-suarez,Spain,managers.csv
+M-413,Luis Fernando Suárez,luis-fernando-suarez,Colombia,managers.csv
+M-414,Pia Sundhage,pia-sundhage,Sweden,managers.csv
+M-415,Alberto Suppici,alberto-suppici,Uruguay,managers.csv
+M-416,Safet Sušić,safet-susic,Bosnia and Herzegovina,managers.csv
+M-417,Tamotsu Suzuki,tamotsu-suzuki,Japan,managers.csv
+M-418,Tommy Svensson,tommy-svensson,Sweden,managers.csv
+M-419,Óscar Tabárez,oscar-tabarez,Uruguay,managers.csv
+M-420,Fabián Taborda,fabian-taborda,Colombia,managers.csv
+M-421,Asako Takakura,asako-takakura,Japan,managers.csv
+M-422,Jalal Talebi,jalal-talebi,Iran,managers.csv
+M-423,José Tapia,jose-tapia,Cuba,managers.csv
+M-424,Antoine Tassy,antoine-tassy,Haiti,managers.csv
+M-425,Tina Theune-Meyer,tina-theune-meyer,Germany,managers.csv
+M-426,Guy Thys,guy-thys,Belgium,managers.csv
+M-427,Tim,tim,Brazil,managers.csv
+M-428,Aleksandar Tirnanić,aleksandar-tirnanic,Yugoslavia,managers.csv
+M-429,Tite,tite,Brazil,managers.csv
+M-430,José Torres,jose-torres,Portugal,managers.csv
+M-431,Clémentine Touré,clementine-toure,Ivory Coast,managers.csv
+M-432,Juan José Tramutola,juan-jose-tramutola,Argentina,managers.csv
+M-433,Giovanni Trapattoni,giovanni-trapattoni,Italy,managers.csv
+M-434,Ignacio Tréllez,ignacio-trellez,Mexico,managers.csv
+M-435,Philippe Troussier,philippe-troussier,France,managers.csv
+M-436,Neil Turnbull,neil-turnbull,England,managers.csv
+M-437,Ngozi Eucharia Uche,ngozi-eucharia-uche,Nigeria,managers.csv
+M-438,Eiji Ueda,eiji-ueda,Japan,managers.csv
+M-439,Josef Uridil,josef-uridil,Romania,managers.csv
+M-440,Vadão,vadao,Brazil,managers.csv
+M-441,Ferruccio Valcareggi,ferruccio-valcareggi,Italy,managers.csv
+M-442,Amelia Valverde,amelia-valverde,Costa Rica,managers.csv
+M-443,Marco van Basten,marco-van-basten,Netherlands,managers.csv
+M-444,Louis van Gaal,louis-van-gaal,Netherlands,managers.csv
+M-445,Paul Van Himst,paul-van-himst,Belgium,managers.csv
+M-446,Bert van Marwijk,bert-van-marwijk,Netherlands,managers.csv
+M-447,Jozef Vengloš,jozef-venglos,Czechoslovakia,managers.csv
+M-448,Pim Verbeek,pim-verbeek,Netherlands,managers.csv
+M-449,Octavio Vial,octavio-vial,Mexico,managers.csv
+M-450,Azeglio Vicini,azeglio-vicini,Italy,managers.csv
+M-451,Blagoje Vidinić,blagoje-vidinic,Yugoslavia,managers.csv
+M-452,Ondino Viera,ondino-viera,Uruguay,managers.csv
+M-453,Jorge Vilda,jorge-vilda,Spain,managers.csv
+M-454,José Villalonga,jose-villalonga,Spain,managers.csv
+M-455,Jean Vincent,jean-vincent,France,managers.csv
+M-456,Luiz Vinhaes,luiz-vinhaes,Brazil,managers.csv
+M-457,Berti Vogts,berti-vogts,Germany,managers.csv
+M-458,Rudi Völler,rudi-voller,Germany,managers.csv
+M-459,Martina Voss-Tecklenburg,martina-voss-tecklenburg,Germany,managers.csv
+M-460,Ivan Vutsov,ivan-vutsov,Bulgaria,managers.csv
+M-461,Rudolf Vytlačil,rudolf-vytlacil,Czechoslovakia,managers.csv
+M-462,Tony Waiters,tony-waiters,England,managers.csv
+M-463,Dawson Walker,dawson-walker,Scotland,managers.csv
+M-464,Robert Waseige,robert-waseige,Belgium,managers.csv
+M-465,Vladimír Weiss,vladimir-weiss,Slovakia,managers.csv
+M-466,Clemens Westerhof,clemens-westerhof,Netherlands,managers.csv
+M-467,Sarina Wiegman,sarina-wiegman,Netherlands,managers.csv
+M-468,Marc Wilmots,marc-wilmots,Belgium,managers.csv
+M-469,Wilsinho,wilsinho,Brazil,managers.csv
+M-470,Walter Winterbottom,walter-winterbottom,England,managers.csv
+M-471,Murat Yakin,murat-yakin,Switzerland,managers.csv
+M-472,Deok-yeo Yoon,deok-yeo-yoon,South Korea,managers.csv
+M-473,Alberto Zaccheroni,alberto-zaccheroni,Italy,managers.csv
+M-474,Mário Zagallo,mario-zagallo,Brazil,managers.csv
+M-475,Zico,zico,Brazil,managers.csv

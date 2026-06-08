@@ -1,0 +1,113 @@
+split_scheme,split_id,candidate,status,leakage_note,train_matches,test_matches,total_matches,evaluated_matches,accuracy,log_loss,brier_score,calibration_error
+expanding_window,train_to_1998_test_2002,v31_current,evaluated,static_snapshot_leakage_risk,580,64,64,64,0.5625,0.968642,0.582056,0.145628
+expanding_window,train_to_1998_test_2002,calibrated_v31_candidate,trained,inherits_static_snapshot_leakage_risk,580,64,64,64,0.5625,0.96864,0.582054,0.145628
+expanding_window,train_to_1998_test_2002,historical_train_only_softmax,evaluated,no_test_labels_used; train aggregates only,580,64,64,64,0.375,1.246112,0.741091,0.238763
+expanding_window,train_to_1998_test_2002,logistic_multiclass_static_features,evaluated,uses_current_snapshot_features; leakage risk,580,64,64,64,0.421875,1.124187,0.689205,0.191055
+expanding_window,train_to_1998_test_2002,regularized_multinomial_logistic_static_features,evaluated,uses_current_snapshot_features; leakage risk,580,64,64,64,0.421875,1.151275,0.704276,0.194265
+expanding_window,train_to_1998_test_2002,gradient_boosting_candidate,skipped_no_dependency,Skipped: no sklearn/lightgbm/xgboost dependency in project; avoiding heavy dependency.,580,64,0,0,0.0,0.0,0.0,0.0
+expanding_window,train_to_1998_test_2002,poisson_recalibrated_candidate,trained,implemented as probability recalibration shadow candidate,580,64,64,64,0.5625,0.96864,0.582054,0.145628
+expanding_window,train_to_2002_test_2006,v31_current,evaluated,static_snapshot_leakage_risk,644,64,64,64,0.671875,0.813929,0.470241,0.121114
+expanding_window,train_to_2002_test_2006,calibrated_v31_candidate,trained,inherits_static_snapshot_leakage_risk,644,64,64,64,0.671875,0.813934,0.470243,0.121114
+expanding_window,train_to_2002_test_2006,historical_train_only_softmax,evaluated,no_test_labels_used; train aggregates only,644,64,64,64,0.546875,0.919684,0.547952,0.123846
+expanding_window,train_to_2002_test_2006,logistic_multiclass_static_features,evaluated,uses_current_snapshot_features; leakage risk,644,64,64,64,0.53125,0.976294,0.585604,0.077057
+expanding_window,train_to_2002_test_2006,regularized_multinomial_logistic_static_features,evaluated,uses_current_snapshot_features; leakage risk,644,64,64,64,0.5,1.021001,0.614436,0.121349
+expanding_window,train_to_2002_test_2006,gradient_boosting_candidate,skipped_no_dependency,Skipped: no sklearn/lightgbm/xgboost dependency in project; avoiding heavy dependency.,644,64,0,0,0.0,0.0,0.0,0.0
+expanding_window,train_to_2002_test_2006,poisson_recalibrated_candidate,trained,implemented as probability recalibration shadow candidate,644,64,64,64,0.671875,0.813934,0.470243,0.121114
+expanding_window,train_to_2006_test_2010,v31_current,evaluated,static_snapshot_leakage_risk,708,64,64,64,0.53125,0.9799,0.585481,0.105314
+expanding_window,train_to_2006_test_2010,calibrated_v31_candidate,trained,inherits_static_snapshot_leakage_risk,708,64,64,64,0.53125,0.979899,0.58548,0.105312
+expanding_window,train_to_2006_test_2010,historical_train_only_softmax,evaluated,no_test_labels_used; train aggregates only,708,64,64,64,0.40625,1.171617,0.705573,0.214495
+expanding_window,train_to_2006_test_2010,logistic_multiclass_static_features,evaluated,uses_current_snapshot_features; leakage risk,708,64,64,64,0.421875,1.151311,0.700335,0.21916
+expanding_window,train_to_2006_test_2010,regularized_multinomial_logistic_static_features,evaluated,uses_current_snapshot_features; leakage risk,708,64,64,64,0.359375,1.179979,0.725768,0.227898
+expanding_window,train_to_2006_test_2010,gradient_boosting_candidate,skipped_no_dependency,Skipped: no sklearn/lightgbm/xgboost dependency in project; avoiding heavy dependency.,708,64,0,0,0.0,0.0,0.0,0.0
+expanding_window,train_to_2006_test_2010,poisson_recalibrated_candidate,trained,implemented as probability recalibration shadow candidate,708,64,64,64,0.53125,0.979899,0.58548,0.105312
+expanding_window,train_to_2010_test_2014,v31_current,evaluated,static_snapshot_leakage_risk,772,64,64,64,0.546875,0.964838,0.575125,0.129136
+expanding_window,train_to_2010_test_2014,calibrated_v31_candidate,trained,inherits_static_snapshot_leakage_risk,772,64,64,64,0.546875,0.964839,0.575123,0.129137
+expanding_window,train_to_2010_test_2014,historical_train_only_softmax,evaluated,no_test_labels_used; train aggregates only,772,64,64,64,0.515625,1.053475,0.628046,0.170603
+expanding_window,train_to_2010_test_2014,logistic_multiclass_static_features,evaluated,uses_current_snapshot_features; leakage risk,772,64,64,64,0.46875,1.070311,0.640031,0.119051
+expanding_window,train_to_2010_test_2014,regularized_multinomial_logistic_static_features,evaluated,uses_current_snapshot_features; leakage risk,772,64,64,64,0.4375,1.085807,0.657448,0.133136
+expanding_window,train_to_2010_test_2014,gradient_boosting_candidate,skipped_no_dependency,Skipped: no sklearn/lightgbm/xgboost dependency in project; avoiding heavy dependency.,772,64,0,0,0.0,0.0,0.0,0.0
+expanding_window,train_to_2010_test_2014,poisson_recalibrated_candidate,trained,implemented as probability recalibration shadow candidate,772,64,64,64,0.546875,0.964839,0.575123,0.129137
+expanding_window,train_to_2014_test_2018,v31_current,evaluated,static_snapshot_leakage_risk,836,64,64,64,0.5625,0.940451,0.558187,0.025045
+expanding_window,train_to_2014_test_2018,calibrated_v31_candidate,trained,inherits_static_snapshot_leakage_risk,836,64,64,64,0.5625,0.940458,0.558187,0.025045
+expanding_window,train_to_2014_test_2018,historical_train_only_softmax,evaluated,no_test_labels_used; train aggregates only,836,64,64,64,0.5,1.058552,0.630439,0.095717
+expanding_window,train_to_2014_test_2018,logistic_multiclass_static_features,evaluated,uses_current_snapshot_features; leakage risk,836,64,64,64,0.484375,1.052023,0.633052,0.176827
+expanding_window,train_to_2014_test_2018,regularized_multinomial_logistic_static_features,evaluated,uses_current_snapshot_features; leakage risk,836,64,64,64,0.40625,1.09126,0.664068,0.168399
+expanding_window,train_to_2014_test_2018,gradient_boosting_candidate,skipped_no_dependency,Skipped: no sklearn/lightgbm/xgboost dependency in project; avoiding heavy dependency.,836,64,0,0,0.0,0.0,0.0,0.0
+expanding_window,train_to_2014_test_2018,poisson_recalibrated_candidate,trained,implemented as probability recalibration shadow candidate,836,64,64,64,0.5625,0.940458,0.558187,0.025045
+expanding_window,train_to_2018_test_2022,v31_current,evaluated,static_snapshot_leakage_risk,900,64,64,64,0.59375,0.9476,0.548757,0.146372
+expanding_window,train_to_2018_test_2022,calibrated_v31_candidate,trained,inherits_static_snapshot_leakage_risk,900,64,64,64,0.59375,0.947602,0.548754,0.146369
+expanding_window,train_to_2018_test_2022,historical_train_only_softmax,evaluated,no_test_labels_used; train aggregates only,900,64,64,64,0.4375,1.029582,0.610906,0.157402
+expanding_window,train_to_2018_test_2022,logistic_multiclass_static_features,evaluated,uses_current_snapshot_features; leakage risk,900,64,64,64,0.484375,1.000602,0.592629,0.183611
+expanding_window,train_to_2018_test_2022,regularized_multinomial_logistic_static_features,evaluated,uses_current_snapshot_features; leakage risk,900,64,64,64,0.453125,1.038486,0.624843,0.157355
+expanding_window,train_to_2018_test_2022,gradient_boosting_candidate,skipped_no_dependency,Skipped: no sklearn/lightgbm/xgboost dependency in project; avoiding heavy dependency.,900,64,0,0,0.0,0.0,0.0,0.0
+expanding_window,train_to_2018_test_2022,poisson_recalibrated_candidate,trained,implemented as probability recalibration shadow candidate,900,64,64,64,0.59375,0.947602,0.548754,0.146369
+recent_era_windows,train_1998_2010_test_2014,v31_current,evaluated,static_snapshot_leakage_risk,256,64,64,64,0.546875,0.964838,0.575125,0.129136
+recent_era_windows,train_1998_2010_test_2014,calibrated_v31_candidate,trained,inherits_static_snapshot_leakage_risk,256,64,64,64,0.546875,0.964839,0.575123,0.129137
+recent_era_windows,train_1998_2010_test_2014,historical_train_only_softmax,evaluated,no_test_labels_used; train aggregates only,256,64,64,64,0.5,1.014561,0.604734,0.102965
+recent_era_windows,train_1998_2010_test_2014,logistic_multiclass_static_features,evaluated,uses_current_snapshot_features; leakage risk,256,64,64,64,0.53125,1.013161,0.604033,0.141383
+recent_era_windows,train_1998_2010_test_2014,regularized_multinomial_logistic_static_features,evaluated,uses_current_snapshot_features; leakage risk,256,64,64,64,0.5625,1.006814,0.602098,0.107613
+recent_era_windows,train_1998_2010_test_2014,gradient_boosting_candidate,skipped_no_dependency,Skipped: no sklearn/lightgbm/xgboost dependency in project; avoiding heavy dependency.,256,64,0,0,0.0,0.0,0.0,0.0
+recent_era_windows,train_1998_2010_test_2014,poisson_recalibrated_candidate,trained,implemented as probability recalibration shadow candidate,256,64,64,64,0.546875,0.964839,0.575123,0.129137
+recent_era_windows,train_1998_2014_test_2018,v31_current,evaluated,static_snapshot_leakage_risk,320,64,64,64,0.5625,0.940451,0.558187,0.025045
+recent_era_windows,train_1998_2014_test_2018,calibrated_v31_candidate,trained,inherits_static_snapshot_leakage_risk,320,64,64,64,0.5625,0.940458,0.558187,0.025045
+recent_era_windows,train_1998_2014_test_2018,historical_train_only_softmax,evaluated,no_test_labels_used; train aggregates only,320,64,64,64,0.515625,1.028584,0.607729,0.065969
+recent_era_windows,train_1998_2014_test_2018,logistic_multiclass_static_features,evaluated,uses_current_snapshot_features; leakage risk,320,64,64,64,0.546875,0.980331,0.587378,0.0716
+recent_era_windows,train_1998_2014_test_2018,regularized_multinomial_logistic_static_features,evaluated,uses_current_snapshot_features; leakage risk,320,64,64,64,0.53125,1.001724,0.599277,0.077679
+recent_era_windows,train_1998_2014_test_2018,gradient_boosting_candidate,skipped_no_dependency,Skipped: no sklearn/lightgbm/xgboost dependency in project; avoiding heavy dependency.,320,64,0,0,0.0,0.0,0.0,0.0
+recent_era_windows,train_1998_2014_test_2018,poisson_recalibrated_candidate,trained,implemented as probability recalibration shadow candidate,320,64,64,64,0.5625,0.940458,0.558187,0.025045
+recent_era_windows,train_1998_2018_test_2022,v31_current,evaluated,static_snapshot_leakage_risk,384,64,64,64,0.59375,0.9476,0.548757,0.146372
+recent_era_windows,train_1998_2018_test_2022,calibrated_v31_candidate,trained,inherits_static_snapshot_leakage_risk,384,64,64,64,0.59375,0.947602,0.548754,0.146369
+recent_era_windows,train_1998_2018_test_2022,historical_train_only_softmax,evaluated,no_test_labels_used; train aggregates only,384,64,64,64,0.578125,1.049025,0.594323,0.150265
+recent_era_windows,train_1998_2018_test_2022,logistic_multiclass_static_features,evaluated,uses_current_snapshot_features; leakage risk,384,64,64,64,0.578125,0.973987,0.562789,0.10006
+recent_era_windows,train_1998_2018_test_2022,regularized_multinomial_logistic_static_features,evaluated,uses_current_snapshot_features; leakage risk,384,64,64,64,0.59375,0.997133,0.590458,0.129872
+recent_era_windows,train_1998_2018_test_2022,gradient_boosting_candidate,skipped_no_dependency,Skipped: no sklearn/lightgbm/xgboost dependency in project; avoiding heavy dependency.,384,64,0,0,0.0,0.0,0.0,0.0
+recent_era_windows,train_1998_2018_test_2022,poisson_recalibrated_candidate,trained,implemented as probability recalibration shadow candidate,384,64,64,64,0.59375,0.947602,0.548754,0.146369
+leave_one_tournament_out_strict,holdout_WC-1998,v31_current,evaluated,static_snapshot_leakage_risk,516,64,64,64,0.515625,0.97983,0.579393,0.122408
+leave_one_tournament_out_strict,holdout_WC-1998,calibrated_v31_candidate,trained,inherits_static_snapshot_leakage_risk,516,64,64,64,0.515625,0.979842,0.579391,0.12241
+leave_one_tournament_out_strict,holdout_WC-1998,historical_train_only_softmax,evaluated,no_test_labels_used; train aggregates only,516,64,64,64,0.453125,1.174228,0.694014,0.230957
+leave_one_tournament_out_strict,holdout_WC-1998,logistic_multiclass_static_features,evaluated,uses_current_snapshot_features; leakage risk,516,64,64,64,0.4375,1.111312,0.679725,0.220745
+leave_one_tournament_out_strict,holdout_WC-1998,regularized_multinomial_logistic_static_features,evaluated,uses_current_snapshot_features; leakage risk,516,64,64,64,0.4375,1.141489,0.69969,0.207298
+leave_one_tournament_out_strict,holdout_WC-1998,gradient_boosting_candidate,skipped_no_dependency,Skipped: no sklearn/lightgbm/xgboost dependency in project; avoiding heavy dependency.,516,64,0,0,0.0,0.0,0.0,0.0
+leave_one_tournament_out_strict,holdout_WC-1998,poisson_recalibrated_candidate,trained,implemented as probability recalibration shadow candidate,516,64,64,64,0.515625,0.979842,0.579391,0.12241
+leave_one_tournament_out_strict,holdout_WC-2002,v31_current,evaluated,static_snapshot_leakage_risk,580,64,64,64,0.5625,0.968642,0.582056,0.145628
+leave_one_tournament_out_strict,holdout_WC-2002,calibrated_v31_candidate,trained,inherits_static_snapshot_leakage_risk,580,64,64,64,0.5625,0.96864,0.582054,0.145628
+leave_one_tournament_out_strict,holdout_WC-2002,historical_train_only_softmax,evaluated,no_test_labels_used; train aggregates only,580,64,64,64,0.375,1.246112,0.741091,0.238763
+leave_one_tournament_out_strict,holdout_WC-2002,logistic_multiclass_static_features,evaluated,uses_current_snapshot_features; leakage risk,580,64,64,64,0.421875,1.124187,0.689205,0.191055
+leave_one_tournament_out_strict,holdout_WC-2002,regularized_multinomial_logistic_static_features,evaluated,uses_current_snapshot_features; leakage risk,580,64,64,64,0.421875,1.151275,0.704276,0.194265
+leave_one_tournament_out_strict,holdout_WC-2002,gradient_boosting_candidate,skipped_no_dependency,Skipped: no sklearn/lightgbm/xgboost dependency in project; avoiding heavy dependency.,580,64,0,0,0.0,0.0,0.0,0.0
+leave_one_tournament_out_strict,holdout_WC-2002,poisson_recalibrated_candidate,trained,implemented as probability recalibration shadow candidate,580,64,64,64,0.5625,0.96864,0.582054,0.145628
+leave_one_tournament_out_strict,holdout_WC-2006,v31_current,evaluated,static_snapshot_leakage_risk,644,64,64,64,0.671875,0.813929,0.470241,0.121114
+leave_one_tournament_out_strict,holdout_WC-2006,calibrated_v31_candidate,trained,inherits_static_snapshot_leakage_risk,644,64,64,64,0.671875,0.813934,0.470243,0.121114
+leave_one_tournament_out_strict,holdout_WC-2006,historical_train_only_softmax,evaluated,no_test_labels_used; train aggregates only,644,64,64,64,0.546875,0.919684,0.547952,0.123846
+leave_one_tournament_out_strict,holdout_WC-2006,logistic_multiclass_static_features,evaluated,uses_current_snapshot_features; leakage risk,644,64,64,64,0.53125,0.976294,0.585604,0.077057
+leave_one_tournament_out_strict,holdout_WC-2006,regularized_multinomial_logistic_static_features,evaluated,uses_current_snapshot_features; leakage risk,644,64,64,64,0.5,1.021001,0.614436,0.121349
+leave_one_tournament_out_strict,holdout_WC-2006,gradient_boosting_candidate,skipped_no_dependency,Skipped: no sklearn/lightgbm/xgboost dependency in project; avoiding heavy dependency.,644,64,0,0,0.0,0.0,0.0,0.0
+leave_one_tournament_out_strict,holdout_WC-2006,poisson_recalibrated_candidate,trained,implemented as probability recalibration shadow candidate,644,64,64,64,0.671875,0.813934,0.470243,0.121114
+leave_one_tournament_out_strict,holdout_WC-2010,v31_current,evaluated,static_snapshot_leakage_risk,708,64,64,64,0.53125,0.9799,0.585481,0.105314
+leave_one_tournament_out_strict,holdout_WC-2010,calibrated_v31_candidate,trained,inherits_static_snapshot_leakage_risk,708,64,64,64,0.53125,0.979899,0.58548,0.105312
+leave_one_tournament_out_strict,holdout_WC-2010,historical_train_only_softmax,evaluated,no_test_labels_used; train aggregates only,708,64,64,64,0.40625,1.171617,0.705573,0.214495
+leave_one_tournament_out_strict,holdout_WC-2010,logistic_multiclass_static_features,evaluated,uses_current_snapshot_features; leakage risk,708,64,64,64,0.421875,1.151311,0.700335,0.21916
+leave_one_tournament_out_strict,holdout_WC-2010,regularized_multinomial_logistic_static_features,evaluated,uses_current_snapshot_features; leakage risk,708,64,64,64,0.359375,1.179979,0.725768,0.227898
+leave_one_tournament_out_strict,holdout_WC-2010,gradient_boosting_candidate,skipped_no_dependency,Skipped: no sklearn/lightgbm/xgboost dependency in project; avoiding heavy dependency.,708,64,0,0,0.0,0.0,0.0,0.0
+leave_one_tournament_out_strict,holdout_WC-2010,poisson_recalibrated_candidate,trained,implemented as probability recalibration shadow candidate,708,64,64,64,0.53125,0.979899,0.58548,0.105312
+leave_one_tournament_out_strict,holdout_WC-2014,v31_current,evaluated,static_snapshot_leakage_risk,772,64,64,64,0.546875,0.964838,0.575125,0.129136
+leave_one_tournament_out_strict,holdout_WC-2014,calibrated_v31_candidate,trained,inherits_static_snapshot_leakage_risk,772,64,64,64,0.546875,0.964839,0.575123,0.129137
+leave_one_tournament_out_strict,holdout_WC-2014,historical_train_only_softmax,evaluated,no_test_labels_used; train aggregates only,772,64,64,64,0.515625,1.053475,0.628046,0.170603
+leave_one_tournament_out_strict,holdout_WC-2014,logistic_multiclass_static_features,evaluated,uses_current_snapshot_features; leakage risk,772,64,64,64,0.46875,1.070311,0.640031,0.119051
+leave_one_tournament_out_strict,holdout_WC-2014,regularized_multinomial_logistic_static_features,evaluated,uses_current_snapshot_features; leakage risk,772,64,64,64,0.4375,1.085807,0.657448,0.133136
+leave_one_tournament_out_strict,holdout_WC-2014,gradient_boosting_candidate,skipped_no_dependency,Skipped: no sklearn/lightgbm/xgboost dependency in project; avoiding heavy dependency.,772,64,0,0,0.0,0.0,0.0,0.0
+leave_one_tournament_out_strict,holdout_WC-2014,poisson_recalibrated_candidate,trained,implemented as probability recalibration shadow candidate,772,64,64,64,0.546875,0.964839,0.575123,0.129137
+leave_one_tournament_out_strict,holdout_WC-2018,v31_current,evaluated,static_snapshot_leakage_risk,836,64,64,64,0.5625,0.940451,0.558187,0.025045
+leave_one_tournament_out_strict,holdout_WC-2018,calibrated_v31_candidate,trained,inherits_static_snapshot_leakage_risk,836,64,64,64,0.5625,0.940458,0.558187,0.025045
+leave_one_tournament_out_strict,holdout_WC-2018,historical_train_only_softmax,evaluated,no_test_labels_used; train aggregates only,836,64,64,64,0.5,1.058552,0.630439,0.095717
+leave_one_tournament_out_strict,holdout_WC-2018,logistic_multiclass_static_features,evaluated,uses_current_snapshot_features; leakage risk,836,64,64,64,0.484375,1.052023,0.633052,0.176827
+leave_one_tournament_out_strict,holdout_WC-2018,regularized_multinomial_logistic_static_features,evaluated,uses_current_snapshot_features; leakage risk,836,64,64,64,0.40625,1.09126,0.664068,0.168399
+leave_one_tournament_out_strict,holdout_WC-2018,gradient_boosting_candidate,skipped_no_dependency,Skipped: no sklearn/lightgbm/xgboost dependency in project; avoiding heavy dependency.,836,64,0,0,0.0,0.0,0.0,0.0
+leave_one_tournament_out_strict,holdout_WC-2018,poisson_recalibrated_candidate,trained,implemented as probability recalibration shadow candidate,836,64,64,64,0.5625,0.940458,0.558187,0.025045
+leave_one_tournament_out_strict,holdout_WC-2022,v31_current,evaluated,static_snapshot_leakage_risk,900,64,64,64,0.59375,0.9476,0.548757,0.146372
+leave_one_tournament_out_strict,holdout_WC-2022,calibrated_v31_candidate,trained,inherits_static_snapshot_leakage_risk,900,64,64,64,0.59375,0.947602,0.548754,0.146369
+leave_one_tournament_out_strict,holdout_WC-2022,historical_train_only_softmax,evaluated,no_test_labels_used; train aggregates only,900,64,64,64,0.4375,1.029582,0.610906,0.157402
+leave_one_tournament_out_strict,holdout_WC-2022,logistic_multiclass_static_features,evaluated,uses_current_snapshot_features; leakage risk,900,64,64,64,0.484375,1.000602,0.592629,0.183611
+leave_one_tournament_out_strict,holdout_WC-2022,regularized_multinomial_logistic_static_features,evaluated,uses_current_snapshot_features; leakage risk,900,64,64,64,0.453125,1.038486,0.624843,0.157355
+leave_one_tournament_out_strict,holdout_WC-2022,gradient_boosting_candidate,skipped_no_dependency,Skipped: no sklearn/lightgbm/xgboost dependency in project; avoiding heavy dependency.,900,64,0,0,0.0,0.0,0.0,0.0
+leave_one_tournament_out_strict,holdout_WC-2022,poisson_recalibrated_candidate,trained,implemented as probability recalibration shadow candidate,900,64,64,64,0.59375,0.947602,0.548754,0.146369

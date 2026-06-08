@@ -1,0 +1,4 @@
+model,split,temperature,evaluated_matches,accuracy,balanced_accuracy,log_loss,brier_score,ranked_probability_score,ece,draw_f1,leakage_safe_backtest,production_candidate,decision
+v4_trained_softmax_elo_form,train,1.0,33588,0.577379,0.466885,0.915409,0.539662,0.532216,0.010304,0.0,True,False,research_only_not_promoted
+v4_trained_softmax_elo_form,validation,1.0,7709,0.581917,0.480712,0.903618,0.532281,0.506378,0.016806,0.0,True,False,research_only_not_promoted
+v4_trained_softmax_elo_form,test,1.0,8042,0.599851,0.496153,0.874737,0.514553,0.489773,0.024275,0.0,True,False,research_only_not_promoted

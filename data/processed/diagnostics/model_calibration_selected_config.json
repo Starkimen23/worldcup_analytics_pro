@@ -1,0 +1,12 @@
+{
+  "selected_for_production": "v31_current",
+  "shadow_candidate": null,
+  "production_change_recommended": false,
+  "reason": "No candidate passed robust acceptance gates.",
+  "acceptance_gates": {
+    "mean_log_loss_improvement_required": 0.001,
+    "mean_brier_improvement_required": 0.001,
+    "recent_log_loss_must_not_worsen_by_more_than": 0.002,
+    "per_split_log_loss_regret_max": 0.02
+  }
+}

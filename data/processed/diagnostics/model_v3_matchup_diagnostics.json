@@ -1,0 +1,236 @@
+{
+  "France vs DR Congo": {
+    "team_a": "France",
+    "team_b": "DR Congo",
+    "model_version": "ensemble_v3",
+    "calibration_mode": "fifa_strict",
+    "rating_column_used": "model_score_v3",
+    "fifa_rank_a": 1.0,
+    "fifa_rank_b": 46.0,
+    "fifa_points_a": 1877.32,
+    "fifa_points_b": 1478.35,
+    "elo_a": 1770.84,
+    "elo_b": null,
+    "model_score_a": 99.84,
+    "model_score_b": 64.32,
+    "competitive_gap": {
+      "fifa_rank_gap": 45.0,
+      "fifa_points_gap": 398.97,
+      "elo_gap": 0.0,
+      "model_score_gap": 35.52000000000001,
+      "dominance_score": 56.336,
+      "dominance_label": "Favorito elite",
+      "favorite": "France",
+      "underdog": "DR Congo"
+    },
+    "lambdas_original": {
+      "team_a": 2.0814,
+      "team_b": 0.8121
+    },
+    "lambdas_adjusted": {
+      "team_a": 2.456052,
+      "team_b": 0.682164
+    },
+    "probabilities_before_90": {
+      "team_a_win_probability": 0.667782,
+      "draw_probability": 0.196825,
+      "team_b_win_probability": 0.135392
+    },
+    "probabilities_after_90": {
+      "team_a_win_probability": 0.864743,
+      "draw_probability": 0.08992,
+      "team_b_win_probability": 0.045337
+    },
+    "advance_probabilities": {
+      "team_a": "France",
+      "team_b": "DR Congo",
+      "team_a_regular_win_probability": 0.864743,
+      "draw_probability": 0.08992,
+      "team_b_regular_win_probability": 0.045337,
+      "team_a_extra_time_penalty_probability": 0.698187,
+      "team_b_extra_time_penalty_probability": 0.301813,
+      "team_a_advance_probability": 0.927524,
+      "team_b_advance_probability": 0.072476
+    },
+    "draw_suppression_applied": true,
+    "most_likely_before": "2-0",
+    "most_likely_after": "2-0",
+    "warnings": [
+      "Missing Elo rating for at least one team"
+    ]
+  },
+  "Portugal vs Algeria": {
+    "team_a": "Portugal",
+    "team_b": "Algeria",
+    "model_version": "ensemble_v3",
+    "calibration_mode": "fifa_strict",
+    "rating_column_used": "model_score_v3",
+    "fifa_rank_a": 5.0,
+    "fifa_rank_b": 28.0,
+    "fifa_points_a": 1763.83,
+    "fifa_points_b": 1564.26,
+    "elo_a": 1583.19,
+    "elo_b": 1460.34,
+    "model_score_a": 89.08,
+    "model_score_b": 71.23,
+    "competitive_gap": {
+      "fifa_rank_gap": 23.0,
+      "fifa_points_gap": 199.56999999999994,
+      "elo_gap": 122.85000000000014,
+      "model_score_gap": 17.849999999999994,
+      "dominance_score": 35.058,
+      "dominance_label": "Favorito fuerte",
+      "favorite": "Portugal",
+      "underdog": "Algeria"
+    },
+    "lambdas_original": {
+      "team_a": 1.8287,
+      "team_b": 0.9748
+    },
+    "lambdas_adjusted": {
+      "team_a": 2.048144,
+      "team_b": 0.87732
+    },
+    "probabilities_before_90": {
+      "team_a_win_probability": 0.574183,
+      "draw_probability": 0.227438,
+      "team_b_win_probability": 0.198379
+    },
+    "probabilities_after_90": {
+      "team_a_win_probability": 0.728727,
+      "draw_probability": 0.1595,
+      "team_b_win_probability": 0.111773
+    },
+    "advance_probabilities": {
+      "team_a": "Portugal",
+      "team_b": "Algeria",
+      "team_a_regular_win_probability": 0.728727,
+      "draw_probability": 0.1595,
+      "team_b_regular_win_probability": 0.111773,
+      "team_a_extra_time_penalty_probability": 0.615673,
+      "team_b_extra_time_penalty_probability": 0.384327,
+      "team_a_advance_probability": 0.826927,
+      "team_b_advance_probability": 0.173073
+    },
+    "draw_suppression_applied": true,
+    "most_likely_before": "1-0",
+    "most_likely_after": "2-0",
+    "warnings": []
+  },
+  "Spain vs New Zealand": {
+    "team_a": "Spain",
+    "team_b": "New Zealand",
+    "model_version": "ensemble_v3",
+    "calibration_mode": "fifa_strict",
+    "rating_column_used": "model_score_v3",
+    "fifa_rank_a": 2.0,
+    "fifa_rank_b": 85.0,
+    "fifa_points_a": 1876.4,
+    "fifa_points_b": 1281.57,
+    "elo_a": 1583.31,
+    "elo_b": 1327.33,
+    "model_score_a": 98.94,
+    "model_score_b": 46.59,
+    "competitive_gap": {
+      "fifa_rank_gap": 83.0,
+      "fifa_points_gap": 594.8300000000002,
+      "elo_gap": 255.98000000000002,
+      "model_score_gap": 52.349999999999994,
+      "dominance_score": 97.818,
+      "dominance_label": "Mismatch extremo",
+      "favorite": "Spain",
+      "underdog": "New Zealand"
+    },
+    "lambdas_original": {
+      "team_a": 2.3245,
+      "team_b": 0.6381
+    },
+    "lambdas_adjusted": {
+      "team_a": 2.905625,
+      "team_b": 0.497718
+    },
+    "probabilities_before_90": {
+      "team_a_win_probability": 0.753248,
+      "draw_probability": 0.161925,
+      "team_b_win_probability": 0.084828
+    },
+    "probabilities_after_90": {
+      "team_a_win_probability": 0.944099,
+      "draw_probability": 0.041467,
+      "team_b_win_probability": 0.014435
+    },
+    "advance_probabilities": {
+      "team_a": "Spain",
+      "team_b": "New Zealand",
+      "team_a_regular_win_probability": 0.944099,
+      "draw_probability": 0.041467,
+      "team_b_regular_win_probability": 0.014435,
+      "team_a_extra_time_penalty_probability": 0.79986,
+      "team_b_extra_time_penalty_probability": 0.20014,
+      "team_a_advance_probability": 0.977266,
+      "team_b_advance_probability": 0.022734
+    },
+    "draw_suppression_applied": true,
+    "most_likely_before": "2-0",
+    "most_likely_after": "2-0",
+    "warnings": []
+  },
+  "England vs Austria": {
+    "team_a": "England",
+    "team_b": "Austria",
+    "model_version": "ensemble_v3",
+    "calibration_mode": "fifa_strict",
+    "rating_column_used": "model_score_v3",
+    "fifa_rank_a": 4.0,
+    "fifa_rank_b": 24.0,
+    "fifa_points_a": 1825.97,
+    "fifa_points_b": 1593.45,
+    "elo_a": 1702.5,
+    "elo_b": 1503.42,
+    "model_score_a": 95.2,
+    "model_score_b": 73.81,
+    "competitive_gap": {
+      "fifa_rank_gap": 20.0,
+      "fifa_points_gap": 232.51999999999998,
+      "elo_gap": 199.07999999999993,
+      "model_score_gap": 21.39,
+      "dominance_score": 44.34,
+      "dominance_label": "Favorito fuerte",
+      "favorite": "England",
+      "underdog": "Austria"
+    },
+    "lambdas_original": {
+      "team_a": 1.7949,
+      "team_b": 1.0049
+    },
+    "lambdas_adjusted": {
+      "team_a": 2.010288,
+      "team_b": 0.90441
+    },
+    "probabilities_before_90": {
+      "team_a_win_probability": 0.559121,
+      "draw_probability": 0.231113,
+      "team_b_win_probability": 0.209766
+    },
+    "probabilities_after_90": {
+      "team_a_win_probability": 0.716383,
+      "draw_probability": 0.164124,
+      "team_b_win_probability": 0.119493
+    },
+    "advance_probabilities": {
+      "team_a": "England",
+      "team_b": "Austria",
+      "team_a_regular_win_probability": 0.716383,
+      "draw_probability": 0.164124,
+      "team_b_regular_win_probability": 0.119493,
+      "team_a_extra_time_penalty_probability": 0.62328,
+      "team_b_extra_time_penalty_probability": 0.37672,
+      "team_a_advance_probability": 0.818678,
+      "team_b_advance_probability": 0.181322
+    },
+    "draw_suppression_applied": true,
+    "most_likely_before": "1-1",
+    "most_likely_after": "2-0",
+    "warnings": []
+  }
+}

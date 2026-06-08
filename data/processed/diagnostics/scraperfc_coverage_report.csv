@@ -1,0 +1,222 @@
+team_name,has_recent_xg,has_market_value,enrichment_coverage_score,data_quality_status
+France,False,False,0,missing_enrichment
+Spain,False,False,0,missing_enrichment
+Argentina,False,False,0,missing_enrichment
+England,False,False,0,missing_enrichment
+Portugal,False,False,0,missing_enrichment
+Brazil,False,False,0,missing_enrichment
+Netherlands,False,False,0,missing_enrichment
+Morocco,False,False,0,missing_enrichment
+Belgium,False,False,0,missing_enrichment
+Germany,False,False,0,missing_enrichment
+Croatia,False,False,0,missing_enrichment
+Italy,False,False,0,missing_enrichment
+Colombia,False,False,0,missing_enrichment
+Senegal,False,False,0,missing_enrichment
+Mexico,False,False,0,missing_enrichment
+United States,False,False,0,missing_enrichment
+Uruguay,False,False,0,missing_enrichment
+Japan,False,False,0,missing_enrichment
+Switzerland,False,False,0,missing_enrichment
+Denmark,False,False,0,missing_enrichment
+Iran,False,False,0,missing_enrichment
+Turkey,False,False,0,missing_enrichment
+Ecuador,False,False,0,missing_enrichment
+Austria,False,False,0,missing_enrichment
+South Korea,False,False,0,missing_enrichment
+Nigeria,False,False,0,missing_enrichment
+Australia,False,False,0,missing_enrichment
+Algeria,False,False,0,missing_enrichment
+Egypt,False,False,0,missing_enrichment
+Canada,False,False,0,missing_enrichment
+Norway,False,False,0,missing_enrichment
+Ukraine,False,False,0,missing_enrichment
+Panama,False,False,0,missing_enrichment
+Ivory Coast,False,False,0,missing_enrichment
+Poland,False,False,0,missing_enrichment
+Russia,False,False,0,missing_enrichment
+Wales,False,False,0,missing_enrichment
+Sweden,False,False,0,missing_enrichment
+Serbia,False,False,0,missing_enrichment
+Paraguay,False,False,0,missing_enrichment
+Czech Republic,False,False,0,missing_enrichment
+Hungary,False,False,0,missing_enrichment
+Scotland,False,False,0,missing_enrichment
+Tunisia,False,False,0,missing_enrichment
+Cameroon,False,False,0,missing_enrichment
+DR Congo,False,False,0,missing_enrichment
+Greece,False,False,0,missing_enrichment
+Slovakia,False,False,0,missing_enrichment
+Venezuela,False,False,0,missing_enrichment
+Uzbekistan,False,False,0,missing_enrichment
+Costa Rica,False,False,0,missing_enrichment
+Mali,False,False,0,missing_enrichment
+Peru,False,False,0,missing_enrichment
+Chile,False,False,0,missing_enrichment
+Qatar,False,False,0,missing_enrichment
+Romania,False,False,0,missing_enrichment
+Iraq,False,False,0,missing_enrichment
+Slovenia,False,False,0,missing_enrichment
+Republic of Ireland,False,False,0,missing_enrichment
+South Africa,False,False,0,missing_enrichment
+Saudi Arabia,False,False,0,missing_enrichment
+Burkina Faso,False,False,0,missing_enrichment
+Jordan,False,False,0,missing_enrichment
+Albania,False,False,0,missing_enrichment
+Bosnia and Herzegovina,False,False,0,missing_enrichment
+Honduras,False,False,0,missing_enrichment
+North Macedonia,False,False,0,missing_enrichment
+United Arab Emirates,False,False,0,missing_enrichment
+Cape Verde,False,False,0,missing_enrichment
+Northern Ireland,False,False,0,missing_enrichment
+Jamaica,False,False,0,missing_enrichment
+Georgia,False,False,0,missing_enrichment
+Finland,False,False,0,missing_enrichment
+Ghana,False,False,0,missing_enrichment
+Iceland,False,False,0,missing_enrichment
+Bolivia,False,False,0,missing_enrichment
+Israel,False,False,0,missing_enrichment
+Kosovo,False,False,0,missing_enrichment
+Oman,False,False,0,missing_enrichment
+Guinea,False,False,0,missing_enrichment
+Montenegro,False,False,0,missing_enrichment
+Curaçao,False,False,0,missing_enrichment
+Haiti,False,False,0,missing_enrichment
+Syria,False,False,0,missing_enrichment
+New Zealand,False,False,0,missing_enrichment
+Bulgaria,False,False,0,missing_enrichment
+Gabon,False,False,0,missing_enrichment
+Uganda,False,False,0,missing_enrichment
+Angola,False,False,0,missing_enrichment
+Benin,False,False,0,missing_enrichment
+Bahrain,False,False,0,missing_enrichment
+Zambia,False,False,0,missing_enrichment
+Thailand,False,False,0,missing_enrichment
+China PR,False,False,0,missing_enrichment
+Palestine,False,False,0,missing_enrichment
+Guatemala,False,False,0,missing_enrichment
+Belarus,False,False,0,missing_enrichment
+Luxembourg,False,False,0,missing_enrichment
+Vietnam,False,False,0,missing_enrichment
+El Salvador,False,False,0,missing_enrichment
+Mozambique,False,False,0,missing_enrichment
+Trinidad and Tobago,False,False,0,missing_enrichment
+Tajikistan,False,False,0,missing_enrichment
+Madagascar,False,False,0,missing_enrichment
+Equatorial Guinea,False,False,0,missing_enrichment
+Armenia,False,False,0,missing_enrichment
+Kyrgyz Republic,False,False,0,missing_enrichment
+Lebanon,False,False,0,missing_enrichment
+Comoros,False,False,0,missing_enrichment
+Kazakhstan,False,False,0,missing_enrichment
+Kenya,False,False,0,missing_enrichment
+Libya,False,False,0,missing_enrichment
+Tanzania,False,False,0,missing_enrichment
+Niger,False,False,0,missing_enrichment
+West Germany,False,False,0,missing_enrichment
+Mauritania,False,False,0,missing_enrichment
+The Gambia,False,False,0,missing_enrichment
+Sudan,False,False,0,missing_enrichment
+Korea DPR,False,False,0,missing_enrichment
+Sierra Leone,False,False,0,missing_enrichment
+Namibia,False,False,0,missing_enrichment
+Togo,False,False,0,missing_enrichment
+Indonesia,False,False,0,missing_enrichment
+Faroe Islands,False,False,0,missing_enrichment
+Azerbaijan,False,False,0,missing_enrichment
+Suriname,False,False,0,missing_enrichment
+Cyprus,False,False,0,missing_enrichment
+Malawi,False,False,0,missing_enrichment
+Rwanda,False,False,0,missing_enrichment
+Estonia,False,False,0,missing_enrichment
+Zimbabwe,False,False,0,missing_enrichment
+Nicaragua,False,False,0,missing_enrichment
+Guinea-Bissau,False,False,0,missing_enrichment
+Congo,False,False,0,missing_enrichment
+Kuwait,False,False,0,missing_enrichment
+Philippines,False,False,0,missing_enrichment
+India,False,False,0,missing_enrichment
+Latvia,False,False,0,missing_enrichment
+Malaysia,False,False,0,missing_enrichment
+Central African Republic,False,False,0,missing_enrichment
+Liberia,False,False,0,missing_enrichment
+Turkmenistan,False,False,0,missing_enrichment
+Burundi,False,False,0,missing_enrichment
+Dominican Republic,False,False,0,missing_enrichment
+Ethiopia,False,False,0,missing_enrichment
+Lesotho,False,False,0,missing_enrichment
+Botswana,False,False,0,missing_enrichment
+Singapore,False,False,0,missing_enrichment
+Lithuania,False,False,0,missing_enrichment
+Yemen,False,False,0,missing_enrichment
+Guyana,False,False,0,missing_enrichment
+Yugoslavia,False,False,0,missing_enrichment
+Soviet Union,False,False,0,missing_enrichment
+New Caledonia,False,False,0,missing_enrichment
+St Kitts and Nevis,False,False,0,missing_enrichment
+Solomon Islands,False,False,0,missing_enrichment
+Fiji,False,False,0,missing_enrichment
+"Hong Kong, China",False,False,0,missing_enrichment
+Puerto Rico,False,False,0,missing_enrichment
+Tahiti,False,False,0,missing_enrichment
+Myanmar,False,False,0,missing_enrichment
+Moldova,False,False,0,missing_enrichment
+Vanuatu,False,False,0,missing_enrichment
+Malta,False,False,0,missing_enrichment
+Antigua and Barbuda,False,False,0,missing_enrichment
+Czechoslovakia,False,False,0,missing_enrichment
+Grenada,False,False,0,missing_enrichment
+East Germany,False,False,0,missing_enrichment
+Cuba,False,False,0,missing_enrichment
+Eswatini,False,False,0,missing_enrichment
+Bermuda,False,False,0,missing_enrichment
+Saint Lucia,False,False,0,missing_enrichment
+Papua New Guinea,False,False,0,missing_enrichment
+Afghanistan,False,False,0,missing_enrichment
+South Sudan,False,False,0,missing_enrichment
+St Vincent and the Grenadines,False,False,0,missing_enrichment
+Maldives,False,False,0,missing_enrichment
+Andorra,False,False,0,missing_enrichment
+China,False,False,0,missing_enrichment
+Chinese Taipei,False,False,0,missing_enrichment
+Montserrat,False,False,0,missing_enrichment
+Nepal,False,False,0,missing_enrichment
+Cambodia,False,False,0,missing_enrichment
+Mauritius,False,False,0,missing_enrichment
+Barbados,False,False,0,missing_enrichment
+Belize,False,False,0,missing_enrichment
+Bangladesh,False,False,0,missing_enrichment
+Dominica,False,False,0,missing_enrichment
+Chad,False,False,0,missing_enrichment
+Eritrea,False,False,0,missing_enrichment
+Laos,False,False,0,missing_enrichment
+Bhutan,False,False,0,missing_enrichment
+Mongolia,False,False,0,missing_enrichment
+Cook Islands,False,False,0,missing_enrichment
+Aruba,False,False,0,missing_enrichment
+Samoa,False,False,0,missing_enrichment
+Sri Lanka,False,False,0,missing_enrichment
+American Samoa,False,False,0,missing_enrichment
+Dutch East Indies,False,False,0,missing_enrichment
+Brunei Darussalam,False,False,0,missing_enrichment
+Macau,False,False,0,missing_enrichment
+Cayman Islands,False,False,0,missing_enrichment
+São Tomé and Príncipe,False,False,0,missing_enrichment
+Djibouti,False,False,0,missing_enrichment
+Serbia and Montenegro,False,False,0,missing_enrichment
+Somalia,False,False,0,missing_enrichment
+Zaire,False,False,0,missing_enrichment
+Tonga,False,False,0,missing_enrichment
+Timor-Leste,False,False,0,missing_enrichment
+Guam,False,False,0,missing_enrichment
+Pakistan,False,False,0,missing_enrichment
+Gibraltar,False,False,0,missing_enrichment
+North Korea,False,False,0,missing_enrichment
+Seychelles,False,False,0,missing_enrichment
+Turks and Caicos Islands,False,False,0,missing_enrichment
+Liechtenstein,False,False,0,missing_enrichment
+Bahamas,False,False,0,missing_enrichment
+British Virgin Islands,False,False,0,missing_enrichment
+US Virgin Islands,False,False,0,missing_enrichment
+Anguilla,False,False,0,missing_enrichment
+San Marino,False,False,0,missing_enrichment

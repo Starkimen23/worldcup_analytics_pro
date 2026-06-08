@@ -1,0 +1,23 @@
+tournament_id,tournament_name,year,host_country,winner,runner_up,third_place,fourth_place,start_date,end_date,tournament_slug,source_files
+WC-1930,1930 FIFA Men's World Cup,1930,Uruguay,Uruguay,Argentina,United States,Yugoslavia,1930-07-13,1930-07-30,1930-fifa-men-s-world-cup,tournaments.csv;tournament_standings.csv
+WC-1934,1934 FIFA Men's World Cup,1934,Italy,Italy,Czechoslovakia,Germany,Austria,1934-05-27,1934-06-10,1934-fifa-men-s-world-cup,tournaments.csv;tournament_standings.csv
+WC-1938,1938 FIFA Men's World Cup,1938,France,Italy,Hungary,Brazil,Sweden,1938-06-04,1938-06-19,1938-fifa-men-s-world-cup,tournaments.csv;tournament_standings.csv
+WC-1950,1950 FIFA Men's World Cup,1950,Brazil,Uruguay,Brazil,Sweden,Spain,1950-06-24,1950-07-16,1950-fifa-men-s-world-cup,tournaments.csv;tournament_standings.csv
+WC-1954,1954 FIFA Men's World Cup,1954,Switzerland,West Germany,Hungary,Austria,Uruguay,1954-06-16,1954-07-04,1954-fifa-men-s-world-cup,tournaments.csv;tournament_standings.csv
+WC-1958,1958 FIFA Men's World Cup,1958,Sweden,Brazil,Sweden,France,West Germany,1958-06-08,1958-06-29,1958-fifa-men-s-world-cup,tournaments.csv;tournament_standings.csv
+WC-1962,1962 FIFA Men's World Cup,1962,Chile,Brazil,Czechoslovakia,Chile,Yugoslavia,1962-05-30,1962-07-17,1962-fifa-men-s-world-cup,tournaments.csv;tournament_standings.csv
+WC-1966,1966 FIFA Men's World Cup,1966,England,England,West Germany,Portugal,Soviet Union,1966-07-11,1966-07-30,1966-fifa-men-s-world-cup,tournaments.csv;tournament_standings.csv
+WC-1970,1970 FIFA Men's World Cup,1970,Mexico,Brazil,Italy,West Germany,Uruguay,1970-05-31,1970-06-21,1970-fifa-men-s-world-cup,tournaments.csv;tournament_standings.csv
+WC-1974,1974 FIFA Men's World Cup,1974,West Germany,West Germany,Netherlands,Poland,Brazil,1974-06-13,1974-07-07,1974-fifa-men-s-world-cup,tournaments.csv;tournament_standings.csv
+WC-1978,1978 FIFA Men's World Cup,1978,Argentina,Argentina,Netherlands,Brazil,Italy,1978-06-01,1978-06-25,1978-fifa-men-s-world-cup,tournaments.csv;tournament_standings.csv
+WC-1982,1982 FIFA Men's World Cup,1982,Spain,Italy,West Germany,Poland,France,1982-06-13,1982-07-11,1982-fifa-men-s-world-cup,tournaments.csv;tournament_standings.csv
+WC-1986,1986 FIFA Men's World Cup,1986,Mexico,Argentina,West Germany,France,Belgium,1986-05-31,1986-06-29,1986-fifa-men-s-world-cup,tournaments.csv;tournament_standings.csv
+WC-1990,1990 FIFA Men's World Cup,1990,Italy,West Germany,Argentina,Italy,England,1990-06-08,1990-07-08,1990-fifa-men-s-world-cup,tournaments.csv;tournament_standings.csv
+WC-1994,1994 FIFA Men's World Cup,1994,United States,Brazil,Italy,Sweden,Bulgaria,1994-06-17,1994-07-17,1994-fifa-men-s-world-cup,tournaments.csv;tournament_standings.csv
+WC-1998,1998 FIFA Men's World Cup,1998,France,France,Brazil,Croatia,Netherlands,1998-06-10,1998-07-12,1998-fifa-men-s-world-cup,tournaments.csv;tournament_standings.csv
+WC-2002,2002 FIFA Men's World Cup,2002,"Korea, Japan",Brazil,Germany,Turkey,South Korea,2002-05-31,2002-06-30,2002-fifa-men-s-world-cup,tournaments.csv;tournament_standings.csv
+WC-2006,2006 FIFA Men's World Cup,2006,Germany,Italy,France,Germany,Portugal,2006-06-09,2006-07-09,2006-fifa-men-s-world-cup,tournaments.csv;tournament_standings.csv
+WC-2010,2010 FIFA Men's World Cup,2010,South Africa,Spain,Netherlands,Germany,Uruguay,2010-06-11,2010-07-11,2010-fifa-men-s-world-cup,tournaments.csv;tournament_standings.csv
+WC-2014,2014 FIFA Men's World Cup,2014,Brazil,Germany,Argentina,Netherlands,Brazil,2014-06-12,2014-07-13,2014-fifa-men-s-world-cup,tournaments.csv;tournament_standings.csv
+WC-2018,2018 FIFA Men's World Cup,2018,Russia,France,Croatia,Belgium,England,2018-06-14,2018-07-15,2018-fifa-men-s-world-cup,tournaments.csv;tournament_standings.csv
+WC-2022,2022 FIFA Men's World Cup,2022,Qatar,Argentina,France,Croatia,Morocco,2022-11-20,2022-12-18,2022-fifa-men-s-world-cup,tournaments.csv;tournament_standings.csv

@@ -1,0 +1,8 @@
+dataset,rows,unique_team_keys,duplicate_team_keys,missing_team_key_rows
+ratings_v31,221,221,0,0
+team_enrichment_features,221,221,0,0
+official_2026_groups,48,48,0,0
+team_xg_features,44,44,0,0
+team_market_value_features,118,118,0,0
+player_market_value,27987,111,27876,0
+player_xg_features,890,44,846,0

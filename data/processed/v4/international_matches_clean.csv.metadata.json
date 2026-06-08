@@ -1,0 +1,11 @@
+{
+  "dataset": "international_matches_clean",
+  "output_path": "data/processed/v4/international_matches_clean.csv",
+  "source": "martj42_github",
+  "source_url": "https://raw.githubusercontent.com/martj42/international_results/master/results.csv",
+  "rows": 49339,
+  "generated_at": "2026-06-06T20:45:42+00:00",
+  "dry_run": false,
+  "notes": "Complete martj42 international_results source; verify latest license/source before production.",
+  "force": true
+}

@@ -1,0 +1,14 @@
+{
+  "dataset": "v4_trained_softmax_elo_form",
+  "output_path": "data/processed/v4/diagnostics/v4_trained_softmax_metrics.csv",
+  "source": "match_feature_store_asof",
+  "source_url": "data/processed/v4/match_feature_store_asof.csv",
+  "rows": 3,
+  "generated_at": "2026-06-06T20:59:24+00:00",
+  "dry_run": false,
+  "notes": "Regularized multinomial logistic model trained on temporal split; calibrated by validation temperature only.",
+  "epochs": 700,
+  "learning_rate": 0.08,
+  "l2": 0.01,
+  "best_temperature": 1.0
+}

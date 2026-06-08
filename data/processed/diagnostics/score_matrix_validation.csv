@@ -1,0 +1,6 @@
+team_a,team_b,status,prob_1x2_sum,score_matrix_sum_rounded,score_matrix_rows,max_goals,tail_probability_estimate,prob_draw,expected_goals_team_a,expected_goals_team_b,total_expected_goals,most_likely_score,top_scoreline_probability,warning
+France,Brazil,evaluated,1.0,0.9997,121,10,0.0003,0.245,1.514,1.4387,2.9527,1-1,0.1137,
+Argentina,Saudi Arabia,evaluated,1.0,1.0,121,10,0.0,0.1588,2.377,0.665,3.042,2-0,0.1349,
+United States,Mexico,evaluated,1.0,0.9994,121,10,0.0006,0.2579,1.4006,1.2974,2.698,1-1,0.1224,
+England,Germany,evaluated,1.0001,0.9995,121,10,0.0005,0.2521,1.4823,1.3121,2.7944,1-1,0.1189,
+Morocco,Spain,evaluated,1.0,1.0001,121,10,0.0,0.2452,0.9459,1.6492,2.5951,0-1,0.1231,

@@ -1,0 +1,10 @@
+dataset,source,source_detail,as_of_date,row_count,rows_with_data,coverage_status,limitations
+team_xg_features,manual_csv,ScraperFC adapter or manual_csv fallback,2026-06-04,0,0,not_available_by_provider,ScraperFC coverage for national-team World Cup xG is provider-dependent; empty output means no provider data was available.
+player_market_value,manual_csv,ScraperFC adapter or manual_csv fallback,2026-06-04,0,0,not_available_by_provider,Market values require a provider or manual CSV; no values are fabricated.
+team_market_value_features,manual_csv,Aggregated from normalized player market values,2026-06-04,0,0,not_available_by_provider,Team features are available only when player market values exist.
+player_market_value,dcaribou/transfermarkt-datasets,https://github.com/dcaribou/transfermarkt-datasets,2026-06-04,27987,27987,available,CC0 prepared dataset derived from Transfermarkt pages; national_team uses current_national_team_id when present and country_of_citizenship fallback otherwise.
+team_market_value_features,dcaribou/transfermarkt-datasets,https://github.com/dcaribou/transfermarkt-datasets,2026-06-04,118,118,available,Team value uses national_teams.total_market_value when available; otherwise top-26 player market values by national_team are aggregated.
+statsbomb_shots_xg,StatsBomb Open Data,https://github.com/statsbomb/open-data,2026-06-04,3904,3904,available,Open data coverage is limited to competitions/seasons published by StatsBomb; attribution is required.
+player_xg_features,StatsBomb Open Data,https://github.com/statsbomb/open-data,2026-06-04,890,890,available,Player xG is based on StatsBomb shot events only.
+team_xg_features,StatsBomb Open Data,https://github.com/statsbomb/open-data,2026-06-04,44,44,available,"This is historical open-data xG, not live 2026 xG."
+official_squads_statsbomb,StatsBomb Open Data,https://github.com/statsbomb/open-data,2026-06-04,6966,6966,available,"StatsBomb lineups are match squads/lineups, not a complete federation roster release."

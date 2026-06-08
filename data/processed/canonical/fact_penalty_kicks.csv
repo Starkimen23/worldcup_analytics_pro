@@ -1,0 +1,321 @@
+penalty_kick_id,match_id,tournament_id,team_id,team_name,player_id,player_name,converted,source_file
+PK-001,M-1982-50,WC-1982,T-86,West Germany,P-68969,Manfred Kaltz,1,penalty_kicks.csv
+PK-002,M-1982-50,WC-1982,T-86,West Germany,P-48686,Paul Breitner,1,penalty_kicks.csv
+PK-003,M-1982-50,WC-1982,T-86,West Germany,P-45695,Uli Stielike,0,penalty_kicks.csv
+PK-004,M-1982-50,WC-1982,T-86,West Germany,P-89975,Pierre Littbarski,1,penalty_kicks.csv
+PK-005,M-1982-50,WC-1982,T-86,West Germany,P-59574,Karl-Heinz Rummenigge,1,penalty_kicks.csv
+PK-006,M-1982-50,WC-1982,T-86,West Germany,P-89949,Horst Hrubesch,1,penalty_kicks.csv
+PK-007,M-1982-50,WC-1982,T-30,France,P-79617,Alain Giresse,1,penalty_kicks.csv
+PK-008,M-1982-50,WC-1982,T-30,France,P-69834,Manuel Amoros,1,penalty_kicks.csv
+PK-009,M-1982-50,WC-1982,T-30,France,P-99991,Dominique Rocheteau,1,penalty_kicks.csv
+PK-010,M-1982-50,WC-1982,T-30,France,P-74565,Didier Six,0,penalty_kicks.csv
+PK-011,M-1982-50,WC-1982,T-30,France,P-08939,Michel Platini,1,penalty_kicks.csv
+PK-012,M-1982-50,WC-1982,T-30,France,P-03719,Maxime Bossis,0,penalty_kicks.csv
+PK-013,M-1986-45,WC-1986,T-09,Brazil,P-78605,Sócrates,0,penalty_kicks.csv
+PK-014,M-1986-45,WC-1986,T-09,Brazil,P-76896,Alemão,1,penalty_kicks.csv
+PK-015,M-1986-45,WC-1986,T-09,Brazil,P-37483,Zico,1,penalty_kicks.csv
+PK-016,M-1986-45,WC-1986,T-09,Brazil,P-90842,Branco,1,penalty_kicks.csv
+PK-017,M-1986-45,WC-1986,T-09,Brazil,P-05820,Júlio César,0,penalty_kicks.csv
+PK-018,M-1986-45,WC-1986,T-30,France,P-22982,Yannick Stopyra,1,penalty_kicks.csv
+PK-019,M-1986-45,WC-1986,T-30,France,P-69834,Manuel Amoros,1,penalty_kicks.csv
+PK-020,M-1986-45,WC-1986,T-30,France,P-12716,Bruno Bellone,1,penalty_kicks.csv
+PK-021,M-1986-45,WC-1986,T-30,France,P-08939,Michel Platini,0,penalty_kicks.csv
+PK-022,M-1986-45,WC-1986,T-30,France,P-00643,Luis Fernández,1,penalty_kicks.csv
+PK-023,M-1986-46,WC-1986,T-86,West Germany,P-95392,Klaus Allofs,1,penalty_kicks.csv
+PK-024,M-1986-46,WC-1986,T-86,West Germany,P-67713,Andreas Brehme,1,penalty_kicks.csv
+PK-025,M-1986-46,WC-1986,T-86,West Germany,P-49502,Lothar Matthäus,1,penalty_kicks.csv
+PK-026,M-1986-46,WC-1986,T-86,West Germany,P-89975,Pierre Littbarski,1,penalty_kicks.csv
+PK-027,M-1986-46,WC-1986,T-46,Mexico,P-66199,Manuel Negrete,1,penalty_kicks.csv
+PK-028,M-1986-46,WC-1986,T-46,Mexico,P-28996,Fernando Quirarte,0,penalty_kicks.csv
+PK-029,M-1986-46,WC-1986,T-46,Mexico,P-89412,Raúl Servín,0,penalty_kicks.csv
+PK-030,M-1986-48,WC-1986,T-73,Spain,P-32414,Juan Antonio Señor,1,penalty_kicks.csv
+PK-031,M-1986-48,WC-1986,T-73,Spain,P-74307,Eloy,0,penalty_kicks.csv
+PK-032,M-1986-48,WC-1986,T-73,Spain,P-31693,Chendo,1,penalty_kicks.csv
+PK-033,M-1986-48,WC-1986,T-73,Spain,P-12940,Emilio Butragueño,1,penalty_kicks.csv
+PK-034,M-1986-48,WC-1986,T-73,Spain,P-91970,Víctor,1,penalty_kicks.csv
+PK-035,M-1986-48,WC-1986,T-06,Belgium,P-47038,Nico Claesen,1,penalty_kicks.csv
+PK-036,M-1986-48,WC-1986,T-06,Belgium,P-97414,Enzo Scifo,1,penalty_kicks.csv
+PK-037,M-1986-48,WC-1986,T-06,Belgium,P-93848,Hugo Broos,1,penalty_kicks.csv
+PK-038,M-1986-48,WC-1986,T-06,Belgium,P-92384,Patrick Vervoort,1,penalty_kicks.csv
+PK-039,M-1986-48,WC-1986,T-06,Belgium,P-43888,Leo Van Der Elst,1,penalty_kicks.csv
+PK-040,M-1990-41,WC-1990,T-60,Republic of Ireland,P-72379,Kevin Sheedy,1,penalty_kicks.csv
+PK-041,M-1990-41,WC-1990,T-60,Republic of Ireland,P-95491,Ray Houghton,1,penalty_kicks.csv
+PK-042,M-1990-41,WC-1990,T-60,Republic of Ireland,P-28854,Andy Townsend,1,penalty_kicks.csv
+PK-043,M-1990-41,WC-1990,T-60,Republic of Ireland,P-94106,Tony Cascarino,1,penalty_kicks.csv
+PK-044,M-1990-41,WC-1990,T-60,Republic of Ireland,P-64796,David O'Leary,1,penalty_kicks.csv
+PK-045,M-1990-41,WC-1990,T-61,Romania,P-30739,Gheorghe Hagi,1,penalty_kicks.csv
+PK-046,M-1990-41,WC-1990,T-61,Romania,P-49988,Dănuț Lupu,1,penalty_kicks.csv
+PK-047,M-1990-41,WC-1990,T-61,Romania,P-23176,Iosif Rotariu,1,penalty_kicks.csv
+PK-048,M-1990-41,WC-1990,T-61,Romania,P-86528,Ioan Lupescu,1,penalty_kicks.csv
+PK-049,M-1990-41,WC-1990,T-61,Romania,P-40531,Daniel Timofte,0,penalty_kicks.csv
+PK-050,M-1990-45,WC-1990,T-03,Argentina,P-80379,José Serrizuela,1,penalty_kicks.csv
+PK-051,M-1990-45,WC-1990,T-03,Argentina,P-95267,Jorge Burruchaga,1,penalty_kicks.csv
+PK-052,M-1990-45,WC-1990,T-03,Argentina,P-80404,Diego Maradona,0,penalty_kicks.csv
+PK-053,M-1990-45,WC-1990,T-03,Argentina,P-30977,Pedro Troglio,0,penalty_kicks.csv
+PK-054,M-1990-45,WC-1990,T-03,Argentina,P-53936,Gustavo Dezotti,1,penalty_kicks.csv
+PK-055,M-1990-45,WC-1990,T-87,Yugoslavia,P-93318,Dragan Stojković,0,penalty_kicks.csv
+PK-056,M-1990-45,WC-1990,T-87,Yugoslavia,P-62861,Robert Prosinečki,1,penalty_kicks.csv
+PK-057,M-1990-45,WC-1990,T-87,Yugoslavia,P-18303,Dejan Savićević,1,penalty_kicks.csv
+PK-058,M-1990-45,WC-1990,T-87,Yugoslavia,P-71107,Dragoljub Brnović,0,penalty_kicks.csv
+PK-059,M-1990-45,WC-1990,T-87,Yugoslavia,P-85893,Faruk Hadžibegić,0,penalty_kicks.csv
+PK-060,M-1990-49,WC-1990,T-03,Argentina,P-80379,José Serrizuela,1,penalty_kicks.csv
+PK-061,M-1990-49,WC-1990,T-03,Argentina,P-95267,Jorge Burruchaga,1,penalty_kicks.csv
+PK-062,M-1990-49,WC-1990,T-03,Argentina,P-46907,Julio Olarticoechea,1,penalty_kicks.csv
+PK-063,M-1990-49,WC-1990,T-03,Argentina,P-80404,Diego Maradona,1,penalty_kicks.csv
+PK-064,M-1990-49,WC-1990,T-41,Italy,P-42920,Franco Baresi,1,penalty_kicks.csv
+PK-065,M-1990-49,WC-1990,T-41,Italy,P-78756,Roberto Baggio,1,penalty_kicks.csv
+PK-066,M-1990-49,WC-1990,T-41,Italy,P-35719,Luigi De Agostini,1,penalty_kicks.csv
+PK-067,M-1990-49,WC-1990,T-41,Italy,P-38434,Roberto Donadoni,0,penalty_kicks.csv
+PK-068,M-1990-49,WC-1990,T-41,Italy,P-35253,Aldo Serena,0,penalty_kicks.csv
+PK-069,M-1990-50,WC-1990,T-86,West Germany,P-67713,Andreas Brehme,1,penalty_kicks.csv
+PK-070,M-1990-50,WC-1990,T-86,West Germany,P-49502,Lothar Matthäus,1,penalty_kicks.csv
+PK-071,M-1990-50,WC-1990,T-86,West Germany,P-43380,Karl-Heinz Riedle,1,penalty_kicks.csv
+PK-072,M-1990-50,WC-1990,T-86,West Germany,P-45408,Olaf Thon,1,penalty_kicks.csv
+PK-073,M-1990-50,WC-1990,T-28,England,P-36651,Gary Lineker,1,penalty_kicks.csv
+PK-074,M-1990-50,WC-1990,T-28,England,P-18335,Peter Beardsley,1,penalty_kicks.csv
+PK-075,M-1990-50,WC-1990,T-28,England,P-34450,David Platt,1,penalty_kicks.csv
+PK-076,M-1990-50,WC-1990,T-28,England,P-67307,Stuart Pearce,0,penalty_kicks.csv
+PK-077,M-1990-50,WC-1990,T-28,England,P-19351,Chris Waddle,0,penalty_kicks.csv
+PK-078,M-1994-44,WC-1994,T-46,Mexico,P-21495,Alberto García Aspe,0,penalty_kicks.csv
+PK-079,M-1994-44,WC-1994,T-46,Mexico,P-40627,Marcelino Bernal,0,penalty_kicks.csv
+PK-080,M-1994-44,WC-1994,T-46,Mexico,P-35042,Jorge Rodríguez,0,penalty_kicks.csv
+PK-081,M-1994-44,WC-1994,T-46,Mexico,P-78308,Claudio Suárez,1,penalty_kicks.csv
+PK-082,M-1994-44,WC-1994,T-10,Bulgaria,P-22562,Krasimir Balakov,0,penalty_kicks.csv
+PK-083,M-1994-44,WC-1994,T-10,Bulgaria,P-67920,Boncho Genchev,1,penalty_kicks.csv
+PK-084,M-1994-44,WC-1994,T-10,Bulgaria,P-40793,Daniel Borimirov,1,penalty_kicks.csv
+PK-085,M-1994-44,WC-1994,T-10,Bulgaria,P-19567,Yordan Letchkov,1,penalty_kicks.csv
+PK-086,M-1994-48,WC-1994,T-61,Romania,P-69340,Florin Răducioiu,1,penalty_kicks.csv
+PK-087,M-1994-48,WC-1994,T-61,Romania,P-30739,Gheorghe Hagi,1,penalty_kicks.csv
+PK-088,M-1994-48,WC-1994,T-61,Romania,P-86528,Ioan Lupescu,1,penalty_kicks.csv
+PK-089,M-1994-48,WC-1994,T-61,Romania,P-12625,Dan Petrescu,0,penalty_kicks.csv
+PK-090,M-1994-48,WC-1994,T-61,Romania,P-54322,Ilie Dumitrescu,1,penalty_kicks.csv
+PK-091,M-1994-48,WC-1994,T-61,Romania,P-43639,Miodrag Belodedici,0,penalty_kicks.csv
+PK-092,M-1994-48,WC-1994,T-74,Sweden,P-66178,Håkan Mild,0,penalty_kicks.csv
+PK-093,M-1994-48,WC-1994,T-74,Sweden,P-60371,Kennet Andersson,1,penalty_kicks.csv
+PK-094,M-1994-48,WC-1994,T-74,Sweden,P-26281,Tomas Brolin,1,penalty_kicks.csv
+PK-095,M-1994-48,WC-1994,T-74,Sweden,P-21234,Klas Ingesson,1,penalty_kicks.csv
+PK-096,M-1994-48,WC-1994,T-74,Sweden,P-23360,Roland Nilsson,1,penalty_kicks.csv
+PK-097,M-1994-48,WC-1994,T-74,Sweden,P-42895,Henrik Larsson,1,penalty_kicks.csv
+PK-098,M-1994-52,WC-1994,T-09,Brazil,P-07679,Márcio Santos,0,penalty_kicks.csv
+PK-099,M-1994-52,WC-1994,T-09,Brazil,P-61251,Romário,1,penalty_kicks.csv
+PK-100,M-1994-52,WC-1994,T-09,Brazil,P-90842,Branco,1,penalty_kicks.csv
+PK-101,M-1994-52,WC-1994,T-09,Brazil,P-32466,Dunga,1,penalty_kicks.csv
+PK-102,M-1994-52,WC-1994,T-41,Italy,P-42920,Franco Baresi,0,penalty_kicks.csv
+PK-103,M-1994-52,WC-1994,T-41,Italy,P-87231,Demetrio Albertini,1,penalty_kicks.csv
+PK-104,M-1994-52,WC-1994,T-41,Italy,P-38178,Alberigo Evani,1,penalty_kicks.csv
+PK-105,M-1994-52,WC-1994,T-41,Italy,P-31072,Daniele Massaro,0,penalty_kicks.csv
+PK-106,M-1994-52,WC-1994,T-41,Italy,P-78756,Roberto Baggio,0,penalty_kicks.csv
+PK-117,M-1998-56,WC-1998,T-03,Argentina,P-70099,Sergio Berti,1,penalty_kicks.csv
+PK-118,M-1998-56,WC-1998,T-03,Argentina,P-19888,Hernán Crespo,0,penalty_kicks.csv
+PK-119,M-1998-56,WC-1998,T-03,Argentina,P-62209,Juan Sebastián Verón,1,penalty_kicks.csv
+PK-120,M-1998-56,WC-1998,T-03,Argentina,P-94002,Marcelo Gallardo,1,penalty_kicks.csv
+PK-121,M-1998-56,WC-1998,T-03,Argentina,P-83403,Roberto Ayala,1,penalty_kicks.csv
+PK-122,M-1998-56,WC-1998,T-28,England,P-63416,Alan Shearer,1,penalty_kicks.csv
+PK-123,M-1998-56,WC-1998,T-28,England,P-15550,Paul Ince,0,penalty_kicks.csv
+PK-124,M-1998-56,WC-1998,T-28,England,P-69168,Paul Merson,1,penalty_kicks.csv
+PK-125,M-1998-56,WC-1998,T-28,England,P-51130,Michael Owen,1,penalty_kicks.csv
+PK-126,M-1998-56,WC-1998,T-28,England,P-92367,David Batty,0,penalty_kicks.csv
+PK-127,M-1998-57,WC-1998,T-41,Italy,P-78756,Roberto Baggio,1,penalty_kicks.csv
+PK-128,M-1998-57,WC-1998,T-41,Italy,P-87231,Demetrio Albertini,0,penalty_kicks.csv
+PK-129,M-1998-57,WC-1998,T-41,Italy,P-36036,Alessandro Costacurta,1,penalty_kicks.csv
+PK-130,M-1998-57,WC-1998,T-41,Italy,P-34670,Christian Vieri,1,penalty_kicks.csv
+PK-131,M-1998-57,WC-1998,T-41,Italy,P-42659,Luigi Di Biagio,0,penalty_kicks.csv
+PK-132,M-1998-57,WC-1998,T-30,France,P-56430,Zinedine Zidane,1,penalty_kicks.csv
+PK-133,M-1998-57,WC-1998,T-30,France,P-56735,Bixente Lizarazu,0,penalty_kicks.csv
+PK-134,M-1998-57,WC-1998,T-30,France,P-12167,David Trezeguet,1,penalty_kicks.csv
+PK-135,M-1998-57,WC-1998,T-30,France,P-51395,Thierry Henry,1,penalty_kicks.csv
+PK-136,M-1998-57,WC-1998,T-30,France,P-74952,Laurent Blanc,1,penalty_kicks.csv
+PK-137,M-1998-61,WC-1998,T-09,Brazil,P-62722,Ronaldo,1,penalty_kicks.csv
+PK-138,M-1998-61,WC-1998,T-09,Brazil,P-74261,Rivaldo,1,penalty_kicks.csv
+PK-139,M-1998-61,WC-1998,T-09,Brazil,P-52008,Emerson,1,penalty_kicks.csv
+PK-140,M-1998-61,WC-1998,T-09,Brazil,P-32466,Dunga,1,penalty_kicks.csv
+PK-141,M-1998-61,WC-1998,T-48,Netherlands,P-32212,Frank de Boer,1,penalty_kicks.csv
+PK-142,M-1998-61,WC-1998,T-48,Netherlands,P-22409,Dennis Bergkamp,1,penalty_kicks.csv
+PK-143,M-1998-61,WC-1998,T-48,Netherlands,P-42224,Phillip Cocu,0,penalty_kicks.csv
+PK-144,M-1998-61,WC-1998,T-48,Netherlands,P-92804,Ronald de Boer,0,penalty_kicks.csv
+PK-167,M-2002-52,WC-2002,T-73,Spain,P-35246,Fernando Hierro,1,penalty_kicks.csv
+PK-168,M-2002-52,WC-2002,T-73,Spain,P-23800,Rubén Baraja,1,penalty_kicks.csv
+PK-169,M-2002-52,WC-2002,T-73,Spain,P-29082,Juanfran,0,penalty_kicks.csv
+PK-170,M-2002-52,WC-2002,T-73,Spain,P-76612,Juan Carlos Valerón,0,penalty_kicks.csv
+PK-171,M-2002-52,WC-2002,T-73,Spain,P-37161,Gaizka Mendieta,1,penalty_kicks.csv
+PK-172,M-2002-52,WC-2002,T-60,Republic of Ireland,P-84878,Robbie Keane,1,penalty_kicks.csv
+PK-173,M-2002-52,WC-2002,T-60,Republic of Ireland,P-00105,Matt Holland,0,penalty_kicks.csv
+PK-174,M-2002-52,WC-2002,T-60,Republic of Ireland,P-20792,David Connolly,0,penalty_kicks.csv
+PK-175,M-2002-52,WC-2002,T-60,Republic of Ireland,P-32499,Kevin Kilbane,0,penalty_kicks.csv
+PK-176,M-2002-52,WC-2002,T-60,Republic of Ireland,P-56778,Steve Finnan,1,penalty_kicks.csv
+PK-177,M-2002-59,WC-2002,T-73,Spain,P-35246,Fernando Hierro,1,penalty_kicks.csv
+PK-178,M-2002-59,WC-2002,T-73,Spain,P-23800,Rubén Baraja,1,penalty_kicks.csv
+PK-179,M-2002-59,WC-2002,T-73,Spain,P-29415,Xavi,1,penalty_kicks.csv
+PK-180,M-2002-59,WC-2002,T-73,Spain,P-70144,Joaquín,0,penalty_kicks.csv
+PK-181,M-2002-59,WC-2002,T-71,South Korea,P-15222,Sun-hong Hwang,1,penalty_kicks.csv
+PK-182,M-2002-59,WC-2002,T-71,South Korea,P-25724,Ji-sung Park,1,penalty_kicks.csv
+PK-183,M-2002-59,WC-2002,T-71,South Korea,P-56626,Ki-hyeon Seol,1,penalty_kicks.csv
+PK-184,M-2002-59,WC-2002,T-71,South Korea,P-26616,Jung-hwan Ahn,1,penalty_kicks.csv
+PK-185,M-2002-59,WC-2002,T-71,South Korea,P-55097,Myung-bo Hong,1,penalty_kicks.csv
+PK-186,M-2006-54,WC-2006,T-75,Switzerland,P-87221,Marco Streller,0,penalty_kicks.csv
+PK-187,M-2006-54,WC-2006,T-75,Switzerland,P-97143,Tranquillo Barnetta,0,penalty_kicks.csv
+PK-188,M-2006-54,WC-2006,T-75,Switzerland,P-11817,Ricardo Cabanas,0,penalty_kicks.csv
+PK-189,M-2006-54,WC-2006,T-81,Ukraine,P-86650,Andriy Shevchenko,0,penalty_kicks.csv
+PK-190,M-2006-54,WC-2006,T-81,Ukraine,P-69073,Artem Milevskyi,1,penalty_kicks.csv
+PK-191,M-2006-54,WC-2006,T-81,Ukraine,P-56553,Serhii Rebrov,1,penalty_kicks.csv
+PK-192,M-2006-54,WC-2006,T-81,Ukraine,P-82307,Oleh Husyev,1,penalty_kicks.csv
+PK-193,M-2006-57,WC-2006,T-31,Germany,P-55504,Oliver Neuville,1,penalty_kicks.csv
+PK-194,M-2006-57,WC-2006,T-31,Germany,P-84003,Michael Ballack,1,penalty_kicks.csv
+PK-195,M-2006-57,WC-2006,T-31,Germany,P-36287,Lukas Podolski,1,penalty_kicks.csv
+PK-196,M-2006-57,WC-2006,T-31,Germany,P-08154,Tim Borowski,1,penalty_kicks.csv
+PK-197,M-2006-57,WC-2006,T-03,Argentina,P-38198,Julio Cruz,1,penalty_kicks.csv
+PK-198,M-2006-57,WC-2006,T-03,Argentina,P-83403,Roberto Ayala,0,penalty_kicks.csv
+PK-199,M-2006-57,WC-2006,T-03,Argentina,P-33570,Maxi Rodríguez,1,penalty_kicks.csv
+PK-200,M-2006-57,WC-2006,T-03,Argentina,P-66229,Esteban Cambiasso,0,penalty_kicks.csv
+PK-201,M-2006-59,WC-2006,T-28,England,P-65534,Frank Lampard,0,penalty_kicks.csv
+PK-202,M-2006-59,WC-2006,T-28,England,P-61216,Owen Hargreaves,1,penalty_kicks.csv
+PK-203,M-2006-59,WC-2006,T-28,England,P-62157,Steven Gerrard,0,penalty_kicks.csv
+PK-204,M-2006-59,WC-2006,T-28,England,P-50944,Jamie Carragher,0,penalty_kicks.csv
+PK-205,M-2006-59,WC-2006,T-58,Portugal,P-32279,Simão,1,penalty_kicks.csv
+PK-206,M-2006-59,WC-2006,T-58,Portugal,P-83823,Hugo Viana,0,penalty_kicks.csv
+PK-207,M-2006-59,WC-2006,T-58,Portugal,P-92307,Petit,0,penalty_kicks.csv
+PK-208,M-2006-59,WC-2006,T-58,Portugal,P-83900,Hélder Postiga,1,penalty_kicks.csv
+PK-209,M-2006-59,WC-2006,T-58,Portugal,P-70442,Cristiano Ronaldo,1,penalty_kicks.csv
+PK-210,M-2006-64,WC-2006,T-41,Italy,P-99537,Andrea Pirlo,1,penalty_kicks.csv
+PK-211,M-2006-64,WC-2006,T-41,Italy,P-37126,Marco Materazzi,1,penalty_kicks.csv
+PK-212,M-2006-64,WC-2006,T-41,Italy,P-65802,Daniele De Rossi,1,penalty_kicks.csv
+PK-213,M-2006-64,WC-2006,T-41,Italy,P-83836,Alessandro Del Piero,1,penalty_kicks.csv
+PK-214,M-2006-64,WC-2006,T-41,Italy,P-99473,Fabio Grosso,1,penalty_kicks.csv
+PK-215,M-2006-64,WC-2006,T-30,France,P-00916,Sylvain Wiltord,1,penalty_kicks.csv
+PK-216,M-2006-64,WC-2006,T-30,France,P-12167,David Trezeguet,0,penalty_kicks.csv
+PK-217,M-2006-64,WC-2006,T-30,France,P-04469,Eric Abidal,1,penalty_kicks.csv
+PK-218,M-2006-64,WC-2006,T-30,France,P-23315,Willy Sagnol,1,penalty_kicks.csv
+PK-219,M-2010-55,WC-2010,T-55,Paraguay,P-44396,Édgar Barreto,1,penalty_kicks.csv
+PK-220,M-2010-55,WC-2010,T-55,Paraguay,P-41357,Lucas Barrios,1,penalty_kicks.csv
+PK-221,M-2010-55,WC-2010,T-55,Paraguay,P-78654,Cristian Riveros,1,penalty_kicks.csv
+PK-222,M-2010-55,WC-2010,T-55,Paraguay,P-50699,Nelson Valdez,1,penalty_kicks.csv
+PK-223,M-2010-55,WC-2010,T-55,Paraguay,P-30381,Óscar Cardozo,1,penalty_kicks.csv
+PK-224,M-2010-55,WC-2010,T-44,Japan,P-61292,Yasuhito Endō,1,penalty_kicks.csv
+PK-225,M-2010-55,WC-2010,T-44,Japan,P-91793,Makoto Hasebe,1,penalty_kicks.csv
+PK-226,M-2010-55,WC-2010,T-44,Japan,P-46091,Yūichi Komano,0,penalty_kicks.csv
+PK-227,M-2010-55,WC-2010,T-44,Japan,P-33175,Keisuke Honda,1,penalty_kicks.csv
+PK-228,M-2010-58,WC-2010,T-84,Uruguay,P-86087,Diego Forlán,1,penalty_kicks.csv
+PK-229,M-2010-58,WC-2010,T-84,Uruguay,P-92649,Mauricio Victorino,1,penalty_kicks.csv
+PK-230,M-2010-58,WC-2010,T-84,Uruguay,P-87316,Andrés Scotti,1,penalty_kicks.csv
+PK-231,M-2010-58,WC-2010,T-84,Uruguay,P-41944,Maxi Pereira,0,penalty_kicks.csv
+PK-232,M-2010-58,WC-2010,T-84,Uruguay,P-64372,Sebastián Abreu,1,penalty_kicks.csv
+PK-233,M-2010-58,WC-2010,T-32,Ghana,P-38556,Asamoah Gyan,1,penalty_kicks.csv
+PK-234,M-2010-58,WC-2010,T-32,Ghana,P-09728,Stephen Appiah,1,penalty_kicks.csv
+PK-235,M-2010-58,WC-2010,T-32,Ghana,P-29967,John Mensah,0,penalty_kicks.csv
+PK-236,M-2010-58,WC-2010,T-32,Ghana,P-65216,Dominic Adiyiah,0,penalty_kicks.csv
+PK-264,M-2014-49,WC-2014,T-09,Brazil,P-87449,David Luiz,1,penalty_kicks.csv
+PK-265,M-2014-49,WC-2014,T-09,Brazil,P-62621,Willian,0,penalty_kicks.csv
+PK-266,M-2014-49,WC-2014,T-09,Brazil,P-70650,Marcelo,1,penalty_kicks.csv
+PK-267,M-2014-49,WC-2014,T-09,Brazil,P-86524,Hulk,0,penalty_kicks.csv
+PK-268,M-2014-49,WC-2014,T-09,Brazil,P-87008,Neymar,1,penalty_kicks.csv
+PK-269,M-2014-49,WC-2014,T-13,Chile,P-89582,Mauricio Pinilla,0,penalty_kicks.csv
+PK-270,M-2014-49,WC-2014,T-13,Chile,P-30014,Alexis Sánchez,0,penalty_kicks.csv
+PK-271,M-2014-49,WC-2014,T-13,Chile,P-22391,Charles Aránguiz,1,penalty_kicks.csv
+PK-272,M-2014-49,WC-2014,T-13,Chile,P-74494,Marcelo Díaz,1,penalty_kicks.csv
+PK-273,M-2014-49,WC-2014,T-13,Chile,P-21890,Gonzalo Jara,0,penalty_kicks.csv
+PK-274,M-2014-52,WC-2014,T-17,Costa Rica,P-11767,Celso Borges,1,penalty_kicks.csv
+PK-275,M-2014-52,WC-2014,T-17,Costa Rica,P-99590,Bryan Ruiz,1,penalty_kicks.csv
+PK-276,M-2014-52,WC-2014,T-17,Costa Rica,P-04808,Giancarlo González,1,penalty_kicks.csv
+PK-277,M-2014-52,WC-2014,T-17,Costa Rica,P-70812,Joel Campbell,1,penalty_kicks.csv
+PK-278,M-2014-52,WC-2014,T-17,Costa Rica,P-52458,Michael Umaña,1,penalty_kicks.csv
+PK-279,M-2014-52,WC-2014,T-33,Greece,P-97050,Kostas Mitroglou,1,penalty_kicks.csv
+PK-280,M-2014-52,WC-2014,T-33,Greece,P-68693,Lazaros Christodoulopoulos,1,penalty_kicks.csv
+PK-281,M-2014-52,WC-2014,T-33,Greece,P-59823,José Holebas,1,penalty_kicks.csv
+PK-282,M-2014-52,WC-2014,T-33,Greece,P-56893,Theofanis Gekas,0,penalty_kicks.csv
+PK-283,M-2014-60,WC-2014,T-48,Netherlands,P-99934,Robin van Persie,1,penalty_kicks.csv
+PK-284,M-2014-60,WC-2014,T-48,Netherlands,P-23705,Arjen Robben,1,penalty_kicks.csv
+PK-285,M-2014-60,WC-2014,T-48,Netherlands,P-51336,Wesley Sneijder,1,penalty_kicks.csv
+PK-286,M-2014-60,WC-2014,T-48,Netherlands,P-33312,Dirk Kuyt,1,penalty_kicks.csv
+PK-287,M-2014-60,WC-2014,T-17,Costa Rica,P-11767,Celso Borges,1,penalty_kicks.csv
+PK-288,M-2014-60,WC-2014,T-17,Costa Rica,P-99590,Bryan Ruiz,0,penalty_kicks.csv
+PK-289,M-2014-60,WC-2014,T-17,Costa Rica,P-04808,Giancarlo González,1,penalty_kicks.csv
+PK-290,M-2014-60,WC-2014,T-17,Costa Rica,P-57722,Christian Bolaños,1,penalty_kicks.csv
+PK-291,M-2014-60,WC-2014,T-17,Costa Rica,P-52458,Michael Umaña,0,penalty_kicks.csv
+PK-292,M-2014-62,WC-2014,T-48,Netherlands,P-21798,Ron Vlaar,0,penalty_kicks.csv
+PK-293,M-2014-62,WC-2014,T-48,Netherlands,P-23705,Arjen Robben,1,penalty_kicks.csv
+PK-294,M-2014-62,WC-2014,T-48,Netherlands,P-51336,Wesley Sneijder,0,penalty_kicks.csv
+PK-295,M-2014-62,WC-2014,T-48,Netherlands,P-33312,Dirk Kuyt,1,penalty_kicks.csv
+PK-296,M-2014-62,WC-2014,T-03,Argentina,P-14758,Lionel Messi,1,penalty_kicks.csv
+PK-297,M-2014-62,WC-2014,T-03,Argentina,P-61051,Ezequiel Garay,1,penalty_kicks.csv
+PK-298,M-2014-62,WC-2014,T-03,Argentina,P-36870,Sergio Agüero,1,penalty_kicks.csv
+PK-299,M-2014-62,WC-2014,T-03,Argentina,P-33570,Maxi Rodríguez,1,penalty_kicks.csv
+PK-310,M-2018-51,WC-2018,T-73,Spain,P-56330,Andrés Iniesta,1,penalty_kicks.csv
+PK-311,M-2018-51,WC-2018,T-73,Spain,P-64348,Gerard Piqué,1,penalty_kicks.csv
+PK-312,M-2018-51,WC-2018,T-73,Spain,P-37294,Koke,0,penalty_kicks.csv
+PK-313,M-2018-51,WC-2018,T-73,Spain,P-89177,Sergio Ramos,1,penalty_kicks.csv
+PK-314,M-2018-51,WC-2018,T-73,Spain,P-60554,Iago Aspas,0,penalty_kicks.csv
+PK-315,M-2018-51,WC-2018,T-62,Russia,P-18383,Fyodor Smolov,1,penalty_kicks.csv
+PK-316,M-2018-51,WC-2018,T-62,Russia,P-79763,Sergei Ignashevich,1,penalty_kicks.csv
+PK-317,M-2018-51,WC-2018,T-62,Russia,P-22778,Aleksandr Golovin,1,penalty_kicks.csv
+PK-318,M-2018-51,WC-2018,T-62,Russia,P-43675,Denis Cheryshev,1,penalty_kicks.csv
+PK-319,M-2018-52,WC-2018,T-18,Croatia,P-77789,Milan Badelj,0,penalty_kicks.csv
+PK-320,M-2018-52,WC-2018,T-18,Croatia,P-65182,Andrej Kramarić,1,penalty_kicks.csv
+PK-321,M-2018-52,WC-2018,T-18,Croatia,P-29491,Luka Modrić,1,penalty_kicks.csv
+PK-322,M-2018-52,WC-2018,T-18,Croatia,P-89420,Josip Pivarić,0,penalty_kicks.csv
+PK-323,M-2018-52,WC-2018,T-18,Croatia,P-65979,Ivan Rakitić,1,penalty_kicks.csv
+PK-324,M-2018-52,WC-2018,T-22,Denmark,P-50104,Christian Eriksen,0,penalty_kicks.csv
+PK-325,M-2018-52,WC-2018,T-22,Denmark,P-14988,Simon Kjær,1,penalty_kicks.csv
+PK-326,M-2018-52,WC-2018,T-22,Denmark,P-71525,Michael Krohn-Dehli,1,penalty_kicks.csv
+PK-327,M-2018-52,WC-2018,T-22,Denmark,P-60880,Lasse Schöne,0,penalty_kicks.csv
+PK-328,M-2018-52,WC-2018,T-22,Denmark,P-67216,Nicolai Jørgensen,0,penalty_kicks.csv
+PK-329,M-2018-56,WC-2018,T-16,Colombia,P-74655,Radamel Falcao,1,penalty_kicks.csv
+PK-330,M-2018-56,WC-2018,T-16,Colombia,P-83216,Juan Cuadrado,1,penalty_kicks.csv
+PK-331,M-2018-56,WC-2018,T-16,Colombia,P-16245,Luis Muriel,1,penalty_kicks.csv
+PK-332,M-2018-56,WC-2018,T-16,Colombia,P-07807,Mateus Uribe,0,penalty_kicks.csv
+PK-333,M-2018-56,WC-2018,T-16,Colombia,P-12476,Carlos Bacca,0,penalty_kicks.csv
+PK-334,M-2018-56,WC-2018,T-28,England,P-58924,Harry Kane,1,penalty_kicks.csv
+PK-335,M-2018-56,WC-2018,T-28,England,P-59837,Marcus Rashford,1,penalty_kicks.csv
+PK-336,M-2018-56,WC-2018,T-28,England,P-08169,Jordan Henderson,0,penalty_kicks.csv
+PK-337,M-2018-56,WC-2018,T-28,England,P-25937,Kieran Trippier,1,penalty_kicks.csv
+PK-338,M-2018-56,WC-2018,T-28,England,P-31219,Eric Dier,1,penalty_kicks.csv
+PK-339,M-2018-60,WC-2018,T-62,Russia,P-18383,Fyodor Smolov,0,penalty_kicks.csv
+PK-340,M-2018-60,WC-2018,T-62,Russia,P-69896,Alan Dzagoev,1,penalty_kicks.csv
+PK-341,M-2018-60,WC-2018,T-62,Russia,P-17872,Mário Fernandes,0,penalty_kicks.csv
+PK-342,M-2018-60,WC-2018,T-62,Russia,P-79763,Sergei Ignashevich,1,penalty_kicks.csv
+PK-343,M-2018-60,WC-2018,T-62,Russia,P-17415,Daler Kuzyayev,1,penalty_kicks.csv
+PK-344,M-2018-60,WC-2018,T-18,Croatia,P-79215,Marcelo Brozović,1,penalty_kicks.csv
+PK-345,M-2018-60,WC-2018,T-18,Croatia,P-07670,Mateo Kovačić,0,penalty_kicks.csv
+PK-346,M-2018-60,WC-2018,T-18,Croatia,P-29491,Luka Modrić,1,penalty_kicks.csv
+PK-347,M-2018-60,WC-2018,T-18,Croatia,P-91294,Domagoj Vida,1,penalty_kicks.csv
+PK-348,M-2018-60,WC-2018,T-18,Croatia,P-65979,Ivan Rakitić,1,penalty_kicks.csv
+PK-356,M-2022-53,WC-2022,T-44,Japan,P-05559,Takumi Minamino,0,penalty_kicks.csv
+PK-357,M-2022-53,WC-2022,T-44,Japan,P-22633,Kaoru Mitoma,0,penalty_kicks.csv
+PK-358,M-2022-53,WC-2022,T-44,Japan,P-46913,Takuma Asano,1,penalty_kicks.csv
+PK-359,M-2022-53,WC-2022,T-44,Japan,P-89321,Maya Yoshida,0,penalty_kicks.csv
+PK-360,M-2022-53,WC-2022,T-18,Croatia,P-22160,Nikola Vlašić,1,penalty_kicks.csv
+PK-361,M-2022-53,WC-2022,T-18,Croatia,P-79215,Marcelo Brozović,1,penalty_kicks.csv
+PK-362,M-2022-53,WC-2022,T-18,Croatia,P-31643,Marko Livaja,0,penalty_kicks.csv
+PK-363,M-2022-53,WC-2022,T-18,Croatia,P-89948,Mario Pašalić,1,penalty_kicks.csv
+PK-364,M-2022-55,WC-2022,T-47,Morocco,P-05265,Abdelhamid Sabiri,1,penalty_kicks.csv
+PK-365,M-2022-55,WC-2022,T-47,Morocco,P-70715,Hakim Ziyech,1,penalty_kicks.csv
+PK-366,M-2022-55,WC-2022,T-47,Morocco,P-00597,Badr Benoun,0,penalty_kicks.csv
+PK-367,M-2022-55,WC-2022,T-47,Morocco,P-45288,Achraf Hakimi,1,penalty_kicks.csv
+PK-368,M-2022-55,WC-2022,T-73,Spain,P-81427,Pablo Sarabia,0,penalty_kicks.csv
+PK-369,M-2022-55,WC-2022,T-73,Spain,P-30405,Carlos Soler,0,penalty_kicks.csv
+PK-370,M-2022-55,WC-2022,T-73,Spain,P-28010,Sergio Busquets,0,penalty_kicks.csv
+PK-371,M-2022-57,WC-2022,T-18,Croatia,P-22160,Nikola Vlašić,1,penalty_kicks.csv
+PK-372,M-2022-57,WC-2022,T-18,Croatia,P-64353,Lovro Majer,1,penalty_kicks.csv
+PK-373,M-2022-57,WC-2022,T-18,Croatia,P-29491,Luka Modrić,1,penalty_kicks.csv
+PK-374,M-2022-57,WC-2022,T-18,Croatia,P-26942,Mislav Oršić,1,penalty_kicks.csv
+PK-375,M-2022-57,WC-2022,T-09,Brazil,P-06446,Rodrygo,0,penalty_kicks.csv
+PK-376,M-2022-57,WC-2022,T-09,Brazil,P-02305,Casemiro,1,penalty_kicks.csv
+PK-377,M-2022-57,WC-2022,T-09,Brazil,P-15197,Pedro,1,penalty_kicks.csv
+PK-378,M-2022-57,WC-2022,T-09,Brazil,P-76060,Marquinhos,0,penalty_kicks.csv
+PK-379,M-2022-58,WC-2022,T-48,Netherlands,P-56029,Virgil van Dijk,0,penalty_kicks.csv
+PK-380,M-2022-58,WC-2022,T-48,Netherlands,P-10326,Steven Berghuis,0,penalty_kicks.csv
+PK-381,M-2022-58,WC-2022,T-48,Netherlands,P-35705,Teun Koopmeiners,1,penalty_kicks.csv
+PK-382,M-2022-58,WC-2022,T-48,Netherlands,P-95036,Wout Weghorst,1,penalty_kicks.csv
+PK-383,M-2022-58,WC-2022,T-48,Netherlands,P-64551,Luuk de Jong,1,penalty_kicks.csv
+PK-384,M-2022-58,WC-2022,T-03,Argentina,P-14758,Lionel Messi,1,penalty_kicks.csv
+PK-385,M-2022-58,WC-2022,T-03,Argentina,P-27582,Leandro Paredes,1,penalty_kicks.csv
+PK-386,M-2022-58,WC-2022,T-03,Argentina,P-91431,Gonzalo Montiel,1,penalty_kicks.csv
+PK-387,M-2022-58,WC-2022,T-03,Argentina,P-10739,Enzo Fernández,0,penalty_kicks.csv
+PK-388,M-2022-58,WC-2022,T-03,Argentina,P-81505,Lautaro Martínez,1,penalty_kicks.csv
+PK-389,M-2022-64,WC-2022,T-03,Argentina,P-14758,Lionel Messi,1,penalty_kicks.csv
+PK-390,M-2022-64,WC-2022,T-03,Argentina,P-28151,Paulo Dybala,1,penalty_kicks.csv
+PK-391,M-2022-64,WC-2022,T-03,Argentina,P-27582,Leandro Paredes,1,penalty_kicks.csv
+PK-392,M-2022-64,WC-2022,T-03,Argentina,P-91431,Gonzalo Montiel,1,penalty_kicks.csv
+PK-393,M-2022-64,WC-2022,T-30,France,P-64077,Kylian Mbappé,1,penalty_kicks.csv
+PK-394,M-2022-64,WC-2022,T-30,France,P-06614,Kingsley Coman,0,penalty_kicks.csv
+PK-395,M-2022-64,WC-2022,T-30,France,P-54517,Aurélien Tchouaméni,0,penalty_kicks.csv
+PK-396,M-2022-64,WC-2022,T-30,France,P-92987,Randal Kolo Muani,1,penalty_kicks.csv

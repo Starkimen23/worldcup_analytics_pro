@@ -1,0 +1,8 @@
+split_scheme,split_id,model,train_start_year,train_end_year,test_year,test_tournament_id,train_matches,test_matches,has_temporal_train_test,base_feature_leakage_risk,total_matches,evaluated_matches,accuracy,log_loss,brier_score,calibration_error
+leave_one_tournament_out_strict,holdout_WC-1998,v31_current,,1997,1998,WC-1998,516,64,True,high_static_current_ratings,64,64,0.515625,0.97983,0.579393,0.122408
+leave_one_tournament_out_strict,holdout_WC-2002,v31_current,,2001,2002,WC-2002,580,64,True,high_static_current_ratings,64,64,0.5625,0.968642,0.582056,0.145628
+leave_one_tournament_out_strict,holdout_WC-2006,v31_current,,2005,2006,WC-2006,644,64,True,high_static_current_ratings,64,64,0.671875,0.813929,0.470241,0.121114
+leave_one_tournament_out_strict,holdout_WC-2010,v31_current,,2009,2010,WC-2010,708,64,True,high_static_current_ratings,64,64,0.53125,0.9799,0.585481,0.105314
+leave_one_tournament_out_strict,holdout_WC-2014,v31_current,,2013,2014,WC-2014,772,64,True,high_static_current_ratings,64,64,0.546875,0.964838,0.575125,0.129136
+leave_one_tournament_out_strict,holdout_WC-2018,v31_current,,2017,2018,WC-2018,836,64,True,high_static_current_ratings,64,64,0.5625,0.940451,0.558187,0.025045
+leave_one_tournament_out_strict,holdout_WC-2022,v31_current,,2021,2022,WC-2022,900,64,True,high_static_current_ratings,64,64,0.59375,0.9476,0.548757,0.146372

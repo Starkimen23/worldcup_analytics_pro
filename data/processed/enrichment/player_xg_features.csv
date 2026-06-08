@@ -1,0 +1,891 @@
+player_id,player_name,team_name,matches,shots,goals,xg,avg_xg_per_shot,source
+5503,Lionel Andrés Messi Cuccittini,Argentina,11,52,10,9.4756,0.1822,StatsBomb Open Data
+39712,Édson Arantes do Nascimento,Brazil,9,63,10,8.5188,0.1352,StatsBomb Open Data
+10955,Harry Kane,England,10,27,9,7.1424,0.2645,StatsBomb Open Data
+3009,Kylian Mbappé Lottin,France,12,40,13,6.7918,0.1698,StatsBomb Open Data
+4320,Neymar da Silva Santos Junior,Brazil,8,39,4,6.3078,0.1617,StatsBomb Open Data
+5207,Cristiano Ronaldo dos Santos Aveiro,Portugal,9,33,5,4.644,0.1407,StatsBomb Open Data
+3604,Olivier Giroud,France,11,32,4,4.5437,0.142,StatsBomb Open Data
+5463,Luka Modrić,Croatia,11,19,5,4.5344,0.2387,StatsBomb Open Data
+5668,Robert Lewandowski,Poland,6,21,2,4.3077,0.2051,StatsBomb Open Data
+3289,Romelu Lukaku Menama,Belgium,6,19,4,4.2943,0.226,StatsBomb Open Data
+5487,Antoine Griezmann,France,10,27,4,4.0532,0.1501,StatsBomb Open Data
+397622,Jair Ventura Filho,Brazil,7,14,7,3.9746,0.2839,StatsBomb Open Data
+4269,Aleksandar Mitrović,Serbia,5,26,3,3.7634,0.1447,StatsBomb Open Data
+397690,Edvaldo Izidio Neto,Brazil,3,22,3,3.4943,0.1588,StatsBomb Open Data
+397637,Eduardo Gonçalves de Andrade,Brazil,6,21,2,3.3934,0.1616,StatsBomb Open Data
+3621,Eden Hazard,Belgium,7,19,3,3.2807,0.1727,StatsBomb Open Data
+3457,Michy Batshuayi Tunga,Belgium,4,14,2,3.1363,0.224,StatsBomb Open Data
+11456,Lautaro Javier Martínez,Argentina,6,15,1,2.905,0.1937,StatsBomb Open Data
+5474,Ivan Perišić,Croatia,13,40,4,2.8694,0.0717,StatsBomb Open Data
+3318,Marcus Rashford,England,8,17,4,2.747,0.1616,StatsBomb Open Data
+5460,Andrej Kramarić,Croatia,9,22,4,2.7322,0.1242,StatsBomb Open Data
+5472,Mario Mandžukić,Croatia,6,12,3,2.7104,0.2259,StatsBomb Open Data
+5470,Ivan Rakitić,Croatia,7,17,3,2.5842,0.152,StatsBomb Open Data
+5545,Breel-Donald Embolo,Switzerland,6,10,2,2.5784,0.2578,StatsBomb Open Data
+11098,Marcus Berg,Sweden,5,15,0,2.5548,0.1703,StatsBomb Open Data
+38641,Diego Armando Maradona,Argentina,4,18,4,2.3395,0.13,StatsBomb Open Data
+4319,Edinson Roberto Cavani Gómez,Uruguay,6,19,3,2.325,0.1224,StatsBomb Open Data
+5198,Diego da Silva Costa,Spain,4,11,3,2.3037,0.2094,StatsBomb Open Data
+5469,Marcelo Brozović,Croatia,7,10,2,2.2721,0.2272,StatsBomb Open Data
+3441,Nikola Vlašić,Croatia,5,7,2,2.1956,0.3137,StatsBomb Open Data
+2941,Ismaïla Sarr,Senegal,6,13,1,2.098,0.1614,StatsBomb Open Data
+397727,Johnny Rep,Netherlands,4,13,1,2.0519,0.1578,StatsBomb Open Data
+22097,Randal Kolo Muani,France,3,5,2,2.0504,0.4101,StatsBomb Open Data
+3083,Heung-Min Son,South Korea,6,23,2,2.0254,0.0881,StatsBomb Open Data
+5213,Gerard Piqué Bernabéu,Spain,3,9,1,2.0064,0.2229,StatsBomb Open Data
+5489,Mile Jedinak,Australia,3,6,2,1.989,0.3315,StatsBomb Open Data
+39713,Johan Cruyff,Netherlands,3,9,3,1.9685,0.2187,StatsBomb Open Data
+3244,John Stones,England,6,10,2,1.9425,0.1943,StatsBomb Open Data
+5607,Andreas Granqvist,Sweden,3,6,2,1.9405,0.3234,StatsBomb Open Data
+5174,Sergei Ignashevich,Russia,3,5,2,1.9328,0.3866,StatsBomb Open Data
+28559,Enner Remberto Valencia Lastra,Ecuador,3,9,3,1.9246,0.2138,StatsBomb Open Data
+5246,Luis Alberto Suárez Díaz,Uruguay,6,16,2,1.9181,0.1199,StatsBomb Open Data
+5560,Carlos Alberto Vela Garrido,Mexico,4,10,1,1.911,0.1911,StatsBomb Open Data
+29560,Julián Álvarez,Argentina,5,11,4,1.9083,0.1735,StatsBomb Open Data
+5186,Denis Cheryshev,Russia,5,14,5,1.8967,0.1355,StatsBomb Open Data
+3944,Gylfi Þór Sigurðsson,Iceland,3,10,1,1.8838,0.1884,StatsBomb Open Data
+3445,Radamel Falcao García Zárate,Colombia,4,9,2,1.8788,0.2088,StatsBomb Open Data
+5226,Mehdi Taremi,Iran,5,9,2,1.8461,0.2051,StatsBomb Open Data
+5187,Salem Mohammed Al Dawsari,Saudi Arabia,6,14,3,1.8252,0.1304,StatsBomb Open Data
+3043,Christian Dannemann Eriksen,Denmark,7,16,1,1.8055,0.1128,StatsBomb Open Data
+3202,Gabriel Fernando de Jesus,Brazil,6,12,0,1.7926,0.1494,StatsBomb Open Data
+5224,Sardar Azmoun,Iran,5,10,0,1.7905,0.179,StatsBomb Open Data
+3501,Philippe Coutinho Correia,Brazil,5,23,2,1.7773,0.0773,StatsBomb Open Data
+22041,Marko Livaja,Croatia,4,7,1,1.774,0.2534,StatsBomb Open Data
+3196,Wahbi Khazri,Tunisia,5,17,3,1.7638,0.1038,StatsBomb Open Data
+39721,Johan Neeskens,Netherlands,5,21,3,1.7472,0.0832,StatsBomb Open Data
+5661,M'Baye Babacar Niang,Senegal,3,8,1,1.7307,0.2163,StatsBomb Open Data
+8546,Niclas Füllkrug,Germany,3,8,2,1.6887,0.2111,StatsBomb Open Data
+38803,Gonçalo Matias Ramos,Portugal,2,7,3,1.6711,0.2387,StatsBomb Open Data
+5195,Artem Dzyuba,Russia,5,8,3,1.6559,0.207,StatsBomb Open Data
+3280,Richarlison de Andrade,Brazil,4,8,3,1.6177,0.2022,StatsBomb Open Data
+3535,Roberto Firmino Barbosa de Oliveira,Brazil,4,6,1,1.6095,0.2682,StatsBomb Open Data
+5194,Fyodor Smolov,Russia,2,4,1,1.6049,0.4012,StatsBomb Open Data
+3531,Mohamed Salah,Egypt,2,6,2,1.5973,0.2662,StatsBomb Open Data
+397630,Roberto Rivelino,Brazil,6,33,3,1.5946,0.0483,StatsBomb Open Data
+28914,Lovro Majer,Croatia,4,5,2,1.5922,0.3184,StatsBomb Open Data
+28263,Gonzalo Ariel Montiel,Argentina,2,3,2,1.5876,0.5292,StatsBomb Open Data
+16308,Leandro Daniel Paredes,Argentina,3,3,2,1.5814,0.5271,StatsBomb Open Data
+5237,Hakim Ziyech,Morocco,10,20,2,1.5792,0.079,StatsBomb Open Data
+5465,Ante Rebić,Croatia,6,15,1,1.5431,0.1029,StatsBomb Open Data
+5654,Fakhreddine Ben Youssef,Tunisia,3,7,1,1.536,0.2194,StatsBomb Open Data
+3233,Raheem Sterling,England,7,12,1,1.5219,0.1268,StatsBomb Open Data
+10956,Eric Dier,England,3,6,1,1.5073,0.2512,StatsBomb Open Data
+5258,Giorgian Daniel De Arrascaeta Benedetti,Uruguay,3,4,2,1.5046,0.3761,StatsBomb Open Data
+5456,Mateo Kovačić,Croatia,8,8,0,1.4809,0.1851,StatsBomb Open Data
+5565,Mario Gómez García,Germany,3,6,0,1.4564,0.2427,StatsBomb Open Data
+5542,José Paulo Bezzera Maciel Júnior,Brazil,4,6,1,1.3745,0.2291,StatsBomb Open Data
+5248,José Martín Cáceres Silva,Uruguay,4,7,0,1.3307,0.1901,StatsBomb Open Data
+5217,Iago Aspas Juncal,Spain,3,5,1,1.3201,0.264,StatsBomb Open Data
+5539,Carlos Henrique Casimiro,Brazil,7,14,2,1.316,0.094,StatsBomb Open Data
+8949,Takuma Asano,Japan,4,9,2,1.2795,0.1422,StatsBomb Open Data
+3336,Harry Maguire,England,9,17,1,1.2739,0.0749,StatsBomb Open Data
+6583,Carlos Soler Barragán,Spain,2,5,1,1.2715,0.2543,StatsBomb Open Data
+3347,André Ayew Pelé,Ghana,2,2,1,1.2687,0.6344,StatsBomb Open Data
+5522,Nicolai Jørgensen,Denmark,3,5,0,1.2489,0.2498,StatsBomb Open Data
+25104,Rodrygo Silva de Goes,Brazil,4,7,0,1.2453,0.1779,StatsBomb Open Data
+5554,Blerim Džemaili,Switzerland,4,9,1,1.2324,0.1369,StatsBomb Open Data
+3293,Jesse Lingard,England,6,16,1,1.2315,0.077,StatsBomb Open Data
+4354,Phil Foden,England,1,5,1,1.2287,0.2457,StatsBomb Open Data
+25305,Pedro Guilherme Abreu dos Santos,Brazil,2,5,1,1.2157,0.2431,StatsBomb Open Data
+5203,Sergio Busquets i Burgos,Spain,6,8,0,1.2117,0.1515,StatsBomb Open Data
+5507,Nicolás Alejandro Tagliafico,Argentina,5,7,0,1.1903,0.17,StatsBomb Open Data
+10481,Aurélien Djani Tchouaméni,France,6,7,1,1.1829,0.169,StatsBomb Open Data
+2988,Memphis Depay,Netherlands,3,10,1,1.1819,0.1182,StatsBomb Open Data
+5604,Young-Gwon Kim,South Korea,3,3,2,1.1621,0.3874,StatsBomb Open Data
+5468,Domagoj Vida,Croatia,2,4,2,1.161,0.2902,StatsBomb Open Data
+5679,Yūya Ōsako,Japan,2,7,1,1.1601,0.1657,StatsBomb Open Data
+8966,Kai Havertz,Germany,1,5,2,1.1553,0.2311,StatsBomb Open Data
+39565,Jamal Musiala,Germany,3,11,0,1.1525,0.1048,StatsBomb Open Data
+10287,İlkay Gündoğan,Germany,2,7,1,1.1509,0.1644,StatsBomb Open Data
+8246,Christian Pulisic,United States,3,9,1,1.1381,0.1265,StatsBomb Open Data
+3533,Xherdan Shaqiri,Switzerland,5,16,2,1.136,0.071,StatsBomb Open Data
+5216,Andrés Iniesta Luján,Spain,3,6,1,1.1145,0.1857,StatsBomb Open Data
+6301,Youssef En-Nesyri,Morocco,5,12,3,1.1127,0.0927,StatsBomb Open Data
+3477,Álvaro Borja Morata Martín,Spain,4,8,3,1.1095,0.1387,StatsBomb Open Data
+5689,Juan Guillermo Cuadrado Bello,Colombia,3,7,2,1.1064,0.1581,StatsBomb Open Data
+5535,José Paolo Guerrero Gonzáles,Peru,3,9,1,1.0977,0.122,StatsBomb Open Data
+5260,Rodrigo Bentancur Colmán,Uruguay,4,6,0,1.0964,0.1827,StatsBomb Open Data
+5204,Bruno Miguel Borges Fernandes,Portugal,4,11,2,1.0955,0.0996,StatsBomb Open Data
+3064,David Josué Jiménez Silva,Spain,4,10,0,1.0913,0.1091,StatsBomb Open Data
+16532,Daniel Olmo Carvajal,Spain,4,12,1,1.0841,0.0903,StatsBomb Open Data
+5650,Ferjani Sassi,Tunisia,4,6,1,1.0632,0.1772,StatsBomb Open Data
+38647,Jorge Alberto Francisco Valdano Castellano,Argentina,2,7,1,1.061,0.1516,StatsBomb Open Data
+3532,Jordan Brian Henderson,England,7,7,1,1.0604,0.1515,StatsBomb Open Data
+5684,Shinji Kagawa,Japan,2,3,1,1.0597,0.3532,StatsBomb Open Data
+16527,Mislav Oršić,Croatia,5,10,2,1.0596,0.106,StatsBomb Open Data
+5549,Manuel Obafemi Akanji,Switzerland,5,6,1,1.0579,0.1763,StatsBomb Open Data
+5591,Filip Kostić,Serbia,4,5,0,1.0563,0.2113,StatsBomb Open Data
+5571,Hirving Rodrigo Lozano Bahena,Mexico,7,18,1,1.0562,0.0587,StatsBomb Open Data
+397725,Just Louis Fontaine,France,1,6,1,1.0534,0.1756,StatsBomb Open Data
+38718,Enzo Fernandez,Argentina,6,9,1,1.0506,0.1167,StatsBomb Open Data
+7829,Wout Weghorst,Netherlands,1,3,3,1.0505,0.3502,StatsBomb Open Data
+5177,Aleksandr Golovin,Russia,3,4,2,1.0469,0.2617,StatsBomb Open Data
+3308,Kieran Trippier,England,4,5,2,1.0408,0.2082,StatsBomb Open Data
+3963,Victor Moses,Nigeria,3,7,1,1.0383,0.1483,StatsBomb Open Data
+38610,Paul Breitner,Germany,2,8,1,1.035,0.1294,StatsBomb Open Data
+5726,Khalid Boutaïb,Morocco,2,4,1,1.0266,0.2567,StatsBomb Open Data
+5514,Alfreð Finnbogason,Iceland,3,6,1,1.0265,0.1711,StatsBomb Open Data
+5170,Mário Figueira Fernandes,Russia,1,2,1,1.0248,0.5124,StatsBomb Open Data
+3300,Maya Yoshida,Japan,3,3,0,1.006,0.3353,StatsBomb Open Data
+6748,Ferrán Torres García,Spain,2,4,2,1.0052,0.2513,StatsBomb Open Data
+3295,Thiago Emiliano da Silva,Brazil,6,8,1,0.9826,0.1228,StatsBomb Open Data
+5201,Sergio Ramos García,Spain,3,5,1,0.9809,0.1962,StatsBomb Open Data
+3669,Virgil van Dijk,Netherlands,3,4,0,0.9779,0.2445,StatsBomb Open Data
+7745,Steven Berghuis,Netherlands,3,6,0,0.9755,0.1626,StatsBomb Open Data
+6305,Milan Badelj,Croatia,2,3,1,0.9699,0.3233,StatsBomb Open Data
+5178,Salman Mohammed Al Faraj,Saudi Arabia,1,3,1,0.9693,0.3231,StatsBomb Open Data
+2995,Ángel Fabián Di María Hernández,Argentina,5,11,2,0.9649,0.0877,StatsBomb Open Data
+5719,Marco Asensio Willemsen,Spain,6,13,1,0.9542,0.0734,StatsBomb Open Data
+11603,Mario Pašalić,Croatia,2,4,1,0.9502,0.2376,StatsBomb Open Data
+5245,Achraf Hakimi Mouh,Morocco,5,6,1,0.9486,0.1581,StatsBomb Open Data
+5732,Andreas Evald Cornelius,Denmark,4,6,0,0.9475,0.1579,StatsBomb Open Data
+5509,Birkir Bjarnason,Iceland,3,7,0,0.9468,0.1353,StatsBomb Open Data
+12365,Alphonso Davies,Canada,3,4,1,0.9287,0.2322,StatsBomb Open Data
+10595,Raphael Dias Belloli,Brazil,3,8,0,0.9229,0.1154,StatsBomb Open Data
+5688,Carlos Arturo Bacca Ahumada,Colombia,2,3,0,0.9223,0.3074,StatsBomb Open Data
+5231,Karim Ansarifard,Iran,3,4,1,0.9194,0.2298,StatsBomb Open Data
+397689,Manoel Francisco dos Santos,Brazil,3,10,0,0.9166,0.0917,StatsBomb Open Data
+3634,Abdelhamid Sabiri,Morocco,2,4,1,0.9069,0.2267,StatsBomb Open Data
+5520,Lasse Schöne,Denmark,2,5,0,0.9009,0.1802,StatsBomb Open Data
+7426,Jean-Charles Castelletto,Cameroon,1,1,1,0.8945,0.8945,StatsBomb Open Data
+5592,Bryan Ruiz González,Costa Rica,2,2,0,0.8892,0.4446,StatsBomb Open Data
+6193,Andrés Mateus Uribe Villa,Colombia,2,3,0,0.8884,0.2961,StatsBomb Open Data
+6720,Pablo Sarabia García,Spain,1,2,0,0.8876,0.4438,StatsBomb Open Data
+5572,Mats Hummels,Germany,2,6,0,0.8793,0.1465,StatsBomb Open Data
+7891,Teun Koopmeiners,Netherlands,3,3,1,0.8734,0.2911,StatsBomb Open Data
+37208,Ao Tanaka,Japan,1,1,1,0.8726,0.8726,StatsBomb Open Data
+8217,Kingsley Coman,France,2,2,0,0.8714,0.4357,StatsBomb Open Data
+4372,Marcos Aoás Corrêa,Brazil,2,2,0,0.8616,0.4308,StatsBomb Open Data
+5180,Alan Dzagoev,Russia,2,2,1,0.8586,0.4293,StatsBomb Open Data
+5613,Viktor Claesson,Sweden,3,6,0,0.8547,0.1424,StatsBomb Open Data
+6334,Luis Fernando Muriel Fruto,Colombia,2,2,1,0.8488,0.4244,StatsBomb Open Data
+39717,Roberto Boninsegna,Italy,1,3,1,0.8468,0.2823,StatsBomb Open Data
+5179,Daler Kuzyaev,Russia,2,3,1,0.8445,0.2815,StatsBomb Open Data
+30714,Jude Bellingham,England,3,5,1,0.8413,0.1683,StatsBomb Open Data
+37211,Kaoru Mitoma,Japan,1,2,0,0.8376,0.4188,StatsBomb Open Data
+20033,Luuk de Jong,Netherlands,1,2,1,0.8364,0.4182,StatsBomb Open Data
+5481,Mathew Leckie,Australia,4,10,1,0.8356,0.0836,StatsBomb Open Data
+8776,Takumi Minamino,Japan,2,3,0,0.834,0.278,StatsBomb Open Data
+5519,Christian Alberto Cueva Bravo,Peru,2,2,0,0.8334,0.4167,StatsBomb Open Data
+6308,Josip Pivarić,Croatia,2,3,0,0.8309,0.277,StatsBomb Open Data
+4926,Francisco Román Alarcón Suárez,Spain,4,10,1,0.8239,0.0824,StatsBomb Open Data
+398655,Claudio Paul Caniggia,Argentina,1,1,1,0.8228,0.8228,StatsBomb Open Data
+5620,Hee-Chan Hwang,South Korea,4,8,1,0.8169,0.1021,StatsBomb Open Data
+23640,Jonathan David,Canada,2,8,0,0.8128,0.1016,StatsBomb Open Data
+18395,Vinícius José Paixão de Oliveira Júnior,Brazil,4,9,1,0.8115,0.0902,StatsBomb Open Data
+5557,Timo Werner,Germany,3,7,0,0.8097,0.1157,StatsBomb Open Data
+6399,Gareth Frank Bale,Wales,2,2,1,0.8052,0.4026,StatsBomb Open Data
+5635,Román Aureliano Torres Morcillo,Panama,3,4,0,0.7979,0.1995,StatsBomb Open Data
+5190,Fahad Mosaed Al Muwallad Al Harbi,Saudi Arabia,2,2,0,0.7956,0.3978,StatsBomb Open Data
+5199,Jorge Resurrección Merodio,Spain,1,2,0,0.7955,0.3977,StatsBomb Open Data
+5743,Paulo Bruno Exequiel Dybala,Argentina,2,2,1,0.7946,0.3973,StatsBomb Open Data
+5534,Simon Thorup Kjær,Denmark,1,1,1,0.7835,0.7835,StatsBomb Open Data
+6356,Michael Krohn-Dehli,Denmark,1,1,1,0.7835,0.7835,StatsBomb Open Data
+67700,Badr Banoun,Morocco,1,1,0,0.7835,0.7835,StatsBomb Open Data
+6196,Yerry Fernando Mina González,Colombia,3,3,3,0.7704,0.2568,StatsBomb Open Data
+397702,Mário Jorge Lobo Zagallo,Brazil,3,12,2,0.7635,0.0636,StatsBomb Open Data
+3471,Dejan Lovren,Croatia,7,10,0,0.7631,0.0763,StatsBomb Open Data
+18015,Dušan Vlahović,Serbia,1,3,1,0.7624,0.2541,StatsBomb Open Data
+397631,Paulo Cézar Lima,Brazil,4,14,0,0.7623,0.0545,StatsBomb Open Data
+397803,Willem van Hanegem,Netherlands,4,12,0,0.7621,0.0635,StatsBomb Open Data
+3629,Sadio Mané,Senegal,3,3,1,0.7536,0.2512,StatsBomb Open Data
+5625,Emil Peter Forsberg,Sweden,5,15,1,0.7528,0.0502,StatsBomb Open Data
+397703,Waldyr Pereira,Brazil,3,16,1,0.7439,0.0465,StatsBomb Open Data
+6324,Leon Goretzka,Germany,4,6,0,0.7429,0.1238,StatsBomb Open Data
+20016,Kléper Laveran Lima Ferreira,Portugal,5,6,2,0.74,0.1233,StatsBomb Open Data
+5473,Ahmed Musa,Nigeria,2,4,2,0.7358,0.1839,StatsBomb Open Data
+397966,Ladislav Petráš,Czechoslovakia,1,3,1,0.7341,0.2447,StatsBomb Open Data
+39826,Antônio de Oliveira Filho,Brazil,1,5,0,0.7332,0.1466,StatsBomb Open Data
+3089,Kevin De Bruyne,Belgium,8,19,1,0.7297,0.0384,StatsBomb Open Data
+3026,Adrien Rabiot,France,5,9,1,0.7281,0.0809,StatsBomb Open Data
+8400,Serge Gnabry,Germany,3,12,1,0.728,0.0607,StatsBomb Open Data
+8118,Frenkie de Jong,Netherlands,1,2,1,0.721,0.3605,StatsBomb Open Data
+24024,Tajon Buchanan,Canada,3,5,0,0.7143,0.1429,StatsBomb Open Data
+38608,Jürgen Grabowski,Germany,1,2,0,0.7139,0.357,StatsBomb Open Data
+40542,Gue-Sung Cho,South Korea,3,8,2,0.7126,0.0891,StatsBomb Open Data
+22600,Lucas Tolentino Coelho de Lima,Brazil,2,4,1,0.7043,0.1761,StatsBomb Open Data
+5660,Piotr Zieliński,Poland,5,7,1,0.7019,0.1003,StatsBomb Open Data
+5219,Romain Saïss,Morocco,2,2,1,0.6949,0.3475,StatsBomb Open Data
+5574,Toni Kroos,Germany,3,16,1,0.6934,0.0433,StatsBomb Open Data
+398858,Teófilo Juan Cubillas Arizaga,Peru,1,5,1,0.6927,0.1385,StatsBomb Open Data
+26301,Ernesto Alexis Vega Rojas,Mexico,3,9,0,0.692,0.0769,StatsBomb Open Data
+397808,Rob Rensenbrink,Netherlands,3,7,1,0.6912,0.0987,StatsBomb Open Data
+397961,František Veselý,Czechoslovakia,1,5,0,0.6845,0.1369,StatsBomb Open Data
+398815,Karl-Heinz Rummenigge,Germany,1,2,1,0.6768,0.3384,StatsBomb Open Data
+44703,Alistair Johnston,Canada,2,2,0,0.6724,0.3362,StatsBomb Open Data
+3090,Nicolás Hernán Otamendi,Argentina,4,7,0,0.6722,0.096,StatsBomb Open Data
+12041,João Félix Sequeira,Portugal,4,11,1,0.6692,0.0608,StatsBomb Open Data
+3237,Sergio Leonel Agüero del Castillo,Argentina,3,6,2,0.6688,0.1115,StatsBomb Open Data
+26400,Henry Josué Martín Mex,Mexico,2,4,1,0.6687,0.1672,StatsBomb Open Data
+5562,Thomas Müller,Germany,3,7,0,0.6631,0.0947,StatsBomb Open Data
+20611,Boulaye Dia,Senegal,4,8,1,0.6622,0.0828,StatsBomb Open Data
+3167,Antonio Rüdiger,Germany,3,6,0,0.6597,0.11,StatsBomb Open Data
+17033,Mohammed Kudus,Ghana,3,8,2,0.6586,0.0823,StatsBomb Open Data
+22008,Haji Wright,United States,4,7,1,0.6582,0.094,StatsBomb Open Data
+5630,Dries Mertens,Belgium,5,9,1,0.6569,0.073,StatsBomb Open Data
+37726,Moisés Isaac Caicedo Corozo,Ecuador,2,3,1,0.6533,0.2178,StatsBomb Open Data
+25142,Bruno Guimarães Rodriguez Moura,Brazil,2,5,0,0.6478,0.1296,StatsBomb Open Data
+23910,Youssef Msakni,Tunisia,2,9,0,0.6425,0.0714,StatsBomb Open Data
+3853,Kieffer Roberto Francisco Moore,Wales,3,6,0,0.6403,0.1067,StatsBomb Open Data
+3101,Vincent Kompany,Belgium,2,6,0,0.6397,0.1066,StatsBomb Open Data
+38646,Jorge Luis Burruchaga,Argentina,4,8,1,0.6367,0.0796,StatsBomb Open Data
+5683,Keisuke Honda,Japan,3,4,1,0.6328,0.1582,StatsBomb Open Data
+9638,Jack Grealish,England,1,1,1,0.6263,0.6263,StatsBomb Open Data
+398762,Franky Vercauteren,Belgium,1,3,0,0.6229,0.2076,StatsBomb Open Data
+38622,Hans-Jürgen Kreische,German DR,1,1,0,0.6208,0.6208,StatsBomb Open Data
+5485,Raphaël Varane,France,6,7,1,0.6206,0.0887,StatsBomb Open Data
+5242,Younès Belhanda,Morocco,2,6,0,0.6182,0.103,StatsBomb Open Data
+21736,Zakaria Aboukhlal,Morocco,3,3,1,0.5971,0.199,StatsBomb Open Data
+16352,Issam Jebali,Tunisia,1,3,0,0.5931,0.1977,StatsBomb Open Data
+5244,Medhi Amine El Mouttaqi Benatia,Morocco,2,5,0,0.5903,0.1181,StatsBomb Open Data
+3637,Grzegorz Krychowiak,Poland,3,3,1,0.5888,0.1963,StatsBomb Open Data
+3176,Thomas Meunier,Belgium,6,9,1,0.5815,0.0646,StatsBomb Open Data
+22084,Bukayo Saka,England,4,7,3,0.5795,0.0828,StatsBomb Open Data
+8361,Ritsu Doan,Japan,4,4,2,0.5772,0.1443,StatsBomb Open Data
+397947,Ladislav Kuna,Czechoslovakia,1,4,0,0.5724,0.1431,StatsBomb Open Data
+3557,Naïm Sliti,Tunisia,4,7,0,0.5714,0.0816,StatsBomb Open Data
+7797,Rodrigo Javier De Paul,Argentina,5,7,0,0.57,0.0814,StatsBomb Open Data
+20750,Cody Mathès Gakpo,Netherlands,4,5,3,0.5624,0.1125,StatsBomb Open Data
+5261,Mahmoud Ibrahim Hassan,Egypt,3,8,0,0.5549,0.0694,StatsBomb Open Data
+5687,Takashi Inui,Japan,4,9,2,0.5517,0.0613,StatsBomb Open Data
+6983,Remo Freuler,Switzerland,2,3,1,0.5448,0.1816,StatsBomb Open Data
+59493,Abderrazak Hamdallah,Morocco,2,2,0,0.543,0.2715,StatsBomb Open Data
+3058,Javier Hernández Balcázar,Mexico,3,6,1,0.5407,0.0901,StatsBomb Open Data
+39767,Rudi Völler,Germany,1,4,1,0.5393,0.1348,StatsBomb Open Data
+3296,Marouane Fellaini-Bakkioui,Belgium,4,5,1,0.5384,0.1077,StatsBomb Open Data
+398149,Héctor Hernández García,Mexico,1,3,0,0.5369,0.179,StatsBomb Open Data
+30628,Daizen Maeda,Japan,2,2,1,0.5359,0.2679,StatsBomb Open Data
+5458,Odion Jude Ighalo,Nigeria,2,5,0,0.5348,0.107,StatsBomb Open Data
+38662,Gary Lineker,England,1,2,1,0.5315,0.2657,StatsBomb Open Data
+5563,José Andrés Guardado Hernández,Mexico,4,8,0,0.5294,0.0662,StatsBomb Open Data
+5667,Kamil Grosicki,Poland,2,5,0,0.5294,0.1059,StatsBomb Open Data
+11174,Vincent Paté Aboubakar,Cameroon,2,6,2,0.529,0.0882,StatsBomb Open Data
+3186,Julian Draxler,Germany,2,6,0,0.5264,0.0877,StatsBomb Open Data
+3959,Andreas Christensen,Denmark,2,2,1,0.5252,0.2626,StatsBomb Open Data
+3499,Jean-Eric Maxim Choupo-Moting,Cameroon,2,3,1,0.5235,0.1745,StatsBomb Open Data
+5839,Yeltsin Ignacio Tejeda Valverde,Costa Rica,1,2,1,0.5221,0.261,StatsBomb Open Data
+3311,Daley Blind,Netherlands,3,5,1,0.5217,0.1043,StatsBomb Open Data
+4447,Martin Braithwaite Christensen,Denmark,3,5,0,0.5196,0.1039,StatsBomb Open Data
+397788,Agne Simonsson,Sweden,1,3,1,0.5195,0.1732,StatsBomb Open Data
+3094,Bamidele Alli,England,3,6,1,0.5132,0.0855,StatsBomb Open Data
+6302,Kasper Dolberg,Denmark,2,4,0,0.512,0.128,StatsBomb Open Data
+4417,Ola Toivonen,Sweden,4,5,1,0.5108,0.1022,StatsBomb Open Data
+5579,Joshua Kimmich,Germany,5,10,0,0.5103,0.051,StatsBomb Open Data
+5633,Yannick Ferreira Carrasco,Belgium,4,10,0,0.5069,0.0507,StatsBomb Open Data
+26280,Orbelín Pineda Alvarado,Mexico,1,4,0,0.505,0.1263,StatsBomb Open Data
+5589,Sergej Milinković-Savić,Serbia,4,8,1,0.5026,0.0628,StatsBomb Open Data
+27886,Alexis Mac Allister,Argentina,3,7,1,0.5018,0.0717,StatsBomb Open Data
+5191,Mohammed Al Burayk,Saudi Arabia,3,5,0,0.5003,0.1001,StatsBomb Open Data
+5240,Saman Ghoddos,Iran,2,3,0,0.4988,0.1663,StatsBomb Open Data
+5553,Renato Soares de Oliveira Augusto,Brazil,2,3,1,0.4964,0.1655,StatsBomb Open Data
+5209,Raphaël Adelino José Guerreiro,Portugal,5,7,1,0.4938,0.0705,StatsBomb Open Data
+29201,Nahuel Molina Lucero,Argentina,2,2,1,0.4853,0.2427,StatsBomb Open Data
+124495,Almoez Ali Zainalabiddin Abdulla,Qatar,2,3,0,0.4838,0.1613,StatsBomb Open Data
+5641,Michael Amir Murillo Bermudez,Panama,2,2,0,0.4769,0.2384,StatsBomb Open Data
+5249,Diego Roberto Godín Leal,Uruguay,3,4,0,0.4726,0.1182,StatsBomb Open Data
+9904,Frederico Rodrigues Santos,Brazil,2,3,0,0.4672,0.1557,StatsBomb Open Data
+10868,Ricardo Jorge Luz Horta,Portugal,1,3,1,0.4588,0.1529,StatsBomb Open Data
+38612,Gerhard Müller,Germany,2,5,1,0.4583,0.0917,StatsBomb Open Data
+5259,José María Giménez de Vargas,Uruguay,5,7,1,0.4556,0.0651,StatsBomb Open Data
+5477,Ousmane Dembélé,France,7,11,0,0.4526,0.0411,StatsBomb Open Data
+38429,Luís Antônio Corrêa da Costa,Brazil,1,3,0,0.4509,0.1503,StatsBomb Open Data
+5252,Marwan Mohsen,Egypt,3,6,0,0.4406,0.0734,StatsBomb Open Data
+3377,Timothy Weah,United States,3,5,1,0.4401,0.088,StatsBomb Open Data
+39708,Carlos Alberto Torres,Brazil,6,13,1,0.4396,0.0338,StatsBomb Open Data
+398952,Emerich Dembrovschi,Romania,1,2,1,0.4378,0.2189,StatsBomb Open Data
+5556,Miguel Arturo Layún Prado,Mexico,4,9,0,0.4335,0.0482,StatsBomb Open Data
+4318,Davy Klaassen,Netherlands,2,2,1,0.4318,0.2159,StatsBomb Open Data
+30519,Mohamed Salisu,Ghana,2,2,1,0.4284,0.2142,StatsBomb Open Data
+6354,Aleksandr Erokhin,Russia,2,3,0,0.4232,0.1411,StatsBomb Open Data
+9411,Daichi Kamada,Japan,4,6,0,0.4213,0.0702,StatsBomb Open Data
+5835,Josip Drmic,Switzerland,2,4,1,0.4184,0.1046,StatsBomb Open Data
+139016,Achraf Dari,Morocco,1,1,1,0.4178,0.4178,StatsBomb Open Data
+4831,Nacer Chadli,Belgium,2,3,1,0.4119,0.1373,StatsBomb Open Data
+398955,Florea Dumitrache,Romania,1,2,1,0.4103,0.2051,StatsBomb Open Data
+4367,Gonçalo Manuel Ganchinho Guedes,Portugal,3,6,0,0.4096,0.0683,StatsBomb Open Data
+29976,Gabriel Teodoro Martinelli Silva,Brazil,1,4,0,0.4058,0.1015,StatsBomb Open Data
+3530,Hiroki Sakai,Japan,2,3,0,0.3968,0.1323,StatsBomb Open Data
+397621,Gérson de Oliveira Nunes,Brazil,4,12,1,0.3959,0.033,StatsBomb Open Data
+5582,Celso Borges Mora,Costa Rica,3,5,0,0.3927,0.0785,StatsBomb Open Data
+5255,Matías Vecino Falero,Uruguay,5,5,0,0.3918,0.0784,StatsBomb Open Data
+397658,Luis Alberto Cubilla Almeida,Uruguay,1,3,1,0.3916,0.1305,StatsBomb Open Data
+3436,Idrissa Gana Gueye,Senegal,4,6,0,0.3869,0.0645,StatsBomb Open Data
+3086,Ben Davies,Wales,2,3,0,0.3842,0.1281,StatsBomb Open Data
+88123,Cheikh Ahmadou Bamba Mbacke Dieng,Senegal,3,4,1,0.3839,0.096,StatsBomb Open Data
+7472,Nicolas Alexis Julio N'Koulou Ndoubena,Cameroon,2,3,0,0.3825,0.1275,StatsBomb Open Data
+5834,Mario Gavranović,Switzerland,2,3,0,0.3819,0.1273,StatsBomb Open Data
+8526,Weston McKennie,United States,2,5,0,0.3757,0.0751,StatsBomb Open Data
+5713,Mohammed Kanoo,Saudi Arabia,3,7,0,0.3746,0.0535,StatsBomb Open Data
+397620,Clodoaldo Tavares de Santana,Brazil,6,10,1,0.3687,0.0369,StatsBomb Open Data
+5491,Tom Rogić,Australia,2,5,0,0.3638,0.0728,StatsBomb Open Data
+22168,Joshua Sargent,United States,2,4,0,0.362,0.0905,StatsBomb Open Data
+397804,Wim Jansen,Netherlands,2,5,0,0.3611,0.0722,StatsBomb Open Data
+397890,Francis Henry Lee,England,1,3,0,0.361,0.1203,StatsBomb Open Data
+20005,Toby Alderweireld,Belgium,3,5,0,0.36,0.072,StatsBomb Open Data
+5621,Ludwig Augustinsson,Sweden,2,3,1,0.3598,0.1199,StatsBomb Open Data
+20004,Paul Pogba,France,6,7,1,0.3594,0.0513,StatsBomb Open Data
+5637,Edgar Yoel Bárcenas Herrera,Panama,3,6,0,0.358,0.0597,StatsBomb Open Data
+124899,Ismaeel Mohammad Mohammad,Qatar,2,2,0,0.3579,0.179,StatsBomb Open Data
+5536,Yussuf Yurary Poulsen,Denmark,1,2,1,0.3461,0.1731,StatsBomb Open Data
+11493,Gleison Bremer Silva Nascimento,Brazil,1,1,0,0.3444,0.3444,StatsBomb Open Data
+5573,Héctor Alfredo Moreno Herrera,Mexico,3,3,0,0.3404,0.1135,StatsBomb Open Data
+8259,Steven Bergwijn,Netherlands,2,2,0,0.3399,0.17,StatsBomb Open Data
+5499,Maximiliano Eduardo Meza,Argentina,1,3,0,0.3391,0.113,StatsBomb Open Data
+5718,Rodrigo Moreno Machado,Spain,2,4,0,0.339,0.0847,StatsBomb Open Data
+3960,José Miguel da Rocha Fonte,Portugal,3,4,0,0.339,0.0848,StatsBomb Open Data
+5531,Jefferson Agustín Farfán Guadalupe,Peru,2,4,0,0.3373,0.0843,StatsBomb Open Data
+3500,Granit Xhaka,Switzerland,5,10,1,0.3371,0.0337,StatsBomb Open Data
+5741,Enzo Nicolás Pérez,Argentina,1,1,0,0.3364,0.3364,StatsBomb Open Data
+27569,Jesper Lindstrøm,Denmark,2,3,0,0.3342,0.1114,StatsBomb Open Data
+5490,Jackson Irvine,Australia,3,3,0,0.3324,0.1108,StatsBomb Open Data
+31295,Yahia Attiyat allah,Morocco,2,2,0,0.3316,0.1658,StatsBomb Open Data
+27768,Lisandro Martínez,Argentina,1,1,0,0.3316,0.3316,StatsBomb Open Data
+5543,Haris Seferović,Switzerland,2,2,0,0.3302,0.1651,StatsBomb Open Data
+397688,José Ely de Miranda,Brazil,2,7,0,0.327,0.0467,StatsBomb Open Data
+8804,Jonas Hofmann,Germany,1,1,0,0.3266,0.3266,StatsBomb Open Data
+29966,Ui-Jo Hwang,South Korea,1,1,0,0.3231,0.3231,StatsBomb Open Data
+397893,Jeffrey Astle,England,1,1,0,0.3175,0.3175,StatsBomb Open Data
+16022,Christian Fassnacht,Switzerland,1,1,0,0.3168,0.3168,StatsBomb Open Data
+3625,Sofiane Boufal,Morocco,6,7,0,0.3165,0.0452,StatsBomb Open Data
+5555,Julian Brandt,Germany,3,4,0,0.3161,0.079,StatsBomb Open Data
+5831,Sverrir Ingi Ingason,Iceland,2,3,0,0.312,0.104,StatsBomb Open Data
+17042,Andreas Skov Olsen,Denmark,1,4,0,0.3118,0.078,StatsBomb Open Data
+130185,Keysher Fuller Spence,Costa Rica,2,3,1,0.3116,0.1039,StatsBomb Open Data
+5548,Steven Zuber,Switzerland,2,4,1,0.3108,0.0777,StatsBomb Open Data
+15452,Carlos Uriel Antuna Romero,Mexico,2,2,0,0.3087,0.1544,StatsBomb Open Data
+5478,Trent Sainsbury,Australia,1,3,0,0.3079,0.1026,StatsBomb Open Data
+9236,Mohamed Dräger,Tunisia,2,4,0,0.3036,0.0759,StatsBomb Open Data
+5497,Gonzalo Gerardo Higuaín,Argentina,2,3,0,0.2994,0.0998,StatsBomb Open Data
+4375,Blaise Matuidi,France,3,5,0,0.2992,0.0598,StatsBomb Open Data
+5525,Édison Michael Flores Peralta,Peru,2,5,0,0.2963,0.0593,StatsBomb Open Data
+30401,Ruben Vargas,Switzerland,3,3,0,0.2958,0.0986,StatsBomb Open Data
+5559,Marco Reus,Germany,3,6,1,0.2953,0.0492,StatsBomb Open Data
+5484,Lucas Hernández Pi,France,3,5,0,0.2928,0.0586,StatsBomb Open Data
+48347,Amadou Onana,Belgium,1,2,0,0.2919,0.1459,StatsBomb Open Data
+5467,Leon Aderemi Balogun,Nigeria,3,3,0,0.2897,0.0966,StatsBomb Open Data
+397849,Inge Ejderstedt,Sweden,1,2,0,0.2863,0.1432,StatsBomb Open Data
+40538,Jin-Su Kim,South Korea,1,3,0,0.2853,0.0951,StatsBomb Open Data
+8125,Denzel Dumfries,Netherlands,2,2,1,0.2833,0.1417,StatsBomb Open Data
+397889,Bobby Charlton,England,1,4,0,0.283,0.0708,StatsBomb Open Data
+397711,Roger Piantoni,France,1,6,1,0.2819,0.047,StatsBomb Open Data
+3381,Nemanja Matić,Serbia,3,3,0,0.2809,0.0936,StatsBomb Open Data
+5742,Gabriel Iván Mercado,Argentina,1,1,1,0.28,0.28,StatsBomb Open Data
+3193,Bernardo Mota Veiga de Carvalho e Silva,Portugal,2,3,0,0.275,0.0917,StatsBomb Open Data
+124494,Abdelkarim Hassan Al Haj Fadlalla,Qatar,3,6,0,0.2749,0.0458,StatsBomb Open Data
+3504,Ruben Loftus-Cheek,England,3,3,0,0.2747,0.0916,StatsBomb Open Data
+5527,Thomas Delaney,Denmark,3,4,0,0.2735,0.0684,StatsBomb Open Data
+24085,Pervis Josué Estupiñán Tenorio,Ecuador,1,2,0,0.2701,0.135,StatsBomb Open Data
+397674,Angelo Domenghini,Italy,1,9,0,0.2689,0.0299,StatsBomb Open Data
+5220,Morteza Pouraliganji,Iran,2,2,0,0.2688,0.1344,StatsBomb Open Data
+397805,Theo de Jong,Netherlands,2,2,0,0.2688,0.1344,StatsBomb Open Data
+31955,Jakub Kamiński,Poland,2,4,0,0.2625,0.0656,StatsBomb Open Data
+397853,Roland Sandberg,Sweden,1,2,0,0.2617,0.1309,StatsBomb Open Data
+5624,Albin Ekdal,Sweden,1,3,0,0.261,0.087,StatsBomb Open Data
+6704,Theo Bernard François Hernández,France,3,5,1,0.2593,0.0519,StatsBomb Open Data
+13620,Éder Gabriel Militão,Brazil,3,5,0,0.2588,0.0518,StatsBomb Open Data
+18242,Tim Ream,United States,1,1,0,0.2582,0.2582,StatsBomb Open Data
+10960,Jamie Vardy,England,2,3,0,0.2581,0.086,StatsBomb Open Data
+5665,Arkadiusz Milik,Poland,2,2,0,0.2569,0.1284,StatsBomb Open Data
+5479,Aziz Eraltay Behich,Australia,4,4,0,0.2567,0.0642,StatsBomb Open Data
+33492,Mitchell Thomas Duke,Australia,3,7,1,0.2547,0.0364,StatsBomb Open Data
+397782,Nils Liedholm,Sweden,1,2,1,0.2547,0.1274,StatsBomb Open Data
+38655,Carlos Daniel Tapia,Argentina,1,1,0,0.2544,0.2544,StatsBomb Open Data
+5581,Joel Nathaniel Campbell Samuels,Costa Rica,3,4,0,0.2521,0.063,StatsBomb Open Data
+21881,Sergino Dest,United States,4,6,0,0.2519,0.042,StatsBomb Open Data
+12149,Nayef Aguerd,Morocco,1,1,0,0.2514,0.2514,StatsBomb Open Data
+5466,Oghenekaro Etebo,Nigeria,3,7,0,0.2511,0.0359,StatsBomb Open Data
+16459,Cyle Larin,Canada,1,3,0,0.2498,0.0833,StatsBomb Open Data
+296254,Walid Cheddira,Morocco,1,2,0,0.2494,0.1247,StatsBomb Open Data
+18360,Rafael Alexandre Conceição Leão,Portugal,4,5,2,0.2484,0.0497,StatsBomb Open Data
+397675,Luigi Riva,Italy,1,6,0,0.2482,0.0414,StatsBomb Open Data
+34396,Michael Steveen Estrada Martínez,Ecuador,2,3,0,0.2464,0.0821,StatsBomb Open Data
+44225,Osman Bukari,Ghana,2,3,1,0.2463,0.0821,StatsBomb Open Data
+39720,Ruud Krol,Netherlands,2,8,1,0.2457,0.0307,StatsBomb Open Data
+39716,Piet Keizer,Netherlands,1,5,0,0.2452,0.049,StatsBomb Open Data
+57620,Sultan Abdullah Salim Al Ghannam,Saudi Arabia,1,2,0,0.2448,0.1224,StatsBomb Open Data
+46258,Azzedine Ounahi,Morocco,3,6,0,0.2447,0.0408,StatsBomb Open Data
+6314,Tim Cahill,Australia,1,2,0,0.2419,0.1209,StatsBomb Open Data
+5239,Alireza Jahanbakhsh,Iran,3,5,0,0.2406,0.0481,StatsBomb Open Data
+5235,Ramin Rezaeian,Iran,2,3,1,0.2398,0.0799,StatsBomb Open Data
+5171,Roman Zobnin,Russia,5,7,0,0.2384,0.0341,StatsBomb Open Data
+13314,Famara Diedhiou,Senegal,1,3,1,0.2381,0.0794,StatsBomb Open Data
+38620,Jürgen Sparwasser,German DR,2,4,1,0.2379,0.0595,StatsBomb Open Data
+6383,Thomas Teye Partey,Ghana,2,2,0,0.2357,0.1179,StatsBomb Open Data
+5675,Kalidou Koulibaly,Senegal,1,1,1,0.2343,0.2343,StatsBomb Open Data
+227697,Garang Kuol,Australia,1,1,0,0.2339,0.2339,StatsBomb Open Data
+6328,Kendall Jamaal Waston Manley,Costa Rica,2,2,1,0.2305,0.1153,StatsBomb Open Data
+5722,Saeid Ezatolahi Afagh,Iran,4,4,0,0.23,0.0575,StatsBomb Open Data
+5664,Salif Sané,Senegal,3,4,0,0.225,0.0563,StatsBomb Open Data
+5515,Aron Einar Gunnarsson,Iceland,1,2,0,0.2226,0.1113,StatsBomb Open Data
+5188,Hattan Babhir,Saudi Arabia,3,6,0,0.2216,0.0369,StatsBomb Open Data
+5642,Axel Witsel,Belgium,4,7,0,0.2204,0.0315,StatsBomb Open Data
+5655,Dylan Daniel Mahmoud Bronn,Tunisia,2,2,1,0.2181,0.1091,StatsBomb Open Data
+5692,Juan Fernando Quintero Paniagua,Colombia,4,8,1,0.2178,0.0272,StatsBomb Open Data
+5564,Carlos Joel Salcedo Hernández,Mexico,3,5,0,0.2177,0.0435,StatsBomb Open Data
+32478,Darwin Gabriel Núñez Ribeiro,Uruguay,3,3,0,0.2169,0.0723,StatsBomb Open Data
+5480,Corentin Tolisso,France,2,2,0,0.2166,0.1083,StatsBomb Open Data
+28825,Luis Gerardo Chávez Magallón,Mexico,2,10,1,0.2157,0.0216,StatsBomb Open Data
+3034,Kamil Glik,Poland,3,4,0,0.2132,0.0533,StatsBomb Open Data
+5623,Jae-Sung Lee,South Korea,4,6,0,0.2114,0.0352,StatsBomb Open Data
+398153,Antonio Jasso Alvarez,Mexico,1,3,0,0.2108,0.0703,StatsBomb Open Data
+5516,Pione Sisto Ifolo Emirmija,Denmark,3,5,0,0.2108,0.0422,StatsBomb Open Data
+38644,Héctor Adolfo Enrique,Argentina,2,4,0,0.2107,0.0527,StatsBomb Open Data
+5646,Aníbal Cesis Godoy,Panama,2,2,0,0.2102,0.1051,StatsBomb Open Data
+4626,Jan Bednarek,Poland,1,1,1,0.2086,0.2086,StatsBomb Open Data
+38630,Carlos Caetano Bledorn Verri,Brazil,1,1,0,0.2085,0.2085,StatsBomb Open Data
+8346,Craig Goodwin,Australia,2,2,1,0.2051,0.1025,StatsBomb Open Data
+5584,Giancarlo González Castro,Costa Rica,1,2,0,0.2047,0.1024,StatsBomb Open Data
+5243,Amine Harit,Morocco,1,3,0,0.2037,0.0679,StatsBomb Open Data
+5697,Genki Haraguchi,Japan,2,3,1,0.2036,0.0679,StatsBomb Open Data
+397887,Alan James Ball,England,1,3,0,0.2016,0.0672,StatsBomb Open Data
+23763,In-Beom Hwang,South Korea,4,6,0,0.1977,0.033,StatsBomb Open Data
+38792,Yunus Dimoara Musah,United States,3,4,0,0.1975,0.0494,StatsBomb Open Data
+6338,Tomoaki Makino,Japan,1,2,0,0.1955,0.0977,StatsBomb Open Data
+5215,Ricardo Andrade Quaresma Bernardo,Portugal,3,5,1,0.1922,0.0384,StatsBomb Open Data
+5680,Oscar Fabián Murillo Murillo,Colombia,1,2,0,0.1908,0.0954,StatsBomb Open Data
+37221,Hidemasa Morita,Japan,2,3,0,0.1906,0.0635,StatsBomb Open Data
+3569,Daniel Nii Tackie Mensah Welbeck,England,1,2,0,0.1904,0.0952,StatsBomb Open Data
+5268,Carlos Andrés Sánchez Arcosa,Uruguay,2,2,0,0.19,0.095,StatsBomb Open Data
+8814,Nico Elvedi,Switzerland,1,1,0,0.19,0.19,StatsBomb Open Data
+3831,Dušan Tadić,Serbia,3,4,0,0.1878,0.047,StatsBomb Open Data
+12623,Pierre Kunde Malong,Cameroon,2,5,0,0.1871,0.0374,StatsBomb Open Data
+33018,Joško Gvardiol,Croatia,2,2,1,0.1861,0.0931,StatsBomb Open Data
+3494,Davinson Sánchez Mina,Colombia,1,2,0,0.185,0.0925,StatsBomb Open Data
+124901,Mohammed Muntari,Qatar,2,3,1,0.185,0.0617,StatsBomb Open Data
+27163,Juan Pablo Vargas Campos,Costa Rica,1,1,0,0.1843,0.1843,StatsBomb Open Data
+6040,Jonas Hector,Germany,1,2,0,0.1837,0.0919,StatsBomb Open Data
+3810,Shinji Okazaki,Japan,1,1,0,0.1835,0.1835,StatsBomb Open Data
+3053,Leroy Sané,Germany,1,3,0,0.1834,0.0611,StatsBomb Open Data
+5989,Seon-Min Moon,South Korea,1,2,0,0.1834,0.0917,StatsBomb Open Data
+7843,Mason Mount,England,3,4,0,0.1818,0.0455,StatsBomb Open Data
+23721,Wataru Endo,Japan,2,6,0,0.1814,0.0302,StatsBomb Open Data
+3551,Karl Brillant Toko Ekambi,Cameroon,2,2,0,0.1803,0.0902,StatsBomb Open Data
+38625,Franz Beckenbauer,Germany,2,4,0,0.1784,0.0446,StatsBomb Open Data
+27719,Strahinja Pavlović,Serbia,2,2,1,0.1779,0.0889,StatsBomb Open Data
+3603,Mame Biram Diouf,Senegal,2,2,0,0.1769,0.0885,StatsBomb Open Data
+11135,Ibrahima Konaté,France,1,2,0,0.176,0.088,StatsBomb Open Data
+5537,Fabian Lukas Schär,Switzerland,3,3,0,0.1749,0.0583,StatsBomb Open Data
+37215,Shogo Taniguchi,Japan,1,2,0,0.1745,0.0872,StatsBomb Open Data
+6139,Felipe Abdiel Baloy Ramírez,Panama,1,1,1,0.1743,0.1743,StatsBomb Open Data
+6191,Takashi Usami,Japan,1,3,0,0.1735,0.0578,StatsBomb Open Data
+39732,Sandro Mazzola,Italy,1,5,0,0.1728,0.0346,StatsBomb Open Data
+5211,Jordi Alba Ramos,Spain,3,4,0,0.1712,0.0428,StatsBomb Open Data
+5649,Anice Badri,Tunisia,1,3,0,0.1706,0.0569,StatsBomb Open Data
+397807,René van de Kerkhof,Netherlands,1,3,0,0.1704,0.0568,StatsBomb Open Data
+4445,Jules Koundé,France,3,4,0,0.1696,0.0424,StatsBomb Open Data
+5716,Hussain Al Mogahwi,Saudi Arabia,1,4,0,0.1694,0.0424,StatsBomb Open Data
+5575,Héctor Miguel Herrera López,Mexico,4,5,0,0.1689,0.0338,StatsBomb Open Data
+397655,Julio César Morales Araújo,Uruguay,1,1,0,0.1687,0.1687,StatsBomb Open Data
+38611,Berti Vogts,Germany,2,2,0,0.1685,0.0842,StatsBomb Open Data
+5183,Yasir Gharsan Al Shahrani,Saudi Arabia,3,5,0,0.1681,0.0336,StatsBomb Open Data
+5175,Ilya Kutepov,Russia,1,1,0,0.1674,0.1674,StatsBomb Open Data
+5501,Hörður Björgvin Magnússon,Iceland,1,2,0,0.1672,0.0836,StatsBomb Open Data
+6330,Adnan Januzaj,Belgium,1,3,1,0.1666,0.0555,StatsBomb Open Data
+6337,Yoshinori Muto,Japan,1,2,0,0.1665,0.0832,StatsBomb Open Data
+11990,Youssouf Fofana,France,3,4,0,0.1656,0.0414,StatsBomb Open Data
+5181,Yury Gazinskiy,Russia,2,2,1,0.165,0.0825,StatsBomb Open Data
+39654,Jorge José de Amorim Campos,Brazil,1,1,0,0.1645,0.1645,StatsBomb Open Data
+11187,Stephen Antunes Eustáquio,Canada,1,3,0,0.1645,0.0548,StatsBomb Open Data
+29595,Ko Itakura,Japan,3,3,0,0.1622,0.0541,StatsBomb Open Data
+3647,Alex Iwobi,Nigeria,2,4,0,0.1588,0.0397,StatsBomb Open Data
+3264,Vincent Janssen,Netherlands,1,2,0,0.1555,0.0778,StatsBomb Open Data
+25363,Antony Matheus dos Santos,Brazil,4,6,0,0.1545,0.0258,StatsBomb Open Data
+30111,Felix Eduardo Torres Caicedo,Ecuador,1,1,0,0.154,0.154,StatsBomb Open Data
+5629,Gabriel Arturo Torres Tejada,Panama,1,1,0,0.1535,0.1535,StatsBomb Open Data
+5632,Thorgan Hazard,Belgium,1,3,0,0.1516,0.0505,StatsBomb Open Data
+15890,Noussair Mazraoui,Morocco,3,4,0,0.1513,0.0378,StatsBomb Open Data
+3472,Willian Borges da Silva,Brazil,3,5,0,0.1508,0.0302,StatsBomb Open Data
+16026,Djibril Sow,Switzerland,1,2,0,0.1504,0.0752,StatsBomb Open Data
+398956,Alexandru Neagu,Romania,1,3,0,0.1497,0.0499,StatsBomb Open Data
+5566,Sami Khedira,Germany,2,3,0,0.1484,0.0495,StatsBomb Open Data
+5256,Cristian Gabriel Rodríguez Barrotti,Uruguay,2,4,0,0.1476,0.0369,StatsBomb Open Data
+38605,Reinhard Lauck,German DR,2,6,0,0.1473,0.0245,StatsBomb Open Data
+51469,Saleh Khalid Al Shehri,Saudi Arabia,3,3,1,0.147,0.049,StatsBomb Open Data
+8247,Joachim Andersen,Denmark,3,4,0,0.1449,0.0362,StatsBomb Open Data
+397888,Martin Stanford Peters,England,1,4,0,0.1428,0.0357,StatsBomb Open Data
+3077,Jan Vertonghen,Belgium,3,4,1,0.1425,0.0356,StatsBomb Open Data
+56755,Abdulelah Saad Hameed Al-Malki,Saudi Arabia,1,2,0,0.1394,0.0697,StatsBomb Open Data
+348757,Kevin José Rodríguez Cortez,Ecuador,1,1,0,0.1385,0.1385,StatsBomb Open Data
+11737,Krystian Bielik,Poland,2,2,0,0.1368,0.0684,StatsBomb Open Data
+12803,Romario Andrés Ibarra Mina,Ecuador,1,2,0,0.1366,0.0683,StatsBomb Open Data
+5544,Ricardo Iván Rodríguez Araya,Switzerland,3,6,0,0.1363,0.0227,StatsBomb Open Data
+5476,Benjamin Pavard,France,4,4,1,0.1358,0.0339,StatsBomb Open Data
+42186,Rainer Bonhof,Germany,1,2,0,0.1349,0.0674,StatsBomb Open Data
+37122,Yuki Soma,Japan,1,3,0,0.1349,0.045,StatsBomb Open Data
+5510,Lucas Rodrigo Biglia,Argentina,1,2,0,0.1345,0.0672,StatsBomb Open Data
+4935,Bryan Mbeumo,Cameroon,2,2,0,0.1343,0.0672,StatsBomb Open Data
+31684,Atiba Hutchinson,Canada,2,2,0,0.1332,0.0666,StatsBomb Open Data
+5173,Abdullah Ibrahim Otayf,Saudi Arabia,1,2,0,0.1323,0.0661,StatsBomb Open Data
+5676,Cheikh N'Doye,Senegal,1,1,0,0.1318,0.1318,StatsBomb Open Data
+5532,Alberto Junior Rodríguez Valdelomar,Peru,1,2,0,0.1317,0.0659,StatsBomb Open Data
+3568,Mohamed Naser Elsayed Elneny,Egypt,2,3,0,0.1313,0.0438,StatsBomb Open Data
+5232,Mbark Boussoufa,Morocco,2,2,0,0.1296,0.0648,StatsBomb Open Data
+20758,Krépin Diatta,Senegal,2,3,0,0.129,0.043,StatsBomb Open Data
+3027,Mathias Jørgensen Jatta,Denmark,1,1,1,0.1261,0.1261,StatsBomb Open Data
+6393,Iñaki Williams Arthuer,Ghana,2,2,0,0.126,0.063,StatsBomb Open Data
+5208,Thiago Alcântara do Nascimento,Spain,1,2,0,0.1253,0.0627,StatsBomb Open Data
+44166,Jakub Piotr Kiwior,Poland,1,1,0,0.1245,0.1245,StatsBomb Open Data
+3708,Kelechi Promise Iheanacho,Nigeria,2,3,0,0.1244,0.0415,StatsBomb Open Data
+29377,Brennan Johnson,Wales,3,3,0,0.1243,0.0414,StatsBomb Open Data
+51099,Firas Tariq Nasser Al Albirakan,Saudi Arabia,2,2,0,0.124,0.062,StatsBomb Open Data
+5455,William Troost-Ekong,Nigeria,1,2,0,0.1239,0.062,StatsBomb Open Data
+5603,Nikola Milenković,Serbia,3,3,0,0.1232,0.0411,StatsBomb Open Data
+5567,Edson Omar Álvarez Velázquez,Mexico,2,2,0,0.1224,0.0612,StatsBomb Open Data
+5218,André Miguel Valente Silva,Portugal,1,2,0,0.1222,0.0611,StatsBomb Open Data
+38618,Bernhard Cullmann,Germany,1,3,0,0.1221,0.0407,StatsBomb Open Data
+5585,Daniel Colindres Solera,Costa Rica,1,3,0,0.121,0.0403,StatsBomb Open Data
+5695,James David Rodríguez Rubio,Colombia,2,3,0,0.1206,0.0402,StatsBomb Open Data
+5628,José Luis Rodríguez Francis,Panama,2,3,0,0.1203,0.0401,StatsBomb Open Data
+397660,Ildo Enrique Maneiro Ghezzi,Uruguay,1,3,0,0.1203,0.0401,StatsBomb Open Data
+9286,Antoine Semenyo,Ghana,1,1,0,0.1202,0.1202,StatsBomb Open Data
+4324,Daniel Alves da Silva,Brazil,2,3,0,0.12,0.04,StatsBomb Open Data
+38642,José Luis Brown,Argentina,2,2,1,0.1193,0.0596,StatsBomb Open Data
+2954,Youri Tielemans,Belgium,2,4,0,0.1193,0.0298,StatsBomb Open Data
+9922,David Junior Hoilett,Canada,2,4,0,0.1191,0.0298,StatsBomb Open Data
+4272,João Mário Naval da Costa Eduardo,Portugal,1,1,0,0.119,0.119,StatsBomb Open Data
+38559,Peter Beardsley,England,1,3,0,0.1185,0.0395,StatsBomb Open Data
+22740,Kang-In Lee,South Korea,3,5,0,0.118,0.0236,StatsBomb Open Data
+5627,Ja-Cheol Koo,South Korea,1,1,0,0.118,0.118,StatsBomb Open Data
+6773,Federico Santiago Valverde Dipetta,Uruguay,3,7,0,0.1167,0.0167,StatsBomb Open Data
+5230,Ehsan Hajsafi,Iran,2,3,0,0.116,0.0387,StatsBomb Open Data
+2972,Marcus Thuram,France,1,1,0,0.1157,0.1157,StatsBomb Open Data
+23774,Selim Amallah,Morocco,2,2,0,0.1146,0.0573,StatsBomb Open Data
+3054,Fernando Luiz Roza,Brazil,2,3,0,0.1142,0.0381,StatsBomb Open Data
+19597,Marcos Javier Acuña,Argentina,2,3,0,0.1132,0.0377,StatsBomb Open Data
+5671,Alfred John Momar N'Diaye,Senegal,1,1,0,0.1117,0.1117,StatsBomb Open Data
+23527,Junya Ito,Japan,2,2,0,0.1106,0.0553,StatsBomb Open Data
+5598,Óscar Esau Duarte Gaitán,Costa Rica,2,2,0,0.1098,0.0549,StatsBomb Open Data
+42193,Ricardo Roberto Barreto da Rocha,Brazil,1,1,0,0.1094,0.1094,StatsBomb Open Data
+5176,Mohanad Aseri Abu Radiah,Saudi Arabia,1,1,0,0.1091,0.1091,StatsBomb Open Data
+5727,Nabil Dirar,Morocco,2,2,0,0.108,0.054,StatsBomb Open Data
+38626,Ulrich Hoeneß,Germany,1,2,0,0.1078,0.0539,StatsBomb Open Data
+398809,Thomas Berthold,Germany,1,2,0,0.1075,0.0538,StatsBomb Open Data
+5504,Éver Maximiliano David Banega,Argentina,2,3,0,0.1066,0.0355,StatsBomb Open Data
+38607,Lothar Kurbjuweit,German DR,2,5,0,0.1062,0.0212,StatsBomb Open Data
+54144,Nawaf Shaker Al Abid,Saudi Arabia,2,2,0,0.1061,0.0531,StatsBomb Open Data
+43565,Min Jae Kim,South Korea,2,2,0,0.1059,0.053,StatsBomb Open Data
+6336,Rafał Kurzawa,Poland,1,2,0,0.1055,0.0528,StatsBomb Open Data
+31152,Gonzalo Jordy Plata Jiménez,Ecuador,2,2,0,0.1053,0.0527,StatsBomb Open Data
+5524,Jens Stryger Larsen,Denmark,2,2,0,0.1046,0.0523,StatsBomb Open Data
+11184,Otávio Edmilson da Silva Monteiro,Portugal,2,3,0,0.1035,0.0345,StatsBomb Open Data
+397946,Vladimir Hagara,Czechoslovakia,1,4,0,0.1034,0.0259,StatsBomb Open Data
+6300,Sebastián Coates Nión,Uruguay,1,1,0,0.1033,0.1033,StatsBomb Open Data
+5576,Jesús Daniel Gallardo Vasconcelos,Mexico,2,2,0,0.103,0.0515,StatsBomb Open Data
+3632,André Martín Carrillo Díaz,Peru,3,3,1,0.102,0.034,StatsBomb Open Data
+51096,Ali Al Hassan,Saudi Arabia,1,1,0,0.1015,0.1015,StatsBomb Open Data
+5639,Anga Dedryck Boyata,Belgium,1,1,0,0.1015,0.1015,StatsBomb Open Data
+5251,Abdalla Mahmoud El Said Bekhit,Egypt,2,2,0,0.1011,0.0506,StatsBomb Open Data
+8654,Ante Budimir,Croatia,1,1,0,0.1011,0.1011,StatsBomb Open Data
+3767,Ellyes Joris Skhiri,Tunisia,1,2,0,0.101,0.0505,StatsBomb Open Data
+35592,Anis Ben Slimane,Tunisia,1,1,0,0.1008,0.1008,StatsBomb Open Data
+7693,Bruno Petković,Croatia,1,1,1,0.0998,0.0998,StatsBomb Open Data
+36288,Facundo Pellistri Rebollo,Uruguay,1,1,0,0.0995,0.0995,StatsBomb Open Data
+398764,Jan Ceulemans,Belgium,1,3,0,0.0994,0.0331,StatsBomb Open Data
+26368,César Jasib Montes Castro,Mexico,1,1,0,0.0989,0.0989,StatsBomb Open Data
+38659,Terry Butcher,England,1,1,0,0.0984,0.0984,StatsBomb Open Data
+4597,Fabian Delph,England,2,3,0,0.0983,0.0328,StatsBomb Open Data
+398766,Enzo Scifo,Belgium,1,3,0,0.0971,0.0324,StatsBomb Open Data
+5494,Robbie Kruse,Australia,1,1,0,0.097,0.097,StatsBomb Open Data
+397868,Francisco das Chagas Marinho,Brazil,1,2,0,0.0969,0.0485,StatsBomb Open Data
+124161,Mehdi Torabi,Iran,2,2,0,0.0968,0.0484,StatsBomb Open Data
+24243,Brenden Aaronson,United States,1,1,0,0.0943,0.0943,StatsBomb Open Data
+21026,Pape Gueye,Senegal,3,4,0,0.0943,0.0236,StatsBomb Open Data
+5221,Manuel Marouan da Costa Trinidade,Morocco,2,2,0,0.0941,0.047,StatsBomb Open Data
+398862,Alberto Gallardo,Peru,1,6,1,0.0937,0.0156,StatsBomb Open Data
+398751,Philippe Desmet,Belgium,1,3,0,0.0935,0.0312,StatsBomb Open Data
+3602,Faustino Marcos Alberto Rojo,Argentina,2,2,1,0.0935,0.0467,StatsBomb Open Data
+4506,Nampalys Mendy,Senegal,1,2,0,0.0934,0.0467,StatsBomb Open Data
+3281,Aaron Mooy,Australia,3,4,0,0.0933,0.0233,StatsBomb Open Data
+397891,Geoffrey Charles Hurst,England,1,2,0,0.0921,0.0461,StatsBomb Open Data
+5229,Ayoub El Kaabi,Morocco,1,1,0,0.0904,0.0904,StatsBomb Open Data
+397629,Everaldo Marques da Silva,Brazil,4,5,0,0.0903,0.0181,StatsBomb Open Data
+3707,Adrien Sebastian Perruchet Silva,Portugal,2,2,0,0.0898,0.0449,StatsBomb Open Data
+5721,Daniel Carvajal Ramos,Spain,2,2,0,0.089,0.0445,StatsBomb Open Data
+6331,Leander Dendoncker,Belgium,1,1,0,0.0889,0.0889,StatsBomb Open Data
+3612,Ashley Young,England,2,2,0,0.0882,0.0441,StatsBomb Open Data
+4277,Papa Alioune N'Diaye,Senegal,1,1,0,0.0882,0.0882,StatsBomb Open Data
+5492,Samuel Yves Umtiti,France,2,2,1,0.0873,0.0437,StatsBomb Open Data
+9927,Rúben Diogo Da Silva Neves,Portugal,2,2,0,0.087,0.0435,StatsBomb Open Data
+397850,Ove Grahn,Sweden,1,2,0,0.0861,0.0431,StatsBomb Open Data
+34339,Giovanni Reyna,United States,1,2,0,0.086,0.043,StatsBomb Open Data
+50498,Pape Matar Sarr,Senegal,1,4,0,0.0859,0.0215,StatsBomb Open Data
+5936,Hamdi Nagguez,Tunisia,1,1,0,0.0858,0.0858,StatsBomb Open Data
+3605,Sung-Yeung Ki,South Korea,1,3,0,0.0854,0.0285,StatsBomb Open Data
+3382,Luke Shaw,England,2,3,0,0.0844,0.0281,StatsBomb Open Data
+5836,Bryan Oviedo,Costa Rica,2,3,0,0.0838,0.0279,StatsBomb Open Data
+4709,Pontus Jansson,Sweden,1,1,0,0.0836,0.0836,StatsBomb Open Data
+38614,Heinz Flohe,Germany,1,3,0,0.083,0.0277,StatsBomb Open Data
+30016,Martin Hongla Yma II,Cameroon,1,1,0,0.0824,0.0824,StatsBomb Open Data
+38661,Julio Jorge Olarticoechea,Argentina,1,1,0,0.082,0.082,StatsBomb Open Data
+35658,Kamaldeen Sulemana,Ghana,1,1,0,0.0812,0.0812,StatsBomb Open Data
+44955,Aïssa Bilal Laïdouni,Tunisia,2,2,0,0.081,0.0405,StatsBomb Open Data
+7104,Mathías Olivera Miramontes,Uruguay,1,2,0,0.081,0.0405,StatsBomb Open Data
+124167,Ahmad Nourollahi,Iran,2,5,0,0.0804,0.0161,StatsBomb Open Data
+5182,Aleksandr Samedov,Russia,1,2,0,0.0802,0.0401,StatsBomb Open Data
+398824,Hans-Peter Briegel,Germany,1,2,0,0.0802,0.0401,StatsBomb Open Data
+33477,Riley McGree,Australia,2,3,0,0.0801,0.0267,StatsBomb Open Data
+397684,Nilton dos Reis Santos,Brazil,1,3,0,0.0801,0.0267,StatsBomb Open Data
+39734,Wim Suurbier,Netherlands,2,3,0,0.0793,0.0264,StatsBomb Open Data
+3338,Onyinye Wilfred Ndidi,Nigeria,2,3,0,0.0789,0.0263,StatsBomb Open Data
+38617,Georg Schwarzenbeck,Germany,1,3,0,0.0785,0.0262,StatsBomb Open Data
+397957,Bohumil Vesely,Czechoslovakia,1,1,0,0.0781,0.0781,StatsBomb Open Data
+5618,Woo-Young Jung,South Korea,2,4,0,0.078,0.0195,StatsBomb Open Data
+6297,Maximiliano Gómez González,Uruguay,2,2,0,0.0778,0.0389,StatsBomb Open Data
+39161,Alejandro Balde Martínez,Spain,1,1,0,0.0777,0.0777,StatsBomb Open Data
+38619,Bernd Bransch,German DR,1,3,0,0.0776,0.0259,StatsBomb Open Data
+39829,Ricardo Rogério de Brito,Brazil,1,4,0,0.0774,0.0193,StatsBomb Open Data
+397886,Alan Patrick Mullery,England,1,1,0,0.0773,0.0773,StatsBomb Open Data
+5222,Roozbeh Cheshmi,Iran,2,2,1,0.077,0.0385,StatsBomb Open Data
+5690,Yuto Nagatomo,Japan,1,2,0,0.0765,0.0383,StatsBomb Open Data
+6322,Niklas Süle,Germany,1,1,0,0.0761,0.0761,StatsBomb Open Data
+34794,Neco Williams,Wales,1,3,0,0.0756,0.0252,StatsBomb Open Data
+5205,Rui Pedro dos Santos Patrício,Portugal,1,1,0,0.0756,0.0756,StatsBomb Open Data
+5674,Moussa Wagué,Senegal,1,1,1,0.0754,0.0754,StatsBomb Open Data
+397962,Karol Jokl,Czechoslovakia,1,6,0,0.0745,0.0124,StatsBomb Open Data
+33602,Tariq Lamptey,Ghana,1,1,0,0.0745,0.0745,StatsBomb Open Data
+80484,Iliman Ndiaye,Senegal,1,2,0,0.0741,0.0371,StatsBomb Open Data
+5678,Jefferson Andrés Lerma Solís,Colombia,2,2,0,0.0738,0.0369,StatsBomb Open Data
+5214,William Silva de Carvalho,Portugal,2,2,0,0.0735,0.0367,StatsBomb Open Data
+3450,Jordan Ayew,Ghana,1,1,0,0.0715,0.0715,StatsBomb Open Data
+5483,Daniel Arzani,Australia,2,2,0,0.0714,0.0357,StatsBomb Open Data
+37737,Angelo Smit Preciado Quiñónez,Ecuador,2,4,0,0.0708,0.0177,StatsBomb Open Data
+5600,Francisco Javier Calvo Quesada,Costa Rica,2,2,0,0.0704,0.0352,StatsBomb Open Data
+5666,Dawid Kownacki,Poland,2,2,0,0.0696,0.0348,StatsBomb Open Data
+6194,Łukasz Teodorczyk,Poland,1,1,0,0.0688,0.0688,StatsBomb Open Data
+22293,Harry Souttar,Australia,1,1,0,0.0681,0.0681,StatsBomb Open Data
+5568,Raúl Alonso Jiménez Rodríguez,Mexico,1,1,0,0.0679,0.0679,StatsBomb Open Data
+5586,Marcos Danilo Ureña Porras,Costa Rica,1,2,0,0.0671,0.0336,StatsBomb Open Data
+26318,Rogelio Gabriel Funes Mori,Mexico,1,1,0,0.0666,0.0666,StatsBomb Open Data
+38654,Ricardo Omar Giusti,Argentina,1,1,0,0.0665,0.0665,StatsBomb Open Data
+8227,Mario Götze,Germany,1,1,0,0.0665,0.0665,StatsBomb Open Data
+398150,Isidoro Díaz Mejia,Mexico,1,1,0,0.0657,0.0657,StatsBomb Open Data
+7459,Jawad El Yamiq,Morocco,1,1,0,0.0641,0.0641,StatsBomb Open Data
+397878,Valdomiro Vaz Franco,Brazil,1,2,0,0.064,0.032,StatsBomb Open Data
+39719,Arie Haan,Netherlands,2,2,0,0.064,0.032,StatsBomb Open Data
+5461,Šime Vrsaljko,Croatia,4,5,0,0.064,0.0128,StatsBomb Open Data
+398747,Georges Grün,Belgium,1,4,0,0.0637,0.0159,StatsBomb Open Data
+10931,Joe Allen,Wales,1,2,0,0.0637,0.0319,StatsBomb Open Data
+398859,Ramón Antonio Mifflin Páez,Peru,1,3,0,0.0636,0.0212,StatsBomb Open Data
+4685,Artur Jędrzejczyk,Poland,1,1,0,0.0633,0.0633,StatsBomb Open Data
+5254,Ali Gabr,Egypt,1,1,0,0.0632,0.0632,StatsBomb Open Data
+6339,Gotoku Sakai,Japan,1,1,0,0.0627,0.0627,StatsBomb Open Data
+3664,Trent Alexander-Arnold,England,1,1,0,0.0627,0.0627,StatsBomb Open Data
+9540,Harry Wilson,Wales,2,2,0,0.0615,0.0307,StatsBomb Open Data
+398151,Alfredo Estrella Del'Aguila,Mexico,1,1,0,0.0615,0.0615,StatsBomb Open Data
+7439,Axel Disasi,France,1,1,0,0.061,0.061,StatsBomb Open Data
+6347,Ghilane Chalali,Tunisia,1,1,0,0.0603,0.0603,StatsBomb Open Data
+41711,Sang-Ho Na,South Korea,1,1,0,0.06,0.06,StatsBomb Open Data
+2948,Nabil Fekir,France,3,4,0,0.0598,0.015,StatsBomb Open Data
+149714,Abdessamad Ezzalzouli,Morocco,1,1,0,0.0595,0.0595,StatsBomb Open Data
+398682,Pedro Antonio Troglio,Argentina,1,2,0,0.0592,0.0296,StatsBomb Open Data
+5631,Blas Antonio Miguel Pérez Ortega,Panama,1,1,0,0.059,0.059,StatsBomb Open Data
+5552,Marcelo Vieira da Silva Júnior,Brazil,2,4,0,0.059,0.0148,StatsBomb Open Data
+42171,Bernd Hölzenbein,Germany,1,2,0,0.0585,0.0293,StatsBomb Open Data
+6319,Luka Jović,Serbia,1,2,0,0.0582,0.0291,StatsBomb Open Data
+397870,José Guimarães Dirceu,Brazil,1,2,0,0.0581,0.0291,StatsBomb Open Data
+18107,Lothar Matthäus,Germany,1,2,0,0.0572,0.0286,StatsBomb Open Data
+74588,Christopher Wooh,Cameroon,1,1,0,0.0569,0.0569,StatsBomb Open Data
+397956,Vaclav Migas,Czechoslovakia,1,2,0,0.0568,0.0284,StatsBomb Open Data
+12524,Walker Zimmerman,United States,1,1,0,0.0567,0.0567,StatsBomb Open Data
+397644,Juan Martin Mujica,Uruguay,1,4,0,0.0566,0.0141,StatsBomb Open Data
+16120,Richie Laryea,Canada,1,2,0,0.0566,0.0283,StatsBomb Open Data
+133353,Pablo Martín Páez Gavira,Spain,1,1,1,0.0562,0.0562,StatsBomb Open Data
+24547,Alexander Hartmann Bah,Denmark,1,2,0,0.0562,0.0281,StatsBomb Open Data
+5196,Mohammad Ibrahim Al Sahlawi,Saudi Arabia,1,1,0,0.0556,0.0556,StatsBomb Open Data
+397892,Colin Bell,England,1,2,0,0.0555,0.0277,StatsBomb Open Data
+28370,Fran Karačić,Australia,1,3,0,0.0555,0.0185,StatsBomb Open Data
+398070,Roberto Perfumo,Argentina,1,1,0,0.0551,0.0551,StatsBomb Open Data
+7005,João Pedro Cavaco Cancelo,Portugal,1,2,0,0.0548,0.0274,StatsBomb Open Data
+3404,Youssouf Sabaly,Senegal,2,4,0,0.0544,0.0136,StatsBomb Open Data
+5837,Douglas Costa de Souza,Brazil,1,4,0,0.0543,0.0136,StatsBomb Open Data
+3720,Johann Berg Guðmunds­son,Iceland,2,3,0,0.0542,0.0181,StatsBomb Open Data
+5241,Vahid Amiri,Iran,2,2,0,0.0542,0.0271,StatsBomb Open Data
+5546,Michael Lang,Switzerland,1,1,0,0.0541,0.0541,StatsBomb Open Data
+34639,Vitor Machado Ferreira,Portugal,1,2,0,0.0539,0.0269,StatsBomb Open Data
+5693,Gaku Shibasaki,Japan,1,1,0,0.0538,0.0538,StatsBomb Open Data
+397659,Julio César Cortés Lagos,Uruguay,1,4,0,0.0537,0.0134,StatsBomb Open Data
+38645,Sergio Daniel Batista,Argentina,2,2,0,0.0532,0.0266,StatsBomb Open Data
+5587,Adem Ljajić,Serbia,1,1,0,0.0529,0.0529,StatsBomb Open Data
+5541,Stephan Lichtsteiner,Switzerland,3,3,0,0.0529,0.0176,StatsBomb Open Data
+51969,Jackson Gabriel Porozo Vernaza,Ecuador,1,1,0,0.0525,0.0525,StatsBomb Open Data
+397879,Paulo César Carpegiani,Brazil,1,2,0,0.052,0.026,StatsBomb Open Data
+5673,Bartosz Bereszyński,Poland,1,1,0,0.0517,0.0517,StatsBomb Open Data
+397645,Dagoberto Fontes,Uruguay,1,3,0,0.0516,0.0172,StatsBomb Open Data
+5833,Nemanja Radonjić,Serbia,2,2,0,0.0515,0.0258,StatsBomb Open Data
+5266,Lucas Torreira Di Pascua,Uruguay,2,2,0,0.0515,0.0257,StatsBomb Open Data
+397710,Raymond Kopaszewski Wlodarczyck,France,1,1,0,0.0515,0.0515,StatsBomb Open Data
+7796,Silvan Widmer,Switzerland,1,1,0,0.0512,0.0512,StatsBomb Open Data
+397951,Karol Dobiaš,Czechoslovakia,1,4,0,0.0509,0.0127,StatsBomb Open Data
+5551,João Miranda de Souza Filho,Brazil,1,1,0,0.0508,0.0508,StatsBomb Open Data
+398078,Rubén Hugo Ayala,Argentina,1,1,0,0.0506,0.0506,StatsBomb Open Data
+38660,Glenn Hoddle,England,1,2,0,0.0504,0.0252,StatsBomb Open Data
+38653,Terry Fenwick,England,1,2,0,0.0498,0.0249,StatsBomb Open Data
+397871,Sebastião Miranda da Silva Filho,Brazil,1,1,0,0.0494,0.0494,StatsBomb Open Data
+38657,Óscar Alfredo Ruggeri Zocola,Argentina,1,1,0,0.0487,0.0487,StatsBomb Open Data
+12625,Borna Sosa,Croatia,1,2,0,0.0484,0.0242,StatsBomb Open Data
+18722,Mathias Jensen,Denmark,2,2,0,0.0483,0.0242,StatsBomb Open Data
+398953,Radu Nunweiller,Romania,1,4,0,0.0483,0.0121,StatsBomb Open Data
+5602,Cristian Gamboa Luna,Costa Rica,3,3,0,0.0481,0.016,StatsBomb Open Data
+398969,Cornel Dinu,Romania,1,3,0,0.0477,0.0159,StatsBomb Open Data
+28268,Exequiel Alejandro Palacios,Argentina,1,1,0,0.0467,0.0467,StatsBomb Open Data
+3141,André-Frank Zambo Anguissa,Cameroon,1,1,0,0.0464,0.0464,StatsBomb Open Data
+5651,Yassine Meriah,Tunisia,1,1,0,0.0461,0.0461,StatsBomb Open Data
+5561,Hugo Ayala Castro,Mexico,1,1,0,0.046,0.046,StatsBomb Open Data
+5262,Tarek Hamed,Egypt,2,2,0,0.0457,0.0228,StatsBomb Open Data
+5829,Jón Daði Böðvarsson,Iceland,1,1,0,0.0453,0.0453,StatsBomb Open Data
+7161,Germán Alejandro Pezzella,Argentina,1,1,0,0.0445,0.0445,StatsBomb Open Data
+5482,Josh Risdon,Australia,1,1,0,0.0445,0.0445,StatsBomb Open Data
+3496,Mesut Özil,Germany,2,2,0,0.0443,0.0221,StatsBomb Open Data
+5830,Kenneth Josiah Omeruo,Nigeria,1,1,0,0.0442,0.0442,StatsBomb Open Data
+5495,Rúrik Gíslason,Iceland,1,1,0,0.0436,0.0436,StatsBomb Open Data
+7979,Przemysław Frankowski,Poland,1,1,0,0.0436,0.0436,StatsBomb Open Data
+5253,Amr Medhat Warda,Egypt,2,2,0,0.0434,0.0217,StatsBomb Open Data
+28729,Diego Nicolás De La Cruz Arcosa,Uruguay,1,1,0,0.0429,0.0429,StatsBomb Open Data
+23874,Ali Gholizadeh,Iran,1,1,0,0.0428,0.0428,StatsBomb Open Data
+5658,Łukasz Piszczek,Poland,1,1,0,0.0427,0.0427,StatsBomb Open Data
+397712,Maryan Wisnieski,France,1,1,0,0.0425,0.0425,StatsBomb Open Data
+397967,Jozef Adamec,Czechoslovakia,1,2,0,0.0425,0.0213,StatsBomb Open Data
+16554,Joakim Mæhle,Denmark,2,2,0,0.0423,0.0212,StatsBomb Open Data
+398873,Roberto Chale Olarte,Peru,1,3,0,0.0423,0.0141,StatsBomb Open Data
+5538,Denis Lemi Zakaria Lako Lado,Switzerland,1,1,0,0.0419,0.0419,StatsBomb Open Data
+397724,Jean Vincent,France,1,1,0,0.0419,0.0419,StatsBomb Open Data
+5578,Jérôme Boateng,Germany,2,3,0,0.0418,0.0139,StatsBomb Open Data
+51705,Abdulrahman Al-Obood,Saudi Arabia,1,1,0,0.0417,0.0417,StatsBomb Open Data
+4353,Aymeric Laporte,Spain,1,1,0,0.0415,0.0415,StatsBomb Open Data
+29163,Josip Juranović,Croatia,1,1,0,0.0413,0.0413,StatsBomb Open Data
+49337,Josip Stanišić,Croatia,1,1,0,0.0405,0.0405,StatsBomb Open Data
+6687,Saša Lukić,Serbia,1,1,0,0.0397,0.0397,StatsBomb Open Data
+397677,Antonio Juliano,Italy,1,1,0,0.0391,0.0391,StatsBomb Open Data
+16252,Mark Anthony Kaye,Canada,1,1,0,0.0389,0.0389,StatsBomb Open Data
+6318,Andrija Živković,Serbia,2,2,0,0.0387,0.0193,StatsBomb Open Data
+397854,Örjan Persson,Sweden,1,1,0,0.0384,0.0384,StatsBomb Open Data
+12770,Jonathan Osorio,Canada,1,1,0,0.0383,0.0383,StatsBomb Open Data
+132728,Jewison Bennette,Costa Rica,1,1,0,0.0378,0.0378,StatsBomb Open Data
+51094,Abdulelah Al Amri,Saudi Arabia,1,1,0,0.0378,0.0378,StatsBomb Open Data
+5206,Rúben Santos Gato Alves Dias,Portugal,1,1,0,0.0375,0.0375,StatsBomb Open Data
+124506,Pedro Miguel Correia,Qatar,2,2,0,0.0371,0.0185,StatsBomb Open Data
+16028,José Diogo Dalot Teixeira,Portugal,1,1,0,0.0364,0.0364,StatsBomb Open Data
+33488,Keanu Baccus,Australia,1,1,0,0.0355,0.0355,StatsBomb Open Data
+5202,José Ignacio Fernández Iglesias,Spain,1,1,1,0.0355,0.0355,StatsBomb Open Data
+8553,Abdou Diallo,Senegal,1,1,0,0.0354,0.0354,StatsBomb Open Data
+3961,N'Golo Kanté,France,1,1,0,0.035,0.035,StatsBomb Open Data
+39715,Tarcisio Burgnich,Italy,1,1,0,0.0348,0.0348,StatsBomb Open Data
+397633,Roberto Lopes de Miranda,Brazil,2,2,0,0.0347,0.0173,StatsBomb Open Data
+2974,Saîf-Eddine Khaoui,Tunisia,1,2,0,0.0344,0.0172,StatsBomb Open Data
+38624,Günter Netzer,Germany,1,1,0,0.0337,0.0337,StatsBomb Open Data
+398968,Mircea Lucescu,Romania,1,1,0,0.0336,0.0336,StatsBomb Open Data
+10530,Jules Olivier Ntcham,Cameroon,1,1,0,0.0333,0.0333,StatsBomb Open Data
+3145,Keita Baldé Diao,Senegal,1,1,0,0.0332,0.0332,StatsBomb Open Data
+8859,Ajdin Hrustic,Australia,1,1,0,0.0332,0.0332,StatsBomb Open Data
+39656,Cláudio Ibrahim Vaz Leal,Brazil,1,2,0,0.033,0.0165,StatsBomb Open Data
+5193,Yuri Zhirkov,Russia,2,2,0,0.0326,0.0163,StatsBomb Open Data
+3063,Danilo Luiz da Silva,Brazil,2,2,0,0.0324,0.0162,StatsBomb Open Data
+29006,Noah Okafor,Switzerland,1,1,0,0.0321,0.0321,StatsBomb Open Data
+5526,Pedro Jesús Aquino Sánchez,Peru,1,1,0,0.032,0.032,StatsBomb Open Data
+398958,Gheorghe Tataru,Romania,1,2,0,0.0317,0.0159,StatsBomb Open Data
+6350,Manuel Henrique Tavares Fernandes,Portugal,1,2,0,0.0316,0.0158,StatsBomb Open Data
+6320,Filipe Luís Kasmirski,Brazil,1,1,0,0.0315,0.0315,StatsBomb Open Data
+31751,Pathé Ismaël Ciss,Senegal,1,1,0,0.0306,0.0306,StatsBomb Open Data
+5681,Makoto Hasebe,Japan,1,1,0,0.0305,0.0305,StatsBomb Open Data
+5513,Eduardo Antonio Salvio,Argentina,1,1,0,0.0302,0.0302,StatsBomb Open Data
+5225,Omid Ebrahimi,Iran,1,1,0,0.0302,0.0302,StatsBomb Open Data
+22067,Woo-Yeong Jeong,South Korea,1,1,0,0.0301,0.0301,StatsBomb Open Data
+40211,Jeremy Leonel Sarmiento Morante,Ecuador,1,1,0,0.0293,0.0293,StatsBomb Open Data
+3913,Edimilson Fernandes,Switzerland,1,1,0,0.0292,0.0292,StatsBomb Open Data
+40784,Akram Hassan Afif,Qatar,2,2,0,0.0291,0.0146,StatsBomb Open Data
+5496,Cristian David Pavón,Argentina,1,1,0,0.0291,0.0291,StatsBomb Open Data
+5569,Marvin Plattenhardt,Germany,1,1,0,0.0291,0.0291,StatsBomb Open Data
+398748,Patrick Vervoort,Belgium,1,2,0,0.0288,0.0144,StatsBomb Open Data
+38621,Harald Irmscher,German DR,1,1,0,0.0287,0.0287,StatsBomb Open Data
+5616,Seung-Woo Lee,South Korea,1,1,0,0.0287,0.0287,StatsBomb Open Data
+12493,Krzysztof Piątek,Poland,1,1,0,0.0282,0.0282,StatsBomb Open Data
+38650,Kenny Sansom,England,1,1,0,0.0279,0.0279,StatsBomb Open Data
+5459,Marko Pjaca,Croatia,1,1,0,0.0277,0.0277,StatsBomb Open Data
+5612,Mikael Lustig,Sweden,2,2,0,0.0276,0.0138,StatsBomb Open Data
+3512,Marko Grujić,Serbia,1,1,0,0.0274,0.0274,StatsBomb Open Data
+38623,Wolfgang Overath,Germany,1,1,0,0.0272,0.0272,StatsBomb Open Data
+6039,Sebastian Rudy,Germany,1,1,0,0.0271,0.0271,StatsBomb Open Data
+5521,Luis Jan Piers Advíncula Castrillón,Peru,2,3,0,0.0269,0.009,StatsBomb Open Data
+28453,Michał Skóraś,Poland,1,1,0,0.0267,0.0267,StatsBomb Open Data
+31029,Salis Abdul Samed,Ghana,1,1,0,0.0267,0.0267,StatsBomb Open Data
+3245,Thomas Lemar,France,1,1,0,0.0266,0.0266,StatsBomb Open Data
+6303,Viktor Fischer,Denmark,1,1,0,0.0265,0.0265,StatsBomb Open Data
+5599,David Alberto Guzmán Pérez,Costa Rica,1,1,0,0.0263,0.0263,StatsBomb Open Data
+398073,Héctor Casimiro Yazalde,Argentina,1,1,0,0.0263,0.0263,StatsBomb Open Data
+7993,Filip Mladenović,Serbia,1,1,0,0.0263,0.0263,StatsBomb Open Data
+5610,Min-Woo Kim,South Korea,1,1,0,0.0261,0.0261,StatsBomb Open Data
+3517,Aaron Ramsey,Wales,1,1,0,0.0254,0.0254,StatsBomb Open Data
+36148,José Adoni Cifuentes Charcopa,Ecuador,1,1,0,0.0253,0.0253,StatsBomb Open Data
+82257,Rubin Colwill,Wales,1,1,0,0.0251,0.0251,StatsBomb Open Data
+397676,Gianni Rivera,Italy,1,1,0,0.0246,0.0246,StatsBomb Open Data
+6840,Marcos Llorente Moreno,Spain,1,1,0,0.0246,0.0246,StatsBomb Open Data
+124514,Abdulaziz Hatem Mohammed Abdullah,Qatar,1,1,0,0.0245,0.0245,StatsBomb Open Data
+3570,Pierre-Emile Højbjerg,Denmark,2,2,0,0.0239,0.0119,StatsBomb Open Data
+4734,Matty Cash,Poland,1,1,0,0.0235,0.0235,StatsBomb Open Data
+7006,Alejandro Darío Gómez,Argentina,2,2,0,0.0231,0.0115,StatsBomb Open Data
+5645,Armando Enrique Cooper Whitaker,Panama,1,1,0,0.0231,0.0231,StatsBomb Open Data
+23264,Seung-Ho Paik,South Korea,1,1,1,0.0231,0.0231,StatsBomb Open Data
+38603,Gerd Kische,German DR,1,1,0,0.0229,0.0229,StatsBomb Open Data
+4354,Philip Foden,England,1,1,0,0.0227,0.0227,StatsBomb Open Data
+6317,Marco Jhonfai Fabián De La Mora,Mexico,1,1,0,0.0221,0.0221,StatsBomb Open Data
+6945,Alex Sandro Lobo Silva,Brazil,1,1,0,0.0218,0.0218,StatsBomb Open Data
+398749,Stéphane Demol,Belgium,1,2,0,0.0214,0.0107,StatsBomb Open Data
+398860,Julio Alberto Temistocles Baylón Aragones,Peru,1,1,0,0.0211,0.0211,StatsBomb Open Data
+12169,João Maria Lobo Alves Palhinha Gonçalves,Portugal,1,1,0,0.021,0.021,StatsBomb Open Data
+5234,Sofyan Amrabat,Morocco,1,1,0,0.0207,0.0207,StatsBomb Open Data
+398148,Pedro Nájera Pacheco,Mexico,1,1,0,0.0205,0.0205,StatsBomb Open Data
+397960,Ivan Hrdlicka,Czechoslovakia,1,1,0,0.0203,0.0203,StatsBomb Open Data
+12751,Tyler Adams,United States,1,1,0,0.0198,0.0198,StatsBomb Open Data
+5506,Javier Alejandro Mascherano,Argentina,1,1,0,0.0198,0.0198,StatsBomb Open Data
+5540,Valon Behrami,Switzerland,1,1,0,0.0191,0.0191,StatsBomb Open Data
+5717,Diego Sebastián Laxalt Suárez,Uruguay,1,1,0,0.019,0.019,StatsBomb Open Data
+5608,Yong Lee,South Korea,1,1,0,0.0187,0.0187,StatsBomb Open Data
+7145,Darko Lazović,Serbia,1,1,0,0.0183,0.0183,StatsBomb Open Data
+5596,Aleksandar Kolarov,Serbia,1,2,1,0.0174,0.0087,StatsBomb Open Data
+5696,Santiago Arias Naranjo,Colombia,1,1,0,0.0173,0.0173,StatsBomb Open Data
+38643,José Luis Cuciuffo,Argentina,1,1,0,0.0167,0.0167,StatsBomb Open Data
+5523,Renato Fabrizio Tapia Cortijo,Peru,1,1,0,0.0165,0.0165,StatsBomb Open Data
+124488,Hassan Khalid Al Heidos,Qatar,1,1,0,0.0157,0.0157,StatsBomb Open Data
+5247,Nahitan Michel Nández Acosta,Uruguay,1,1,0,0.0156,0.0156,StatsBomb Open Data
+3594,Danny Rose,England,1,1,0,0.0155,0.0155,StatsBomb Open Data
+45047,Alidu Seidu,Ghana,1,1,0,0.0154,0.0154,StatsBomb Open Data
+11127,Borna Barišić,Croatia,1,1,0,0.0152,0.0152,StatsBomb Open Data
+5512,Emil Hallfreðsson,Iceland,1,1,0,0.0148,0.0148,StatsBomb Open Data
+32915,Ismail Jakobs,Senegal,1,1,0,0.0144,0.0144,StatsBomb Open Data
+5529,Víctor Yoshimar Yotún Flores,Peru,3,3,0,0.0141,0.0047,StatsBomb Open Data
+6351,Cristhian Ricardo Stuani Curbelo,Uruguay,1,1,0,0.014,0.014,StatsBomb Open Data
+38613,Martin Hoffmann,German DR,1,1,0,0.0138,0.0138,StatsBomb Open Data
+397851,Bo Göran Larsson,Sweden,1,1,0,0.0138,0.0138,StatsBomb Open Data
+4934,Ethan Ampadu,Wales,1,1,0,0.0138,0.0138,StatsBomb Open Data
+6038,John Guidetti,Sweden,1,1,0,0.0136,0.0136,StatsBomb Open Data
+132497,Gerson Torres Barrantes,Costa Rica,1,1,0,0.0135,0.0135,StatsBomb Open Data
+128793,Taha Yassine Khenissi,Tunisia,1,1,0,0.0129,0.0129,StatsBomb Open Data
+32450,Montassar Omar Talbi,Tunisia,1,1,0,0.0122,0.0122,StatsBomb Open Data
+3302,Nordin Amrabat,Morocco,1,1,0,0.0101,0.0101,StatsBomb Open Data
+42173,Rüdiger Schnuphase,German DR,1,1,0,0.0101,0.0101,StatsBomb Open Data
+397784,Gunnar Gren,Sweden,1,1,0,0.01,0.01,StatsBomb Open Data
+16346,Ngoran Suiru Fai Collins,Cameroon,1,1,0,0.0095,0.0095,StatsBomb Open Data
+5638,Fidel Escobar Mendieta,Panama,1,1,0,0.0093,0.0093,StatsBomb Open Data
+38649,Gary Michael Stevens,England,1,1,0,0.0089,0.0089,StatsBomb Open Data
+398854,Eloy Campos,Peru,1,1,0,0.0086,0.0086,StatsBomb Open Data
+5250,Ahmed Fathy Abdel Meneim Ibrahim,Egypt,1,1,0,0.0083,0.0083,StatsBomb Open Data
+398949,Lajos Satmareanu,Romania,1,1,0,0.0078,0.0078,StatsBomb Open Data
+40874,Matheus Luiz Nunes,Portugal,1,1,0,0.0078,0.0078,StatsBomb Open Data
+42168,Jürgen Pommerenke,German DR,1,1,0,0.0074,0.0074,StatsBomb Open Data
+398767,Eric Gerets,Belgium,1,1,0,0.0072,0.0072,StatsBomb Open Data
+26406,Jorge Eduardo Sánchez Ramos,Mexico,1,1,0,0.007,0.007,StatsBomb Open Data
+3639,Georges-Kévin Nkoudou Mbida,Cameroon,1,1,0,0.007,0.007,StatsBomb Open Data
+6344,Luis Carlos Ovalle Victoria,Panama,1,1,0,0.0069,0.0069,StatsBomb Open Data
+6138,Ricardo Guardia Avila,Panama,1,1,0,0.0068,0.0068,StatsBomb Open Data
+397883,Terence Cooper,England,1,1,0,0.0067,0.0067,StatsBomb Open Data
+6195,Jacek Góralski,Poland,1,1,0,0.0066,0.0066,StatsBomb Open Data
+5691,Johan Andrés Mojica Palacio,Colombia,1,1,0,0.0062,0.0062,StatsBomb Open Data
+5617,Sebastian Larsson,Sweden,1,1,0,0.0062,0.0062,StatsBomb Open Data
+51710,Saud Abdullah Abdul Hamid,Saudi Arabia,1,1,0,0.0059,0.0059,StatsBomb Open Data
+5236,Karim El Ahmadi Al Aroos,Morocco,1,1,0,0.0059,0.0059,StatsBomb Open Data
+6765,Rodrigo Hernández Cascante,Spain,1,1,0,0.0056,0.0056,StatsBomb Open Data
+5682,Gen Shōji,Japan,1,1,0,0.0055,0.0055,StatsBomb Open Data
+40564,Kyung-Won Kwon,South Korea,1,1,0,0.0055,0.0055,StatsBomb Open Data
+4763,Henrik Dalsgaard,Denmark,1,1,0,0.0053,0.0053,StatsBomb Open Data

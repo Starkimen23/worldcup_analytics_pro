@@ -1,0 +1,45 @@
+team_name,matches_with_xg,xg_for_per_match,xg_against_per_match,xg_diff_per_match,recent_xg_score,xg_coverage_score,xg_status
+Brazil,21,2.569,0.998,1.571,100.0,100.0,recent_xg_available
+Germany,9,2.135,1.213,0.922,80.57,42.86,recent_xg_available
+Spain,8,2.366,1.685,0.68,73.32,38.1,recent_xg_available
+England,14,1.925,1.322,0.603,71.02,66.67,recent_xg_available
+Ecuador,3,1.269,0.705,0.564,69.82,14.29,recent_xg_available
+Uruguay,9,1.279,0.763,0.516,68.39,42.86,recent_xg_available
+Argentina,16,2.03,1.545,0.485,67.48,76.19,recent_xg_available
+Netherlands,10,1.757,1.339,0.418,65.44,47.62,recent_xg_available
+Senegal,7,1.135,0.916,0.218,59.46,33.33,recent_xg_available
+Iceland,3,1.572,1.356,0.217,59.43,14.29,recent_xg_available
+Belgium,11,1.587,1.399,0.188,58.55,52.38,recent_xg_available
+Croatia,14,2.332,2.171,0.16,57.74,66.67,recent_xg_available
+Portugal,9,1.35,1.201,0.149,57.4,42.86,recent_xg_available
+France,15,1.682,1.555,0.127,56.72,71.43,recent_xg_available
+Canada,3,1.31,1.236,0.074,55.15,14.29,recent_xg_available
+United States,4,0.985,1.065,-0.08,50.53,19.05,recent_xg_available
+Switzerland,8,1.234,1.314,-0.08,50.52,38.1,recent_xg_available
+Morocco,10,1.226,1.322,-0.095,50.07,47.62,recent_xg_available
+Nigeria,3,1.127,1.366,-0.239,45.76,14.29,recent_xg_available
+Sweden,7,1.262,1.507,-0.245,45.59,33.33,recent_xg_available
+Japan,8,1.534,1.807,-0.273,44.74,38.1,recent_xg_available
+Iran,6,1.089,1.425,-0.337,42.84,28.57,recent_xg_available
+Poland,7,1.123,1.487,-0.364,42.01,33.33,recent_xg_available
+Denmark,7,1.44,1.901,-0.461,39.11,33.33,recent_xg_available
+Australia,7,0.8,1.336,-0.536,36.85,33.33,recent_xg_available
+Ghana,3,1.118,1.7,-0.583,35.46,14.29,recent_xg_available
+Tunisia,6,1.233,1.843,-0.61,34.65,28.57,recent_xg_available
+Serbia,6,1.197,1.812,-0.614,34.51,28.57,recent_xg_available
+Mexico,8,1.127,1.766,-0.639,33.77,38.1,recent_xg_available
+German DR,2,0.636,1.311,-0.675,32.7,9.52,recent_xg_available
+Russia,5,2.394,3.071,-0.677,32.64,23.81,recent_xg_available
+Colombia,4,1.807,2.489,-0.683,32.47,19.05,recent_xg_available
+Saudi Arabia,6,1.045,1.76,-0.715,31.49,28.57,recent_xg_available
+Qatar,3,0.469,1.257,-0.788,29.32,14.29,recent_xg_available
+Cameroon,3,1.022,1.848,-0.825,28.19,14.29,recent_xg_available
+Egypt,3,0.995,1.823,-0.827,28.13,14.29,recent_xg_available
+South Korea,7,0.945,1.776,-0.831,28.02,33.33,recent_xg_available
+Wales,3,0.74,1.657,-0.918,25.42,14.29,recent_xg_available
+Romania,1,1.167,2.219,-1.052,21.4,4.76,recent_xg_available
+Peru,4,0.952,2.067,-1.115,19.52,19.05,recent_xg_available
+Italy,1,1.635,2.768,-1.133,18.97,4.76,recent_xg_available
+Czechoslovakia,1,2.418,3.813,-1.396,11.09,4.76,recent_xg_available
+Panama,3,0.799,2.411,-1.612,4.61,14.29,recent_xg_available
+Costa Rica,6,0.594,2.36,-1.766,0.0,28.57,recent_xg_available

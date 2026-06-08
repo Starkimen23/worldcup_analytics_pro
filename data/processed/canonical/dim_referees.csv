@@ -1,0 +1,494 @@
+referee_id,referee_name,referee_slug,country_name,source_files
+R-001,Essam Abdel-Fatah,essam-abdel-fatah,Egypt,referees.csv
+R-002,Bola Elizabeth Abidoye,bola-elizabeth-abidoye,Nigeria,referees.csv
+R-003,John Adair,john-adair,Northern Ireland,referees.csv
+R-004,Jana Adámková,jana-adamkova,Czech Republic,referees.csv
+R-005,Xonam Agboyi,xonam-agboyi,Togo,referees.csv
+R-006,Luigi Agnolin,luigi-agnolin,Italy,referees.csv
+R-007,Joel Aguilar,joel-aguilar,El Salvador,referees.csv
+R-008,Abel Aguilar Elizalde,abel-aguilar-elizalde,Mexico,referees.csv
+R-009,Sten Ahlner,sten-ahlner,Sweden,referees.csv
+R-010,Ibrahim Youssef Al-Doy,ibrahim-youssef-al-doy,Bahrain,referees.csv
+R-011,Khalil Al-Ghamdi,khalil-al-ghamdi,Saudi Arabia,referees.csv
+R-012,Gamal Al-Ghandour,gamal-al-ghandour,Egypt,referees.csv
+R-013,Abdulrahman Al-Jassim,abdulrahman-al-jassim,Qatar,referees.csv
+R-014,Fallaj Al-Shanar,fallaj-al-shanar,Saudi Arabia,referees.csv
+R-015,Jamal Al-Sharif,jamal-al-sharif,Syria,referees.csv
+R-016,Teodora Albon,teodora-albon,Romania,referees.csv
+R-017,Yousef Alghoul,yousef-alghoul,Libya,referees.csv
+R-018,Quetzalli Alvarado,quetzalli-alvarado,Mexico,referees.csv
+R-019,Estela Álvarez,estela-alvarez,Argentina,referees.csv
+R-020,Edina Alves Batista,edina-alves-batista,Brazil,referees.csv
+R-021,Carlos Amarilla,carlos-amarilla,Paraguay,referees.csv
+R-022,Arturo Angeles,arturo-angeles,United States,referees.csv
+R-023,Aurelio Angonese,aurelio-angonese,Italy,referees.csv
+R-024,Ubaldo Aquino,ubaldo-aquino,Paraguay,referees.csv
+R-025,Benito Archundia,benito-archundia,Mexico,referees.csv
+R-026,Gilberto Aristizábal,gilberto-aristizabal,Colombia,referees.csv
+R-027,Romualdo Arppi Filho,romualdo-arppi-filho,Brazil,referees.csv
+R-028,Manuel Asensi,manuel-asensi,Spain,referees.csv
+R-029,Menachem Ashkenazi,menachem-ashkenazi,Israel,referees.csv
+R-030,Kenneth Aston,kenneth-aston,England,referees.csv
+R-031,Ramón Azón Romá,ramon-azon-roma,Spain,referees.csv
+R-032,Doğan Babacan,dogan-babacan,Turkey,referees.csv
+R-033,Rodrigo Badilla,rodrigo-badilla,Costa Rica,referees.csv
+R-034,Louis Baert,louis-baert,Belgium,referees.csv
+R-035,Esfandiar Baharmast,esfandiar-baharmast,United States,referees.csv
+R-036,Tofiq Bahramov,tofiq-bahramov,Soviet Union,referees.csv
+R-037,Fabio Baldas,fabio-baldas,Italy,referees.csv
+R-038,Héctor Baldassi,hector-baldassi,Argentina,referees.csv
+R-039,Thomas Balvay,thomas-balvay,France,referees.csv
+R-040,Chris Bambridge,chris-bambridge,Australia,referees.csv
+R-041,Rinaldo Barlassina,rinaldo-barlassina,Italy,referees.csv
+R-042,Luis Barrancos,luis-barrancos,Bolivia,referees.csv
+R-043,Ramón Barreto Ruíz,ramon-barreto-ruiz,Uruguay,referees.csv
+R-044,Iván Barton,ivan-barton,El Salvador,referees.csv
+R-045,Carlos Alberto Batres,carlos-alberto-batres,Guatemala,referees.csv
+R-046,Marc Batta,marc-batta,France,referees.csv
+R-047,Chris Beath,chris-beath,Australia,referees.csv
+R-048,Marie-Soleil Beaudoin,marie-soleil-beaudoin,Canada,referees.csv
+R-049,Christine Beck,christine-beck,Germany,referees.csv
+R-050,Said Belqola,said-belqola,Morocco,referees.csv
+R-051,Günter Benkö,gunter-benko,Austria,referees.csv
+R-052,Jennifer Bennett,jennifer-bennett,United States,referees.csv
+R-053,Olegário Benquerença,olegario-benquerenca,Portugal,referees.csv
+R-054,Alois Beranek,alois-beranek,Austria,referees.csv
+R-055,Ali Bin Nasser,ali-bin-nasser,Tunisia,referees.csv
+R-056,Alfred Birlem,alfred-birlem,Germany,referees.csv
+R-057,Ferdinand Biwersi,ferdinand-biwersi,West Germany,referees.csv
+R-058,Linda May Black,linda-may-black,New Zealand,referees.csv
+R-059,Antoine Blavier,antoine-blavier,Belgium,referees.csv
+R-060,Melissa Borjas,melissa-borjas,Honduras,referees.csv
+R-061,Tony Boskovic,tony-boskovic,Australia,referees.csv
+R-062,Fethi Boucetta,fethi-boucetta,Tunisia,referees.csv
+R-063,Lucien Bouchardeau,lucien-bouchardeau,Niger,referees.csv
+R-064,Farouk Bouzo,farouk-bouzo,Syria,referees.csv
+R-065,Eugen Braun,eugen-braun,Austria,referees.csv
+R-066,Sandra Braz,sandra-braz,Portugal,referees.csv
+R-067,Arturo Brizio Carter,arturo-brizio-carter,Mexico,referees.csv
+R-068,Jan Bronkhorst,jan-bronkhorst,Netherlands,referees.csv
+R-069,Horst Brummeier,horst-brummeier,Austria,referees.csv
+R-070,Felix Brych,felix-brych,Germany,referees.csv
+R-071,Ali Bujsaim,ali-bujsaim,United Arab Emirates,referees.csv
+R-072,Massimo Busacca,massimo-busacca,Switzerland,referees.csv
+R-073,Sergio Bustamante,sergio-bustamante,Chile,referees.csv
+R-074,Valeri Butenko,valeri-butenko,Soviet Union,referees.csv
+R-075,Enrique Cáceres,enrique-caceres,Paraguay,referees.csv
+R-076,Cüneyt Çakır,cuneyt-cakr,Turkey,referees.csv
+R-077,Leo Callaghan,leo-callaghan,Wales,referees.csv
+R-078,Engage Camara,engage-camara,Guinea,referees.csv
+R-079,Joaquim Campos,joaquim-campos,Portugal,referees.csv
+R-080,Georges Capdeville,georges-capdeville,France,referees.csv
+R-081,Juan Daniel Cardellino,juan-daniel-cardellino,Uruguay,referees.csv
+R-082,Albino Carraro,albino-carraro,Italy,referees.csv
+R-083,María Carvajal,maria-carvajal,Chile,referees.csv
+R-084,Paolo Casarin,paolo-casarin,Italy,referees.csv
+R-085,Javier Castrilli,javier-castrilli,Argentina,referees.csv
+R-086,Gastón Castro,gaston-castro,Chile,referees.csv
+R-087,Filippi Cavani,filippi-cavani,Uruguay,referees.csv
+R-088,Sung-mi Cha,sung-mi-cha,South Korea,referees.csv
+R-089,Tam Sun Chan,tam-sun-chan,Hong Kong,referees.csv
+R-090,Carol Anne Chenard,carol-anne-chenard,Canada,referees.csv
+R-091,Henri Christophe,henri-christophe,Belgium,referees.csv
+R-092,Vojtěch Christov,vojtech-christov,Czechoslovakia,referees.csv
+R-093,Raphael Claus,raphael-claus,Brazil,referees.csv
+R-094,Edgardo Codesal,edgardo-codesal,Mexico,referees.csv
+R-095,José María Codesal,jose-maria-codesal,Uruguay,referees.csv
+R-096,Coffi Codjia,coffi-codjia,Benin,referees.csv
+R-097,Arnaldo Cézar Coelho,arnaldo-cezar-coelho,Brazil,referees.csv
+R-098,Pierluigi Collina,pierluigi-collina,Italy,referees.csv
+R-099,Matthew Conger,matthew-conger,New Zealand,referees.csv
+R-100,Roger Conrié,roger-conrie,France,referees.csv
+R-101,Marisela Contreras,marisela-contreras,Venezuela,referees.csv
+R-102,Adriana Correa,adriana-correa,Colombia,referees.csv
+R-103,Charles Corver,charles-corver,Netherlands,referees.csv
+R-104,Koman Coulibaly,koman-coulibaly,Mali,referees.csv
+R-105,George Courtney,george-courtney,England,referees.csv
+R-106,Andrés Cunha,andres-cunha,Uruguay,referees.csv
+R-107,Jose da Costa Vieira,jose-da-costa-vieira,Portugal,referees.csv
+R-108,Mourad Daami,mourad-daami,Tunisia,referees.csv
+R-109,Ken Dagnall,ken-dagnall,England,referees.csv
+R-110,André Daina,andre-daina,Switzerland,referees.csv
+R-111,Hugh Dallas,hugh-dallas,Scotland,referees.csv
+R-112,Dagmar Damková,dagmar-damkova,Czech Republic,referees.csv
+R-113,Jerome Damon,jerome-damon,South Africa,referees.csv
+R-114,Generoso Dattilo,generoso-dattilo,Italy,referees.csv
+R-115,Bobby Davidson,bobby-davidson,Scotland,referees.csv
+R-116,Gilberto de Almeida Rêgo,gilberto-de-almeida-rego,Brazil,referees.csv
+R-117,Frank De Bleeckere,frank-de-bleeckere,Belgium,referees.csv
+R-118,Diego De Leo,diego-de-leo,Mexico,referees.csv
+R-119,Omar Delgado Gómez,omar-delgado-gomez,Colombia,referees.csv
+R-120,Sonia Denoncourt,sonia-denoncourt,Canada,referees.csv
+R-121,Salomé di Iorio,salome-di-iorio,Argentina,referees.csv
+R-122,Jesús Díaz,jesus-diaz,Colombia,referees.csv
+R-123,Manuel Díaz Vega,manuel-diaz-vega,Spain,referees.csv
+R-124,Malang Diedhiou,malang-diedhiou,Senegal,referees.csv
+R-125,Gottfried Dienst,gottfried-dienst,Switzerland,referees.csv
+R-126,Margaret Domka,margaret-domka,United States,referees.csv
+R-127,Philip Don,philip-don,England,referees.csv
+R-128,Andor Dorogi,andor-dorogi,Hungary,referees.csv
+R-129,Bogdan Dotchev,bogdan-dotchev,Bulgaria,referees.csv
+R-130,Noumandiez Doué,noumandiez-doue,Ivory Coast,referees.csv
+R-131,Jean Dubach,jean-dubach,Switzerland,referees.csv
+R-132,Paul Durkin,paul-durkin,England,referees.csv
+R-133,Albert Dusch,albert-dusch,West Germany,referees.csv
+R-134,Benjamin Dwomoh,benjamin-dwomoh,Ghana,referees.csv
+R-135,Ivan Eklind,ivan-eklind,Sweden,referees.csv
+R-136,Ismail Elfath,ismail-elfath,United States,referees.csv
+R-137,Horacio Elizondo,horacio-elizondo,Argentina,referees.csv
+R-138,Arthur Edward Ellis,arthur-edward-ellis,England,referees.csv
+R-139,Katriina Elovirta,katriina-elovirta,Finland,referees.csv
+R-140,Arne Eriksson,arne-eriksson,Finland,referees.csv
+R-141,Jonas Eriksson,jonas-eriksson,Sweden,referees.csv
+R-142,Ulf Eriksson,ulf-eriksson,Sweden,referees.csv
+R-143,Walter Eschweiler,walter-eschweiler,West Germany,referees.csv
+R-144,Mario Escobar,mario-escobar,Guatemala,referees.csv
+R-145,Carlos Espósito,carlos-esposito,Argentina,referees.csv
+R-146,João Etzel Filho,joao-etzel-filho,Brazil,referees.csv
+R-147,Alireza Faghani,alireza-faghani,Iran,referees.csv
+R-148,Charlie Faultless,charlie-faultless,Scotland,referees.csv
+R-149,Dianne Ferreira-James,dianne-ferreira-james,Guyana,referees.csv
+R-150,Jim Finney,jim-finney,England,referees.csv
+R-151,Laura Fortunato,laura-fortunato,Argentina,referees.csv
+R-152,Laurent Franken,laurent-franken,Belgium,referees.csv
+R-153,Stéphanie Frappart,stephanie-frappart,France,referees.csv
+R-154,Erik Fredriksson,erik-fredriksson,Sweden,referees.csv
+R-155,Anders Frisk,anders-frisk,Sweden,referees.csv
+R-156,Etsuko Fukano,etsuko-fukano,Japan,referees.csv
+R-157,Gyöngyi Gaál,gyongyi-gaal,Hungary,referees.csv
+R-158,Karol Galba,karol-galba,Czechoslovakia,referees.csv
+R-159,Giovanni Galeati,giovanni-galeati,Italy,referees.csv
+R-160,Bruno Galler,bruno-galler,Switzerland,referees.csv
+R-161,Eduardo Gamboa,eduardo-gamboa,Chile,referees.csv
+R-162,Rita Gani,rita-gani,Malaysia,referees.csv
+R-163,Juan Garay Gardeazábal,juan-garay-gardeazabal,Spain,referees.csv
+R-164,José María García-Aranda,jose-maria-garcia-aranda,Spain,referees.csv
+R-165,Mário Gardelli,mario-gardelli,Brazil,referees.csv
+R-166,António Garrido,antonio-garrido,Portugal,referees.csv
+R-167,Bakary Gassama,bakary-gassama,Gambia,referees.csv
+R-168,Fatou Gaye,fatou-gaye,Senegal,referees.csv
+R-169,Mark Geiger,mark-geiger,United States,referees.csv
+R-170,Mustapha Ghorbal,mustapha-ghorbal,Algeria,referees.csv
+R-171,Rudi Glöckner,rudi-glockner,East Germany,referees.csv
+R-172,Roberto Goicoechea,roberto-goicoechea,Argentina,referees.csv
+R-173,Victor Gomes,victor-gomes,South Africa,referees.csv
+R-174,Sergio Gonella,sergio-gonella,Italy,referees.csv
+R-175,Epifanio González,epifanio-gonzalez,Paraguay,referees.csv
+R-176,Gabriel González,gabriel-gonzalez,Paraguay,referees.csv
+R-177,Alfonso González Archundía,alfonso-gonzalez-archundia,Mexico,referees.csv
+R-178,John Gordon,john-gordon,Scotland,referees.csv
+R-179,Sandy Griffiths,sandy-griffiths,Wales,referees.csv
+R-180,Gehad Grisha,gehad-grisha,Egypt,referees.csv
+R-181,César Guerrero Orosco,cesar-guerrero-orosco,Peru,referees.csv
+R-182,Mohamed Guezzaz,mohamed-guezzaz,Morocco,referees.csv
+R-183,Maurice Guigue,maurice-guigue,France,referees.csv
+R-184,Elke Günthner,elke-gunthner,Germany,referees.csv
+R-185,Djamel Haimoudi,djamel-haimoudi,Algeria,referees.csv
+R-186,Brian Hall,brian-hall,United States,referees.csv
+R-187,Alain Hamer,alain-hamer,Luxembourg,referees.csv
+R-188,Mohammed Abdulla Hassan Mohamed,mohammed-abdulla-hassan-mohamed,United Arab Emirates,referees.csv
+R-189,Terje Hauge,terje-hauge,Norway,referees.csv
+R-190,Kirsi Heikkinen,kirsi-heikkinen,Finland,referees.csv
+R-191,Catherine Leann Hepburn,catherine-leann-hepburn,United States,referees.csv
+R-192,Michael Hester,michael-hester,New Zealand,referees.csv
+R-193,Bernd Heynemann,bernd-heynemann,Germany,referees.csv
+R-194,Rafael Hormazábal Díaz,rafael-hormazabal-diaz,Chile,referees.csv
+R-195,Leo Horn,leo-horn,Netherlands,referees.csv
+R-196,Sandra Hunt,sandra-hunt,United States,referees.csv
+R-197,Riem Hussein,riem-hussein,Germany,referees.csv
+R-198,Ioan Igna,ioan-igna,Romania,referees.csv
+R-199,Eun-ju Im,eun-ju-im,South Korea,referees.csv
+R-200,Salvador Imperatore,salvador-imperatore,Chile,referees.csv
+R-201,Cristina Ionescu,cristina-ionescu,Romania,referees.csv
+R-202,Ravshan Irmatov,ravshan-irmatov,Uzbekistan,referees.csv
+R-203,Arturo Ithurralde,arturo-ithurralde,Argentina,referees.csv
+R-204,Valentin Ivanov,valentin-ivanov,Russia,referees.csv
+R-205,Kate Jacewicz,kate-jacewicz,Australia,referees.csv
+R-206,Elías Jácome,elias-jacome,Ecuador,referees.csv
+R-207,Alojzy Jarguz,alojzy-jarguz,Poland,referees.csv
+R-208,Cesare Jonni,cesare-jonni,Italy,referees.csv
+R-209,Ingrid Jonsson,ingrid-jonsson,Sweden,referees.csv
+R-210,Carl Jørgensen,carl-jrgensen,Denmark,referees.csv
+R-211,Neji Jouini,neji-jouini,Tunisia,referees.csv
+R-212,Toru Kamikawa,toru-kamikawa,Japan,referees.csv
+R-213,Pannipar Kamnueng,pannipar-kamnueng,Thailand,referees.csv
+R-214,Ali Kandil,ali-kandil,United Arab Republic,referees.csv
+R-215,Sergei Karasev,sergei-karasev,Russia,referees.csv
+R-216,Bo Karlsson,bo-karlsson,Sweden,referees.csv
+R-217,Viktor Kassai,viktor-kassai,Hungary,referees.csv
+R-218,Pavel Kazakov,pavel-kazakov,Soviet Union,referees.csv
+R-219,Anna-Marie Keighley,anna-marie-keighley,New Zealand,referees.csv
+R-220,Jan Keizer,jan-keizer,Netherlands,referees.csv
+R-221,Young-joo Kim,young-joo-kim,South Korea,referees.csv
+R-222,Siegfried Kirschen,siegfried-kirschen,East Germany,referees.csv
+R-223,Abraham Klein,abraham-klein,Israel,referees.csv
+R-224,Helmut Kohl,helmut-kohl,Austria,referees.csv
+R-225,Rudolf Kreitlein,rudolf-kreitlein,West Germany,referees.csv
+R-226,Augustin Krist,augustin-krist,Czechoslovakia,referees.csv
+R-227,Hellmut Krug,hellmut-krug,Germany,referees.csv
+R-228,Björn Kuipers,bjorn-kuipers,Netherlands,referees.csv
+R-229,Katalin Kulcsár,katalin-kulcsar,Hungary,referees.csv
+R-230,Enrique Labo Revoredo,enrique-labo-revoredo,Peru,referees.csv
+R-231,Belaïd Lacarne,belaid-lacarne,Algeria,referees.csv
+R-232,Augusto Lamo Castillo,augusto-lamo-castillo,Spain,referees.csv
+R-233,Francisco Oscar Lamolina,francisco-oscar-lamolina,Argentina,referees.csv
+R-234,Henry Landauer,henry-landauer,United States,referees.csv
+R-235,Tullio Lanese,tullio-lanese,Italy,referees.csv
+R-236,John Langenus,john-langenus,Belgium,referees.csv
+R-237,Stéphane Lannoy,stephane-lannoy,France,referees.csv
+R-238,Jorge Larrionda,jorge-larrionda,Uruguay,referees.csv
+R-239,Pernilla Larsson,pernilla-larsson,Sweden,referees.csv
+R-240,Reginald Leafe,reginald-leafe,England,referees.csv
+R-241,Lucien Leclerq,lucien-leclerq,France,referees.csv
+R-242,Leo Lemesic,leo-lemesic,Yugoslavia,referees.csv
+R-243,Gladys Lengwe,gladys-lengwe,Zambia,referees.csv
+R-244,Eddie Lennie,eddie-lennie,Australia,referees.csv
+R-245,Nikolai Levnikov,nikolai-levnikov,Soviet Union,referees.csv
+R-246,Kee Chong Lim,kee-chong-lim,Mauritius,referees.csv
+R-247,Erich Linemayr,erich-linemayr,Austria,referees.csv
+R-248,William Ling,william-ling,England,referees.csv
+R-249,Vicente Llobregat,vicente-llobregat,Venezuela,referees.csv
+R-250,Concetto Lo Bello,concetto-lo-bello,Italy,referees.csv
+R-251,Domingo Lombardi,domingo-lombardi,Uruguay,referees.csv
+R-252,Bertil Lööw,bertil-loow,Sweden,referees.csv
+R-253,Antonio López Nieto,antonio-lopez-nieto,Spain,referees.csv
+R-254,Vital Loraux,vital-loraux,Belgium,referees.csv
+R-255,Juan Carlos Loustau,juan-carlos-loustau,Argentina,referees.csv
+R-256,Jun Lu,jun-lu,China,referees.csv
+R-257,Henning Lund-Sørensen,henning-lund-srensen,Denmark,referees.csv
+R-258,Jean Lutz,jean-lutz,Switzerland,referees.csv
+R-259,Roger Machin,roger-machin,France,referees.csv
+R-260,José Macías,jose-macias,Argentina,referees.csv
+R-261,Carlos Maciel,carlos-maciel,Paraguay,referees.csv
+R-262,Martin Macko,martin-macko,Czechoslovakia,referees.csv
+R-263,Shamsul Maidin,shamsul-maidin,Singapore,referees.csv
+R-264,Eddy Maillet,eddy-maillet,Seychelles,referees.csv
+R-265,Danny Makkelie,danny-makkelie,Netherlands,referees.csv
+R-266,Dušan Maksimović,dusan-maksimovic,Yugoslavia,referees.csv
+R-267,Alberto Malcher,alberto-malcher,Brazil,referees.csv
+R-268,Saad Mane,saad-mane,Kuwait,referees.csv
+R-269,Szymon Marciniak,szymon-marciniak,Poland,referees.csv
+R-270,Esteban Marino,esteban-marino,Uruguay,referees.csv
+R-271,Armando Marques,armando-marques,Brazil,referees.csv
+R-272,Antonio Márquez Ramírez,antonio-marquez-ramirez,Mexico,referees.csv
+R-273,Jair Marrufo,jair-marrufo,United States,referees.csv
+R-274,Ferdinand Marschall,ferdinand-marschall,Austria,referees.csv
+R-275,Renato Marsiglia,renato-marsiglia,Brazil,referees.csv
+R-276,Ángel Franco Martínez,angel-franco-martinez,Spain,referees.csv
+R-277,Yeimy Martínez,yeimy-martinez,Colombia,referees.csv
+R-278,José Luis Martínez Bazán,jose-luis-martinez-bazan,Uruguay,referees.csv
+R-279,Antonio Mateu Lahoz,antonio-mateu-lahoz,Spain,referees.csv
+R-280,Francisco Mateucci,francisco-mateucci,Uruguay,referees.csv
+R-281,Petros Mathabela,petros-mathabela,South Africa,referees.csv
+R-282,Andrés Matonte,andres-matonte,Uruguay,referees.csv
+R-283,Damir Matovinović,damir-matovinovic,Yugoslavia,referees.csv
+R-284,Francesco Mattea,francesco-mattea,Italy,referees.csv
+R-285,William Mattus,william-mattus,Costa Rica,referees.csv
+R-286,Vincent Mauro,vincent-mauro,United States,referees.csv
+R-287,Milorad Mažić,milorad-mazic,Serbia,referees.csv
+R-288,George McCabe,george-mccabe,England,referees.csv
+R-289,Jim McCluskey,jim-mccluskey,Scotland,referees.csv
+R-290,Ian McLeod,ian-mcleod,South Africa,referees.csv
+R-291,Luis Medina Cantalejo,luis-medina-cantalejo,Spain,referees.csv
+R-292,Urs Meier,urs-meier,Switzerland,referees.csv
+R-293,Jacqui Melksham,jacqui-melksham,Australia,referees.csv
+R-294,Vítor Melo Pereira,vitor-melo-pereira,Portugal,referees.csv
+R-295,Rómulo Méndez,romulo-mendez,Guatemala,referees.csv
+R-296,René Mercet,rene-mercet,Switzerland,referees.csv
+R-297,Markus Merk,markus-merk,Germany,referees.csv
+R-298,Ľuboš Micheľ,lubos-michel,Slovakia,referees.csv
+R-299,Peter Mikkelsen,peter-mikkelsen,Denmark,referees.csv
+R-300,George Mitchell,george-mitchell,Scotland,referees.csv
+R-301,Efthalia Mitsi,efthalia-mitsi,Greece,referees.csv
+R-302,Malcolm Moffat,malcolm-moffat,Northern Ireland,referees.csv
+R-303,Kateryna Monzul,kateryna-monzul,Ukraine,referees.csv
+R-304,Byron Moreno,byron-moreno,Ecuador,referees.csv
+R-305,Leslie Mottram,leslie-mottram,Scotland,referees.csv
+R-306,Jack Mowat,jack-mowat,Scotland,referees.csv
+R-307,Salima Mukansanga,salima-mukansanga,Rwanda,referees.csv
+R-308,Mahmoud Mustafa Kamel,mahmoud-mustafa-kamel,Egypt,referees.csv
+R-309,Youssou N'Diaye,youssou-n-diaye,Senegal,referees.csv
+R-310,Falla N'Doye,falla-n-doye,Senegal,referees.csv
+R-311,Jafar Namdar,jafar-namdar,Iran,referees.csv
+R-312,Thérèse Neguel,therese-neguel,Cameroon,referees.csv
+R-313,Lajos Németh,lajos-nemeth,Hungary,referees.csv
+R-314,Gitte Nielsen,gitte-nielsen,Denmark,referees.csv
+R-315,Kim Milton Nielsen,kim-milton-nielsen,Denmark,referees.csv
+R-316,Vassilios Nikakis,vassilios-nikakis,Greece,referees.csv
+R-317,Yuichi Nishimura,yuichi-nishimura,Japan,referees.csv
+R-318,Huijun Niu,huijun-niu,China,referees.csv
+R-319,Ángel Norberto Coerezza,angel-norberto-coerezza,Argentina,referees.csv
+R-320,Peter O'Leary,peter-o-leary,New Zealand,referees.csv
+R-321,Eva Ödlund,eva-odlund,Sweden,referees.csv
+R-322,Tammy Ogston,tammy-ogston,Australia,referees.csv
+R-323,Mayumi Oiwa,mayumi-oiwa,Japan,referees.csv
+R-324,Masayoshi Okada,masayoshi-okada,Japan,referees.csv
+R-325,Michael Oliver,michael-oliver,England,referees.csv
+R-326,Vincenzo Orlandini,vincenzo-orlandini,Italy,referees.csv
+R-327,Daniele Orsato,daniele-orsato,Italy,referees.csv
+R-328,Héctor Ortiz,hector-ortiz,Paraguay,referees.csv
+R-329,José María Ortiz de Mendíbil,jose-maria-ortiz-de-mendibil,Spain,referees.csv
+R-330,René Ortubé,rene-ortube,Bolivia,referees.csv
+R-331,Enrique Osses,enrique-osses,Chile,referees.csv
+R-332,Pierluigi Pairetto,pierluigi-pairetto,Italy,referees.csv
+R-333,Jenny Palmqvist,jenny-palmqvist,Sweden,referees.csv
+R-334,Károly Palotai,karoly-palotai,Hungary,referees.csv
+R-335,Martha Liliana Pardo,martha-liliana-pardo,Colombia,referees.csv
+R-336,Pat Partridge,pat-partridge,England,referees.csv
+R-337,Luis Paulino Siles,luis-paulino-siles,Costa Rica,referees.csv
+R-338,Christina Pedersen,christina-pedersen,Norway,referees.csv
+R-339,Rune Pedersen,rune-pedersen,Norway,referees.csv
+R-340,Edison Peréz Núñez,edison-perez-nunez,Peru,referees.csv
+R-341,Luis Pestarino,luis-pestarino,Argentina,referees.csv
+R-342,Nicole Petignat,nicole-petignat,Switzerland,referees.csv
+R-343,Zoran Petrović,zoran-petrovic,Yugoslavia,referees.csv
+R-344,Hugh Phillips,hugh-phillips,Scotland,referees.csv
+R-345,Edwin Picon-Ackong,edwin-picon-ackong,Mauritius,referees.csv
+R-346,Néstor Pitana,nestor-pitana,Argentina,referees.csv
+R-347,Graham Poll,graham-poll,England,referees.csv
+R-348,Alexis Ponnet,alexis-ponnet,Belgium,referees.csv
+R-349,Éric Poulat,eric-poulat,France,referees.csv
+R-350,Pablo Pozo,pablo-pozo,Chile,referees.csv
+R-351,Peter Prendergast,peter-prendergast,Jamaica,referees.csv
+R-352,Pedro Proença,pedro-proenca,Portugal,referees.csv
+R-353,Adolf Prokop,adolf-prokop,East Germany,referees.csv
+R-354,Sándor Puhl,sandor-puhl,Hungary,referees.csv
+R-355,Anastasia Pustovoitova,anastasia-pustovoitova,Russia,referees.csv
+R-356,Liang Qin,liang-qin,China,referees.csv
+R-357,Joël Quiniou,joel-quiniou,France,referees.csv
+R-358,Andrei Rădulescu,andrei-radulescu,Romania,referees.csv
+R-359,Abdul Rahman Al-Zeid,abdul-rahman-al-zeid,Saudi Arabia,referees.csv
+R-360,Nicolae Rainea,nicolae-rainea,Romania,referees.csv
+R-361,Ramesh Ramdhan,ramesh-ramdhan,Trinidad and Tobago,referees.csv
+R-362,César Arturo Ramos,cesar-arturo-ramos,Mexico,referees.csv
+R-363,Felipe Ramos,felipe-ramos,Mexico,referees.csv
+R-364,Fernando Rapallini,fernando-rapallini,Argentina,referees.csv
+R-365,George Reader,george-reader,England,referees.csv
+R-366,Juan Regis Brozzi,juan-regis-brozzi,Argentina,referees.csv
+R-367,Casey Reibelt,casey-reibelt,Australia,referees.csv
+R-368,Silvia Reyes,silvia-reyes,Peru,referees.csv
+R-369,Márcio Rezende de Freitas,marcio-rezende-de-freitas,Brazil,referees.csv
+R-370,Hyang-ok Ri,hyang-ok-ri,North Korea,referees.csv
+R-371,Antonio Ribeiro Saldanha,antonio-ribeiro-saldanha,Portugal,referees.csv
+R-372,Sandro Ricci,sandro-ricci,Brazil,referees.csv
+R-373,Francis Rion,francis-rion,Belgium,referees.csv
+R-374,Nicola Rizzoli,nicola-rizzoli,Italy,referees.csv
+R-375,Carlos Robles,carlos-robles,Chile,referees.csv
+R-376,Gianluca Rocchi,gianluca-rocchi,Italy,referees.csv
+R-377,Marco Antonio Rodríguez,marco-antonio-rodriguez,Mexico,referees.csv
+R-378,Rafael Rodríguez Medina,rafael-rodriguez-medina,El Salvador,referees.csv
+R-379,Wilmar Roldán,wilmar-roldan,Colombia,referees.csv
+R-380,Florencia Romano,florencia-romano,Argentina,referees.csv
+R-381,Roberto Rosetti,roberto-rosetti,Italy,referees.csv
+R-382,Volker Roth,volker-roth,West Germany,referees.csv
+R-383,Kurt Röthlisberger,kurt-rothlisberger,Switzerland,referees.csv
+R-384,Óscar Ruiz,oscar-ruiz,Colombia,referees.csv
+R-385,Dimitar Rumenchev,dimitar-rumenchev,Bulgaria,referees.csv
+R-386,Wilton Sampaio,wilton-sampaio,Brazil,referees.csv
+R-387,Ángel Sánchez,angel-sanchez,Argentina,referees.csv
+R-388,Victoriano Sánchez Arminio,victoriano-sanchez-arminio,Spain,referees.csv
+R-389,Pablo Sánchez Ibáñez,pablo-sanchez-ibanez,Spain,referees.csv
+R-390,Mario Sánchez Yantén,mario-sanchez-yanten,Chile,referees.csv
+R-391,Ulises Saucedo,ulises-saucedo,Bolivia,referees.csv
+R-392,Antonio Sbardella,antonio-sbardella,Italy,referees.csv
+R-393,Giuseppe Scarpi,giuseppe-scarpi,Italy,referees.csv
+R-394,Rudolf Scheurer,rudolf-scheurer,Switzerland,referees.csv
+R-395,Emil Schmetzer,emil-schmetzer,West Germany,referees.csv
+R-396,Aron Schmidhuber,aron-schmidhuber,West Germany,referees.csv
+R-397,Gerhard Schulenburg,gerhard-schulenburg,West Germany,referees.csv
+R-398,Pierre Schwinte,pierre-schwinte,France,referees.csv
+R-399,Fritz Seipelt,fritz-seipelt,Austria,referees.csv
+R-400,Kari Seitz,kari-seitz,United States,referees.csv
+R-401,Mark Shield,mark-shield,Australia,referees.csv
+R-402,Gyanu Raja Shrestha,gyanu-raja-shrestha,Nepal,referees.csv
+R-403,Nawaf Shukralla,nawaf-shukralla,Bahrain,referees.csv
+R-404,Daniel Siebert,daniel-siebert,Germany,referees.csv
+R-405,Janny Sikazwe,janny-sikazwe,Zambia,referees.csv
+R-406,Hernán Silva,hernan-silva,Chile,referees.csv
+R-407,Carlos Silva Valente,carlos-silva-valente,Portugal,referees.csv
+R-408,Juan Silvagno Cavanna,juan-silvagno-cavanna,Chile,referees.csv
+R-409,Carlos Eugênio Simon,carlos-eugenio-simon,Brazil,referees.csv
+R-410,Maria Edilene Siqueira,maria-edilene-siqueira,Brazil,referees.csv
+R-411,Bente Skogvang,bente-skogvang,Norway,referees.csv
+R-412,Damir Skomina,damir-skomina,Slovenia,referees.csv
+R-413,George Smith,george-smith,Scotland,referees.csv
+R-414,Alan Snoddy,alan-snoddy,Northern Ireland,referees.csv
+R-415,David Socha,david-socha,United States,referees.csv
+R-416,Emilio Soriano Aladrén,emilio-soriano-aladren,Spain,referees.csv
+R-417,Alexey Spirin,alexey-spirin,Soviet Union,referees.csv
+R-418,Wolfgang Stark,wolfgang-stark,Germany,referees.csv
+R-419,Esther Staubli,esther-staubli,Switzerland,referees.csv
+R-420,Vasa Stefanovic,vasa-stefanovic,Yugoslavia,referees.csv
+R-421,Carl Erich Steiner,carl-erich-steiner,Austria,referees.csv
+R-422,Bibiana Steinhaus,bibiana-steinhaus,Germany,referees.csv
+R-423,Myroslav Stupar,myroslav-stupar,Soviet Union,referees.csv
+R-424,Govindasamy Suppiah,govindasamy-suppiah,Singapore,referees.csv
+R-425,Lidya Tafesse,lidya-tafesse,Ethiopia,referees.csv
+R-426,Shizuo Takada,shizuo-takada,Japan,referees.csv
+R-427,Seyoum Tarekegn,seyoum-tarekegn,Ethiopia,referees.csv
+R-428,Anthony Taylor,anthony-taylor,England,referees.csv
+R-429,Jack Taylor,jack-taylor,England,referees.csv
+R-430,Aníbal Tejada,anibal-tejada,Uruguay,referees.csv
+R-431,Alberto Tejada Noriega,alberto-tejada-noriega,Peru,referees.csv
+R-432,Facundo Tello,facundo-tello,Argentina,referees.csv
+R-433,Branko Tesanić,branko-tesanic,Yugoslavia,referees.csv
+R-434,Clive Thomas,clive-thomas,Wales,referees.csv
+R-435,John Toro Rendón,john-toro-rendon,Colombia,referees.csv
+R-436,José Torres Cadena,jose-torres-cadena,Colombia,referees.csv
+R-437,Sueli Tortura,sueli-tortura,Brazil,referees.csv
+R-438,Virginia Tovar,virginia-tovar,Mexico,referees.csv
+R-439,Idrissa Traoré,idrissa-traore,Mali,referees.csv
+R-440,Kurt Tschenscher,kurt-tschenscher,West Germany,referees.csv
+R-441,Clément Turpin,clement-turpin,France,referees.csv
+R-442,Berny Ulloa Morera,berny-ulloa-morera,Costa Rica,referees.csv
+R-443,Claudia Umpiérrez,claudia-umpierrez,Uruguay,referees.csv
+R-444,Pirom Un-prasert,pirom-un-prasert,Thailand,referees.csv
+R-445,Alberto Undiano Mallenco,alberto-undiano-mallenco,Spain,referees.csv
+R-446,László Vágner,laszlo-vagner,Hungary,referees.csv
+R-447,Bob Valentine,bob-valentine,Scotland,referees.csv
+R-448,Jesús Valenzuela,jesus-valenzuela,Venezuela,referees.csv
+R-449,Ricardo Vallarino,ricardo-vallarino,Uruguay,referees.csv
+R-450,Mario van der Ende,mario-van-der-ende,Netherlands,referees.csv
+R-451,Karel van der Meer,karel-van-der-meer,Netherlands,referees.csv
+R-452,Arie van Gemert,arie-van-gemert,Netherlands,referees.csv
+R-453,Marcel van Langenhove,marcel-van-langenhove,Belgium,referees.csv
+R-454,Johannes van Moorsel,johannes-van-moorsel,Netherlands,referees.csv
+R-455,Lucien van Nuffel,lucien-van-nuffel,Belgium,referees.csv
+R-456,Laurens van Ravens,laurens-van-ravens,Netherlands,referees.csv
+R-457,Cláudia Vasconcelos,claudia-vasconcelos,Brazil,referees.csv
+R-458,Kyros Vassaras,kyros-vassaras,Greece,referees.csv
+R-459,Michel Vautrot,michel-vautrot,France,referees.csv
+R-460,Mario Rubio Vázquez,mario-rubio-vazquez,Mexico,referees.csv
+R-461,Gilles Veissière,gilles-veissiere,France,referees.csv
+R-462,Carlos Velasco Carballo,carlos-velasco-carballo,Spain,referees.csv
+R-463,Lucila Venegas,lucila-venegas,Mexico,referees.csv
+R-464,Carlos Vera,carlos-vera,Ecuador,referees.csv
+R-465,Mário Vianna,mario-vianna,Brazil,referees.csv
+R-466,Ayrton Vieira de Moraes,ayrton-vieira-de-moraes,Brazil,referees.csv
+R-467,Raymond Vincenti,raymond-vincenti,France,referees.csv
+R-468,Slavko Vinčić,slavko-vincic,Slovenia,referees.csv
+R-469,Carina Vitulano,carina-vitulano,Italy,referees.csv
+R-470,Pál von Hertzka,pal-von-hertzka,Hungary,referees.csv
+R-471,Finau Vulivuli,finau-vulivuli,Fiji,referees.csv
+R-472,Alberto Warnken,alberto-warnken,Chile,referees.csv
+R-473,Howard Webb,howard-webb,England,referees.csv
+R-474,Jan Wegereef,jan-wegereef,Netherlands,referees.csv
+R-475,Hans-Joachim Weyland,hans-joachim-weyland,West Germany,referees.csv
+R-476,Clive White,clive-white,England,referees.csv
+R-477,Ben Williams,ben-williams,Australia,referees.csv
+R-478,Werner Winsemann,werner-winsemann,Canada,referees.csv
+R-479,Franz Wöhrer,franz-wohrer,Austria,referees.csv
+R-480,Ryszard Wójcik,ryszard-wojcik,Poland,referees.csv
+R-481,José Roberto Wright,jose-roberto-wright,Brazil,referees.csv
+R-482,Robert Wurtz,robert-wurtz,France,referees.csv
+R-483,Hans Wüthrich,hans-wuthrich,Switzerland,referees.csv
+R-484,Raymond Wyssling,raymond-wyssling,Switzerland,referees.csv
+R-485,Sachiko Yamagishi,sachiko-yamagishi,Japan,referees.csv
+R-486,Arturo Yamasaki Maldonado,arturo-yamasaki-maldonado,Peru,referees.csv
+R-487,Yoshimi Yamashita,yoshimi-yamashita,Japan,referees.csv
+R-488,Omer Yengo,omer-yengo,Congo,referees.csv
+R-489,Konstantin Zečević,konstantin-zecevic,Yugoslavia,referees.csv
+R-490,Dongqing Zhang,dongqing-zhang,China,referees.csv
+R-491,Vadim Zhuk,vadim-zhuk,Soviet Union,referees.csv
+R-492,István Zsolt,istvan-zsolt,Hungary,referees.csv
+R-493,Xiudi Zuo,xiudi-zuo,China,referees.csv

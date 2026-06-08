@@ -1,0 +1,21 @@
+team_name,model_team_name,model_score_v3,model_score_v3_rank,model_score_v3_status,fifa_component,supporting_data_component,elo_component,historical_component,reliability_component,data_quality_component,model_score_v2,fifa_points,fifa_rank,fifa_team_name,fifa_confederation,elo_rating,elo_rank,sample_size_label,matches_played,avg_goals_for,avg_goals_against,adjusted_power_rating,ranking_score,reliability_score,is_model_eligible
+France,France,99.84,1,fifa_dominant_full_data,100.0,96.71,94.46,96.94,100.0,100.0,96.94,1877.32,1.0,France,,1770.84,2.0,high_sample,73,1.863,1.1644,66.15,66.15,1.0,True
+Spain,Spain,98.94,2,fifa_dominant_full_data,99.92,80.26,54.52,95.57,100.0,100.0,95.57,1876.4,2.0,Spain,,1583.31,14.0,high_sample,67,1.6119,1.1194,57.21,57.21,1.0,True
+Argentina,Argentina,98.93,3,fifa_dominant_full_data,99.78,85.77,66.77,97.32,100.0,100.0,97.32,1874.81,3.0,Argentina,,1640.82,9.0,high_sample,88,1.7273,1.1477,70.66,70.66,1.0,True
+England,England,95.2,4,fifa_dominant_full_data,95.54,88.66,79.9,90.56,100.0,100.0,90.56,1825.97,4.0,England,,1702.5,6.0,high_sample,74,1.4054,0.9189,57.57,57.57,1.0,True
+Portugal,Portugal,89.08,5,fifa_dominant_full_data,90.14,68.9,54.49,82.38,71.0,73.1,82.38,1763.83,5.0,Portugal,,1583.19,15.0,medium_sample,35,1.7429,1.1714,50.11,50.11,0.71,True
+Brazil,Brazil,89.07,6,fifa_dominant_full_data,89.91,86.63,76.79,88.33,100.0,100.0,88.33,1761.16,6.0,Brazil,,1687.86,7.0,high_sample,114,2.0789,0.9474,87.69,87.69,1.0,True
+Netherlands,Netherlands,89.06,7,fifa_dominant_full_data,89.62,91.73,93.33,83.99,100.0,100.0,83.99,1757.87,7.0,Netherlands,,1765.54,3.0,high_sample,55,1.7455,0.9455,59.47,59.47,1.0,True
+Morocco,Morocco,87.86,8,fifa_dominant_full_data,89.45,57.67,38.84,79.98,47.4,56.58,79.98,1755.87,8.0,Morocco,,1509.68,29.0,medium_sample,23,0.8696,1.1739,43.8,43.8,0.474,True
+Belgium,Belgium,87.18,9,fifa_dominant_full_data,87.61,78.91,64.62,80.18,100.0,100.0,80.18,1734.71,9.0,Belgium,,1630.74,11.0,high_sample,51,1.3529,1.451,49.07,49.07,1.0,True
+Germany,Germany,87.17,10,fifa_dominant_full_data,87.23,88.04,83.44,84.75,100.0,100.0,84.75,1730.37,10.0,Germany,,1719.11,4.0,high_sample,112,2.0714,1.1607,84.28,84.28,1.0,True
+Croatia,Croatia,85.07,11,fifa_dominant_full_data,86.08,65.9,56.21,77.34,60.0,65.4,77.34,1717.07,11.0,Croatia,,1591.26,13.0,medium_sample,30,1.4333,1.1,50.01,50.01,0.6,True
+Italy,Italy,84.34,12,fifa_dominant_full_data,84.63,78.92,65.21,79.54,100.0,100.0,79.54,1700.37,12.0,Italy,,1633.49,10.0,high_sample,83,1.5422,0.9277,68.83,68.83,1.0,True
+Colombia,Colombia,82.79,13,fifa_dominant_full_data,83.99,59.96,50.63,73.95,45.6,55.32,73.95,1693.09,13.0,Colombia,,1565.06,19.0,medium_sample,22,1.4545,1.3636,46.18,46.18,0.456,True
+Senegal,Senegal,82.06,14,fifa_dominant_full_data,83.64,51.96,44.89,73.07,24.6,33.72,73.07,1688.99,14.0,Senegal,,1538.09,23.0,low_sample,12,1.3333,1.4167,47.3,47.3,0.246,True
+Mexico,Mexico,81.99,15,fifa_dominant_full_data,82.95,63.66,32.4,73.42,100.0,100.0,73.42,1681.03,15.0,Mexico,,1479.44,44.0,high_sample,60,1.0333,1.6833,39.48,39.48,1.0,True
+United States,United States,81.98,16,fifa_dominant_full_data,82.26,84.64,100.0,72.04,77.60000000000001,77.72,72.04,1673.13,16.0,USA,,1796.86,1.0,medium_sample,37,1.0811,1.7838,40.08,40.08,0.776,True
+Uruguay,Uruguay,81.66,17,fifa_dominant_full_data,82.25,70.44,48.17,74.78,100.0,100.0,74.78,1673.07,17.0,Uruguay,,1553.52,20.0,high_sample,59,1.5085,1.2881,54.61,54.61,1.0,True
+Japan,Japan,80.14,18,fifa_dominant_full_data,81.16,60.7,52.77,70.42,52.0,59.8,70.42,1660.43,18.0,Japan,,1575.09,18.0,medium_sample,25,1.0,1.32,43.03,43.03,0.52,True
+Switzerland,Switzerland,79.11,19,fifa_dominant_full_data,80.2,58.31,32.41,69.95,85.8,83.46,69.95,1649.4,19.0,Switzerland,,1479.5,43.0,medium_sample,41,1.3415,1.7805,40.42,40.42,0.858,True
+Denmark,Denmark,76.25,20,fifa_dominant_full_data,77.71,48.47,27.5,66.65,47.4,56.58,66.65,1620.81,20.0,Denmark,,1456.43,57.0,medium_sample,23,1.3478,1.2609,45.48,45.48,0.474,True

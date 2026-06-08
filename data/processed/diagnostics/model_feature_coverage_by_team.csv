@@ -1,0 +1,222 @@
+team,team_normalized,in_ratings_v31,in_official_2026,has_fifa,has_elo,has_xg,has_market_value,v31_enriched,fallback_v3,model_score_v31_status,xg_matches,players_with_market_value,squad_market_value_eur
+France,france,True,True,True,True,True,True,True,False,v31_xg_market_enriched,15.0,26.0,1750000000.0
+Spain,spain,True,True,True,True,True,True,True,False,v31_xg_market_enriched,8.0,26.0,1255000000.0
+England,england,True,True,True,True,True,True,True,False,v31_xg_market_enriched,14.0,26.0,1785000000.0
+Argentina,argentina,True,True,True,True,True,True,True,False,v31_xg_market_enriched,16.0,29.0,761200012.0
+Brazil,brazil,True,True,True,True,True,True,True,False,v31_xg_market_enriched,21.0,24.0,778500000.0
+Germany,germany,True,True,True,True,True,True,True,False,v31_xg_market_enriched,9.0,25.0,773500000.0
+Netherlands,netherlands,True,True,True,True,True,True,True,False,v31_xg_market_enriched,10.0,25.0,766000000.0
+Portugal,portugal,True,True,True,True,True,True,True,False,v31_xg_market_enriched,9.0,26.0,864500000.0
+Belgium,belgium,True,True,True,True,True,True,True,False,v31_xg_market_enriched,11.0,25.0,534200012.0
+Morocco,morocco,True,True,True,True,True,True,True,False,v31_xg_market_enriched,10.0,29.0,456000000.0
+Croatia,croatia,True,True,True,True,True,True,True,False,v31_xg_market_enriched,14.0,26.0,283299988.0
+Uruguay,uruguay,True,True,True,True,True,True,True,False,v31_xg_market_enriched,9.0,28.0,362450012.0
+Senegal,senegal,True,True,True,True,True,True,True,False,v31_xg_market_enriched,7.0,28.0,474000000.0
+United States,united states,True,True,True,True,True,True,True,False,v31_xg_market_enriched,4.0,27.0,356700012.0
+Italy,italy,True,False,True,True,True,True,True,False,v31_xg_market_enriched,1.0,28.0,833500000.0
+Colombia,colombia,True,True,True,True,True,True,True,False,v31_xg_market_enriched,4.0,26.0,300500000.0
+Switzerland,switzerland,True,True,True,True,True,True,True,False,v31_xg_market_enriched,8.0,26.0,322100006.0
+Japan,japan,True,True,True,True,True,True,True,False,v31_xg_market_enriched,8.0,27.0,264200012.0
+Mexico,mexico,True,True,True,True,True,True,True,False,v31_xg_market_enriched,8.0,12.0,79800003.0
+Ecuador,ecuador,True,True,True,True,True,True,True,False,v31_xg_market_enriched,3.0,32.0,366730011.0
+Ivory Coast,ivory coast,True,False,True,True,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Denmark,denmark,True,False,True,True,True,True,True,False,v31_xg_market_enriched,7.0,25.0,375000000.0
+Iran,iran,True,True,True,True,True,True,True,False,v31_xg_market_enriched,6.0,31.0,23080000.0
+DR Congo,dr congo,True,True,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Nigeria,nigeria,True,False,True,True,True,True,True,False,v31_xg_market_enriched,3.0,23.0,209080002.0
+Turkey,turkey,True,True,True,True,False,True,True,False,v31_market_enriched_missing_xg,,27.0,435200012.0
+Canada,canada,True,True,True,True,True,True,True,False,v31_xg_market_enriched,3.0,26.0,129380005.0
+Mali,mali,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Australia,australia,True,True,True,True,True,True,True,False,v31_xg_market_enriched,7.0,26.0,51230000.0
+South Korea,south korea,True,True,True,True,True,True,True,False,v31_xg_market_enriched,7.0,26.0,136750000.0
+Norway,norway,True,True,True,True,False,True,True,False,v31_market_enriched_missing_xg,,24.0,504000000.0
+Sweden,sweden,True,True,True,True,True,True,True,False,v31_xg_market_enriched,7.0,26.0,363980011.0
+Austria,austria,True,True,True,True,False,True,True,False,v31_market_enriched_missing_xg,,28.0,263399994.0
+Poland,poland,True,False,True,True,True,True,True,False,v31_xg_market_enriched,7.0,25.0,214500000.0
+Egypt,egypt,True,True,True,True,True,True,True,False,v31_xg_market_enriched,3.0,26.0,108000000.0
+Burkina Faso,burkina faso,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Algeria,algeria,True,True,True,True,False,True,True,False,v31_market_enriched_missing_xg,,26.0,227750000.0
+Russia,russia,True,False,True,True,True,True,True,False,v31_xg_market_enriched,5.0,29.0,205300003.0
+Serbia,serbia,True,False,True,True,True,True,True,False,v31_xg_market_enriched,6.0,28.0,298500000.0
+Ukraine,ukraine,True,False,True,True,False,True,True,False,v31_market_enriched_missing_xg,,26.0,261700012.0
+Wales,wales,True,False,True,True,True,True,True,False,v31_xg_market_enriched,3.0,25.0,197949997.0
+Cameroon,cameroon,True,False,True,True,True,False,True,False,v31_xg_enriched_missing_market,3.0,,
+Bosnia and Herzegovina,bosnia and herzegovina,True,True,True,True,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Tunisia,tunisia,True,True,True,True,True,True,True,False,v31_xg_market_enriched,6.0,29.0,52299999.0
+Panama,panama,True,True,True,True,True,True,True,False,v31_xg_market_enriched,3.0,23.0,32400002.0
+Cape Verde,cape verde,True,True,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Hungary,hungary,True,False,True,True,False,True,True,False,v31_market_enriched_missing_xg,,25.0,205600006.0
+Scotland,scotland,True,True,True,True,False,True,True,False,v31_market_enriched_missing_xg,,26.0,198149994.0
+Czech Republic,czech republic,True,True,True,True,False,True,True,False,v31_market_enriched_missing_xg,,25.0,171500000.0
+Paraguay,paraguay,True,True,True,True,False,True,True,False,v31_market_enriched_missing_xg,,25.0,134699997.0
+Greece,greece,True,False,True,True,False,True,True,False,v31_market_enriched_missing_xg,,24.0,288100006.0
+Qatar,qatar,True,True,True,True,True,True,True,False,v31_xg_market_enriched,3.0,25.0,18299999.0
+Romania,romania,True,False,True,True,True,True,True,False,v31_xg_market_enriched,1.0,26.0,97199997.0
+Peru,peru,True,False,True,True,True,True,True,False,v31_xg_market_enriched,4.0,24.0,28750000.0
+Slovakia,slovakia,True,False,True,True,False,True,True,False,v31_market_enriched_missing_xg,,27.0,130449997.0
+Saudi Arabia,saudi arabia,True,True,True,True,True,True,True,False,v31_xg_market_enriched,6.0,23.0,27629999.0
+Venezuela,venezuela,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,28.0,62779999.0
+Uzbekistan,uzbekistan,True,True,True,False,False,True,True,False,v31_market_enriched_missing_xg,,26.0,63750000.0
+Republic of Ireland,republic of ireland,True,False,True,True,False,True,True,False,v31_market_enriched_missing_xg,,26.0,185250000.0
+Guinea,guinea,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Iceland,iceland,True,False,True,True,True,True,True,False,v31_xg_market_enriched,3.0,23.0,74029999.0
+Chile,chile,True,False,True,True,False,True,True,False,v31_market_enriched_missing_xg,,26.0,72699997.0
+Slovenia,slovenia,True,False,True,True,False,True,True,False,v31_market_enriched_missing_xg,,25.0,142850006.0
+Curaçao,curacao,True,True,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Costa Rica,costa rica,True,False,True,True,True,True,True,False,v31_xg_market_enriched,6.0,23.0,18700001.0
+Haiti,haiti,True,True,True,True,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Syria,syria,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Iraq,iraq,True,True,True,True,False,True,True,False,v31_market_enriched_missing_xg,,28.0,19180000.0
+Ghana,ghana,True,True,True,True,True,True,True,False,v31_xg_market_enriched,3.0,25.0,199279999.0
+South Africa,south africa,True,True,True,True,False,True,True,False,v31_market_enriched_missing_xg,,23.0,41150002.0
+Gabon,gabon,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Angola,angola,True,False,True,True,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Benin,benin,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Bahrain,bahrain,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Zambia,zambia,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Albania,albania,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,23.0,81750000.0
+China PR,china pr,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Palestine,palestine,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Jordan,jordan,True,True,True,False,False,True,True,False,v31_market_enriched_missing_xg,,26.0,15980000.0
+Georgia,georgia,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,23.0,195300003.0
+North Macedonia,north macedonia,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,26.0,38700001.0
+Honduras,honduras,True,False,True,True,False,True,True,False,v31_market_enriched_missing_xg,,26.0,16299999.0
+Northern Ireland,northern ireland,True,False,True,True,False,True,True,False,v31_market_enriched_missing_xg,,28.0,80150002.0
+United Arab Emirates,united arab emirates,True,False,True,True,False,True,True,False,v31_market_enriched_missing_xg,,24.0,31129999.0
+Jamaica,jamaica,True,False,True,True,False,True,True,False,v31_market_enriched_missing_xg,,27.0,53779999.0
+Finland,finland,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,23.0,41599998.0
+Mozambique,mozambique,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Trinidad and Tobago,trinidad and tobago,True,False,True,True,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Madagascar,madagascar,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Kosovo,kosovo,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,25.0,114279999.0
+Israel,israel,True,False,True,True,False,True,True,False,v31_market_enriched_missing_xg,,25.0,85900002.0
+Equatorial Guinea,equatorial guinea,True,False,True,True,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Kyrgyz Republic,kyrgyz republic,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Bolivia,bolivia,True,False,True,True,False,True,True,False,v31_market_enriched_missing_xg,,28.0,18629999.0
+Kenya,kenya,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Tanzania,tanzania,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Niger,niger,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+West Germany,west germany,True,False,False,True,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Oman,oman,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,22.0,6100000.0
+Montenegro,montenegro,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,26.0,60130001.0
+Mauritania,mauritania,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+The Gambia,the gambia,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Sudan,sudan,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Korea DPR,korea dpr,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Sierra Leone,sierra leone,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Namibia,namibia,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Bulgaria,bulgaria,True,False,True,True,False,True,True,False,v31_market_enriched_missing_xg,,24.0,29750000.0
+New Zealand,new zealand,True,True,True,True,False,True,True,False,v31_market_enriched_missing_xg,,23.0,22200001.0
+Uganda,uganda,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,28.0,8700000.0
+Togo,togo,True,False,True,True,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Suriname,suriname,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Malawi,malawi,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Rwanda,rwanda,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Thailand,thailand,True,False,True,True,False,True,True,False,v31_market_enriched_missing_xg,,26.0,8700000.0
+Guatemala,guatemala,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,21.0,5330000.0
+Belarus,belarus,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,23.0,14300000.0
+Zimbabwe,zimbabwe,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Luxembourg,luxembourg,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,24.0,32900002.0
+Vietnam,vietnam,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,23.0,6380000.0
+Guinea-Bissau,guinea bissau,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Congo,congo,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Tajikistan,tajikistan,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,25.0,7780000.0
+El Salvador,el salvador,True,False,True,True,False,True,True,False,v31_market_enriched_missing_xg,,20.0,3930000.0
+Kuwait,kuwait,True,False,True,True,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Armenia,armenia,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,25.0,40380001.0
+Central African Republic,central african republic,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Lebanon,lebanon,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,23.0,6450000.0
+Comoros,comoros,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,21.0,3280000.0
+Kazakhstan,kazakhstan,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,27.0,17700001.0
+Liberia,liberia,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Turkmenistan,turkmenistan,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Burundi,burundi,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Libya,libya,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,19.0,11430000.0
+Lesotho,lesotho,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Botswana,botswana,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Yemen,yemen,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Guyana,guyana,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Yugoslavia,yugoslavia,True,False,False,True,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Soviet Union,soviet union,True,False,False,True,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Indonesia,indonesia,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,23.0,30680000.0
+Azerbaijan,azerbaijan,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,27.0,16230000.0
+New Caledonia,new caledonia,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Cyprus,cyprus,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,26.0,19100000.0
+Faroe Islands,faroe islands,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,23.0,4850000.0
+St Kitts and Nevis,st kitts and nevis,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Solomon Islands,solomon islands,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Estonia,estonia,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,24.0,7050000.0
+"Hong Kong, China",hong kong china,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Nicaragua,nicaragua,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,23.0,2580000.0
+Tahiti,tahiti,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Latvia,latvia,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,27.0,17680000.0
+Philippines,philippines,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,23.0,6180000.0
+India,india,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,23.0,4800000.0
+Malaysia,malaysia,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,28.0,7150000.0
+Dominican Republic,dominican republic,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,23.0,18030001.0
+Vanuatu,vanuatu,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Ethiopia,ethiopia,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,23.0,2780000.0
+Antigua and Barbuda,antigua and barbuda,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Grenada,grenada,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Lithuania,lithuania,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,23.0,18549999.0
+Singapore,singapore,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,27.0,3930000.0
+East Germany,east germany,True,False,False,True,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Cuba,cuba,True,False,True,True,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Eswatini,eswatini,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Bermuda,bermuda,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Saint Lucia,saint lucia,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Papua New Guinea,papua new guinea,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Afghanistan,afghanistan,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+South Sudan,south sudan,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+St Vincent and the Grenadines,st vincent and the grenadines,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Fiji,fiji,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,26.0,2450000.0
+Maldives,maldives,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Puerto Rico,puerto rico,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,24.0,1180000.0
+Czechoslovakia,czechoslovakia,True,False,False,True,True,False,True,False,v31_xg_enriched_missing_market,1.0,,
+Myanmar,myanmar,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,23.0,3100000.0
+Moldova,moldova,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,26.0,10230000.0
+Malta,malta,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,27.0,14350000.0
+Montserrat,montserrat,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Nepal,nepal,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Mauritius,mauritius,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Barbados,barbados,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Belize,belize,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Dominica,dominica,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Chad,chad,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Andorra,andorra,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,26.0,3380000.0
+China,china,True,False,False,True,False,True,True,False,v31_market_enriched_missing_xg,,26.0,12480000.0
+Eritrea,eritrea,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Bhutan,bhutan,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Mongolia,mongolia,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Cook Islands,cook islands,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Aruba,aruba,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Samoa,samoa,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Sri Lanka,sri lanka,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+American Samoa,american samoa,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Dutch East Indies,dutch east indies,True,False,False,True,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Chinese Taipei,chinese taipei,True,False,True,True,False,True,True,False,v31_market_enriched_missing_xg,,23.0,1920000.0
+Cambodia,cambodia,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,23.0,2380000.0
+Brunei Darussalam,brunei darussalam,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Macau,macau,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Bangladesh,bangladesh,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,23.0,7740000.0
+Cayman Islands,cayman islands,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+São Tomé and Príncipe,sao tome and principe,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Djibouti,djibouti,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Laos,laos,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,23.0,1300000.0
+Serbia and Montenegro,serbia and montenegro,True,False,False,True,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Somalia,somalia,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Zaire,zaire,True,False,False,True,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Tonga,tonga,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Timor-Leste,timor leste,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Guam,guam,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Pakistan,pakistan,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+North Korea,north korea,True,False,False,True,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Seychelles,seychelles,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Turks and Caicos Islands,turks and caicos islands,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Liechtenstein,liechtenstein,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Bahamas,bahamas,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Gibraltar,gibraltar,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,23.0,1200000.0
+British Virgin Islands,british virgin islands,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+US Virgin Islands,us virgin islands,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+Anguilla,anguilla,True,False,True,False,False,False,False,True,fallback_v3_no_advanced_coverage,,,
+San Marino,san marino,True,False,True,False,False,True,True,False,v31_market_enriched_missing_xg,,24.0,995000.0

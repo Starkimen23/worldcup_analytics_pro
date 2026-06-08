@@ -1,0 +1,6 @@
+metric,value
+fifa_weight,0.95
+supporting_data_weight,0.05
+teams,221.0
+teams_with_xg,0.0
+teams_with_market_value,0.0

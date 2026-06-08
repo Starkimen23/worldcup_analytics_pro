@@ -1,0 +1,86 @@
+team_id,team_name,team_slug,region,confederation_id,confederation_name,is_host_country_available,source_files
+T-01,Algeria,algeria,Africa,CF-2,Confederation of African Football,False,teams.csv;host_countries.csv
+T-02,Angola,angola,Africa,CF-2,Confederation of African Football,False,teams.csv;host_countries.csv
+T-03,Argentina,argentina,South America,CF-4,South American Football Confederation,True,teams.csv;host_countries.csv
+T-04,Australia,australia,Oceania,CF-1,Asian Football Confederation,False,teams.csv;host_countries.csv
+T-05,Austria,austria,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-06,Belgium,belgium,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-07,Bolivia,bolivia,South America,CF-4,South American Football Confederation,False,teams.csv;host_countries.csv
+T-08,Bosnia and Herzegovina,bosnia-and-herzegovina,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-09,Brazil,brazil,South America,CF-4,South American Football Confederation,True,teams.csv;host_countries.csv
+T-10,Bulgaria,bulgaria,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-11,Cameroon,cameroon,Africa,CF-2,Confederation of African Football,False,teams.csv;host_countries.csv
+T-12,Canada,canada,North America,CF-3,"Confederation of North, Central American and Caribbean Association Football",False,teams.csv;host_countries.csv
+T-13,Chile,chile,South America,CF-4,South American Football Confederation,True,teams.csv;host_countries.csv
+T-14,China,china,East Asia,CF-1,Asian Football Confederation,False,teams.csv;host_countries.csv
+T-16,Colombia,colombia,South America,CF-4,South American Football Confederation,False,teams.csv;host_countries.csv
+T-17,Costa Rica,costa-rica,Central America,CF-3,"Confederation of North, Central American and Caribbean Association Football",False,teams.csv;host_countries.csv
+T-18,Croatia,croatia,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-19,Cuba,cuba,Caribbean,CF-3,"Confederation of North, Central American and Caribbean Association Football",False,teams.csv;host_countries.csv
+T-20,Czech Republic,czech-republic,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-21,Czechoslovakia,czechoslovakia,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-22,Denmark,denmark,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-23,Dutch East Indies,dutch-east-indies,South East Asia,CF-1,Asian Football Confederation,False,teams.csv;host_countries.csv
+T-24,East Germany,east-germany,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-25,Ecuador,ecuador,South America,CF-4,South American Football Confederation,False,teams.csv;host_countries.csv
+T-26,Egypt,egypt,Africa,CF-2,Confederation of African Football,False,teams.csv;host_countries.csv
+T-27,El Salvador,el-salvador,Central America,CF-3,"Confederation of North, Central American and Caribbean Association Football",False,teams.csv;host_countries.csv
+T-28,England,england,Europe,CF-6,Union of European Football Associations,True,teams.csv;host_countries.csv
+T-30,France,france,Europe,CF-6,Union of European Football Associations,True,teams.csv;host_countries.csv
+T-31,Germany,germany,Europe,CF-6,Union of European Football Associations,True,teams.csv;host_countries.csv
+T-32,Ghana,ghana,Africa,CF-2,Confederation of African Football,False,teams.csv;host_countries.csv
+T-33,Greece,greece,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-34,Haiti,haiti,Caribbean,CF-3,"Confederation of North, Central American and Caribbean Association Football",False,teams.csv;host_countries.csv
+T-35,Honduras,honduras,Central America,CF-3,"Confederation of North, Central American and Caribbean Association Football",False,teams.csv;host_countries.csv
+T-36,Hungary,hungary,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-37,Iceland,iceland,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-38,Iran,iran,Middle East,CF-1,Asian Football Confederation,False,teams.csv;host_countries.csv
+T-39,Iraq,iraq,Middle East,CF-1,Asian Football Confederation,False,teams.csv;host_countries.csv
+T-40,Israel,israel,Middle East,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-41,Italy,italy,Europe,CF-6,Union of European Football Associations,True,teams.csv;host_countries.csv
+T-42,Ivory Coast,ivory-coast,Africa,CF-2,Confederation of African Football,False,teams.csv;host_countries.csv
+T-43,Jamaica,jamaica,Caribbean,CF-3,"Confederation of North, Central American and Caribbean Association Football",False,teams.csv;host_countries.csv
+T-44,Japan,japan,East Asia,CF-1,Asian Football Confederation,True,teams.csv;host_countries.csv
+T-45,Kuwait,kuwait,Middle East,CF-1,Asian Football Confederation,False,teams.csv;host_countries.csv
+T-46,Mexico,mexico,North America,CF-3,"Confederation of North, Central American and Caribbean Association Football",True,teams.csv;host_countries.csv
+T-47,Morocco,morocco,Africa,CF-2,Confederation of African Football,False,teams.csv;host_countries.csv
+T-48,Netherlands,netherlands,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-49,New Zealand,new-zealand,Oceania,CF-5,Oceania Football Confederation,False,teams.csv;host_countries.csv
+T-50,Nigeria,nigeria,Africa,CF-2,Confederation of African Football,False,teams.csv;host_countries.csv
+T-51,North Korea,north-korea,East Asia,CF-1,Asian Football Confederation,False,teams.csv;host_countries.csv
+T-52,Northern Ireland,northern-ireland,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-53,Norway,norway,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-54,Panama,panama,Central America,CF-3,"Confederation of North, Central American and Caribbean Association Football",False,teams.csv;host_countries.csv
+T-55,Paraguay,paraguay,South America,CF-4,South American Football Confederation,False,teams.csv;host_countries.csv
+T-56,Peru,peru,South America,CF-4,South American Football Confederation,False,teams.csv;host_countries.csv
+T-57,Poland,poland,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-58,Portugal,portugal,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-59,Qatar,qatar,Middle East,CF-1,Asian Football Confederation,True,teams.csv;host_countries.csv
+T-60,Republic of Ireland,republic-of-ireland,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-61,Romania,romania,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-62,Russia,russia,"Europe, Asia",CF-6,Union of European Football Associations,True,teams.csv;host_countries.csv
+T-63,Saudi Arabia,saudi-arabia,Middle East,CF-1,Asian Football Confederation,False,teams.csv;host_countries.csv
+T-64,Scotland,scotland,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-65,Senegal,senegal,Africa,CF-2,Confederation of African Football,False,teams.csv;host_countries.csv
+T-66,Serbia,serbia,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-67,Serbia and Montenegro,serbia-and-montenegro,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-68,Slovakia,slovakia,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-69,Slovenia,slovenia,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-70,South Africa,south-africa,Africa,CF-2,Confederation of African Football,True,teams.csv;host_countries.csv
+T-71,South Korea,south-korea,East Asia,CF-1,Asian Football Confederation,True,teams.csv;host_countries.csv
+T-72,Soviet Union,soviet-union,"Europe, Asia",CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-73,Spain,spain,Europe,CF-6,Union of European Football Associations,True,teams.csv;host_countries.csv
+T-74,Sweden,sweden,Europe,CF-6,Union of European Football Associations,True,teams.csv;host_countries.csv
+T-75,Switzerland,switzerland,Europe,CF-6,Union of European Football Associations,True,teams.csv;host_countries.csv
+T-77,Togo,togo,Africa,CF-2,Confederation of African Football,False,teams.csv;host_countries.csv
+T-78,Trinidad and Tobago,trinidad-and-tobago,Caribbean,CF-3,"Confederation of North, Central American and Caribbean Association Football",False,teams.csv;host_countries.csv
+T-79,Tunisia,tunisia,Africa,CF-2,Confederation of African Football,False,teams.csv;host_countries.csv
+T-80,Turkey,turkey,"Europe, Asia",CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-81,Ukraine,ukraine,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-82,United Arab Emirates,united-arab-emirates,Middle East,CF-1,Asian Football Confederation,False,teams.csv;host_countries.csv
+T-83,United States,united-states,North America,CF-3,"Confederation of North, Central American and Caribbean Association Football",True,teams.csv;host_countries.csv
+T-84,Uruguay,uruguay,South America,CF-4,South American Football Confederation,True,teams.csv;host_countries.csv
+T-85,Wales,wales,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-86,West Germany,west-germany,Europe,CF-6,Union of European Football Associations,True,teams.csv;host_countries.csv
+T-87,Yugoslavia,yugoslavia,Europe,CF-6,Union of European Football Associations,False,teams.csv;host_countries.csv
+T-88,Zaire,zaire,Africa,CF-2,Confederation of African Football,False,teams.csv;host_countries.csv

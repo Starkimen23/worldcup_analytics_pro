@@ -1,0 +1,16 @@
+artifact_type,path,status,notes
+markdown,docs/DATA_INVENTORY_WC2026.md,complete,Inventario resumido y apendice; CSV exhaustivo asociado
+csv,data/processed/diagnostics/full_data_inventory.csv,complete,Inventario por archivo bajo data/
+markdown,docs/DATA_LINEAGE_WC2026.md,complete,Linaje raw -> modelo -> API -> frontend
+markdown,docs/DATASETS_EXPLAINED_WC2026.md,complete,Datasets principales explicados
+markdown,docs/MODEL_V3_EXPLAINED.md,complete,Formula y componentes v3
+markdown,docs/MODEL_V31_EXPLAINED.md,complete,"Overlay v3.1, pesos existentes y fallback"
+markdown,docs/POISSON_AND_SCORE_MATRIX_EXPLAINED.md,complete,"Lambdas, score matrix y 1X2"
+markdown,docs/MONTE_CARLO_SIMULATOR_EXPLAINED.md,complete,Match/tournament simulation
+markdown,docs/API_FRONTEND_DATA_FLOW.md,complete,"Endpoints, servicios y pantallas"
+markdown,docs/MODEL_VALIDATION_EXPLAINED.md,complete,"Backtests, metricas, leakage y claims"
+markdown,docs/DRAW_CALIBRATION_EXPLAINED.md,complete,Draw audit y comunicacion UX
+markdown,docs/EXPLAINABILITY_MODEL_OUTPUTS.md,complete,JSON de explainability y ejemplos reales
+markdown,docs/WC2026_MODEL_TECHNICAL_WHITEPAPER.md,complete,Whitepaper tecnico
+markdown,docs/WC2026_MODEL_NON_TECHNICAL_EXPLANATION.md,complete,Explicacion no tecnica
+csv,data/processed/diagnostics/model_documentation_completion_checklist.csv,complete,Checklist de finalizacion documental

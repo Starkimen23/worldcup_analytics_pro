@@ -1,0 +1,5 @@
+model,coverage_segment,evaluated_matches,accuracy,balanced_accuracy,log_loss,brier_score,ranked_probability_score,ece,draw_f1
+v3_1_static_current_baseline,static_current_snapshot,44605,0.506087,0.442701,1.037429,0.618157,0.62325,0.028226,0.00077
+v4_dynamic_elo_form_logistic,elo_form_available,49339,0.55749,0.477503,0.970943,0.570119,0.564313,0.061633,0.0
+v4_ensemble_research,elo_form_available,49339,0.560591,0.479288,0.942846,0.557978,0.565989,0.024521,0.0
+v4_poisson_dynamic_lambdas,elo_form_available,49339,0.566955,0.482373,0.946367,0.559582,0.575937,0.059786,0.0

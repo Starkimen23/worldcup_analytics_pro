@@ -1,0 +1,10 @@
+{
+  "dataset": "team_dynamic_elo_asof",
+  "output_path": "data/processed/v4/team_dynamic_elo_asof.csv",
+  "source": "international_matches_clean",
+  "source_url": "data/processed/v4/international_matches_clean.csv",
+  "rows": 49339,
+  "generated_at": "2026-06-06T20:48:14+00:00",
+  "dry_run": false,
+  "notes": "Dynamic Elo is leakage-aware for the supplied match universe because pre-match ratings are recorded before each update."
+}

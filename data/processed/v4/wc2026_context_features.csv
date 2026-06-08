@@ -1,0 +1,73 @@
+match_id,match_date,group_name,team_a,team_b,venue,country_host,city,altitude,estimated_temperature_if_available,humidity_if_available,team_a_travel_distance_proxy,team_b_travel_distance_proxy,rest_days_team_a,rest_days_team_b,host_advantage,regional_advantage,time_zone_shift_proxy,context_status
+,,Group A,Mexico,South Africa,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group A,Mexico,Korea Republic,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group A,Mexico,Czechia,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group A,South Africa,Korea Republic,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group A,South Africa,Czechia,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group A,Korea Republic,Czechia,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group B,Canada,Bosnia and Herzegovina,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group B,Canada,Qatar,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group B,Canada,Switzerland,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group B,Bosnia and Herzegovina,Qatar,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group B,Bosnia and Herzegovina,Switzerland,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group B,Qatar,Switzerland,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group C,Brazil,Morocco,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group C,Brazil,Haiti,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group C,Brazil,Scotland,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group C,Morocco,Haiti,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group C,Morocco,Scotland,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group C,Haiti,Scotland,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group D,United States,Paraguay,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group D,United States,Australia,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group D,United States,Türkiye,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group D,Paraguay,Australia,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group D,Paraguay,Türkiye,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group D,Australia,Türkiye,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group E,Germany,Curaçao,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group E,Germany,Côte d'Ivoire,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group E,Germany,Ecuador,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group E,Curaçao,Côte d'Ivoire,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group E,Curaçao,Ecuador,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group E,Côte d'Ivoire,Ecuador,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group F,Netherlands,Japan,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group F,Netherlands,Sweden,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group F,Netherlands,Tunisia,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group F,Japan,Sweden,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group F,Japan,Tunisia,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group F,Sweden,Tunisia,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group G,Belgium,Egypt,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group G,Belgium,Iran,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group G,Belgium,New Zealand,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group G,Egypt,Iran,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group G,Egypt,New Zealand,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group G,Iran,New Zealand,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group H,Spain,Cape Verde,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group H,Spain,Saudi Arabia,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group H,Spain,Uruguay,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group H,Cape Verde,Saudi Arabia,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group H,Cape Verde,Uruguay,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group H,Saudi Arabia,Uruguay,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group I,France,Senegal,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group I,France,Iraq,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group I,France,Norway,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group I,Senegal,Iraq,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group I,Senegal,Norway,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group I,Iraq,Norway,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group J,Argentina,Algeria,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group J,Argentina,Austria,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group J,Argentina,Jordan,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group J,Algeria,Austria,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group J,Algeria,Jordan,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group J,Austria,Jordan,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group K,Portugal,DR Congo,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group K,Portugal,Uzbekistan,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group K,Portugal,Colombia,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group K,DR Congo,Uzbekistan,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group K,DR Congo,Colombia,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group K,Uzbekistan,Colombia,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group L,England,Croatia,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group L,England,Ghana,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group L,England,Panama,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group L,Croatia,Ghana,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group L,Croatia,Panama,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode
+,,Group L,Ghana,Panama,,,,,,,,,,,,,,pending_official_match_schedule_venue_geocode

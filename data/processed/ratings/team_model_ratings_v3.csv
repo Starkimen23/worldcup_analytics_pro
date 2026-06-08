@@ -1,0 +1,222 @@
+team_name,model_team_name,model_score_v3,model_score_v3_rank,model_score_v3_status,fifa_component,supporting_data_component,recent_xg_score,market_value_score,enrichment_coverage_score,elo_component,historical_component,reliability_component,data_quality_component,model_score_v2,fifa_points,fifa_rank,fifa_team_name,fifa_confederation,elo_rating,elo_rank,sample_size_label,matches_played,avg_goals_for,avg_goals_against,adjusted_power_rating,ranking_score,reliability_score,is_model_eligible
+France,France,99.84,1,fifa_dominant_full_data,100.0,96.71,,,,94.46,96.94,100.0,100.0,96.94,1877.32,1.0,France,,1770.84,2.0,high_sample,73,1.863,1.1644,66.15,66.15,1.0,True
+Spain,Spain,98.94,2,fifa_dominant_full_data,99.92,80.26,,,,54.52,95.57,100.0,100.0,95.57,1876.4,2.0,Spain,,1583.31,14.0,high_sample,67,1.6119,1.1194,57.21,57.21,1.0,True
+Argentina,Argentina,98.93,3,fifa_dominant_full_data,99.78,85.77,,,,66.77,97.32,100.0,100.0,97.32,1874.81,3.0,Argentina,,1640.82,9.0,high_sample,88,1.7273,1.1477,70.66,70.66,1.0,True
+England,England,95.2,4,fifa_dominant_full_data,95.54,88.66,,,,79.9,90.56,100.0,100.0,90.56,1825.97,4.0,England,,1702.5,6.0,high_sample,74,1.4054,0.9189,57.57,57.57,1.0,True
+Portugal,Portugal,89.08,5,fifa_dominant_full_data,90.14,68.9,,,,54.49,82.38,71.0,73.1,82.38,1763.83,5.0,Portugal,,1583.19,15.0,medium_sample,35,1.7429,1.1714,50.11,50.11,0.71,True
+Brazil,Brazil,89.07,6,fifa_dominant_full_data,89.91,86.63,,,,76.79,88.33,100.0,100.0,88.33,1761.16,6.0,Brazil,,1687.86,7.0,high_sample,114,2.0789,0.9474,87.69,87.69,1.0,True
+Netherlands,Netherlands,89.06,7,fifa_dominant_full_data,89.62,91.73,,,,93.33,83.99,100.0,100.0,83.99,1757.87,7.0,Netherlands,,1765.54,3.0,high_sample,55,1.7455,0.9455,59.47,59.47,1.0,True
+Morocco,Morocco,87.86,8,fifa_dominant_full_data,89.45,57.67,,,,38.84,79.98,47.4,56.58,79.98,1755.87,8.0,Morocco,,1509.68,29.0,medium_sample,23,0.8696,1.1739,43.8,43.8,0.474,True
+Belgium,Belgium,87.18,9,fifa_dominant_full_data,87.61,78.91,,,,64.62,80.18,100.0,100.0,80.18,1734.71,9.0,Belgium,,1630.74,11.0,high_sample,51,1.3529,1.451,49.07,49.07,1.0,True
+Germany,Germany,87.17,10,fifa_dominant_full_data,87.23,88.04,,,,83.44,84.75,100.0,100.0,84.75,1730.37,10.0,Germany,,1719.11,4.0,high_sample,112,2.0714,1.1607,84.28,84.28,1.0,True
+Croatia,Croatia,85.07,11,fifa_dominant_full_data,86.08,65.9,,,,56.21,77.34,60.0,65.4,77.34,1717.07,11.0,Croatia,,1591.26,13.0,medium_sample,30,1.4333,1.1,50.01,50.01,0.6,True
+Italy,Italy,84.34,12,fifa_dominant_full_data,84.63,78.92,,,,65.21,79.54,100.0,100.0,79.54,1700.37,12.0,Italy,,1633.49,10.0,high_sample,83,1.5422,0.9277,68.83,68.83,1.0,True
+Colombia,Colombia,82.79,13,fifa_dominant_full_data,83.99,59.96,,,,50.63,73.95,45.6,55.32,73.95,1693.09,13.0,Colombia,,1565.06,19.0,medium_sample,22,1.4545,1.3636,46.18,46.18,0.456,True
+Senegal,Senegal,82.06,14,fifa_dominant_full_data,83.64,51.96,,,,44.89,73.07,24.6,33.72,73.07,1688.99,14.0,Senegal,,1538.09,23.0,low_sample,12,1.3333,1.4167,47.3,47.3,0.246,True
+Mexico,Mexico,81.99,15,fifa_dominant_full_data,82.95,63.66,,,,32.4,73.42,100.0,100.0,73.42,1681.03,15.0,Mexico,,1479.44,44.0,high_sample,60,1.0333,1.6833,39.48,39.48,1.0,True
+United States,United States,81.98,16,fifa_dominant_full_data,82.26,84.64,,,,100.0,72.04,77.60000000000001,77.72,72.04,1673.13,16.0,USA,,1796.86,1.0,medium_sample,37,1.0811,1.7838,40.08,40.08,0.776,True
+Uruguay,Uruguay,81.66,17,fifa_dominant_full_data,82.25,70.44,,,,48.17,74.78,100.0,100.0,74.78,1673.07,17.0,Uruguay,,1553.52,20.0,high_sample,59,1.5085,1.2881,54.61,54.61,1.0,True
+Japan,Japan,80.14,18,fifa_dominant_full_data,81.16,60.7,,,,52.77,70.42,52.0,59.8,70.42,1660.43,18.0,Japan,,1575.09,18.0,medium_sample,25,1.0,1.32,43.03,43.03,0.52,True
+Switzerland,Switzerland,79.11,19,fifa_dominant_full_data,80.2,58.31,,,,32.41,69.95,85.8,83.46,69.95,1649.4,19.0,Switzerland,,1479.5,43.0,medium_sample,41,1.3415,1.7805,40.42,40.42,0.858,True
+Denmark,Denmark,76.25,20,fifa_dominant_full_data,77.71,48.47,,,,27.5,66.65,47.4,56.58,66.65,1620.81,20.0,Denmark,,1456.43,57.0,medium_sample,23,1.3478,1.2609,45.48,45.48,0.474,True
+Iran,Iran,75.49,21,fifa_dominant_full_data,77.24,42.34,,,,21.5,65.42,38.4,43.38,65.42,1615.3,21.0,IR Iran,,1428.29,73.0,low_sample,18,0.7222,1.7222,42.62,42.62,0.384,True
+Turkey,Turkey,74.48,22,fifa_dominant_full_data,75.82,49.04,,,,47.45,64.09,20.0,30.5,64.09,1599.04,22.0,Türkiye,,1550.13,21.0,low_sample,10,2.0,1.7,48.65,48.65,0.2,True
+Ecuador,Ecuador,73.82,23,fifa_dominant_full_data,75.45,42.76,,,,28.91,63.64,27.400000000000002,35.68,63.64,1594.78,23.0,Ecuador,,1463.07,50.0,low_sample,13,1.0769,1.0769,46.91,46.91,0.274,True
+Austria,Austria,73.81,24,fifa_dominant_full_data,75.34,53.71,,,,37.5,64.28,59.199999999999996,64.84,64.28,1593.45,24.0,Austria,,1503.42,31.0,medium_sample,29,1.4828,1.6207,45.68,45.68,0.592,True
+South Korea,South Korea,73.54,25,fifa_dominant_full_data,74.92,47.34,,,,13.53,63.38,79.4,78.98,63.38,1588.66,25.0,Korea Republic,,1390.84,83.0,medium_sample,38,1.0263,2.0526,38.49,38.49,0.794,True
+Nigeria,Nigeria,72.87,26,fifa_dominant_full_data,74.61,39.76,,,,10.67,62.78,43.8,54.06,62.78,1585.09,26.0,Nigeria,,1377.42,85.0,medium_sample,21,1.0952,1.4286,44.26,44.26,0.438,True
+Australia,Australia,72.86,27,fifa_dominant_full_data,74.23,49.96,,,,37.66,62.0,42.0,52.8,62.0,1580.67,27.0,Australia,,1504.14,30.0,medium_sample,20,0.85,1.85,42.29,42.29,0.42,True
+Algeria,Algeria,71.23,28,fifa_dominant_full_data,72.8,41.39,,,,28.33,60.38,27.400000000000002,35.68,60.38,1564.26,28.0,Algeria,,1460.34,51.0,low_sample,13,1.0,1.4615,45.56,45.56,0.274,True
+Egypt,Egypt,70.69,29,fifa_dominant_full_data,72.71,32.31,,,,16.78,58.92,15.6,19.92,58.92,1563.24,29.0,Egypt,,1406.11,79.0,very_low_sample,7,0.7143,1.7143,46.3,70.69,0.156,False
+Canada,Canada,70.19,30,fifa_dominant_full_data,72.12,33.57,,,,21.83,58.15,12.8,17.96,58.15,1556.48,30.0,Canada,,1429.85,71.0,very_low_sample,6,0.3333,2.0,46.54,70.19,0.128,False
+Norway,Norway,70.18,31,fifa_dominant_full_data,71.64,48.61,,,,57.78,57.73,17.4,21.18,57.73,1550.94,31.0,Norway,,1598.64,12.0,very_low_sample,8,0.875,1.0,47.28,70.18,0.174,False
+Ukraine,Ukraine,69.65,32,fifa_dominant_full_data,71.29,38.49,,,,36.26,57.1,10.0,16.0,57.1,1546.88,32.0,Ukraine,,1497.57,32.0,very_low_sample,5,1.0,1.4,48.99,69.65,0.1,False
+Panama,Panama,68.82,33,fifa_dominant_full_data,70.75,32.15,,,,22.63,56.37,6.4,13.48,56.37,1540.64,33.0,Panama,,1433.57,67.0,very_low_sample,3,0.6667,3.6667,48.07,68.82,0.064,False
+Ivory Coast,Ivory Coast,67.8,34,fifa_dominant_missing_history,70.08,24.46,,,,25.13,,19.2,22.44,,1532.98,34.0,Côte d'Ivoire,,1445.34,59.0,very_low_sample,9,1.4444,1.5556,47.57,67.8,0.192,False
+Poland,Poland,67.79,35,fifa_dominant_full_data,69.65,54.01,,,,35.47,58.37,77.4,77.58,58.37,1528.0,35.0,Poland,,1493.86,36.0,medium_sample,38,1.2895,1.3158,46.49,46.49,0.774,True
+Russia,Russia,67.78,36,fifa_dominant_full_data,69.44,43.38,,,,35.65,56.81,29.2,36.94,56.81,1525.6,36.0,Russia,,1494.72,35.0,low_sample,14,1.7143,1.4286,47.42,47.42,0.292,True
+Wales,Wales,67.73,37,fifa_dominant_full_data,69.33,37.37,,,,32.47,55.03,16.400000000000002,20.48,55.03,1524.29,37.0,Wales,,1479.77,42.0,very_low_sample,8,0.625,1.25,46.6,67.73,0.164,False
+Sweden,Sweden,67.72,38,fifa_dominant_full_data,68.5,75.51,,,,75.33,58.23,100.0,100.0,58.23,1514.77,38.0,Sweden,,1681.02,8.0,high_sample,51,1.5686,1.4314,50.11,50.11,1.0,True
+Serbia,Serbia,66.27,39,fifa_dominant_full_data,67.97,34.05,,,,24.26,53.54,19.2,22.44,53.54,1508.65,39.0,Serbia,,1441.23,60.0,very_low_sample,9,1.0,1.6667,46.61,66.27,0.192,False
+Paraguay,Paraguay,66.26,40,fifa_dominant_full_data,67.52,49.4,,,,36.01,54.96,56.599999999999994,63.02,54.96,1503.5,40.0,Paraguay,,1496.42,33.0,medium_sample,27,1.1111,1.4074,44.22,44.22,0.566,True
+Czech Republic,Czech Republic,65.78,41,fifa_dominant_full_data,67.34,36.07,,,,35.87,52.43,6.4,13.48,52.43,1501.38,41.0,Czechia,,1495.74,34.0,very_low_sample,3,1.0,1.3333,49.0,65.78,0.064,False
+Hungary,Hungary,65.77,42,fifa_dominant_full_data,67.27,50.5,,,,33.35,56.16,66.60000000000001,70.02,56.16,1500.58,42.0,Hungary,,1483.91,40.0,medium_sample,32,2.7188,1.7812,52.6,52.6,0.666,True
+Scotland,Scotland,65.76,43,fifa_dominant_full_data,67.07,41.9,,,,21.32,53.92,49.4,57.98,53.92,1498.35,43.0,Scotland,,1427.42,74.0,medium_sample,23,1.087,1.7826,42.07,42.07,0.494,True
+Tunisia,Tunisia,64.34,44,fifa_dominant_full_data,65.75,37.49,,,,20.91,52.22,38.4,43.38,52.22,1483.05,44.0,Tunisia,,1425.52,75.0,low_sample,18,0.7778,1.4444,43.23,43.23,0.384,True
+Cameroon,Cameroon,64.33,45,fifa_dominant_full_data,65.59,41.84,,,,20.38,52.13,54.800000000000004,61.76,52.13,1481.24,45.0,Cameroon,,1423.01,76.0,medium_sample,26,0.8462,1.8077,40.42,40.42,0.548,True
+DR Congo,DR Congo,64.32,46,fifa_dominant_fifa_only,65.34,45.0,,,,,,45.0,45.0,,1478.35,46.0,DR Congo,,,,,0,1.25,1.25,64.32,64.32,,
+Greece,Greece,63.51,47,fifa_dominant_full_data,65.12,32.95,,,,18.0,51.28,21.0,31.2,51.28,1475.82,47.0,Greece,,1411.86,78.0,low_sample,10,0.5,2.0,45.39,45.39,0.21,True
+Slovakia,Slovakia,63.43,48,fifa_dominant_full_data,64.95,34.63,,,,33.86,49.72,8.200000000000001,14.74,49.72,1473.94,48.0,Slovakia,,1486.3,38.0,very_low_sample,4,1.25,1.75,48.6,63.43,0.082,False
+Venezuela,Venezuela,63.42,49,fifa_dominant_fifa_only,64.44,45.0,,,,,,45.0,45.0,,1468.05,49.0,Venezuela,,,,,0,1.25,1.25,63.42,63.42,,
+Uzbekistan,Uzbekistan,63.25,50,fifa_dominant_fifa_only,64.21,45.0,,,,,,45.0,45.0,,1465.34,50.0,Uzbekistan,,,,,0,1.25,1.25,63.25,63.25,,
+Costa Rica,Costa Rica,62.74,51,fifa_dominant_full_data,63.73,43.92,,,,32.12,50.15,43.8,54.06,50.15,1459.9,51.0,Costa Rica,,1478.12,46.0,medium_sample,21,1.0476,1.8571,43.88,43.88,0.438,True
+Mali,Mali,62.73,52,fifa_dominant_fifa_only,63.67,45.0,,,,,,45.0,45.0,,1459.13,52.0,Mali,,,,,0,1.25,1.25,62.73,62.73,,
+Peru,Peru,62.2,53,fifa_dominant_full_data,63.38,39.79,,,,29.4,49.61,37.4,42.68,49.61,1455.87,53.0,Peru,,1465.37,48.0,low_sample,18,1.1667,1.8333,44.31,44.31,0.374,True
+Chile,Chile,62.19,54,fifa_dominant_full_data,63.33,52.45,,,,42.57,50.29,68.4,71.28,50.29,1455.28,54.0,Chile,,1527.21,25.0,medium_sample,33,1.2121,1.4848,42.95,42.95,0.684,True
+Qatar,Qatar,61.62,55,fifa_dominant_full_data,63.3,29.76,,,,24.18,47.76,6.4,13.48,47.76,1454.96,55.0,Qatar,,1440.86,64.0,very_low_sample,3,0.3333,2.3333,48.19,61.62,0.064,False
+Romania,Romania,61.61,56,fifa_dominant_full_data,62.97,49.61,,,,46.4,49.6,44.800000000000004,54.76,49.6,1451.16,56.0,Romania,,1545.2,22.0,medium_sample,21,1.4286,1.5238,45.96,45.96,0.448,True
+Iraq,Iraq,60.93,57,fifa_dominant_full_data,62.63,28.62,,,,22.01,46.98,6.4,13.48,46.98,1447.14,57.0,Iraq,,1430.68,70.0,very_low_sample,3,0.3333,1.3333,48.37,60.93,0.064,False
+Slovenia,Slovenia,60.92,58,fifa_dominant_full_data,62.56,32.12,,,,27.87,47.1,12.8,17.96,47.1,1446.44,58.0,Slovenia,,1458.18,54.0,very_low_sample,6,0.8333,1.6667,47.42,60.92,0.128,False
+Republic of Ireland,Republic of Ireland,60.74,59,fifa_dominant_full_data,61.71,42.26,,,,42.14,47.59,26.400000000000002,34.98,47.59,1436.63,59.0,Republic of Ireland,,1525.18,26.0,low_sample,13,0.7692,0.7692,46.0,46.0,0.264,True
+South Africa,South Africa,59.62,60,fifa_dominant_full_data,61.11,31.27,,,,24.25,45.61,19.2,22.44,45.61,1429.73,60.0,South Africa,,1441.21,61.0,very_low_sample,9,1.2222,1.7778,46.77,59.62,0.192,False
+Saudi Arabia,Saudi Arabia,58.89,61,fifa_dominant_full_data,60.39,30.42,,,,8.02,45.85,40.2,44.64,45.85,1421.43,61.0,Saudi Arabia,,1365.0,86.0,low_sample,19,0.7368,2.3158,41.58,41.58,0.402,True
+Burkina Faso,Burkina Faso,58.88,62,fifa_dominant_fifa_only,59.61,45.0,,,,,,45.0,45.0,,1412.49,62.0,Burkina Faso,,,,,0,1.25,1.25,58.88,58.88,,
+Jordan,Jordan,57.15,63,fifa_dominant_fifa_only,57.79,45.0,,,,,,45.0,45.0,,1391.45,63.0,Jordan,,,,,0,1.25,1.25,57.15,57.15,,
+Albania,Albania,56.87,64,fifa_dominant_fifa_only,57.49,45.0,,,,,,45.0,45.0,,1388.06,64.0,Albania,,,,,0,1.25,1.25,56.87,56.87,,
+Bosnia and Herzegovina,Bosnia and Herzegovina,55.96,65,fifa_dominant_full_data,57.3,30.6,,,,32.35,40.82,6.4,13.48,40.82,1385.84,65.0,Bosnia and Herzegovina,,1479.24,45.0,very_low_sample,3,1.3333,1.3333,49.11,55.96,0.064,False
+Honduras,Honduras,55.22,66,fifa_dominant_full_data,56.82,24.81,,,,12.45,40.64,19.2,22.44,40.64,1380.27,66.0,Honduras,,1385.77,84.0,very_low_sample,9,0.3333,1.5556,45.14,55.22,0.192,False
+North Macedonia,North Macedonia,55.21,67,fifa_dominant_fifa_only,56.1,45.0,,,,,,45.0,45.0,,1372.04,67.0,North Macedonia,,,,,0,1.25,1.25,55.21,55.21,,
+United Arab Emirates,United Arab Emirates,54.46,68,fifa_dominant_full_data,55.96,25.98,,,,22.16,39.28,6.4,13.48,39.28,1370.47,68.0,United Arab Emirates,,1431.4,69.0,very_low_sample,3,0.6667,3.6667,48.07,54.46,0.064,False
+Cape Verde,Cape Verde,54.45,69,fifa_dominant_fifa_only,55.59,45.0,,,,,,45.0,45.0,,1366.13,69.0,Cape Verde,,,,,0,1.25,1.25,54.45,54.45,,
+Northern Ireland,Northern Ireland,54.18,70,fifa_dominant_full_data,55.24,34.08,,,,28.33,40.01,26.400000000000002,34.98,40.01,1362.16,70.0,Northern Ireland,,1460.34,52.0,low_sample,13,1.0,1.7692,45.29,45.29,0.264,True
+Jamaica,Jamaica,53.36,71,fifa_dominant_full_data,54.88,24.38,,,,19.26,38.02,6.4,13.48,38.02,1358.0,71.0,Jamaica,,1417.77,77.0,very_low_sample,3,1.0,3.0,48.71,53.36,0.064,False
+Georgia,Georgia,53.35,72,fifa_dominant_fifa_only,54.2,45.0,,,,,,45.0,45.0,,1350.18,72.0,Georgia,,,,,0,1.25,1.25,53.35,53.35,,
+Finland,Finland,53.34,73,fifa_dominant_fifa_only,53.87,45.0,,,,,,45.0,45.0,,1346.41,73.0,Finland,,,,,0,1.25,1.25,53.34,53.34,,
+Ghana,Ghana,52.78,74,fifa_dominant_full_data,53.86,32.29,,,,23.07,38.61,31.0,38.2,38.61,1346.31,74.0,Ghana,,1435.66,66.0,low_sample,15,1.2,1.5333,45.68,45.68,0.31,True
+Iceland,Iceland,52.44,75,fifa_dominant_full_data,53.76,27.31,,,,27.71,36.72,6.4,13.48,36.72,1345.07,75.0,Iceland,,1457.45,56.0,very_low_sample,3,0.6667,1.6667,48.42,52.44,0.064,False
+Bolivia,Bolivia,50.92,76,fifa_dominant_full_data,52.4,22.82,,,,14.43,35.37,13.8,18.66,35.37,1329.42,76.0,Bolivia,,1395.09,82.0,very_low_sample,6,0.1667,3.3333,45.64,50.92,0.138,False
+Israel,Israel,50.91,77,fifa_dominant_full_data,52.3,29.39,,,,34.39,35.04,6.4,13.48,35.04,1328.33,77.0,Israel,,1488.81,37.0,very_low_sample,3,0.3333,1.0,48.43,50.91,0.064,False
+Kosovo,Kosovo,50.9,78,fifa_dominant_fifa_only,51.48,45.0,,,,,,45.0,45.0,,1318.83,78.0,Kosovo,,,,,0,1.25,1.25,50.9,50.9,,
+Oman,Oman,50.71,79,fifa_dominant_fifa_only,51.01,45.0,,,,,,45.0,45.0,,1313.46,79.0,Oman,,,,,0,1.25,1.25,50.71,50.71,,
+Guinea,Guinea,49.6,80,fifa_dominant_fifa_only,49.84,45.0,,,,,,45.0,45.0,,1300.01,80.0,Guinea,,,,,0,1.25,1.25,49.6,49.6,,
+Montenegro,Montenegro,49.23,81,fifa_dominant_fifa_only,49.45,45.0,,,,,,45.0,45.0,,1295.52,81.0,Montenegro,,,,,0,1.25,1.25,49.23,49.23,,
+Curaçao,Curaçao,49.16,82,fifa_dominant_fifa_only,49.38,45.0,,,,,,45.0,45.0,,1294.65,82.0,Curaçao,,,,,0,1.25,1.25,49.16,49.16,,
+Haiti,Haiti,47.81,83,fifa_dominant_full_data,49.12,22.99,,,,21.6,31.36,6.4,13.48,31.36,1291.71,83.0,Haiti,,1428.74,72.0,very_low_sample,3,0.6667,4.6667,47.89,47.81,0.064,False
+Syria,Syria,47.8,84,fifa_dominant_fifa_only,48.85,45.0,,,,,,45.0,45.0,,1288.56,84.0,Syria,,,,,0,1.25,1.25,47.8,47.8,,
+New Zealand,New Zealand,46.59,85,fifa_dominant_full_data,48.24,15.18,,,,0.0,30.54,12.8,17.96,30.54,1281.57,85.0,New Zealand,,1327.33,88.0,very_low_sample,6,0.6667,2.3333,46.63,46.59,0.128,False
+Bulgaria,Bulgaria,46.58,86,fifa_dominant_full_data,48.01,32.13,,,,14.46,31.66,53.800000000000004,61.06,31.66,1278.9,86.0,Bulgaria,,1395.21,81.0,medium_sample,26,0.8462,2.0385,39.65,39.65,0.538,True
+Gabon,Gabon,46.57,87,fifa_dominant_fifa_only,47.45,45.0,,,,,,45.0,45.0,,1272.51,87.0,Gabon,,,,,0,1.25,1.25,46.57,46.57,,
+Uganda,Uganda,46.56,88,fifa_dominant_fifa_only,46.72,45.0,,,,,,45.0,45.0,,1264.09,88.0,Uganda,,,,,0,1.25,1.25,46.56,46.56,,
+Angola,Angola,45.63,89,fifa_dominant_full_data,46.64,26.41,,,,32.67,28.49,6.4,13.48,28.49,1263.1,89.0,Angola,,1480.73,41.0,very_low_sample,3,0.3333,0.6667,48.49,45.63,0.064,False
+Benin,Benin,45.62,90,fifa_dominant_fifa_only,46.28,45.0,,,,,,45.0,45.0,,1258.98,90.0,Benin,,,,,0,1.25,1.25,45.62,45.62,,
+Bahrain,Bahrain,45.61,91,fifa_dominant_fifa_only,46.24,45.0,,,,,,45.0,45.0,,1258.53,91.0,Bahrain,,,,,0,1.25,1.25,45.61,45.61,,
+Zambia,Zambia,45.6,92,fifa_dominant_fifa_only,46.0,45.0,,,,,,45.0,45.0,,1255.82,92.0,Zambia,,,,,0,1.25,1.25,45.6,45.6,,
+Thailand,Thailand,44.87,93,fifa_dominant_missing_history,45.68,29.44,,,,24.25,,45.0,45.0,,1252.14,93.0,Thailand,,1441.2,62.0,,0,1.25,1.25,44.87,44.87,,
+China PR,China PR,44.86,94,fifa_dominant_fifa_only,45.64,45.0,,,,,,45.0,45.0,,1251.6,94.0,China PR,,,,,0,1.25,1.25,44.86,44.86,,
+Palestine,Palestine,44.85,95,fifa_dominant_fifa_only,45.04,45.0,,,,,,45.0,45.0,,1244.73,95.0,Palestine,,,,,0,1.25,1.25,44.85,44.85,,
+Guatemala,Guatemala,44.84,96,fifa_dominant_fifa_only,44.93,45.0,,,,,,45.0,45.0,,1243.47,96.0,Guatemala,,,,,0,1.25,1.25,44.84,44.84,,
+Belarus,Belarus,44.31,97,fifa_dominant_fifa_only,44.27,45.0,,,,,,45.0,45.0,,1235.82,97.0,Belarus,,,,,0,1.25,1.25,44.31,44.31,,
+Luxembourg,Luxembourg,43.64,98,fifa_dominant_fifa_only,43.57,45.0,,,,,,45.0,45.0,,1227.77,98.0,Luxembourg,,,,,0,1.25,1.25,43.64,43.64,,
+Vietnam,Vietnam,43.46,99,fifa_dominant_fifa_only,43.38,45.0,,,,,,45.0,45.0,,1225.68,99.0,Vietnam,,,,,0,1.25,1.25,43.46,43.46,,
+El Salvador,El Salvador,41.98,100,fifa_dominant_full_data,43.35,16.0,,,,7.01,24.88,12.8,17.96,24.88,1225.26,100.0,El Salvador,,1360.23,87.0,very_low_sample,6,0.1667,3.6667,45.76,41.98,0.128,False
+Mozambique,Mozambique,41.97,101,fifa_dominant_fifa_only,43.27,45.0,,,,,,45.0,45.0,,1224.31,101.0,Mozambique,,,,,0,1.25,1.25,41.97,41.97,,
+Trinidad and Tobago,Trinidad and Tobago,41.96,102,fifa_dominant_full_data,43.15,23.56,,,,29.09,24.45,6.4,13.48,24.45,1222.94,102.0,Trinidad and Tobago,,1463.92,49.0,very_low_sample,3,0.0,1.3333,48.26,41.96,0.064,False
+Tajikistan,Tajikistan,41.95,103,fifa_dominant_fifa_only,43.05,45.0,,,,,,45.0,45.0,,1221.78,103.0,Tajikistan,,,,,0,1.25,1.25,41.95,41.95,,
+Madagascar,Madagascar,41.66,104,fifa_dominant_fifa_only,41.48,45.0,,,,,,45.0,45.0,,1203.76,104.0,Madagascar,,,,,0,1.25,1.25,41.66,41.66,,
+Equatorial Guinea,Equatorial Guinea,40.31,105,fifa_dominant_missing_history,40.74,32.09,,,,27.79,,45.0,45.0,,1195.2,105.0,Equatorial Guinea,,1457.8,55.0,,0,1.25,1.25,40.31,40.31,,
+Armenia,Armenia,40.3,106,fifa_dominant_fifa_only,40.41,45.0,,,,,,45.0,45.0,,1191.42,106.0,Armenia,,,,,0,1.25,1.25,40.3,40.3,,
+Kyrgyz Republic,Kyrgyz Republic,40.29,107,fifa_dominant_fifa_only,40.38,45.0,,,,,,45.0,45.0,,1191.14,107.0,Kyrgyz Republic,,,,,0,1.25,1.25,40.29,40.29,,
+Lebanon,Lebanon,40.28,108,fifa_dominant_fifa_only,40.11,45.0,,,,,,45.0,45.0,,1187.96,108.0,Lebanon,,,,,0,1.25,1.25,40.28,40.28,,
+Comoros,Comoros,40.27,109,fifa_dominant_fifa_only,40.1,45.0,,,,,,45.0,45.0,,1187.91,109.0,Comoros,,,,,0,1.25,1.25,40.27,40.27,,
+Kazakhstan,Kazakhstan,39.94,110,fifa_dominant_fifa_only,39.67,45.0,,,,,,45.0,45.0,,1182.96,110.0,Kazakhstan,,,,,0,1.25,1.25,39.94,39.94,,
+Kenya,Kenya,39.88,111,fifa_dominant_fifa_only,39.61,45.0,,,,,,45.0,45.0,,1182.23,111.0,Kenya,,,,,0,1.25,1.25,39.88,39.88,,
+Libya,Libya,39.87,112,fifa_dominant_fifa_only,39.6,45.0,,,,,,45.0,45.0,,1182.08,112.0,Libya,,,,,0,1.25,1.25,39.87,39.87,,
+Tanzania,Tanzania,39.72,113,fifa_dominant_fifa_only,39.44,45.0,,,,,,45.0,45.0,,1180.27,113.0,Tanzania,,,,,0,1.25,1.25,39.72,39.72,,
+Niger,Niger,39.67,114,fifa_dominant_fifa_only,39.39,45.0,,,,,,45.0,45.0,,1179.66,114.0,Niger,,,,,0,1.25,1.25,39.67,39.67,,
+West Germany,West Germany,39.66,115,insufficient_fifa_data,,72.11,,,,81.15,,45.0,45.0,,,,,,1708.34,5.0,,0,1.25,1.25,39.66,39.66,,
+Mauritania,Mauritania,38.93,116,fifa_dominant_fifa_only,38.61,45.0,,,,,,45.0,45.0,,1170.72,115.0,Mauritania,,,,,0,1.25,1.25,38.93,38.93,,
+The Gambia,The Gambia,38.07,117,fifa_dominant_fifa_only,37.71,45.0,,,,,,45.0,45.0,,1160.38,116.0,The Gambia,,,,,0,1.25,1.25,38.07,38.07,,
+Sudan,Sudan,37.82,118,fifa_dominant_fifa_only,37.44,45.0,,,,,,45.0,45.0,,1157.22,117.0,Sudan,,,,,0,1.25,1.25,37.82,37.82,,
+Korea DPR,Korea DPR,37.3,119,fifa_dominant_fifa_only,36.9,45.0,,,,,,45.0,45.0,,1151.05,118.0,Korea DPR,,,,,0,1.25,1.25,37.3,37.3,,
+Sierra Leone,Sierra Leone,37.13,120,fifa_dominant_fifa_only,36.72,45.0,,,,,,45.0,45.0,,1148.98,119.0,Sierra Leone,,,,,0,1.25,1.25,37.13,37.13,,
+Namibia,Namibia,37.12,121,fifa_dominant_fifa_only,36.71,45.0,,,,,,45.0,45.0,,1148.84,120.0,Namibia,,,,,0,1.25,1.25,37.12,37.12,,
+Togo,Togo,35.66,122,fifa_dominant_full_data,36.58,18.23,,,,22.39,16.86,6.4,13.48,16.86,1147.31,121.0,Togo,,1432.47,68.0,very_low_sample,3,0.3333,2.0,48.25,35.66,0.064,False
+Indonesia,Indonesia,35.65,123,fifa_dominant_fifa_only,36.36,45.0,,,,,,45.0,45.0,,1144.88,122.0,Indonesia,,,,,0,1.25,1.25,35.65,35.65,,
+Faroe Islands,Faroe Islands,35.64,124,fifa_dominant_fifa_only,35.69,45.0,,,,,,45.0,45.0,,1137.14,123.0,Faroe Islands,,,,,0,1.25,1.25,35.64,35.64,,
+Azerbaijan,Azerbaijan,35.63,125,fifa_dominant_fifa_only,35.65,45.0,,,,,,45.0,45.0,,1136.67,124.0,Azerbaijan,,,,,0,1.25,1.25,35.63,35.63,,
+Suriname,Suriname,35.62,126,fifa_dominant_fifa_only,35.28,45.0,,,,,,45.0,45.0,,1132.43,125.0,Suriname,,,,,0,1.25,1.25,35.62,35.62,,
+Cyprus,Cyprus,35.43,127,fifa_dominant_fifa_only,34.93,45.0,,,,,,45.0,45.0,,1128.33,126.0,Cyprus,,,,,0,1.25,1.25,35.43,35.43,,
+Malawi,Malawi,35.4,128,fifa_dominant_fifa_only,34.9,45.0,,,,,,45.0,45.0,,1128.03,127.0,Malawi,,,,,0,1.25,1.25,35.4,35.4,,
+Rwanda,Rwanda,35.29,129,fifa_dominant_fifa_only,34.78,45.0,,,,,,45.0,45.0,,1126.62,128.0,Rwanda,,,,,0,1.25,1.25,35.29,35.29,,
+Estonia,Estonia,34.83,130,fifa_dominant_fifa_only,34.3,45.0,,,,,,45.0,45.0,,1121.1,129.0,Estonia,,,,,0,1.25,1.25,34.83,34.83,,
+Zimbabwe,Zimbabwe,34.59,131,fifa_dominant_fifa_only,34.04,45.0,,,,,,45.0,45.0,,1118.12,130.0,Zimbabwe,,,,,0,1.25,1.25,34.59,34.59,,
+Nicaragua,Nicaragua,34.34,132,fifa_dominant_fifa_only,33.78,45.0,,,,,,45.0,45.0,,1115.13,131.0,Nicaragua,,,,,0,1.25,1.25,34.34,34.34,,
+Guinea-Bissau,Guinea-Bissau,33.78,133,fifa_dominant_fifa_only,33.19,45.0,,,,,,45.0,45.0,,1108.38,132.0,Guinea-Bissau,,,,,0,1.25,1.25,33.78,33.78,,
+Congo,Congo,33.58,134,fifa_dominant_fifa_only,32.98,45.0,,,,,,45.0,45.0,,1105.96,133.0,Congo,,,,,0,1.25,1.25,33.58,33.58,,
+Kuwait,Kuwait,32.2,135,fifa_dominant_full_data,32.91,18.74,,,,27.38,12.62,6.4,13.48,12.62,1105.1,134.0,Kuwait,,1455.89,58.0,very_low_sample,3,0.6667,2.0,48.36,32.2,0.064,False
+Philippines,Philippines,32.19,136,fifa_dominant_fifa_only,31.95,45.0,,,,,,45.0,45.0,,1094.1,135.0,Philippines,,,,,0,1.25,1.25,32.19,32.19,,
+India,India,32.18,137,fifa_dominant_fifa_only,31.69,45.0,,,,,,45.0,45.0,,1091.03,136.0,India,,,,,0,1.25,1.25,32.18,32.18,,
+Latvia,Latvia,32.17,138,fifa_dominant_fifa_only,31.65,45.0,,,,,,45.0,45.0,,1090.57,137.0,Latvia,,,,,0,1.25,1.25,32.17,32.17,,
+Malaysia,Malaysia,31.96,139,fifa_dominant_fifa_only,31.27,45.0,,,,,,45.0,45.0,,1086.22,138.0,Malaysia,,,,,0,1.25,1.25,31.96,31.96,,
+Central African Republic,Central African Republic,31.74,140,fifa_dominant_fifa_only,31.04,45.0,,,,,,45.0,45.0,,1083.57,139.0,Central African Republic,,,,,0,1.25,1.25,31.74,31.74,,
+Liberia,Liberia,31.36,141,fifa_dominant_fifa_only,30.64,45.0,,,,,,45.0,45.0,,1079.02,140.0,Liberia,,,,,0,1.25,1.25,31.36,31.36,,
+Turkmenistan,Turkmenistan,31.33,142,fifa_dominant_fifa_only,30.61,45.0,,,,,,45.0,45.0,,1078.65,141.0,Turkmenistan,,,,,0,1.25,1.25,31.33,31.33,,
+Burundi,Burundi,31.27,143,fifa_dominant_fifa_only,30.55,45.0,,,,,,45.0,45.0,,1078.01,142.0,Burundi,,,,,0,1.25,1.25,31.27,31.27,,
+Dominican Republic,Dominican Republic,31.26,144,fifa_dominant_fifa_only,30.55,45.0,,,,,,45.0,45.0,,1077.95,143.0,Dominican Republic,,,,,0,1.25,1.25,31.26,31.26,,
+Ethiopia,Ethiopia,30.74,145,fifa_dominant_fifa_only,29.99,45.0,,,,,,45.0,45.0,,1071.55,144.0,Ethiopia,,,,,0,1.25,1.25,30.74,30.74,,
+Lesotho,Lesotho,30.38,146,fifa_dominant_fifa_only,29.61,45.0,,,,,,45.0,45.0,,1067.13,145.0,Lesotho,,,,,0,1.25,1.25,30.38,30.38,,
+Botswana,Botswana,30.09,147,fifa_dominant_fifa_only,29.31,45.0,,,,,,45.0,45.0,,1063.63,146.0,Botswana,,,,,0,1.25,1.25,30.09,30.09,,
+Singapore,Singapore,29.75,148,fifa_dominant_fifa_only,28.95,45.0,,,,,,45.0,45.0,,1059.53,147.0,Singapore,,,,,0,1.25,1.25,29.75,29.75,,
+Lithuania,Lithuania,29.66,149,fifa_dominant_fifa_only,28.85,45.0,,,,,,45.0,45.0,,1058.42,148.0,Lithuania,,,,,0,1.25,1.25,29.66,29.66,,
+Yemen,Yemen,28.93,150,fifa_dominant_fifa_only,28.08,45.0,,,,,,45.0,45.0,,1049.49,149.0,Yemen,,,,,0,1.25,1.25,28.93,28.93,,
+Guyana,Guyana,28.91,151,fifa_dominant_fifa_only,28.06,45.0,,,,,,45.0,45.0,,1049.32,150.0,Guyana,,,,,0,1.25,1.25,28.91,28.91,,
+Yugoslavia,Yugoslavia,28.47,152,insufficient_fifa_data,,51.76,,,,54.01,,45.0,45.0,,,,,,1580.91,16.0,,0,1.25,1.25,28.47,28.47,,
+Soviet Union,Soviet Union,28.3,153,insufficient_fifa_data,,51.45,,,,53.6,,45.0,45.0,,,,,,1579.01,17.0,,0,1.25,1.25,28.3,28.3,,
+New Caledonia,New Caledonia,27.89,154,fifa_dominant_fifa_only,26.99,45.0,,,,,,45.0,45.0,,1036.95,151.0,New Caledonia,,,,,0,1.25,1.25,27.89,27.89,,
+St Kitts and Nevis,St Kitts and Nevis,27.83,155,fifa_dominant_fifa_only,26.93,45.0,,,,,,45.0,45.0,,1036.33,152.0,St Kitts and Nevis,,,,,0,1.25,1.25,27.83,27.83,,
+Solomon Islands,Solomon Islands,27.47,156,fifa_dominant_fifa_only,26.55,45.0,,,,,,45.0,45.0,,1031.89,153.0,Solomon Islands,,,,,0,1.25,1.25,27.47,27.47,,
+Fiji,Fiji,27.29,157,fifa_dominant_fifa_only,26.36,45.0,,,,,,45.0,45.0,,1029.7,154.0,Fiji,,,,,0,1.25,1.25,27.29,27.29,,
+"Hong Kong, China","Hong Kong, China",27.04,158,fifa_dominant_fifa_only,26.09,45.0,,,,,,45.0,45.0,,1026.63,155.0,"Hong Kong, China",,,,,0,1.25,1.25,27.04,27.04,,
+Puerto Rico,Puerto Rico,27.0,159,fifa_dominant_fifa_only,26.05,45.0,,,,,,45.0,45.0,,1026.11,156.0,Puerto Rico,,,,,0,1.25,1.25,27.0,27.0,,
+Tahiti,Tahiti,26.41,160,fifa_dominant_fifa_only,25.43,45.0,,,,,,45.0,45.0,,1019.04,157.0,Tahiti,,,,,0,1.25,1.25,26.41,26.41,,
+Myanmar,Myanmar,25.82,161,fifa_dominant_fifa_only,24.81,45.0,,,,,,45.0,45.0,,1011.88,158.0,Myanmar,,,,,0,1.25,1.25,25.82,25.82,,
+Moldova,Moldova,25.18,162,fifa_dominant_fifa_only,24.14,45.0,,,,,,45.0,45.0,,1004.16,159.0,Moldova,,,,,0,1.25,1.25,25.18,25.18,,
+Vanuatu,Vanuatu,24.59,163,fifa_dominant_fifa_only,23.52,45.0,,,,,,45.0,45.0,,997.01,160.0,Vanuatu,,,,,0,1.25,1.25,24.59,24.59,,
+Malta,Malta,23.82,164,fifa_dominant_fifa_only,22.71,45.0,,,,,,45.0,45.0,,987.73,161.0,Malta,,,,,0,1.25,1.25,23.82,23.82,,
+Antigua and Barbuda,Antigua and Barbuda,23.73,165,fifa_dominant_fifa_only,22.61,45.0,,,,,,45.0,45.0,,986.58,162.0,Antigua and Barbuda,,,,,0,1.25,1.25,23.73,23.73,,
+Czechoslovakia,Czechoslovakia,23.45,166,insufficient_fifa_data,,42.63,,,,41.84,,45.0,45.0,,,,,,1523.77,27.0,,0,1.25,1.25,23.45,23.45,,
+Grenada,Grenada,23.4,167,fifa_dominant_fifa_only,22.26,45.0,,,,,,45.0,45.0,,982.57,163.0,Grenada,,,,,0,1.25,1.25,23.4,23.4,,
+East Germany,East Germany,22.9,168,insufficient_fifa_data,,41.64,,,,40.52,,45.0,45.0,,,,,,1517.6,28.0,,0,1.25,1.25,22.9,22.9,,
+Cuba,Cuba,21.9,169,fifa_dominant_full_data,22.16,16.96,,,,33.82,0.19,6.4,13.48,0.19,981.42,164.0,Cuba,,1486.14,39.0,very_low_sample,3,1.6667,4.0,48.74,21.9,0.064,False
+Eswatini,Eswatini,21.89,170,fifa_dominant_fifa_only,21.95,45.0,,,,,,45.0,45.0,,979.01,165.0,Eswatini,,,,,0,1.25,1.25,21.89,21.89,,
+Bermuda,Bermuda,21.88,171,fifa_dominant_fifa_only,21.77,45.0,,,,,,45.0,45.0,,976.87,166.0,Bermuda,,,,,0,1.25,1.25,21.88,21.88,,
+Saint Lucia,Saint Lucia,21.87,172,fifa_dominant_fifa_only,21.75,45.0,,,,,,45.0,45.0,,976.71,167.0,Saint Lucia,,,,,0,1.25,1.25,21.87,21.87,,
+Papua New Guinea,Papua New Guinea,21.86,173,fifa_dominant_fifa_only,21.6,45.0,,,,,,45.0,45.0,,974.9,168.0,Papua New Guinea,,,,,0,1.25,1.25,21.86,21.86,,
+Afghanistan,Afghanistan,21.85,174,fifa_dominant_fifa_only,21.41,45.0,,,,,,45.0,45.0,,972.75,169.0,Afghanistan,,,,,0,1.25,1.25,21.85,21.85,,
+South Sudan,South Sudan,21.84,175,fifa_dominant_fifa_only,21.25,45.0,,,,,,45.0,45.0,,970.94,170.0,South Sudan,,,,,0,1.25,1.25,21.84,21.84,,
+St Vincent and the Grenadines,St Vincent and the Grenadines,21.83,176,fifa_dominant_fifa_only,21.02,45.0,,,,,,45.0,45.0,,968.27,171.0,St Vincent and the Grenadines,,,,,0,1.25,1.25,21.83,21.83,,
+Maldives,Maldives,21.12,177,fifa_dominant_fifa_only,19.86,45.0,,,,,,45.0,45.0,,954.93,172.0,Maldives,,,,,0,1.25,1.25,21.12,21.12,,
+Andorra,Andorra,20.33,178,fifa_dominant_fifa_only,19.03,45.0,,,,,,45.0,45.0,,945.34,173.0,Andorra,,,,,0,1.25,1.25,20.33,20.33,,
+China,China,20.05,179,insufficient_fifa_data,,36.45,,,,44.11,,6.4,13.48,,,,,,1534.43,24.0,very_low_sample,3,0.0,3.0,47.97,20.05,0.064,False
+Chinese Taipei,Chinese Taipei,17.91,180,fifa_dominant_missing_history,17.15,32.34,,,,28.12,,45.0,45.0,,923.78,174.0,Chinese Taipei,,1459.36,53.0,,0,1.25,1.25,17.91,17.91,,
+Montserrat,Montserrat,17.9,181,fifa_dominant_fifa_only,16.54,45.0,,,,,,45.0,45.0,,916.75,175.0,Montserrat,,,,,0,1.25,1.25,17.9,17.9,,
+Nepal,Nepal,17.78,182,fifa_dominant_fifa_only,16.35,45.0,,,,,,45.0,45.0,,914.54,176.0,Nepal,,,,,0,1.25,1.25,17.78,17.78,,
+Cambodia,Cambodia,17.54,183,fifa_dominant_fifa_only,16.09,45.0,,,,,,45.0,45.0,,911.54,177.0,Cambodia,,,,,0,1.25,1.25,17.54,17.54,,
+Mauritius,Mauritius,17.53,184,fifa_dominant_fifa_only,16.09,45.0,,,,,,45.0,45.0,,911.49,178.0,Mauritius,,,,,0,1.25,1.25,17.53,17.53,,
+Barbados,Barbados,17.4,185,fifa_dominant_fifa_only,15.95,45.0,,,,,,45.0,45.0,,909.89,179.0,Barbados,,,,,0,1.25,1.25,17.4,17.4,,
+Belize,Belize,17.16,186,fifa_dominant_fifa_only,15.7,45.0,,,,,,45.0,45.0,,907.0,180.0,Belize,,,,,0,1.25,1.25,17.16,17.16,,
+Bangladesh,Bangladesh,16.55,187,fifa_dominant_fifa_only,15.05,45.0,,,,,,45.0,45.0,,899.53,181.0,Bangladesh,,,,,0,1.25,1.25,16.55,16.55,,
+Dominica,Dominica,16.4,188,fifa_dominant_fifa_only,14.89,45.0,,,,,,45.0,45.0,,897.69,182.0,Dominica,,,,,0,1.25,1.25,16.4,16.4,,
+Chad,Chad,16.33,189,fifa_dominant_fifa_only,14.82,45.0,,,,,,45.0,45.0,,896.85,183.0,Chad,,,,,0,1.25,1.25,16.33,16.33,,
+Eritrea,Eritrea,15.51,190,fifa_dominant_fifa_only,13.96,45.0,,,,,,45.0,45.0,,887.06,184.0,Eritrea,,,,,0,1.25,1.25,15.51,15.51,,
+Laos,Laos,15.35,191,fifa_dominant_fifa_only,13.79,45.0,,,,,,45.0,45.0,,885.03,185.0,Laos,,,,,0,1.25,1.25,15.35,15.35,,
+Bhutan,Bhutan,14.98,192,fifa_dominant_fifa_only,13.4,45.0,,,,,,45.0,45.0,,880.55,186.0,Bhutan,,,,,0,1.25,1.25,14.98,14.98,,
+Mongolia,Mongolia,14.91,193,fifa_dominant_fifa_only,13.33,45.0,,,,,,45.0,45.0,,879.75,187.0,Mongolia,,,,,0,1.25,1.25,14.91,14.91,,
+Cook Islands,Cook Islands,14.73,194,fifa_dominant_fifa_only,13.14,45.0,,,,,,45.0,45.0,,877.53,188.0,Cook Islands,,,,,0,1.25,1.25,14.73,14.73,,
+Aruba,Aruba,14.71,195,fifa_dominant_fifa_only,13.12,45.0,,,,,,45.0,45.0,,877.3,189.0,Aruba,,,,,0,1.25,1.25,14.71,14.71,,
+Samoa,Samoa,14.64,196,fifa_dominant_fifa_only,13.04,45.0,,,,,,45.0,45.0,,876.41,190.0,Samoa,,,,,0,1.25,1.25,14.64,14.64,,
+Sri Lanka,Sri Lanka,14.26,197,fifa_dominant_fifa_only,12.64,45.0,,,,,,45.0,45.0,,871.82,191.0,Sri Lanka,,,,,0,1.25,1.25,14.26,14.26,,
+American Samoa,American Samoa,14.24,198,fifa_dominant_fifa_only,12.62,45.0,,,,,,45.0,45.0,,871.61,192.0,American Samoa,,,,,0,1.25,1.25,14.24,14.24,,
+Dutch East Indies,Dutch East Indies,14.07,199,insufficient_fifa_data,,25.59,,,,30.47,,2.8000000000000003,10.96,,,,,,1470.4,47.0,very_low_sample,1,0.0,6.0,48.91,14.07,0.028,False
+Brunei Darussalam,Brunei Darussalam,13.54,200,fifa_dominant_fifa_only,11.88,45.0,,,,,,45.0,45.0,,863.09,193.0,Brunei Darussalam,,,,,0,1.25,1.25,13.54,13.54,,
+Macau,Macau,13.12,201,fifa_dominant_fifa_only,11.44,45.0,,,,,,45.0,45.0,,858.03,194.0,Macau,,,,,0,1.25,1.25,13.12,13.12,,
+Cayman Islands,Cayman Islands,12.91,202,fifa_dominant_fifa_only,11.22,45.0,,,,,,45.0,45.0,,855.45,195.0,Cayman Islands,,,,,0,1.25,1.25,12.91,12.91,,
+São Tomé and Príncipe,São Tomé and Príncipe,12.9,203,fifa_dominant_fifa_only,11.22,45.0,,,,,,45.0,45.0,,855.44,196.0,São Tomé and Príncipe,,,,,0,1.25,1.25,12.9,12.9,,
+Djibouti,Djibouti,12.76,204,fifa_dominant_fifa_only,11.06,45.0,,,,,,45.0,45.0,,853.58,197.0,Djibouti,,,,,0,1.25,1.25,12.76,12.76,,
+Serbia and Montenegro,Serbia and Montenegro,11.84,205,insufficient_fifa_data,,21.52,,,,24.2,,6.4,13.48,,,,,,1440.96,63.0,very_low_sample,3,0.6667,3.3333,48.12,11.84,0.064,False
+Somalia,Somalia,11.56,206,fifa_dominant_fifa_only,9.8,45.0,,,,,,45.0,45.0,,839.17,198.0,Somalia,,,,,0,1.25,1.25,11.56,11.56,,
+Zaire,Zaire,11.48,207,insufficient_fifa_data,,20.88,,,,23.35,,6.4,13.48,,,,,,1436.98,65.0,very_low_sample,3,0.0,4.6667,47.67,11.48,0.064,False
+Tonga,Tonga,11.28,208,fifa_dominant_fifa_only,9.5,45.0,,,,,,45.0,45.0,,835.64,199.0,Tonga,,,,,0,1.25,1.25,11.28,11.28,,
+Timor-Leste,Timor-Leste,10.45,209,fifa_dominant_fifa_only,8.63,45.0,,,,,,45.0,45.0,,825.64,200.0,Timor-Leste,,,,,0,1.25,1.25,10.45,10.45,,
+Guam,Guam,10.43,210,fifa_dominant_fifa_only,8.61,45.0,,,,,,45.0,45.0,,825.43,201.0,Guam,,,,,0,1.25,1.25,10.43,10.43,,
+Pakistan,Pakistan,10.36,211,fifa_dominant_fifa_only,8.54,45.0,,,,,,45.0,45.0,,824.6,202.0,Pakistan,,,,,0,1.25,1.25,10.36,10.36,,
+Gibraltar,Gibraltar,9.17,212,fifa_dominant_fifa_only,7.28,45.0,,,,,,45.0,45.0,,810.14,203.0,Gibraltar,,,,,0,1.25,1.25,9.17,9.17,,
+North Korea,North Korea,8.87,213,insufficient_fifa_data,,16.13,,,,15.1,,14.6,19.22,,,,,,1398.22,80.0,very_low_sample,7,0.8571,3.0,46.39,8.87,0.146,False
+Seychelles,Seychelles,8.67,214,fifa_dominant_fifa_only,6.76,45.0,,,,,,45.0,45.0,,804.16,204.0,Seychelles,,,,,0,1.25,1.25,8.67,8.67,,
+Turks and Caicos Islands,Turks and Caicos Islands,8.66,215,fifa_dominant_fifa_only,6.75,45.0,,,,,,45.0,45.0,,803.98,205.0,Turks and Caicos Islands,,,,,0,1.25,1.25,8.66,8.66,,
+Liechtenstein,Liechtenstein,8.62,216,fifa_dominant_fifa_only,6.71,45.0,,,,,,45.0,45.0,,803.57,206.0,Liechtenstein,,,,,0,1.25,1.25,8.62,8.62,,
+Bahamas,Bahamas,7.25,217,fifa_dominant_fifa_only,5.26,45.0,,,,,,45.0,45.0,,786.82,207.0,Bahamas,,,,,0,1.25,1.25,7.25,7.25,,
+British Virgin Islands,British Virgin Islands,6.86,218,fifa_dominant_fifa_only,4.85,45.0,,,,,,45.0,45.0,,782.14,208.0,British Virgin Islands,,,,,0,1.25,1.25,6.86,6.86,,
+US Virgin Islands,US Virgin Islands,6.66,219,fifa_dominant_fifa_only,4.64,45.0,,,,,,45.0,45.0,,779.76,209.0,US Virgin Islands,,,,,0,1.25,1.25,6.66,6.66,,
+Anguilla,Anguilla,5.05,220,fifa_dominant_fifa_only,2.95,45.0,,,,,,45.0,45.0,,760.25,210.0,Anguilla,,,,,0,1.25,1.25,5.05,5.05,,
+San Marino,San Marino,2.25,221,fifa_dominant_fifa_only,0.0,45.0,,,,,,45.0,45.0,,726.33,211.0,San Marino,,,,,0,1.25,1.25,2.25,2.25,,

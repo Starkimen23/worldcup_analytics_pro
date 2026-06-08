@@ -1,0 +1,222 @@
+team,team_normalized,has_xg,xg_for_per_match,xg_against_per_match,xg_diff_per_match,shots_for_per_match,goals_for_per_match,xg_matches,has_market_value,squad_market_value_eur,top26_market_value_eur,avg_player_market_value_eur,median_player_market_value_eur,players_with_market_value,xg_source,market_source,last_updated,recent_xg_score,market_value_score,xg_coverage_score,market_value_coverage_score
+Afghanistan,afghanistan,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Albania,albania,False,,,,,,,True,81750000.0,135500000.0,3554347.8260869565,200000.0,23.0,,dcaribou/transfermarkt-datasets,2026-06-04,,4.53,,71.88
+Algeria,algeria,False,,,,,,,True,227750000.0,262600000.0,8759615.384615384,400000.0,26.0,,dcaribou/transfermarkt-datasets,2026-06-04,,12.71,,81.25
+American Samoa,american samoa,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Andorra,andorra,False,,,,,,,True,3380000.0,800000.0,130000.0,800000.0,26.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.13,,81.25
+Angola,angola,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Anguilla,anguilla,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Antigua and Barbuda,antigua and barbuda,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Argentina,argentina,True,2.03,1.545,0.485,13.75,2.3125,16.0,True,761200012.0,1007000000.0,26248276.275862068,350000.0,29.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,67.48,42.61,76.19,90.62
+Armenia,armenia,False,,,,,,,True,40380001.0,47275000.0,1615200.04,200000.0,25.0,,dcaribou/transfermarkt-datasets,2026-06-04,,2.21,,78.12
+Aruba,aruba,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Australia,australia,True,0.8,1.336,-0.536,8.571428571428571,0.7142857142857143,7.0,True,51230000.0,54150000.0,1970384.6153846155,400000.0,26.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,36.85,2.82,33.33,81.25
+Austria,austria,False,,,,,,,True,263399994.0,330000000.0,9407142.642857144,450000.0,28.0,,dcaribou/transfermarkt-datasets,2026-06-04,,14.71,,87.5
+Azerbaijan,azerbaijan,False,,,,,,,True,16230000.0,11300000.0,601111.1111111111,250000.0,27.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.85,,84.38
+Bahamas,bahamas,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Bahrain,bahrain,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Bangladesh,bangladesh,False,,,,,,,True,7740000.0,5000000.0,336521.73913043475,5000000.0,23.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.38,,71.88
+Barbados,barbados,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Belarus,belarus,False,,,,,,,True,14300000.0,14300000.0,621739.1304347826,200000.0,23.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.75,,71.88
+Belgium,belgium,True,1.587,1.399,0.188,14.909090909090908,1.4545454545454546,11.0,True,534200012.0,674000000.0,21368000.48,200000.0,25.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,58.55,29.89,52.38,78.12
+Belize,belize,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Benin,benin,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Bermuda,bermuda,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Bhutan,bhutan,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Bolivia,bolivia,False,,,,,,,True,18629999.0,5800000.0,665357.1071428572,325000.0,28.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.99,,87.5
+Bosnia and Herzegovina,bosnia and herzegovina,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Botswana,botswana,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Brazil,brazil,True,2.569,0.998,1.571,23.095238095238095,2.3333333333333335,21.0,True,778500000.0,1333000000.0,32437500.0,350000.0,24.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,100.0,43.58,100.0,75.0
+British Virgin Islands,british virgin islands,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Brunei Darussalam,brunei darussalam,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Bulgaria,bulgaria,False,,,,,,,True,29750000.0,40400000.0,1239583.3333333333,300000.0,24.0,,dcaribou/transfermarkt-datasets,2026-06-04,,1.61,,75.0
+Burkina Faso,burkina faso,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Burundi,burundi,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Cambodia,cambodia,False,,,,,,,True,2380000.0,,103478.26086956522,,23.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.08,,71.88
+Cameroon,cameroon,True,1.022,1.848,-0.825,9.333333333333334,1.3333333333333333,3.0,False,,,,,,StatsBomb Open Data,,2026-06-04,28.19,,14.29,
+Canada,canada,True,1.31,1.236,0.074,11.666666666666666,0.3333333333333333,3.0,True,129380005.0,176950000.0,4976154.038461538,250000.0,26.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,55.15,7.2,14.29,81.25
+Cape Verde,cape verde,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Cayman Islands,cayman islands,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Central African Republic,central african republic,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Chad,chad,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Chile,chile,False,,,,,,,True,72699997.0,68600000.0,2796153.730769231,475000.0,26.0,,dcaribou/transfermarkt-datasets,2026-06-04,,4.02,,81.25
+China,china,False,,,,,,,True,12480000.0,6910000.0,480000.0,200000.0,26.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.64,,81.25
+China PR,china pr,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Chinese Taipei,chinese taipei,False,,,,,,,True,1920000.0,950000.0,83478.26086956522,475000.0,23.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.05,,71.88
+Colombia,colombia,True,1.807,2.489,-0.683,11.5,2.25,4.0,True,300500000.0,330500000.0,11557692.307692308,500000.0,26.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,32.47,16.79,19.05,81.25
+Comoros,comoros,False,,,,,,,True,3280000.0,19750000.0,156190.47619047618,200000.0,21.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.13,,65.62
+Congo,congo,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Cook Islands,cook islands,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Costa Rica,costa rica,True,0.594,2.36,-1.766,7.8,0.6,6.0,True,18700001.0,38975000.0,813043.5217391305,300000.0,23.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,0.0,0.99,28.57,71.88
+Croatia,croatia,True,2.332,2.171,0.16,15.071428571428571,2.5,14.0,True,283299988.0,379000000.0,10896153.384615384,450000.0,26.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,57.74,15.82,66.67,81.25
+Cuba,cuba,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Curaçao,curacao,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Cyprus,cyprus,False,,,,,,,True,19100000.0,19600000.0,734615.3846153846,375000.0,26.0,,dcaribou/transfermarkt-datasets,2026-06-04,,1.01,,81.25
+Czech Republic,czech republic,False,,,,,,,True,171500000.0,176600000.0,6860000.0,275000.0,25.0,,dcaribou/transfermarkt-datasets,2026-06-04,,9.56,,78.12
+Czechoslovakia,czechoslovakia,True,2.418,3.813,-1.396,32.0,1.0,1.0,False,,,,,,StatsBomb Open Data,,2026-06-04,11.09,,4.76,
+DR Congo,dr congo,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Denmark,denmark,True,1.44,1.901,-0.461,11.428571428571429,0.8571428571428571,7.0,True,375000000.0,527000000.0,15000000.0,200000.0,25.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,39.11,20.96,33.33,78.12
+Djibouti,djibouti,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Dominica,dominica,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Dominican Republic,dominican republic,False,,,,,,,True,18030001.0,21000000.0,783913.0869565217,275000.0,23.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.95,,71.88
+Dutch East Indies,dutch east indies,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+East Germany,east germany,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Ecuador,ecuador,True,1.269,0.705,0.564,10.0,1.3333333333333333,3.0,True,366730011.0,341900000.0,11460312.84375,1000000.0,32.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,69.82,20.5,14.29,100.0
+Egypt,egypt,True,0.995,1.823,-0.827,10.333333333333334,0.6666666666666666,3.0,True,108000000.0,134350000.0,4153846.153846154,250000.0,26.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,28.13,6.0,14.29,81.25
+El Salvador,el salvador,False,,,,,,,True,3930000.0,1300000.0,196500.0,150000.0,20.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.16,,62.5
+England,england,True,1.925,1.322,0.603,14.071428571428571,2.142857142857143,14.0,True,1785000000.0,1785000000.0,68653846.15384616,300000.0,26.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,71.02,100.0,66.67,81.25
+Equatorial Guinea,equatorial guinea,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Eritrea,eritrea,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Estonia,estonia,False,,,,,,,True,7050000.0,8525000.0,293750.0,200000.0,24.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.34,,75.0
+Eswatini,eswatini,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Ethiopia,ethiopia,False,,,,,,,True,2780000.0,775000.0,120869.56521739133,300000.0,23.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.1,,71.88
+Faroe Islands,faroe islands,False,,,,,,,True,4850000.0,2200000.0,210869.5652173913,125000.0,23.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.22,,71.88
+Fiji,fiji,False,,,,,,,True,2450000.0,,94230.76923076923,,26.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.08,,81.25
+Finland,finland,False,,,,,,,True,41599998.0,41750000.0,1808695.5652173916,250000.0,23.0,,dcaribou/transfermarkt-datasets,2026-06-04,,2.28,,71.88
+France,france,True,1.682,1.555,0.127,13.533333333333333,2.1333333333333333,15.0,True,1750000000.0,1750000000.0,67307692.3076923,300000.0,26.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,56.72,98.04,71.43,81.25
+Gabon,gabon,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Georgia,georgia,False,,,,,,,True,195300003.0,181400000.0,8491304.47826087,225000.0,23.0,,dcaribou/transfermarkt-datasets,2026-06-04,,10.89,,71.88
+Germany,germany,True,2.135,1.213,0.922,21.22222222222222,1.3333333333333333,9.0,True,773500000.0,1166000000.0,30940000.0,300000.0,25.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,80.57,43.3,42.86,78.12
+Ghana,ghana,True,1.118,1.7,-0.583,8.333333333333334,1.6666666666666667,3.0,True,199279999.0,317700000.0,7971199.96,250000.0,25.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,35.46,11.11,14.29,78.12
+Gibraltar,gibraltar,False,,,,,,,True,1200000.0,,52173.91304347826,,23.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.01,,71.88
+Greece,greece,False,,,,,,,True,288100006.0,275800000.0,12004166.916666666,150000.0,24.0,,dcaribou/transfermarkt-datasets,2026-06-04,,16.09,,75.0
+Grenada,grenada,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Guam,guam,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Guatemala,guatemala,False,,,,,,,True,5330000.0,1700000.0,253809.52380952385,500000.0,21.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.24,,65.62
+Guinea,guinea,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Guinea-Bissau,guinea bissau,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Guyana,guyana,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Haiti,haiti,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Honduras,honduras,False,,,,,,,True,16299999.0,15425000.0,626923.0384615385,325000.0,26.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.86,,81.25
+"Hong Kong, China",hong kong china,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Hungary,hungary,False,,,,,,,True,205600006.0,175300000.0,8224000.24,250000.0,25.0,,dcaribou/transfermarkt-datasets,2026-06-04,,11.47,,78.12
+Iceland,iceland,True,1.572,1.356,0.217,12.0,0.6666666666666666,3.0,True,74029999.0,112900000.0,3218695.6086956523,350000.0,23.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,59.43,4.09,14.29,71.88
+India,india,False,,,,,,,True,4800000.0,25000.0,208695.65217391303,25000.0,23.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.21,,71.88
+Indonesia,indonesia,False,,,,,,,True,30680000.0,27825000.0,1333913.043478261,825000.0,23.0,,dcaribou/transfermarkt-datasets,2026-06-04,,1.66,,71.88
+Iran,iran,True,1.089,1.425,-0.337,9.333333333333334,0.8333333333333334,6.0,True,23080000.0,43750000.0,744516.1290322581,700000.0,31.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,42.84,1.24,28.57,96.88
+Iraq,iraq,False,,,,,,,True,19180000.0,10600000.0,685000.0,325000.0,28.0,,dcaribou/transfermarkt-datasets,2026-06-04,,1.02,,87.5
+Israel,israel,False,,,,,,,True,85900002.0,66250000.0,3436000.08,300000.0,25.0,,dcaribou/transfermarkt-datasets,2026-06-04,,4.76,,78.12
+Italy,italy,True,1.635,2.768,-1.133,26.0,1.0,1.0,True,833500000.0,973000000.0,29767857.14285714,175000.0,28.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,18.97,46.66,4.76,87.5
+Ivory Coast,ivory coast,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Jamaica,jamaica,False,,,,,,,True,53779999.0,81500000.0,1991851.8148148148,425000.0,27.0,,dcaribou/transfermarkt-datasets,2026-06-04,,2.96,,84.38
+Japan,japan,True,1.534,1.807,-0.273,11.5,1.5,8.0,True,264200012.0,319500000.0,9785185.629629629,800000.0,27.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,44.74,14.75,38.1,84.38
+Jordan,jordan,False,,,,,,,True,15980000.0,6600000.0,614615.3846153846,225000.0,26.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.84,,81.25
+Kazakhstan,kazakhstan,False,,,,,,,True,17700001.0,11475000.0,655555.5925925926,400000.0,27.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.94,,84.38
+Kenya,kenya,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Korea DPR,korea dpr,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Kosovo,kosovo,False,,,,,,,True,114279999.0,81550000.0,4571199.96,400000.0,25.0,,dcaribou/transfermarkt-datasets,2026-06-04,,6.35,,78.12
+Kuwait,kuwait,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Kyrgyz Republic,kyrgyz republic,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Laos,laos,False,,,,,,,True,1300000.0,200000.0,56521.739130434784,200000.0,23.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.02,,71.88
+Latvia,latvia,False,,,,,,,True,17680000.0,10825000.0,654814.8148148148,250000.0,27.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.94,,84.38
+Lebanon,lebanon,False,,,,,,,True,6450000.0,1400000.0,280434.7826086957,225000.0,23.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.31,,71.88
+Lesotho,lesotho,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Liberia,liberia,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Libya,libya,False,,,,,,,True,11430000.0,9400000.0,601578.947368421,1150000.0,19.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.58,,59.38
+Liechtenstein,liechtenstein,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Lithuania,lithuania,False,,,,,,,True,18549999.0,14250000.0,806521.695652174,200000.0,23.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.98,,71.88
+Luxembourg,luxembourg,False,,,,,,,True,32900002.0,33100000.0,1370833.4166666667,350000.0,24.0,,dcaribou/transfermarkt-datasets,2026-06-04,,1.79,,75.0
+Macau,macau,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Madagascar,madagascar,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Malawi,malawi,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Malaysia,malaysia,False,,,,,,,True,7150000.0,2350000.0,255357.14285714287,225000.0,28.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.35,,87.5
+Maldives,maldives,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Mali,mali,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Malta,malta,False,,,,,,,True,14350000.0,6350000.0,531481.4814814815,325000.0,27.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.75,,84.38
+Mauritania,mauritania,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Mauritius,mauritius,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Mexico,mexico,True,1.127,1.766,-0.639,14.0,0.625,8.0,True,79800003.0,184500000.0,6650000.25,1250000.0,12.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,33.77,4.42,38.1,37.5
+Moldova,moldova,False,,,,,,,True,10230000.0,12475000.0,393461.5384615384,212500.0,26.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.52,,81.25
+Mongolia,mongolia,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Montenegro,montenegro,False,,,,,,,True,60130001.0,52950000.0,2312692.346153846,300000.0,26.0,,dcaribou/transfermarkt-datasets,2026-06-04,,3.31,,81.25
+Montserrat,montserrat,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Morocco,morocco,True,1.226,1.322,-0.095,10.5,1.1,10.0,True,456000000.0,546000000.0,15724137.931034485,400000.0,29.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,50.07,25.5,47.62,90.62
+Mozambique,mozambique,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Myanmar,myanmar,False,,,,,,,True,3100000.0,,134782.60869565216,,23.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.12,,71.88
+Namibia,namibia,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Nepal,nepal,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Netherlands,netherlands,True,1.757,1.339,0.418,13.8,2.2,10.0,True,766000000.0,1099000000.0,30640000.0,225000.0,25.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,65.44,42.88,47.62,78.12
+New Caledonia,new caledonia,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+New Zealand,new zealand,False,,,,,,,True,22200001.0,29300000.0,965217.4347826086,500000.0,23.0,,dcaribou/transfermarkt-datasets,2026-06-04,,1.19,,71.88
+Nicaragua,nicaragua,False,,,,,,,True,2580000.0,150000.0,112173.91304347826,150000.0,23.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.09,,71.88
+Niger,niger,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Nigeria,nigeria,True,1.127,1.366,-0.239,13.0,1.0,3.0,True,209080002.0,421500000.0,9090434.869565217,300000.0,23.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,45.76,11.66,14.29,71.88
+North Korea,north korea,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+North Macedonia,north macedonia,False,,,,,,,True,38700001.0,47800000.0,1488461.576923077,250000.0,26.0,,dcaribou/transfermarkt-datasets,2026-06-04,,2.11,,81.25
+Northern Ireland,northern ireland,False,,,,,,,True,80150002.0,82700000.0,2862500.071428572,250000.0,28.0,,dcaribou/transfermarkt-datasets,2026-06-04,,4.44,,87.5
+Norway,norway,False,,,,,,,True,504000000.0,561500000.0,21000000.0,700000.0,24.0,,dcaribou/transfermarkt-datasets,2026-06-04,,28.2,,75.0
+Oman,oman,False,,,,,,,True,6100000.0,250000.0,277272.7272727273,250000.0,22.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.29,,68.75
+Pakistan,pakistan,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Palestine,palestine,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Panama,panama,True,0.799,2.411,-1.612,8.0,0.3333333333333333,3.0,True,32400002.0,19875000.0,1408695.7391304348,350000.0,23.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,4.61,1.76,14.29,71.88
+Papua New Guinea,papua new guinea,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Paraguay,paraguay,False,,,,,,,True,134699997.0,148200000.0,5387999.88,325000.0,25.0,,dcaribou/transfermarkt-datasets,2026-06-04,,7.49,,78.12
+Peru,peru,True,0.952,2.067,-1.115,13.0,1.0,4.0,True,28750000.0,34050000.0,1197916.6666666667,387500.0,24.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,19.52,1.56,19.05,75.0
+Philippines,philippines,False,,,,,,,True,6180000.0,4000000.0,268695.652173913,200000.0,23.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.29,,71.88
+Poland,poland,True,1.123,1.487,-0.364,9.0,0.7142857142857143,7.0,True,214500000.0,241500000.0,8580000.0,300000.0,25.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,42.01,11.97,33.33,78.12
+Portugal,portugal,True,1.35,1.201,0.149,13.777777777777779,2.0,9.0,True,864500000.0,1186000000.0,33250000.0,250000.0,26.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,57.4,48.4,42.86,81.25
+Puerto Rico,puerto rico,False,,,,,,,True,1180000.0,,49166.66666666666,,24.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.01,,75.0
+Qatar,qatar,True,0.469,1.257,-0.788,6.666666666666667,0.3333333333333333,3.0,True,18299999.0,12075000.0,731999.96,500000.0,25.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,29.32,0.97,14.29,78.12
+Republic of Ireland,republic of ireland,False,,,,,,,True,185250000.0,218000000.0,7125000.0,275000.0,26.0,,dcaribou/transfermarkt-datasets,2026-06-04,,10.33,,81.25
+Romania,romania,True,1.167,2.219,-1.052,18.0,2.0,1.0,True,97199997.0,104300000.0,3738461.423076923,300000.0,26.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,21.4,5.39,4.76,81.25
+Russia,russia,True,2.394,3.071,-0.677,11.8,3.4,5.0,True,205300003.0,263500000.0,7079310.448275862,150000.0,29.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,32.64,11.45,23.81,90.62
+Rwanda,rwanda,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Saint Lucia,saint lucia,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Samoa,samoa,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+San Marino,san marino,False,,,,,,,True,995000.0,50000.0,41458.333333333336,50000.0,24.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.0,,75.0
+Saudi Arabia,saudi arabia,True,1.045,1.76,-0.715,10.833333333333334,0.8333333333333334,6.0,True,27629999.0,9075000.0,1201304.3043478262,200000.0,23.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,31.49,1.49,28.57,71.88
+Scotland,scotland,False,,,,,,,True,198149994.0,292300000.0,7621153.615384615,200000.0,26.0,,dcaribou/transfermarkt-datasets,2026-06-04,,11.05,,81.25
+Senegal,senegal,True,1.135,0.916,0.218,11.285714285714286,1.1428571428571428,7.0,True,474000000.0,452500000.0,16928571.42857143,300000.0,28.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,59.46,26.51,33.33,87.5
+Serbia,serbia,True,1.197,1.812,-0.614,11.166666666666666,1.1666666666666667,6.0,True,298500000.0,369000000.0,10660714.285714284,312500.0,28.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,34.51,16.68,28.57,87.5
+Serbia and Montenegro,serbia and montenegro,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Seychelles,seychelles,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Sierra Leone,sierra leone,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Singapore,singapore,False,,,,,,,True,3930000.0,,145555.55555555556,,27.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.16,,84.38
+Slovakia,slovakia,False,,,,,,,True,130449997.0,129800000.0,4831481.37037037,275000.0,27.0,,dcaribou/transfermarkt-datasets,2026-06-04,,7.26,,84.38
+Slovenia,slovenia,False,,,,,,,True,142850006.0,139900000.0,5714000.24,250000.0,25.0,,dcaribou/transfermarkt-datasets,2026-06-04,,7.95,,78.12
+Solomon Islands,solomon islands,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Somalia,somalia,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+South Africa,south africa,False,,,,,,,True,41150002.0,32275000.0,1789130.5217391304,300000.0,23.0,,dcaribou/transfermarkt-datasets,2026-06-04,,2.25,,71.88
+South Korea,south korea,True,0.945,1.776,-0.831,11.714285714285714,1.1428571428571428,7.0,True,136750000.0,117675000.0,5259615.384615385,700000.0,26.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,28.02,7.61,33.33,81.25
+South Sudan,south sudan,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Soviet Union,soviet union,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Spain,spain,True,2.366,1.685,0.68,16.0,2.25,8.0,True,1255000000.0,1255000000.0,48269230.76923077,300000.0,26.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,73.32,70.29,38.1,81.25
+Sri Lanka,sri lanka,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+St Kitts and Nevis,st kitts and nevis,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+St Vincent and the Grenadines,st vincent and the grenadines,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Sudan,sudan,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Suriname,suriname,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Sweden,sweden,True,1.262,1.507,-0.245,10.285714285714286,1.0,7.0,True,363980011.0,590000000.0,13999231.192307692,400000.0,26.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,45.59,20.35,33.33,81.25
+Switzerland,switzerland,True,1.234,1.314,-0.08,11.5,1.25,8.0,True,322100006.0,333200000.0,12388461.76923077,500000.0,26.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,50.52,18.0,38.1,81.25
+Syria,syria,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+São Tomé and Príncipe,sao tome and principe,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Tahiti,tahiti,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Tajikistan,tajikistan,False,,,,,,,True,7780000.0,1950000.0,311200.0,225000.0,25.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.38,,78.12
+Tanzania,tanzania,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Thailand,thailand,False,,,,,,,True,8700000.0,2650000.0,334615.3846153846,250000.0,26.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.43,,81.25
+The Gambia,the gambia,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Timor-Leste,timor leste,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Togo,togo,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Tonga,tonga,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Trinidad and Tobago,trinidad and tobago,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Tunisia,tunisia,True,1.233,1.843,-0.61,11.666666666666666,1.0,6.0,True,52299999.0,71100000.0,1803448.2413793104,300000.0,29.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,34.65,2.88,28.57,90.62
+Turkey,turkey,False,,,,,,,True,435200012.0,465500000.0,16118518.962962965,200000.0,27.0,,dcaribou/transfermarkt-datasets,2026-06-04,,24.34,,84.38
+Turkmenistan,turkmenistan,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Turks and Caicos Islands,turks and caicos islands,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+US Virgin Islands,us virgin islands,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Uganda,uganda,False,,,,,,,True,8700000.0,4225000.0,310714.28571428574,200000.0,28.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.43,,87.5
+Ukraine,ukraine,False,,,,,,,True,261700012.0,399500000.0,10065385.076923076,150000.0,26.0,,dcaribou/transfermarkt-datasets,2026-06-04,,14.61,,81.25
+United Arab Emirates,united arab emirates,False,,,,,,,True,31129999.0,300000.0,1297083.2916666667,50000.0,24.0,,dcaribou/transfermarkt-datasets,2026-06-04,,1.69,,75.0
+United States,united states,True,0.985,1.065,-0.08,11.5,0.75,4.0,True,356700012.0,441500000.0,13211111.555555556,675000.0,27.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,50.53,19.94,19.05,84.38
+Uruguay,uruguay,True,1.279,0.763,0.516,12.666666666666666,1.0,9.0,True,362450012.0,535000000.0,12944643.285714284,500000.0,28.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,68.39,20.26,42.86,87.5
+Uzbekistan,uzbekistan,False,,,,,,,True,63750000.0,61625000.0,2451923.076923077,700000.0,26.0,,dcaribou/transfermarkt-datasets,2026-06-04,,3.52,,81.25
+Vanuatu,vanuatu,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Venezuela,venezuela,False,,,,,,,True,62779999.0,59300000.0,2242142.821428572,362500.0,28.0,,dcaribou/transfermarkt-datasets,2026-06-04,,3.46,,87.5
+Vietnam,vietnam,False,,,,,,,True,6380000.0,550000.0,277391.3043478261,275000.0,23.0,,dcaribou/transfermarkt-datasets,2026-06-04,,0.3,,71.88
+Wales,wales,True,0.74,1.657,-0.918,8.0,0.3333333333333333,3.0,True,197949997.0,198450000.0,7917999.88,300000.0,25.0,StatsBomb Open Data,dcaribou/transfermarkt-datasets,2026-06-04,25.42,11.04,14.29,78.12
+West Germany,west germany,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Yemen,yemen,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Yugoslavia,yugoslavia,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Zaire,zaire,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Zambia,zambia,False,,,,,,,False,,,,,,,,2026-06-04,,,,
+Zimbabwe,zimbabwe,False,,,,,,,False,,,,,,,,2026-06-04,,,,
