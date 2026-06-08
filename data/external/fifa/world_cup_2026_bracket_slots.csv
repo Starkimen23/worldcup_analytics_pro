@@ -1,0 +1,32 @@
+round,match_id,slot_a,slot_b,winner_to_match_id,bracket_side,display_order,source
+Round of 32,R32_01,1A,3BEST8,R16_01,left,1,Bracket approximation
+Round of 32,R32_02,2B,2C,R16_01,left,2,Bracket approximation
+Round of 32,R32_03,1D,3BEST7,R16_02,left,3,Bracket approximation
+Round of 32,R32_04,1E,2F,R16_02,left,4,Bracket approximation
+Round of 32,R32_05,1G,3BEST6,R16_03,left,5,Bracket approximation
+Round of 32,R32_06,1H,2I,R16_03,left,6,Bracket approximation
+Round of 32,R32_07,1J,3BEST5,R16_04,left,7,Bracket approximation
+Round of 32,R32_08,1K,2L,R16_04,left,8,Bracket approximation
+Round of 32,R32_09,1B,3BEST4,R16_05,right,9,Bracket approximation
+Round of 32,R32_10,2A,2D,R16_05,right,10,Bracket approximation
+Round of 32,R32_11,1C,3BEST3,R16_06,right,11,Bracket approximation
+Round of 32,R32_12,1F,2E,R16_06,right,12,Bracket approximation
+Round of 32,R32_13,1I,3BEST2,R16_07,right,13,Bracket approximation
+Round of 32,R32_14,2G,2H,R16_07,right,14,Bracket approximation
+Round of 32,R32_15,1L,3BEST1,R16_08,right,15,Bracket approximation
+Round of 32,R32_16,2J,2K,R16_08,right,16,Bracket approximation
+Round of 16,R16_01,W_R32_01,W_R32_02,QF_01,left,17,Bracket approximation
+Round of 16,R16_02,W_R32_03,W_R32_04,QF_01,left,18,Bracket approximation
+Round of 16,R16_03,W_R32_05,W_R32_06,QF_02,left,19,Bracket approximation
+Round of 16,R16_04,W_R32_07,W_R32_08,QF_02,left,20,Bracket approximation
+Round of 16,R16_05,W_R32_09,W_R32_10,QF_03,right,21,Bracket approximation
+Round of 16,R16_06,W_R32_11,W_R32_12,QF_03,right,22,Bracket approximation
+Round of 16,R16_07,W_R32_13,W_R32_14,QF_04,right,23,Bracket approximation
+Round of 16,R16_08,W_R32_15,W_R32_16,QF_04,right,24,Bracket approximation
+Quarter-finals,QF_01,W_R16_01,W_R16_02,SF_01,left,25,Bracket approximation
+Quarter-finals,QF_02,W_R16_03,W_R16_04,SF_01,left,26,Bracket approximation
+Quarter-finals,QF_03,W_R16_05,W_R16_06,SF_02,right,27,Bracket approximation
+Quarter-finals,QF_04,W_R16_07,W_R16_08,SF_02,right,28,Bracket approximation
+Semi-finals,SF_01,W_QF_01,W_QF_02,F_01,left,29,Bracket approximation
+Semi-finals,SF_02,W_QF_03,W_QF_04,F_01,right,30,Bracket approximation
+Final,F_01,W_SF_01,W_SF_02,,center,31,Bracket approximation

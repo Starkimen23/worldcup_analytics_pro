@@ -1,0 +1,81 @@
+model_team_name,historical_sources,team_status,matches_played,wins,draws,losses,goals_for,goals_against,goal_difference,win_rate,avg_goals_for,avg_goals_against,tournaments_played,first_tournament_year,last_tournament_year,power_rating,reliability_score,adjusted_power_rating,sample_size_label,is_model_eligible,ranking_score,rating_tier,lineage_notes
+Brazil,Brazil,active,114,79,14,21,237,108,129,0.693,2.0789,0.9474,22,1930,2022,87.69,1.0,87.69,high_sample,True,87.69,Elite,Active national team.
+Germany,Germany; West Germany,active_lineage,112,72,17,23,232,130,102,0.6429,2.0714,1.1607,20,1934,2022,84.28,1.0,84.28,high_sample,True,84.28,Strong,Active national team.; Consolidated into Germany for model-oriented ratings.
+Argentina,Argentina,active,88,53,10,25,152,101,51,0.6023,1.7273,1.1477,18,1930,2022,70.66,1.0,70.66,high_sample,True,70.66,Strong,Active national team.
+Italy,Italy,active,83,46,17,20,128,77,51,0.5542,1.5422,0.9277,18,1934,2014,68.83,1.0,68.83,high_sample,True,68.83,Competitive,Active national team.
+France,France,active,73,41,9,23,136,85,51,0.5616,1.863,1.1644,16,1930,2022,66.15,1.0,66.15,high_sample,True,66.15,Competitive,Active national team.
+Netherlands,Netherlands,active,55,31,10,14,96,52,44,0.5636,1.7455,0.9455,11,1934,2022,59.47,1.0,59.47,high_sample,True,59.47,Competitive,Active national team.
+England,England,active,74,33,18,23,104,68,36,0.4459,1.4054,0.9189,16,1950,2022,57.57,1.0,57.57,high_sample,True,57.57,Competitive,Active national team.
+Spain,Spain,active,67,32,12,23,108,75,33,0.4776,1.6119,1.1194,16,1934,2022,57.21,1.0,57.21,high_sample,True,57.21,Competitive,Active national team.
+Uruguay,Uruguay,active,59,26,12,21,89,76,13,0.4407,1.5085,1.2881,14,1930,2022,54.61,1.0,54.61,high_sample,True,54.61,Developing,Active national team.
+Hungary,Hungary,active_unknown,32,15,3,14,87,57,30,0.4688,2.7188,1.7812,9,1934,1986,53.9,0.666,52.6,medium_sample,True,52.6,Developing,No explicit lineage mapping; retained original team name.
+Sweden,Sweden,active,51,20,12,19,80,73,7,0.3922,1.5686,1.4314,12,1934,2018,50.11,1.0,50.11,high_sample,True,50.11,Developing,Active national team.
+Portugal,Portugal,active,35,18,5,12,61,41,20,0.5143,1.7429,1.1714,8,1966,2022,50.15,0.71,50.11,medium_sample,True,50.11,Developing,Active national team.
+Croatia,Croatia,active,30,17,4,9,43,33,10,0.5667,1.4333,1.1,6,1998,2022,50.02,0.6,50.01,medium_sample,True,50.01,Developing,Active national team.
+Belgium,Belgium,active,51,22,9,20,69,74,-5,0.4314,1.3529,1.451,14,1930,2022,49.07,1.0,49.07,high_sample,True,49.07,Developing,Active national team.
+Turkey,Turkey,active,10,5,1,4,20,17,3,0.5,2.0,1.7,2,1954,2002,43.24,0.2,48.65,low_sample,True,48.65,Developing,Active national team.
+Russia,Russia,active_unknown,14,5,2,7,24,20,4,0.3571,1.7143,1.4286,4,1994,2018,41.16,0.292,47.42,low_sample,True,47.42,Developing,No explicit lineage mapping; retained original team name.
+Senegal,Senegal,active_unknown,12,5,3,4,16,17,-1,0.4167,1.3333,1.4167,3,2002,2022,39.02,0.246,47.3,low_sample,True,47.3,Long Shot,No explicit lineage mapping; retained original team name.
+Ecuador,Ecuador,active_unknown,13,5,2,6,14,14,0,0.3846,1.0769,1.0769,4,2002,2022,38.73,0.274,46.91,low_sample,True,46.91,Long Shot,No explicit lineage mapping; retained original team name.
+Poland,Poland,active,38,17,6,15,49,50,-1,0.4474,1.2895,1.3158,9,1938,2022,45.46,0.774,46.49,medium_sample,True,46.49,Developing,Active national team.
+Colombia,Colombia,active_unknown,22,9,2,11,32,30,2,0.4091,1.4545,1.3636,6,1962,2018,41.63,0.456,46.18,medium_sample,True,46.18,Developing,No explicit lineage mapping; retained original team name.
+Republic of Ireland,Republic of Ireland,active_unknown,13,3,6,4,10,10,0,0.2308,0.7692,0.7692,3,1990,2002,34.85,0.264,46.0,low_sample,True,46.0,Long Shot,No explicit lineage mapping; retained original team name.
+Romania,Romania,active_unknown,21,8,3,10,30,32,-2,0.381,1.4286,1.5238,7,1930,1998,40.98,0.448,45.96,medium_sample,True,45.96,Developing,No explicit lineage mapping; retained original team name.
+Austria,Austria,active_unknown,29,12,4,13,43,47,-4,0.4138,1.4828,1.6207,7,1934,1998,42.71,0.592,45.68,medium_sample,True,45.68,Developing,No explicit lineage mapping; retained original team name.
+Ghana,Ghana,active_unknown,15,5,2,8,18,23,-5,0.3333,1.2,1.5333,4,2006,2022,36.05,0.31,45.68,low_sample,True,45.68,Long Shot,No explicit lineage mapping; retained original team name.
+Algeria,Algeria,active_unknown,13,3,3,7,13,19,-6,0.2308,1.0,1.4615,4,1982,2014,33.81,0.274,45.56,low_sample,True,45.56,Long Shot,No explicit lineage mapping; retained original team name.
+Denmark,Denmark,active_unknown,23,9,5,9,31,29,2,0.3913,1.3478,1.2609,6,1986,2022,40.46,0.474,45.48,medium_sample,True,45.48,Developing,No explicit lineage mapping; retained original team name.
+Greece,Greece,active_unknown,10,2,1,7,5,20,-15,0.2,0.5,2.0,3,1994,2014,28.06,0.21,45.39,low_sample,True,45.39,Long Shot,No explicit lineage mapping; retained original team name.
+Northern Ireland,Northern Ireland,active_unknown,13,3,5,5,13,23,-10,0.2308,1.0,1.7692,3,1958,1986,32.16,0.264,45.29,low_sample,True,45.29,Long Shot,No explicit lineage mapping; retained original team name.
+Peru,Peru,active_unknown,18,5,3,10,21,33,-12,0.2778,1.1667,1.8333,5,1930,2018,34.79,0.374,44.31,low_sample,True,44.31,Long Shot,No explicit lineage mapping; retained original team name.
+Nigeria,Nigeria,active_unknown,21,6,3,12,23,30,-7,0.2857,1.0952,1.4286,6,1994,2018,36.89,0.438,44.26,medium_sample,True,44.26,Long Shot,No explicit lineage mapping; retained original team name.
+Paraguay,Paraguay,active_unknown,27,8,9,10,30,38,-8,0.2963,1.1111,1.4074,8,1930,2010,39.79,0.566,44.22,medium_sample,True,44.22,Long Shot,No explicit lineage mapping; retained original team name.
+Costa Rica,Costa Rica,active_unknown,21,7,3,11,22,39,-17,0.3333,1.0476,1.8571,6,1990,2022,36.03,0.438,43.88,medium_sample,True,43.88,Long Shot,No explicit lineage mapping; retained original team name.
+Morocco,Morocco,active_unknown,23,6,6,11,20,27,-7,0.2609,0.8696,1.1739,6,1970,2022,36.92,0.474,43.8,medium_sample,True,43.8,Long Shot,No explicit lineage mapping; retained original team name.
+Tunisia,Tunisia,active_unknown,18,3,5,10,14,26,-12,0.1667,0.7778,1.4444,6,1978,2022,32.36,0.384,43.23,low_sample,True,43.23,Long Shot,No explicit lineage mapping; retained original team name.
+Japan,Japan,active_unknown,25,7,4,14,25,33,-8,0.28,1.0,1.32,7,1998,2022,36.59,0.52,43.03,medium_sample,True,43.03,Long Shot,No explicit lineage mapping; retained original team name.
+Chile,Chile,active_unknown,33,11,6,16,40,49,-9,0.3333,1.2121,1.4848,9,1930,2014,39.69,0.684,42.95,medium_sample,True,42.95,Long Shot,No explicit lineage mapping; retained original team name.
+Iran,Iran,active_unknown,18,3,4,11,13,31,-18,0.1667,0.7222,1.7222,6,1978,2022,30.79,0.384,42.62,low_sample,True,42.62,Long Shot,No explicit lineage mapping; retained original team name.
+Australia,Australia,active_unknown,20,4,4,12,17,37,-20,0.2,0.85,1.85,6,1974,2022,31.65,0.42,42.29,medium_sample,True,42.29,Long Shot,No explicit lineage mapping; retained original team name.
+Scotland,Scotland,active_unknown,23,4,7,12,25,41,-16,0.1739,1.087,1.7826,8,1954,1998,33.94,0.494,42.07,medium_sample,True,42.07,Long Shot,No explicit lineage mapping; retained original team name.
+Saudi Arabia,Saudi Arabia,active_unknown,19,4,2,13,14,44,-30,0.2105,0.7368,2.3158,6,1994,2022,29.06,0.402,41.58,low_sample,True,41.58,Long Shot,No explicit lineage mapping; retained original team name.
+Switzerland,Switzerland,active_unknown,41,14,7,20,55,73,-18,0.3415,1.3415,1.7805,12,1934,2022,38.84,0.858,40.42,medium_sample,True,40.42,Long Shot,No explicit lineage mapping; retained original team name.
+Cameroon,Cameroon,active_unknown,26,5,8,13,22,47,-25,0.1923,0.8462,1.8077,8,1982,2022,32.52,0.548,40.42,medium_sample,True,40.42,Long Shot,No explicit lineage mapping; retained original team name.
+United States,United States,active_unknown,37,9,8,20,40,66,-26,0.2432,1.0811,1.7838,11,1930,2022,37.22,0.776,40.08,medium_sample,True,40.08,Long Shot,No explicit lineage mapping; retained original team name.
+Bulgaria,Bulgaria,active_unknown,26,4,7,15,22,53,-31,0.1538,0.8462,2.0385,7,1962,1998,30.77,0.538,39.65,medium_sample,True,39.65,Long Shot,No explicit lineage mapping; retained original team name.
+Mexico,Mexico,active_unknown,60,17,13,30,62,101,-39,0.2833,1.0333,1.6833,17,1930,2022,39.48,1.0,39.48,high_sample,True,39.48,Long Shot,No explicit lineage mapping; retained original team name.
+South Korea,South Korea,active_unknown,38,8,9,21,39,78,-39,0.2105,1.0263,2.0526,11,1954,2022,35.5,0.794,38.49,medium_sample,True,38.49,Long Shot,No explicit lineage mapping; retained original team name.
+Bosnia and Herzegovina,Bosnia and Herzegovina,active_unknown,3,1,0,2,4,4,0,0.3333,1.3333,1.3333,1,2014,2014,36.07,0.064,49.11,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Czech Republic,Czech Republic,active_unknown,3,1,0,2,3,4,-1,0.3333,1.0,1.3333,1,2006,2006,34.39,0.064,49.0,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Ukraine,Ukraine,active_unknown,5,3,0,2,5,7,-2,0.6,1.0,1.4,1,2006,2006,39.87,0.1,48.99,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Dutch East Indies,Dutch East Indies,active_unknown,1,0,0,1,0,6,-6,0.0,0.0,6.0,1,1938,1938,11.05,0.028,48.91,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Cuba,Cuba,active_unknown,3,1,1,1,5,12,-7,0.3333,1.6667,4.0,1,1938,1938,30.38,0.064,48.74,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Jamaica,Jamaica,active_unknown,3,1,0,2,3,9,-6,0.3333,1.0,3.0,1,1998,1998,29.79,0.064,48.71,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Slovakia,Slovakia,active_unknown,4,1,1,2,5,7,-2,0.25,1.25,1.75,1,2010,2010,32.9,0.082,48.6,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Angola,Angola,active_unknown,3,0,2,1,1,2,-1,0.0,0.3333,0.6667,1,2006,2006,26.38,0.064,48.49,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Israel,Israel,active_unknown,3,0,2,1,1,3,-2,0.0,0.3333,1.0,1,1970,1970,25.46,0.064,48.43,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Iceland,Iceland,active_unknown,3,0,1,2,2,5,-3,0.0,0.6667,1.6667,1,2018,2018,25.3,0.064,48.42,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Iraq,Iraq,active_unknown,3,0,0,3,1,4,-3,0.0,0.3333,1.3333,1,1986,1986,24.54,0.064,48.37,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Kuwait,Kuwait,active_unknown,3,0,1,2,2,6,-4,0.0,0.6667,2.0,1,1982,1982,24.38,0.064,48.36,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Trinidad and Tobago,Trinidad and Tobago,active_unknown,3,0,1,2,0,4,-4,0.0,0.0,1.3333,1,2006,2006,22.87,0.064,48.26,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Togo,Togo,active_unknown,3,0,0,3,1,6,-5,0.0,0.3333,2.0,1,2006,2006,22.7,0.064,48.25,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Qatar,Qatar,active_unknown,3,0,0,3,1,7,-6,0.0,0.3333,2.3333,1,2022,2022,21.78,0.064,48.19,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Serbia and Montenegro,Serbia and Montenegro,active_unknown,3,0,0,3,2,10,-8,0.0,0.6667,3.3333,1,2006,2006,20.7,0.064,48.12,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Panama,Panama,active_unknown,3,0,0,3,2,11,-9,0.0,0.6667,3.6667,1,2018,2018,19.77,0.064,48.07,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+United Arab Emirates,United Arab Emirates,active_unknown,3,0,0,3,2,11,-9,0.0,0.6667,3.6667,1,1990,1990,19.77,0.064,48.07,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+China,China,active_unknown,3,0,0,3,0,9,-9,0.0,0.0,3.0,1,2002,2002,18.26,0.064,47.97,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Haiti,Haiti,active_unknown,3,0,0,3,2,14,-12,0.0,0.6667,4.6667,1,1974,1974,17.01,0.064,47.89,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Zaire,Zaire,active_unknown,3,0,0,3,0,14,-14,0.0,0.0,4.6667,1,1974,1974,13.66,0.064,47.67,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Ivory Coast,Ivory Coast,active_unknown,9,3,1,5,13,14,-1,0.3333,1.4444,1.5556,3,2006,2014,37.33,0.192,47.57,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Slovenia,Slovenia,active_unknown,6,1,1,4,5,10,-5,0.1667,0.8333,1.6667,2,2002,2010,29.85,0.128,47.42,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Norway,Norway,active_unknown,8,2,3,3,7,8,-1,0.25,0.875,1.0,3,1938,1998,34.37,0.174,47.28,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+South Africa,South Africa,active_unknown,9,2,4,3,11,16,-5,0.2222,1.2222,1.7778,3,1998,2010,33.18,0.192,46.77,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+New Zealand,New Zealand,active_unknown,6,0,3,3,4,14,-10,0.0,0.6667,2.3333,2,1982,2010,23.67,0.128,46.63,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Serbia,Serbia,active_unknown,9,2,1,6,9,15,-6,0.2222,1.0,1.6667,3,2010,2022,32.33,0.192,46.61,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Wales,Wales,active_unknown,8,1,4,3,5,10,-5,0.125,0.625,1.25,2,1958,2022,29.29,0.164,46.6,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Canada,Canada,active_unknown,6,0,0,6,2,12,-10,0.0,0.3333,2.0,2,1986,2022,22.94,0.128,46.54,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+North Korea,North Korea,active_unknown,7,1,1,5,6,21,-15,0.1429,0.8571,3.0,2,1966,2010,25.26,0.146,46.39,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Egypt,Egypt,active_unknown,7,0,2,5,5,12,-7,0.0,0.7143,1.7143,3,1934,2018,26.28,0.156,46.3,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+El Salvador,El Salvador,active_unknown,6,0,0,6,1,22,-21,0.0,0.1667,3.6667,2,1970,1982,16.91,0.128,45.76,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Bolivia,Bolivia,active_unknown,6,0,1,5,1,20,-19,0.0,0.1667,3.3333,3,1930,1994,18.41,0.138,45.64,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.
+Honduras,Honduras,active_unknown,9,0,3,6,3,14,-11,0.0,0.3333,1.5556,3,1982,2014,24.69,0.192,45.14,very_low_sample,False,,Long Shot,No explicit lineage mapping; retained original team name.

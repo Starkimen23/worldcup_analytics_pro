@@ -1,0 +1,49 @@
+tournament_id,tournament_name,group_name,draw_position,team_name,confederation,is_host,seed
+WC2026,2026 FIFA World Cup,Group A,1,Mexico,CONCACAF,True,1
+WC2026,2026 FIFA World Cup,Group A,2,South Africa,CAF,False,2
+WC2026,2026 FIFA World Cup,Group A,3,Korea Republic,AFC,False,3
+WC2026,2026 FIFA World Cup,Group A,4,Czechia,UEFA,False,4
+WC2026,2026 FIFA World Cup,Group B,1,Canada,CONCACAF,True,1
+WC2026,2026 FIFA World Cup,Group B,2,Bosnia and Herzegovina,UEFA,False,2
+WC2026,2026 FIFA World Cup,Group B,3,Qatar,AFC,False,3
+WC2026,2026 FIFA World Cup,Group B,4,Switzerland,UEFA,False,4
+WC2026,2026 FIFA World Cup,Group C,1,Brazil,CONMEBOL,False,1
+WC2026,2026 FIFA World Cup,Group C,2,Morocco,CAF,False,2
+WC2026,2026 FIFA World Cup,Group C,3,Haiti,CONCACAF,False,3
+WC2026,2026 FIFA World Cup,Group C,4,Scotland,UEFA,False,4
+WC2026,2026 FIFA World Cup,Group D,1,United States,CONCACAF,True,1
+WC2026,2026 FIFA World Cup,Group D,2,Paraguay,CONMEBOL,False,2
+WC2026,2026 FIFA World Cup,Group D,3,Australia,AFC,False,3
+WC2026,2026 FIFA World Cup,Group D,4,Türkiye,UEFA,False,4
+WC2026,2026 FIFA World Cup,Group E,1,Germany,UEFA,False,1
+WC2026,2026 FIFA World Cup,Group E,2,Curaçao,CONCACAF,False,2
+WC2026,2026 FIFA World Cup,Group E,3,Côte d'Ivoire,CAF,False,3
+WC2026,2026 FIFA World Cup,Group E,4,Ecuador,CONMEBOL,False,4
+WC2026,2026 FIFA World Cup,Group F,1,Netherlands,UEFA,False,1
+WC2026,2026 FIFA World Cup,Group F,2,Japan,AFC,False,2
+WC2026,2026 FIFA World Cup,Group F,3,Sweden,UEFA,False,3
+WC2026,2026 FIFA World Cup,Group F,4,Tunisia,CAF,False,4
+WC2026,2026 FIFA World Cup,Group G,1,Belgium,UEFA,False,1
+WC2026,2026 FIFA World Cup,Group G,2,Egypt,CAF,False,2
+WC2026,2026 FIFA World Cup,Group G,3,Iran,AFC,False,3
+WC2026,2026 FIFA World Cup,Group G,4,New Zealand,OFC,False,4
+WC2026,2026 FIFA World Cup,Group H,1,Spain,UEFA,False,1
+WC2026,2026 FIFA World Cup,Group H,2,Cape Verde,CAF,False,2
+WC2026,2026 FIFA World Cup,Group H,3,Saudi Arabia,AFC,False,3
+WC2026,2026 FIFA World Cup,Group H,4,Uruguay,CONMEBOL,False,4
+WC2026,2026 FIFA World Cup,Group I,1,France,UEFA,False,1
+WC2026,2026 FIFA World Cup,Group I,2,Senegal,CAF,False,2
+WC2026,2026 FIFA World Cup,Group I,3,Iraq,AFC,False,3
+WC2026,2026 FIFA World Cup,Group I,4,Norway,UEFA,False,4
+WC2026,2026 FIFA World Cup,Group J,1,Argentina,CONMEBOL,False,1
+WC2026,2026 FIFA World Cup,Group J,2,Algeria,CAF,False,2
+WC2026,2026 FIFA World Cup,Group J,3,Austria,UEFA,False,3
+WC2026,2026 FIFA World Cup,Group J,4,Jordan,AFC,False,4
+WC2026,2026 FIFA World Cup,Group K,1,Portugal,UEFA,False,1
+WC2026,2026 FIFA World Cup,Group K,2,DR Congo,CAF,False,2
+WC2026,2026 FIFA World Cup,Group K,3,Uzbekistan,AFC,False,3
+WC2026,2026 FIFA World Cup,Group K,4,Colombia,CONMEBOL,False,4
+WC2026,2026 FIFA World Cup,Group L,1,England,UEFA,False,1
+WC2026,2026 FIFA World Cup,Group L,2,Croatia,UEFA,False,2
+WC2026,2026 FIFA World Cup,Group L,3,Ghana,CAF,False,3
+WC2026,2026 FIFA World Cup,Group L,4,Panama,CONCACAF,False,4
