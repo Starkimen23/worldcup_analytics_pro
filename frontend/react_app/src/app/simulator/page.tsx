@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Download, Play, Trophy } from "lucide-react";
+import { Download, Mail, Play, Trophy } from "lucide-react";
 import { FeatureGate } from "@/components/auth/FeatureGate";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { Input, Select } from "@/components/ui/Input";
+import { Select } from "@/components/ui/Input";
 import { Tabs } from "@/components/ui/Tabs";
 import { Alert } from "@/components/ui/Alert";
 import { MetricCard } from "@/components/cards/MetricCard";
@@ -15,17 +15,15 @@ import { DataTable } from "@/components/tables/DataTable";
 import { BarChartCard } from "@/components/charts/BarChartCard";
 import { BracketView } from "@/components/tournament/BracketView";
 import { DraftAnalyticaWatermark } from "@/components/brand/DraftAnalyticaWatermark";
-import { MATCH_PREDICTOR_MODEL_VERSION, MODEL_OPTIONS } from "@/lib/constants";
+import { MATCH_PREDICTOR_MODEL_VERSION } from "@/lib/constants";
 import {
   getBracketSlots,
   getOfficialGroupMatches,
   getOfficialGroups,
-  getSystemRuntime,
   simulateOfficialWorldCupMonteCarlo,
   simulateOfficialWorldCupOnce,
   simulateWorldCupSample,
   tournamentPdfReportUrl,
-  type SystemRuntime,
   type TournamentOnceSummary,
   type WorldCupSummary
 } from "@/lib/api";
@@ -42,6 +40,7 @@ import {
 } from "@/lib/adapters";
 import { csvFromRows, downloadText, num, pct, safeValue, topEntries } from "@/lib/formatters";
 import { getMockPlan, type PlanName } from "@/lib/plans";
+import { useI18n } from "@/lib/i18n";
 
 const tabs = [
   "Configuracion",
@@ -54,50 +53,28 @@ const tabs = [
   "Detalle Completo"
 ];
 
-const tournamentOptions = [100, 1000, 5000, 10000, 25000, 50000];
-const matchSimulationOptions = [500, 1000, 5000, 10000, 50000, 100000];
-const batchSizeOptions = [100, 500, 1000, 2500];
-const backendOptions = [
-  { value: "auto", label: "Auto recomendado" },
-  { value: "cpu", label: "CPU" },
-  { value: "gpu", label: "GPU experimental" }
-];
-const engineOptions = [
-  { value: "fast", label: "Rapido analitico" },
-  { value: "legacy", label: "Legacy detallado" }
-];
-const samplingModeOptions = [
-  { value: "monte_carlo", label: "Monte Carlo realista" },
-  { value: "favorite", label: "Favorito gana" },
-  { value: "most_likely", label: "Marcador mas probable" },
-  { value: "expected_score", label: "Marcador esperado" }
-];
-const calibrationModeOptions = [
-  { value: "fifa_strict", label: "Jerarquia competitiva conservadora" },
-  { value: "balanced", label: "Balanceado" },
-  { value: "favorite_path", label: "Camino favorito" }
-];
+const PUBLIC_FAST_TOURNAMENTS = 1000;
+const PUBLIC_FAST_MATCH_SIMULATIONS = 500;
+const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contacto@draftanalytica.com";
 
 type SimpleSimulationType = "realistic" | "conservative" | "upsets";
-type SimulationIntensity = "fast" | "standard" | "professional";
 
 export default function SimulatorPage() {
+  const { t } = useI18n();
   const [active, setActive] = useState(tabs[0]);
   const [plan, setPlan] = useState<PlanName>("premium");
   const [simpleType, setSimpleType] = useState<SimpleSimulationType>("realistic");
-  const [intensity, setIntensity] = useState<SimulationIntensity>("standard");
-  const [advancedOpen, setAdvancedOpen] = useState(false);
-  const [modelVersion, setModelVersion] = useState(MATCH_PREDICTOR_MODEL_VERSION);
-  const [nTournaments, setNTournaments] = useState(10000);
-  const [nMatchSimulations, setNMatchSimulations] = useState(1000);
-  const [randomSeed, setRandomSeed] = useState(42);
-  const [performanceBackend, setPerformanceBackend] = useState("auto");
-  const [batchSize, setBatchSize] = useState(500);
-  const [simulationEngine, setSimulationEngine] = useState("fast");
-  const [samplingMode, setSamplingMode] = useState("monte_carlo");
-  const [calibrationMode, setCalibrationMode] = useState("fifa_strict");
-  const [maxGoals, setMaxGoals] = useState(10);
-  const [runtime, setRuntime] = useState<SystemRuntime | null>(null);
+  const advancedOpen = false;
+  const modelVersion = MATCH_PREDICTOR_MODEL_VERSION;
+  const nTournaments = PUBLIC_FAST_TOURNAMENTS;
+  const nMatchSimulations = PUBLIC_FAST_MATCH_SIMULATIONS;
+  const randomSeed = 42;
+  const performanceBackend = "auto";
+  const batchSize = 500;
+  const simulationEngine = "fast";
+  const samplingMode = "monte_carlo";
+  const calibrationMode = "fifa_strict";
+  const maxGoals = 10;
   const [summaryRaw, setSummaryRaw] = useState<WorldCupSummary | null>(null);
   const [onceRaw, setOnceRaw] = useState<TournamentOnceSummary | null>(null);
   const [groups, setGroups] = useState<UiOfficialGroup[]>([]);
@@ -111,9 +88,6 @@ export default function SimulatorPage() {
 
   useEffect(() => {
     setPlan(getMockPlan());
-    getSystemRuntime()
-      .then(setRuntime)
-      .catch(() => setRuntime(null));
     getOfficialGroups()
       .then((payload) => setGroups(adaptOfficialGroups(payload)))
       .catch(() => setGroups([]));
@@ -164,7 +138,6 @@ export default function SimulatorPage() {
         plan,
         advancedOpen,
         simpleType,
-        intensity,
         current: {
           modelVersion,
           nTournaments,
@@ -219,7 +192,6 @@ export default function SimulatorPage() {
         plan,
         advancedOpen,
         simpleType,
-        intensity,
         forceMostLikelyPath: true,
         current: {
           modelVersion,
@@ -254,9 +226,9 @@ export default function SimulatorPage() {
     <FeatureGate feature="simulator_full">
     <div className="space-y-8">
       <PageHeader
-        badge="Simulador Mundial 2026"
-        title="Simulador oficial grupo por grupo"
-        subtitle="Grupos oficiales, 72 partidos de fase de grupos, mejores terceros, bracket configurable y simulacion hasta la final."
+        badge={t("simulator.badge")}
+        title={t("simulator.title")}
+        subtitle={t("simulator.subtitle")}
       />
       <DraftAnalyticaWatermark variant="badge" />
 
@@ -281,7 +253,7 @@ export default function SimulatorPage() {
       {active === "Configuracion" ? (
         <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
           <Card>
-            <CardHeader title="Simulacion" subtitle="Presets claros para usuarios finales; la configuracion tecnica queda protegida para Pro/Admin." />
+            <CardHeader title="Simulación rápida" subtitle={t("simulator.fastOnly")} />
             <div className="grid gap-4 lg:grid-cols-2">
               <LabeledControl label="Tipo de simulacion">
                 <Select value={simpleType} onChange={(event) => setSimpleType(event.target.value as SimpleSimulationType)}>
@@ -290,57 +262,31 @@ export default function SimulatorPage() {
                   <option value="upsets">Sorpresas activadas</option>
                 </Select>
               </LabeledControl>
-              <LabeledControl label="Intensidad">
-                <Select value={intensity} onChange={(event) => setIntensity(event.target.value as SimulationIntensity)}>
-                  <option value="fast">Rapida</option>
-                  <option value="standard">Estandar</option>
-                  <option value="professional">Profesional</option>
-                </Select>
-              </LabeledControl>
+              <div className="rounded-xl border border-line bg-white/[0.04] px-4 py-3 text-sm text-slate-200">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Modo</p>
+                <p className="mt-1 font-black text-white">Rápida / Fast</p>
+                <p className="mt-1 text-xs leading-5 text-slate-400">{PUBLIC_FAST_TOURNAMENTS.toLocaleString("es-MX")} corridas máximo público.</p>
+              </div>
             </div>
             <div className="mt-5 flex flex-wrap gap-3">
               <Button onClick={runMonteCarlo} disabled={loadingMonteCarlo}>
                 <Play className="h-4 w-4" />
-                {loadingMonteCarlo ? `Simulando... ${elapsedLoadingSeconds}s` : "Simular Mundial"}
+                {loadingMonteCarlo ? `${t("simulator.running")} ${elapsedLoadingSeconds}s` : t("simulator.run")}
               </Button>
               <Button variant="gold" onClick={runSingleTournament} disabled={loadingOnce}>
                 <Trophy className="h-4 w-4" />
-                {loadingOnce ? "Simulando camino..." : "Ver camino mas probable"}
+                {loadingOnce ? "Simulando camino..." : t("simulator.path")}
               </Button>
             </div>
-            {isAdvancedPlan(plan) ? (
-              <div className="mt-6">
-                <Button variant="secondary" onClick={() => setAdvancedOpen((value) => !value)}>
-                  {advancedOpen ? "Ocultar configuracion avanzada" : "Mostrar configuracion avanzada"}
-                </Button>
-                {advancedOpen ? (
-                  <div className="mt-5 grid gap-4 lg:grid-cols-2">
-                    <AdvancedControls
-                      modelVersion={modelVersion}
-                      setModelVersion={setModelVersion}
-                      simulationEngine={simulationEngine}
-                      setSimulationEngine={setSimulationEngine}
-                      samplingMode={samplingMode}
-                      setSamplingMode={setSamplingMode}
-                      calibrationMode={calibrationMode}
-                      setCalibrationMode={setCalibrationMode}
-                      nTournaments={nTournaments}
-                      setNTournaments={setNTournaments}
-                      nMatchSimulations={nMatchSimulations}
-                      setNMatchSimulations={setNMatchSimulations}
-                      performanceBackend={performanceBackend}
-                      setPerformanceBackend={setPerformanceBackend}
-                      batchSize={batchSize}
-                      setBatchSize={setBatchSize}
-                      maxGoals={maxGoals}
-                      setMaxGoals={setMaxGoals}
-                      randomSeed={randomSeed}
-                      setRandomSeed={setRandomSeed}
-                    />
-                  </div>
-                ) : null}
+            <Alert title="Análisis personalizado" kind="info">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <span>{t("simulator.ctaCustom")}</span>
+                <a className="inline-flex items-center gap-2 font-bold text-cyan-100 hover:text-white" href={`mailto:${CONTACT_EMAIL}`}>
+                  <Mail className="h-4 w-4" />
+                  {CONTACT_EMAIL}
+                </a>
               </div>
-            ) : null}
+            </Alert>
           </Card>
           <Card>
   <CardHeader
@@ -600,23 +546,17 @@ function resolveSimulationConfig({
   plan,
   advancedOpen,
   simpleType,
-  intensity,
   current,
   forceMostLikelyPath = false
 }: {
   plan: PlanName;
   advancedOpen: boolean;
   simpleType: SimpleSimulationType;
-  intensity: SimulationIntensity;
   current: TechnicalConfig;
   forceMostLikelyPath?: boolean;
 }): TechnicalConfig {
   if (isAdvancedPlan(plan) && advancedOpen && !forceMostLikelyPath) return current;
-  const intensityConfig = {
-  fast: { nTournaments: 1000, nMatchSimulations: 500, batchSize: 500 },
-  standard: { nTournaments: 10000, nMatchSimulations: 1000, batchSize: 500 },
-  professional: { nTournaments: 20000, nMatchSimulations: 1500, batchSize: 500 }
-}[intensity];
+  const intensityConfig = { nTournaments: 1000, nMatchSimulations: 500, batchSize: 500 };
   const typeConfig = {
     realistic: { samplingMode: "monte_carlo", calibrationMode: "fifa_strict" },
     conservative: { samplingMode: "favorite", calibrationMode: "fifa_strict" },
@@ -640,133 +580,6 @@ function resolveSimulationConfig({
 
 function isAdvancedPlan(plan: PlanName) {
   return plan === "pro" || plan === "pro_world_cup_pass" || plan === "admin";
-}
-
-function AdvancedControls({
-  modelVersion,
-  setModelVersion,
-  simulationEngine,
-  setSimulationEngine,
-  samplingMode,
-  setSamplingMode,
-  calibrationMode,
-  setCalibrationMode,
-  nTournaments,
-  setNTournaments,
-  nMatchSimulations,
-  setNMatchSimulations,
-  performanceBackend,
-  setPerformanceBackend,
-  batchSize,
-  setBatchSize,
-  maxGoals,
-  setMaxGoals,
-  randomSeed,
-  setRandomSeed
-}: {
-  modelVersion: string;
-  setModelVersion: (value: string) => void;
-  simulationEngine: string;
-  setSimulationEngine: (value: string) => void;
-  samplingMode: string;
-  setSamplingMode: (value: string) => void;
-  calibrationMode: string;
-  setCalibrationMode: (value: string) => void;
-  nTournaments: number;
-  setNTournaments: (value: number) => void;
-  nMatchSimulations: number;
-  setNMatchSimulations: (value: number) => void;
-  performanceBackend: string;
-  setPerformanceBackend: (value: string) => void;
-  batchSize: number;
-  setBatchSize: (value: number) => void;
-  maxGoals: number;
-  setMaxGoals: (value: number) => void;
-  randomSeed: number;
-  setRandomSeed: (value: number) => void;
-}) {
-  return (
-    <>
-      <LabeledControl label="Motor Poisson del torneo">
-        <Select value={modelVersion} onChange={(event) => setModelVersion(event.target.value)}>
-          {MODEL_OPTIONS.map((model) => (
-            <option key={model.value} value={model.value}>
-              {model.label}
-            </option>
-          ))}
-        </Select>
-      </LabeledControl>
-      <LabeledControl label="Motor">
-        <Select value={simulationEngine} onChange={(event) => setSimulationEngine(event.target.value)}>
-          {engineOptions.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </Select>
-      </LabeledControl>
-      <LabeledControl label="Modo de resultados">
-        <Select value={samplingMode} onChange={(event) => setSamplingMode(event.target.value)}>
-          {samplingModeOptions.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </Select>
-      </LabeledControl>
-      <LabeledControl label="Modo de calibracion">
-        <Select value={calibrationMode} onChange={(event) => setCalibrationMode(event.target.value)}>
-          {calibrationModeOptions.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </Select>
-      </LabeledControl>
-      <LabeledControl label="Torneos Monte Carlo">
-        <Select value={nTournaments} onChange={(event) => setNTournaments(Number(event.target.value))}>
-          {tournamentOptions.map((value) => (
-            <option key={value} value={value}>
-              {value.toLocaleString("es-MX")}
-            </option>
-          ))}
-        </Select>
-      </LabeledControl>
-      <LabeledControl label="Simulaciones por partido">
-        <Select value={nMatchSimulations} onChange={(event) => setNMatchSimulations(Number(event.target.value))}>
-          {matchSimulationOptions.map((value) => (
-            <option key={value} value={value}>
-              {value.toLocaleString("es-MX")}
-            </option>
-          ))}
-        </Select>
-      </LabeledControl>
-      <LabeledControl label="Backend de rendimiento">
-        <Select value={performanceBackend} onChange={(event) => setPerformanceBackend(event.target.value)}>
-          {backendOptions.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </Select>
-      </LabeledControl>
-      <LabeledControl label="Batch size">
-        <Select value={batchSize} onChange={(event) => setBatchSize(Number(event.target.value))}>
-          {batchSizeOptions.map((value) => (
-            <option key={value} value={value}>
-              {value.toLocaleString("es-MX")}
-            </option>
-          ))}
-        </Select>
-      </LabeledControl>
-      <LabeledControl label="Maximo goles">
-        <Input type="number" value={maxGoals} min={3} max={15} onChange={(event) => setMaxGoals(Number(event.target.value))} />
-      </LabeledControl>
-      <LabeledControl label="Semilla aleatoria">
-        <Input type="number" value={randomSeed} min={0} onChange={(event) => setRandomSeed(Number(event.target.value))} />
-      </LabeledControl>
-    </>
-  );
 }
 
 function InfoRow({ label, value }: { label: string; value: string }) {
@@ -894,52 +707,6 @@ function standingToCsvRow(row: UiStandingRow) {
     score_modelo: row.modelScore !== null ? num(row.modelScore, 2) : "",
     estado: row.statusLabel
   };
-}
-
-function formatBackendLabel(value?: string | null) {
-  if (!value) return "Pendiente";
-  const labels: Record<string, string> = {
-    cpu_numpy: "CPU NumPy",
-    cpu_batched_cached: "CPU optimizada",
-    cpu_batched_cached_gpu_unavailable: "CPU optimizada (sin GPU)",
-    cpu_numpy_fallback: "CPU fallback",
-    cpu_numpy_fallback_gpu_unavailable: "CPU fallback (sin GPU)",
-    gpu_cupy: "GPU CuPy",
-    gpu_torch: "GPU PyTorch",
-    analytical_probability_cache: "Cache Poisson analitico"
-  };
-  return labels[value] || value;
-}
-
-function formatEngineLabel(value?: string | null) {
-  if (!value) return "Pendiente";
-  const labels: Record<string, string> = {
-    fast_vectorized_probability_cache: "Rapido analitico",
-    fast: "Rapido analitico",
-    legacy: "Legacy detallado"
-  };
-  return labels[value] || value;
-}
-
-function formatSamplingModeLabel(value?: string | null) {
-  if (!value) return "Pendiente";
-  const labels: Record<string, string> = {
-    monte_carlo: "Monte Carlo realista",
-    favorite: "Favorito gana",
-    most_likely: "Marcador mas probable",
-    expected_score: "Marcador esperado"
-  };
-  return labels[value] || value;
-}
-
-function formatCalibrationModeLabel(value?: string | null) {
-  if (!value) return "Pendiente";
-  const labels: Record<string, string> = {
-    fifa_strict: "Jerarquia conservadora",
-    balanced: "Balanceado",
-    favorite_path: "Camino favorito"
-  };
-  return labels[value] || value;
 }
 
 function upsetBadgeClass(label: string) {

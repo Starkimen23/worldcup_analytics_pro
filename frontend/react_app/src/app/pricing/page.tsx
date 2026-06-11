@@ -5,11 +5,14 @@ import { Check, CreditCard, Lock } from "lucide-react";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { Card, CardHeader } from "@/components/ui/Card";
+import { LanguageToggle } from "@/components/layout/LanguageToggle";
 import { createCheckoutSession, getBillingStatus, type BillingStatus } from "@/lib/api";
 import { getStoredToken } from "@/lib/auth";
 import { PRODUCT_NAME } from "@/lib/brand";
+import { useI18n } from "@/lib/i18n";
 
 export default function PricingPage() {
+  const { t } = useI18n();
   const [status, setStatus] = useState<BillingStatus | null>(null);
   const [loading, setLoading] = useState(true);
   const [checkoutLoading, setCheckoutLoading] = useState(false);
@@ -45,12 +48,15 @@ export default function PricingPage() {
 
   return (
     <main className="mx-auto min-h-screen max-w-6xl px-5 py-10">
-      <div className="max-w-3xl">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-200">{PRODUCT_NAME}</p>
-        <h1 className="mt-3 text-4xl font-black text-white">DraftAnalytica WC2026 World Cup Pass</h1>
-        <p className="mt-3 text-base leading-7 text-slate-300">
-          Pago unico para desbloquear la experiencia completa del Mundial 2026 hasta el 20 de julio de 2026.
-        </p>
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+        <div className="max-w-3xl">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-200">{PRODUCT_NAME}</p>
+          <h1 className="mt-3 text-4xl font-black text-white">{t("pricing.title")}</h1>
+          <p className="mt-3 text-base leading-7 text-slate-300">
+            {t("pricing.subtitle")}
+          </p>
+        </div>
+        <LanguageToggle />
       </div>
 
       {error ? (
@@ -72,7 +78,7 @@ export default function PricingPage() {
             ]}
           />
           <Button variant="secondary" className="mt-6 w-full" onClick={() => (window.location.href = "/dashboard")}>
-            Continuar gratis
+            {t("pricing.free")}
           </Button>
         </Card>
 
@@ -96,17 +102,17 @@ export default function PricingPage() {
             {status?.has_pro_access ? (
               <>
                 <Check className="h-4 w-4" />
-                Ya tienes acceso completo
+                {t("pricing.hasAccess")}
               </>
             ) : getStoredToken() ? (
               <>
                 <CreditCard className="h-4 w-4" />
-                {checkoutLoading ? "Preparando acceso..." : "Comprar World Cup Pass"}
+                {checkoutLoading ? t("pricing.preparing") : t("pricing.buy")}
               </>
             ) : (
               <>
                 <Lock className="h-4 w-4" />
-                Iniciar sesion para comprar
+                {t("pricing.signInToBuy")}
               </>
             )}
           </Button>

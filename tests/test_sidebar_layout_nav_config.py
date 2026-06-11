@@ -18,4 +18,6 @@ def test_sidebar_uses_flex_scroll_layout_not_absolute_footer() -> None:
     assert "overflow-y-auto" in sidebar
     assert "shrink-0" in sidebar
     assert "absolute bottom" not in sidebar
-    assert "Features del Modelo" in (PROJECT_ROOT / "frontend" / "react_app" / "src" / "lib" / "constants.ts").read_text(encoding="utf-8")
+    constants = (PROJECT_ROOT / "frontend" / "react_app" / "src" / "lib" / "constants.ts").read_text(encoding="utf-8")
+    assert "Señales y Contexto" in constants
+    assert 'href: "/results"' in constants

@@ -12,6 +12,7 @@ from backend.services.simulation_service import (
     get_world_cup_2026_bracket_slots,
     get_world_cup_2026_group_matches,
 )
+from backend.services.wc2026_results_service import get_wc2026_results
 from src.fifa_ranking import normalize_team_name_for_fifa_merge
 from src.wc2026_official_data import (
     OFFICIAL_GROUPS_PATH,
@@ -94,6 +95,13 @@ def official_world_cup_2026_group_matches() -> dict[str, Any]:
         "count": 72,
         "disclaimer": "Group matches are generated from official group data; no fixture dates are invented.",
     }
+
+
+@router.get("/world-cup-2026/results")
+@router.get("/wc2026/results")
+def official_world_cup_2026_results() -> dict[str, Any]:
+    """Return WC2026 results when available and pending fixtures otherwise."""
+    return get_wc2026_results()
 
 
 @router.get("/world-cup-2026/bracket-slots")

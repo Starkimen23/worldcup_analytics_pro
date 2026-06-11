@@ -8,9 +8,12 @@ import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { MobileNavDrawer } from "@/components/layout/MobileNavDrawer";
 import { COMPANY_NAME, PRODUCT_NAME } from "@/lib/brand";
+import { LanguageToggle } from "@/components/layout/LanguageToggle";
+import { useI18n } from "@/lib/i18n";
 
 export function Topbar() {
   const [user, setUser] = useState<BetaUser | null>(null);
+  const { t } = useI18n();
 
   useEffect(() => {
     setUser(getStoredUser());
@@ -34,9 +37,10 @@ export function Topbar() {
           </div>
         </div>
         <div className="flex min-w-0 flex-wrap items-center justify-end gap-3">
+          <LanguageToggle compact />
           <Badge variant={hasFullAccess ? "gold" : "blue"}>
             <Sparkles className="h-3 w-3" />
-            {hasFullAccess ? "Acceso completo activo" : "Beta privada"}
+            {hasFullAccess ? t("common.fullAccessActive") : t("common.worldCupPass")}
           </Badge>
           {!hasFullAccess ? (
             <Link
@@ -54,7 +58,7 @@ export function Topbar() {
           {user ? (
             <Button variant="secondary" className="hidden md:inline-flex" onClick={logout}>
               <LogOut className="h-4 w-4" />
-              Cerrar sesion
+              {t("common.signOut")}
             </Button>
           ) : null}
         </div>

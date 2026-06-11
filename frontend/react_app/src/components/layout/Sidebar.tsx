@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   BookOpen,
+  CalendarCheck,
   CreditCard,
   Database,
   Download,
@@ -28,6 +29,7 @@ import { getStoredUser, type BetaUser } from "@/lib/auth";
 import { COMPANY_NAME, PRODUCT_NAME } from "@/lib/brand";
 import { NAV_ITEMS, NAV_SECTIONS } from "@/lib/constants";
 import { Badge } from "@/components/ui/Badge";
+import { useI18n } from "@/lib/i18n";
 
 const iconMap = {
   LayoutDashboard,
@@ -43,6 +45,7 @@ const iconMap = {
   SlidersHorizontal,
   Download,
   BookOpen,
+  CalendarCheck,
   Home,
   MessageSquare,
   CreditCard,
@@ -52,6 +55,7 @@ const iconMap = {
 export function Sidebar() {
   const pathname = usePathname();
   const [user, setUser] = useState<BetaUser | null>(null);
+  const { t } = useI18n();
 
   useEffect(() => {
     setUser(getStoredUser());
@@ -73,14 +77,14 @@ export function Sidebar() {
 
       <div className="mb-4 flex shrink-0 items-center justify-between">
         <Badge variant="gold">Especial 2026</Badge>
-        <Badge variant={hasFullAccess ? "gold" : "blue"}>{hasFullAccess ? "Acceso activo" : "Beta privada"}</Badge>
+        <Badge variant={hasFullAccess ? "gold" : "blue"}>{hasFullAccess ? t("common.activeAccess") : t("common.worldCupPass")}</Badge>
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto pr-1 pb-4">
         <nav className="space-y-5">
           {Object.entries(NAV_SECTIONS).map(([section, title]) => (
             <section key={section}>
-              <p className="mb-2 px-2 text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">{title}</p>
+              <p className="mb-2 px-2 text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">{t(`nav.sections.${section}`, title)}</p>
               <div className="space-y-1">
                 {NAV_ITEMS.filter((item) => item.section === section).map((item) => {
                   const Icon = iconMap[item.icon as keyof typeof iconMap];
@@ -97,7 +101,7 @@ export function Sidebar() {
                       )}
                     >
                       <Icon className="h-4 w-4 shrink-0" />
-                      <span className="leading-5">{item.label}</span>
+                      <span className="leading-5">{t(item.labelKey, item.label)}</span>
                     </Link>
                   );
                 })}
@@ -108,7 +112,7 @@ export function Sidebar() {
       </div>
 
       <div className="mt-4 shrink-0 rounded-2xl border border-line bg-white/[0.04] p-4">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">Acceso beta privado</p>
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">World Cup Pass</p>
         <p className="mt-2 flex items-center gap-2 font-semibold text-white">
           <Sparkles className="h-4 w-4 text-gold" />
           {COMPANY_NAME} / Mundial 2026

@@ -52,6 +52,35 @@ export type OfficialGroupsResponse = {
   source_file?: string;
 };
 
+export type Wc2026ResultMatch = {
+  match_id?: string | null;
+  fixture_id?: string | number | null;
+  datetime?: string | null;
+  date?: string | null;
+  time?: string | null;
+  home_team: string;
+  away_team: string;
+  home_score?: number | null;
+  away_score?: number | null;
+  score?: string | null;
+  status: "pending" | "live" | "final" | string;
+  status_label?: string;
+  phase?: string | null;
+  group_name?: string | null;
+  venue?: string | null;
+  stadium?: string | null;
+  source?: string | null;
+  updated_at?: string | null;
+  advanced_stats?: Record<string, unknown>;
+};
+
+export type Wc2026ResultsResponse = {
+  matches: Wc2026ResultMatch[];
+  count: number;
+  sources?: Record<string, number>;
+  disclaimer?: string;
+};
+
 export type ApiHealth = {
   status?: string;
   project?: string;
@@ -583,6 +612,10 @@ export async function getOfficialGroupMatches() {
   return request<{ matches: Record<string, unknown>[]; count: number; disclaimer?: string }>(
     "/world-cup-2026/group-matches"
   );
+}
+
+export async function getWc2026Results() {
+  return request<Wc2026ResultsResponse>("/world-cup-2026/results");
 }
 
 export async function getBracketSlots() {

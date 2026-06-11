@@ -12,4 +12,4 @@ def test_health_returns_ok() -> None:
     assert response.status_code == 200
     payload = response.json()
     assert payload["status"] == "ok"
-    assert payload["project"] == "WC2026 Analytics Pro"
+    assert payload["project"] == "DraftAnalytica WC2026"

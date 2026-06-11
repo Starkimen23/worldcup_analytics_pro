@@ -33,13 +33,13 @@ export default function AdminFeedbackPage() {
   }, [user?.role]);
 
   if (user?.role !== "admin") {
-    return <Alert title="Acceso restringido" kind="warning">Solo usuarios admin pueden ver comentarios de beta.</Alert>;
+    return <Alert title="Acceso restringido" kind="warning">Solo usuarios admin pueden ver comentarios de la plataforma.</Alert>;
   }
 
   return (
     <div className="space-y-6">
       <Card>
-        <CardHeader title="Feedback de usuarios beta" subtitle="Comentarios guardados en JSONL local del backend." />
+        <CardHeader title="Feedback de usuarios" subtitle="Comentarios guardados por el backend." />
         {error ? <Alert title="Error" kind="error">{error}</Alert> : null}
         <DataTable
           rows={rows}

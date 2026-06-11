@@ -62,8 +62,8 @@ export default function ModelFeaturesPage() {
   return (
     <div className="space-y-8">
       <PageHeader
-        badge="Senales"
-        title="Senales y Contexto"
+        badge="Señales"
+        title="Señales y Contexto"
         subtitle="Visibilidad profesional de componentes de referencia, Elo historico y enriquecimientos opcionales. DraftAnalytica v4 usa Elo dinamico, forma reciente, fuerza de rivales, descanso y tipo de partido para el 1X2."
       />
       {error ? <Alert title="No se pudieron cargar features" kind="error">{error}</Alert> : null}
@@ -73,7 +73,7 @@ export default function ModelFeaturesPage() {
         <Info label="Con valor de plantilla" value={formatNumber(marketCoverage, 0)} />
         <Info label="Con contexto auxiliar" value={formatNumber(Number(teamEnrichment.v31_enriched ?? 0), 0)} />
       </div>
-      <Alert title="Uso de senales" kind="info">
+      <Alert title="Uso de señales" kind="info">
         xG y valor de plantilla son diagnosticos y enriquecimiento contextual cuando hay cobertura. Las probabilidades 1X2 publicas se atribuyen a DraftAnalytica v4; marcadores, xG estimado y heatmap usan Poisson v3.1 auxiliar.
       </Alert>
       <Card>
@@ -87,7 +87,7 @@ export default function ModelFeaturesPage() {
       <Card>
         <CardHeader
           title="Componentes por selección"
-          subtitle="Tabla procesada desde team_model_ratings_v31.csv con senales de referencia y contexto cruzado."
+          subtitle="Tabla procesada desde team_model_ratings_v31.csv con señales de referencia y contexto cruzado."
           action={
             <Button variant="secondary" disabled={!rows.length} onClick={() => downloadText("features_modelo_v31.csv", csvFromRows(rows), "text/csv")}>
               <Download className="h-4 w-4" />
@@ -112,7 +112,7 @@ function StatusCard({ title, data }: { title: string; data: Record<string, unkno
         <span>Con dato: {safeValue(data.rows_with_data)}</span>
         {data.with_xg !== undefined ? <span>Con xG cruzado: {safeValue(data.with_xg)}</span> : null}
         {data.with_market_value !== undefined ? <span>Con valor cruzado: {safeValue(data.with_market_value)}</span> : null}
-        {data.with_both !== undefined ? <span>Con ambas senales: {safeValue(data.with_both)}</span> : null}
+        {data.with_both !== undefined ? <span>Con ambas señales: {safeValue(data.with_both)}</span> : null}
         {data.fallback_v3 !== undefined ? <span>Fallback v3: {safeValue(data.fallback_v3)}</span> : null}
         {data.v31_enriched !== undefined ? <span>Con contexto auxiliar: {safeValue(data.v31_enriched)}</span> : null}
         <span>Ultima actualizacion: {safeValue(data.last_updated)}</span>

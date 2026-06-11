@@ -6,8 +6,10 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
+import { LanguageToggle } from "@/components/layout/LanguageToggle";
 import { registerBeta } from "@/lib/auth";
 import { PRODUCT_NAME } from "@/lib/brand";
+import { useI18n } from "@/lib/i18n";
 
 export function RegisterForm() {
   return (
@@ -20,6 +22,7 @@ export function RegisterForm() {
 function RegisterFormInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { t } = useI18n();
   const next = searchParams.get("next") || "/pricing";
 
   const [displayName, setDisplayName] = useState("");
@@ -48,12 +51,15 @@ function RegisterFormInner() {
   return (
     <div className="w-full max-w-md rounded-[2rem] border border-white/10 bg-slate-950/80 p-6 shadow-2xl shadow-black/40 backdrop-blur">
       <div className="mb-6">
-        <p className="text-xs font-black uppercase tracking-[0.24em] text-cyan-200">
-          {PRODUCT_NAME}
-        </p>
-        <h1 className="mt-3 text-3xl font-black text-white">Crear cuenta</h1>
+        <div className="flex items-start justify-between gap-4">
+          <p className="text-xs font-black uppercase tracking-[0.24em] text-cyan-200">
+            {PRODUCT_NAME}
+          </p>
+          <LanguageToggle compact />
+        </div>
+        <h1 className="mt-3 text-3xl font-black text-white">{t("auth.registerTitle")}</h1>
         <p className="mt-2 text-sm leading-6 text-slate-400">
-          Crea tu cuenta para comprar el pase WC2026 y acceder a la plataforma.
+          {t("auth.registerHelp")}
         </p>
       </div>
 
@@ -66,7 +72,7 @@ function RegisterFormInner() {
       <form className="space-y-4" onSubmit={onSubmit}>
         <label className="block">
           <span className="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
-            Nombre
+            {t("auth.name")}
           </span>
           <Input
             value={displayName}
@@ -78,7 +84,7 @@ function RegisterFormInner() {
 
         <label className="block">
           <span className="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
-            Usuario
+            {t("auth.user")}
           </span>
           <Input
             value={username}
@@ -94,7 +100,7 @@ function RegisterFormInner() {
 
         <label className="block">
           <span className="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
-            Correo
+            {t("auth.email")}
           </span>
           <Input
             type="email"
@@ -108,7 +114,7 @@ function RegisterFormInner() {
 
         <label className="block">
           <span className="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
-            Contraseña
+            {t("auth.password")}
           </span>
           <Input
             type="password"
@@ -123,14 +129,14 @@ function RegisterFormInner() {
 
         <Button type="submit" className="w-full" variant="gold" disabled={submitting}>
           <UserPlus className="h-4 w-4" />
-          {submitting ? "Creando cuenta..." : "Crear cuenta"}
+          {submitting ? t("auth.creatingAccount") : t("auth.createAccount")}
         </Button>
       </form>
 
       <p className="mt-6 text-center text-sm text-slate-400">
-        ¿Ya tienes cuenta?{" "}
+        {t("auth.hasAccount")}{" "}
         <Link href={`/login?next=${encodeURIComponent(next)}`} className="font-bold text-cyan-200 hover:text-white">
-          Inicia sesión
+          {t("auth.signIn")}
         </Link>
       </p>
 

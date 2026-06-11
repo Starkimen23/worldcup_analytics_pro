@@ -66,7 +66,7 @@ export default function ReportsPage() {
         subtitle="Descargas reales cuando la data ya fue cargada desde FastAPI. Los reportes de sesion se habilitan despues de ejecutar analisis."
       />
       <DraftAnalyticaWatermark variant="badge" />
-      <Alert title="PDF beta disponible" kind="info">
+      <Alert title="PDF disponible" kind="info">
         Ya existen reportes PDF compactos desde FastAPI. El PDF editorial avanzado queda para una fase posterior.
       </Alert>
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">

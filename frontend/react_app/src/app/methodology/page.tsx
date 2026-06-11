@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Alert } from "@/components/ui/Alert";
 
 const pipeline = [
-  { title: "Datos", icon: Database, text: "Historial internacional, grupos oficiales 2026, aliases controlados y senales contextuales con cobertura verificable." },
+  { title: "Datos", icon: Database, text: "Historial internacional, grupos oficiales 2026, aliases controlados y señales contextuales con cobertura verificable." },
   { title: "DraftAnalytica v4", icon: BrainCircuit, text: "Probabilidades 1X2 con Elo dinamico, forma reciente, fuerza de rivales, descanso y tipo de partido." },
   { title: "Poisson v3.1", icon: LineChart, text: "Motor auxiliar para marcadores probables, goles esperados y heatmap de scorelines." },
   { title: "Simulacion", icon: Shuffle, text: "Monte Carlo del torneo completo de 48 selecciones usando el motor Poisson auxiliar." },
@@ -52,7 +52,7 @@ export default function MethodologyPage() {
               del favorito y marca mayor incertidumbre.
             </p>
             <p>
-              xG y valor de plantilla se muestran como contexto/enriquecimiento cuando hay cobertura; no se presentan como senales
+              xG y valor de plantilla se muestran como contexto/enriquecimiento cuando hay cobertura; no se presentan como señales
               centrales de DraftAnalytica v4.
             </p>
           </div>

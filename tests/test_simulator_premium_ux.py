@@ -16,14 +16,13 @@ def test_simulator_has_simple_presets_and_primary_actions() -> None:
     assert "Realista" in page
     assert "Conservadora" in page
     assert "Sorpresas activadas" in page
-    assert "Rapida" in page
-    assert "Estandar" in page
-    assert "Profesional" in page
-    assert "Simular Mundial" in page
-    assert "Ver camino mas probable" in page
+    assert "PUBLIC_FAST_TOURNAMENTS" in page
+    assert "simulator.fastOnly" in page
+    assert "simulator.run" in page
+    assert "simulator.path" in page
 
 
-def test_simulator_advanced_config_is_pro_or_admin_only() -> None:
+def test_simulator_public_mode_hides_advanced_config() -> None:
     page = read(REACT_SRC / "app" / "simulator" / "page.tsx")
     plans = read(REACT_SRC / "lib" / "plans.ts")
 
@@ -31,8 +30,8 @@ def test_simulator_advanced_config_is_pro_or_admin_only() -> None:
     assert 'plan === "pro" || plan === "pro_world_cup_pass" || plan === "admin"' in page
     assert 'export type PlanName = "free" | "premium" | "pro" | "pro_world_cup_pass" | "admin"' in plans
     assert 'stored === "admin"' in plans
-    assert "Modelo exacto" in page
-    assert "Batch size" in page
+    assert "AdvancedControls" not in page
+    assert "CONTACT_EMAIL" in page
 
 
 def test_match_center_heatmap_uses_score_matrix_and_explains_model() -> None:

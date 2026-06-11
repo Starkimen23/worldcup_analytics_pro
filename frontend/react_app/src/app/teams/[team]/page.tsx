@@ -108,7 +108,7 @@ export default function TeamDetailPage({ params }: { params: { team: string } })
         <div className="grid gap-6 xl:grid-cols-[0.85fr_1.15fr]">
           <RatingRadarChart title={`Radar ${displayName}`} data={radar} />
           <Card>
-            <CardHeader title="Lectura rapida" subtitle="Senales principales de esta seleccion" />
+          <CardHeader title="Lectura rapida" subtitle="Señales principales de esta seleccion" />
             <div className="space-y-3 text-sm leading-6 text-slate-300">
               <p>
                 {displayName} combina indice {num(profile.modelScore)}, ranking de referencia {formatRank(profile.fifaRank)}
@@ -118,7 +118,7 @@ export default function TeamDetailPage({ params }: { params: { team: string } })
                 Valor de plantilla: {eurCompact(profile.marketValue)}. Diferencial xG disponible: {num(profile.xgDiff)}.
               </p>
               <p>
-                Cobertura: {badges.join(", ")}. Las senales avanzadas dependen de disponibilidad por seleccion.
+          Cobertura: {badges.join(", ")}. Las señales avanzadas dependen de disponibilidad por seleccion.
               </p>
             </div>
             <Button className="mt-5" variant="secondary" onClick={() => window.open(teamPdfReportUrl(displayName), "_blank")}>

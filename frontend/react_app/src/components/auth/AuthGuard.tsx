@@ -40,7 +40,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
   if (!ready && enabled) {
     return (
       <main className="mx-auto grid min-h-screen max-w-3xl place-items-center px-6">
-        <Alert title="Validando acceso beta">Estamos revisando tu sesion privada.</Alert>
+        <Alert title="Validando acceso">Estamos revisando tu sesion.</Alert>
       </main>
     );
   }

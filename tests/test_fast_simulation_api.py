@@ -22,7 +22,7 @@ def test_official_simulation_api_defaults_to_fast_engine(monkeypatch) -> None:
 
     response = client.post(
         "/simulate/world-cup-2026/official",
-        json={"n_tournaments": 10000, "n_match_simulations": 1000},
+        json={"n_tournaments": 1000, "n_match_simulations": 1000},
     )
 
     assert response.status_code == 200
@@ -31,17 +31,7 @@ def test_official_simulation_api_defaults_to_fast_engine(monkeypatch) -> None:
     assert payload["runtime_stats"]["engine"] == "fast_vectorized_probability_cache"
 
 
-def test_official_simulation_api_accepts_legacy_engine(monkeypatch) -> None:
-    def fake_simulate_world_cup_2026_official(**kwargs):
-        assert kwargs["engine"] == "legacy"
-        return _summary(kwargs)
-
-    monkeypatch.setattr(
-        simulation_routes,
-        "simulate_world_cup_2026_official",
-        fake_simulate_world_cup_2026_official,
-    )
-
+def test_official_simulation_api_rejects_legacy_engine() -> None:
     response = client.post(
         "/simulate/world-cup-2026/official",
         json={
@@ -52,8 +42,8 @@ def test_official_simulation_api_accepts_legacy_engine(monkeypatch) -> None:
         },
     )
 
-    assert response.status_code == 200
-    assert response.json()["sampling_mode"] == "favorite"
+    assert response.status_code == 400
+    assert "simulación pública" in response.json()["detail"]
 
 
 def test_official_simulation_api_rejects_invalid_engine() -> None:
@@ -67,7 +57,7 @@ def test_official_simulation_api_rejects_invalid_engine() -> None:
     )
 
     assert response.status_code == 400
-    assert "engine must be one of" in response.json()["detail"]
+    assert "simulación pública" in response.json()["detail"]
 
 
 def test_official_simulation_api_rejects_invalid_sampling_mode() -> None:

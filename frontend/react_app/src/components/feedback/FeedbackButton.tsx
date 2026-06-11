@@ -61,7 +61,7 @@ export function FeedbackButton() {
           <div className="w-full max-w-lg rounded-3xl border border-line bg-command-950 p-6 shadow-glow">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-200">Beta privada</p>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-200">Feedback de producto</p>
                 <h3 className="mt-1 text-xl font-black text-white">Enviar sugerencia</h3>
               </div>
               <button onClick={() => setOpen(false)} className="rounded-xl p-2 text-slate-400 hover:bg-white/10 hover:text-white">

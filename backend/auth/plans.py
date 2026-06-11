@@ -21,6 +21,7 @@ PLAN_ORDER: dict[PlanName, int] = {
     "premium": 1,
     "pro": 2,
     WORLD_CUP_PASS_PLAN: 2,
+    "pro_world_cup_pass": 2,
     "admin": 3,
 }
 
@@ -120,7 +121,10 @@ def require_feature(feature: str) -> Callable[[Request, HTTPAuthorizationCredent
         # Refresh the user from Supabase before checking paid feature access.
         user_id = str(user.get("user_id") or "").strip()
         if user_id:
-            current_user = get_user_by_id(user_id)
+            try:
+                current_user = get_user_by_id(user_id)
+            except Exception:
+                current_user = None
             if current_user:
                 user = current_user
 
@@ -137,7 +141,5 @@ def require_feature(feature: str) -> Callable[[Request, HTTPAuthorizationCredent
                 "active_plan": user.get("plan", "free"),
             },
         )
-
-    return dependency
 
     return dependency

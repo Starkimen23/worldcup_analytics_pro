@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
@@ -18,6 +20,7 @@ import {
 } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { COMPANY_NAME, PRODUCT_NAME } from "@/lib/brand";
+import { useI18n } from "@/lib/i18n";
 
 const entryPlans = [
   {
@@ -66,7 +69,7 @@ const coreModules: Array<{
   },
   {
     title: "Simulador de Partido",
-    description: "Analiza enfrentamientos con probabilidades DraftAnalytica v4, marcadores probables, xG auxiliar y senales clave.",
+    description: "Analiza enfrentamientos con probabilidades DraftAnalytica v4, marcadores probables, xG auxiliar y señales clave.",
     href: "/match-center",
     icon: Swords
   },
@@ -129,6 +132,8 @@ const evidenceItems: Array<{
 ];
 
 export default function DashboardPage() {
+  const { t } = useI18n();
+
   return (
     <div className="space-y-10">
       <section className="overflow-hidden rounded-2xl border border-cyan-300/20 bg-command-900 shadow-glass">
@@ -141,16 +146,15 @@ export default function DashboardPage() {
             <p className="mt-6 text-xs font-bold uppercase tracking-[0.24em] text-cyan-200">by {COMPANY_NAME}</p>
             <h1 className="mt-2 text-4xl font-black leading-tight text-white sm:text-5xl lg:text-6xl">{PRODUCT_NAME}</h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
-              El Mundial 2026 explicado con datos, simulacion y analisis.
+              {t("dashboard.hero")}
             </p>
             <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
-              WC2026 by DraftAnalytica es la experiencia especial para seguir el Mundial 2026 con una mirada mas
-              inteligente: probabilidades, simulaciones, contexto por seleccion y analisis para entender mejor el torneo.
+              {t("dashboard.subtitle")}
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <PrimaryLink href="/rankings">Explorar gratis</PrimaryLink>
-              <SecondaryLink href="/simulator">Ver simulador</SecondaryLink>
-              <SecondaryLink href="/pricing">Conocer el World Cup Pass</SecondaryLink>
+              <PrimaryLink href="/rankings">{t("dashboard.ctaExplore")}</PrimaryLink>
+              <SecondaryLink href="/simulator">{t("dashboard.ctaSimulator")}</SecondaryLink>
+              <SecondaryLink href="/pricing">{t("dashboard.ctaPass")}</SecondaryLink>
             </div>
             <div className="mt-7 grid gap-3 text-sm text-slate-300 sm:grid-cols-3">
               {["Grupos oficiales", "Rutas de torneo", "Analisis por partido"].map((item) => (

@@ -1,5 +1,7 @@
 """Simulation routes."""
 
+import os
+
 from fastapi import APIRouter, Depends, HTTPException
 
 from backend.schemas.simulations import (
@@ -20,6 +22,14 @@ from backend.auth.dependencies import require_beta_user
 from backend.auth.plans import require_feature
 
 router = APIRouter(tags=["simulations"])
+
+PUBLIC_SIMULATION_LIMIT_MESSAGE = (
+    "La simulación pública está optimizada en modo rápido para proteger el rendimiento del servidor."
+)
+PUBLIC_MAX_OFFICIAL_TOURNAMENTS = int(os.getenv("PUBLIC_MAX_OFFICIAL_TOURNAMENTS", "1000"))
+PUBLIC_MAX_OFFICIAL_MATCH_SIMULATIONS = int(os.getenv("PUBLIC_MAX_OFFICIAL_MATCH_SIMULATIONS", "1000"))
+PUBLIC_MAX_OFFICIAL_BATCH_SIZE = int(os.getenv("PUBLIC_MAX_OFFICIAL_BATCH_SIZE", "500"))
+PUBLIC_MAX_OFFICIAL_GOALS = int(os.getenv("PUBLIC_MAX_OFFICIAL_GOALS", "10"))
 
 
 @router.post("/simulate/match")
@@ -88,6 +98,7 @@ def simulate_world_cup_2026_official_route(
     plan: None = Depends(require_feature("simulator_full")),
 ) -> dict:
     """Simulate official WC2026 groups with detailed group/bracket summary."""
+    _enforce_public_official_simulation_limits(request)
     try:
         return simulate_world_cup_2026_official(
             n_tournaments=request.n_tournaments,
@@ -122,3 +133,16 @@ def simulate_world_cup_2026_official_once_route(
         )
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error)) from error
+
+
+def _enforce_public_official_simulation_limits(request: WorldCup2026OfficialSimulationRequest) -> None:
+    violations = [
+        request.engine != "fast",
+        request.performance_backend not in {"auto", "cpu"},
+        request.n_tournaments > PUBLIC_MAX_OFFICIAL_TOURNAMENTS,
+        request.n_match_simulations > PUBLIC_MAX_OFFICIAL_MATCH_SIMULATIONS,
+        request.batch_size > PUBLIC_MAX_OFFICIAL_BATCH_SIZE,
+        request.max_goals > PUBLIC_MAX_OFFICIAL_GOALS,
+    ]
+    if any(violations):
+        raise HTTPException(status_code=400, detail=PUBLIC_SIMULATION_LIMIT_MESSAGE)

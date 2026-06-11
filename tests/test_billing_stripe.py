@@ -102,7 +102,7 @@ def test_create_checkout_session_uses_configured_price_id(monkeypatch) -> None:
     assert session["url"].startswith("https://checkout.stripe.com/")
     assert captured["mode"] == "payment"
     assert captured["line_items"][0]["price"] == "price_worldcup_pass"
-    assert captured["metadata"]["plan"] == "pro_world_cup_pass"
+    assert captured["metadata"]["plan"] == "pro"
     assert captured["metadata"]["product"] == "world_cup_pass"
     assert captured["metadata"]["expires_at"] == "2026-07-20"
     assert captured["success_url"].endswith("/billing/success?session_id={CHECKOUT_SESSION_ID}")

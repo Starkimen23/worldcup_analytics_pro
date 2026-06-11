@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import { LanguageToggle } from "@/components/layout/LanguageToggle";
+import { useI18n } from "@/lib/i18n";
 
 const analysisItems = [
   "Probabilidades por partido",
@@ -20,6 +24,8 @@ const audiences = [
 ];
 
 export default function HomePage() {
+  const { t } = useI18n();
+
   return (
     <main className="min-h-screen overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.26),transparent_34%),radial-gradient(circle_at_bottom_right,rgba(196,168,75,0.14),transparent_32%),#020617] text-white">
       <header className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-6">
@@ -28,23 +34,24 @@ export default function HomePage() {
             Draft Analytica
           </p>
           <p className="mt-1 hidden text-xs text-slate-400 sm:block">
-            Inteligencia futbolística
+            {t("home.brandSubline")}
           </p>
         </Link>
 
-        <nav className="flex shrink-0 items-center gap-2">
+        <nav className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+          <LanguageToggle compact />
           <Link
             href="/register?next=/pricing"
             className="rounded-full border border-cyan-200/30 px-3 py-2 text-xs font-black text-cyan-100 transition hover:border-cyan-200/60 hover:bg-cyan-200/10 sm:px-4 sm:text-sm"
           >
-            Registrarse
+            {t("home.register")}
           </Link>
 
           <Link
             href="/login"
             className="rounded-full bg-white px-3 py-2 text-xs font-black text-slate-950 transition hover:bg-cyan-100 sm:px-4 sm:text-sm"
           >
-            Iniciar sesión
+            {t("home.signIn")}
           </Link>
         </nav>
       </header>
@@ -52,17 +59,15 @@ export default function HomePage() {
       <section className="mx-auto grid max-w-7xl gap-10 px-5 pb-16 pt-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:pb-24 lg:pt-16">
         <div>
           <div className="inline-flex rounded-full border border-cyan-200/20 bg-cyan-200/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-cyan-100">
-            Inteligencia futbolística para WC2026
+            {t("home.kicker")}
           </div>
 
           <h1 className="mt-7 max-w-4xl text-5xl font-black leading-[0.98] tracking-tight text-white md:text-7xl">
-            El fútbol no solo debe sentirse, también debe entenderse.
+            {t("home.title")}
           </h1>
 
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-            Draft Analytica transforma datos, modelos estadísticos y visualizaciones
-            interactivas en una forma más clara, profunda y profesional de leer el
-            Mundial 2026.
+            {t("home.subtitle")}
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -70,28 +75,26 @@ export default function HomePage() {
               href="/register?next=/pricing"
               className="rounded-full bg-gold px-6 py-3 text-center text-sm font-black text-slate-950 shadow-lg shadow-gold/20 transition hover:scale-[1.01]"
             >
-              Comprar pase WC2026
+              {t("home.buy")}
             </Link>
 
             <Link
               href="/wc2026-pass"
               className="rounded-full border border-white/15 px-6 py-3 text-center text-sm font-black text-white transition hover:border-cyan-200/50 hover:bg-white/5"
             >
-              Ver qué incluye
+              {t("home.includes")}
             </Link>
 
             <Link
               href="/login"
               className="rounded-full border border-white/15 px-6 py-3 text-center text-sm font-black text-white transition hover:border-cyan-200/50 hover:bg-white/5"
             >
-              Ya tengo pase
+              {t("home.login")}
             </Link>
           </div>
 
           <p className="mt-4 max-w-2xl text-xs leading-6 text-slate-500">
-            Draft Analytica no garantiza resultados deportivos ni ofrece servicios de
-            apuestas. Las probabilidades y simulaciones se generan con modelos
-            estadísticos para análisis, educación y comprensión del fútbol.
+            {t("home.disclaimer")}
           </p>
         </div>
 
@@ -127,10 +130,10 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-7xl gap-8 px-5 py-14 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <p className="text-xs font-black uppercase tracking-[0.24em] text-cyan-200">
-              El problema
+              {t("home.problemKicker")}
             </p>
             <h2 className="mt-3 text-3xl font-black text-white md:text-4xl">
-              Menos narrativa vacía. Más contexto, datos y fútbol real.
+              {t("home.problemTitle")}
             </h2>
           </div>
 
@@ -155,11 +158,11 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-5 py-16">
         <div className="max-w-3xl">
           <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">
-            Qué es Draft Analytica
+            {t("home.productKicker")}
           </p>
 
           <h2 className="mt-3 text-3xl font-black text-white md:text-5xl">
-            Una plataforma para leer el fútbol con datos.
+            {t("home.productTitle")}
           </h2>
 
           <p className="mt-4 text-base leading-8 text-slate-300">
@@ -187,11 +190,11 @@ export default function HomePage() {
           <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.24em] text-cyan-200">
-                Para quién es
+                {t("home.audienceKicker")}
               </p>
 
               <h2 className="mt-3 text-3xl font-black text-white md:text-4xl">
-                Diseñado para quienes quieren entender mejor el juego.
+                {t("home.audienceTitle")}
               </h2>
             </div>
 
@@ -212,11 +215,11 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-5 pb-20">
         <div className="rounded-[2rem] border border-gold/30 bg-gold/10 p-8 text-center md:p-12">
           <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">
-            Empieza con el pase WC2026
+            {t("home.startKicker")}
           </p>
 
           <h2 className="mx-auto mt-3 max-w-3xl text-3xl font-black text-white md:text-5xl">
-            Accede a herramientas interactivas para analizar el Mundial 2026.
+            {t("home.startTitle")}
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-slate-300">
@@ -229,21 +232,21 @@ export default function HomePage() {
               href="/wc2026-pass"
               className="rounded-full border border-white/15 px-6 py-3 text-center text-sm font-black text-white transition hover:border-white/40"
             >
-              Ver qué incluye
+              {t("home.includes")}
             </Link>
 
             <Link
               href="/register?next=/pricing"
               className="rounded-full bg-gold px-6 py-3 text-center text-sm font-black text-slate-950 transition hover:scale-[1.01]"
             >
-              Registrarse
+              {t("home.register")}
             </Link>
 
             <Link
               href="/login"
               className="rounded-full border border-white/15 px-6 py-3 text-center text-sm font-black text-white transition hover:border-white/40"
             >
-              Iniciar sesión
+              {t("home.signIn")}
             </Link>
           </div>
         </div>

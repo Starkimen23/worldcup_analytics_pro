@@ -14,11 +14,12 @@ WORLD_CUP_PASS_PRODUCT = "world_cup_pass"
 BILLING_EVENTS_TABLE = "billing_events"
 DEFAULT_PASS_END_DATE = "2026-07-20"
 ACTIVE_PLAN_STATUSES = {"active", "trialing"}
-PRO_ACCESS_PLANS = {"premium", "pro"}
+PRO_ACCESS_PLANS = {"premium", "pro", "pro_world_cup_pass"}
 PLAN_RANK = {
     "free": 0,
     "premium": 1,
     "pro": 2,
+    "pro_world_cup_pass": 2,
     "admin": 3,
 }
 

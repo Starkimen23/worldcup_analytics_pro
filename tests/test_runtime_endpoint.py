@@ -16,7 +16,7 @@ def test_system_runtime_endpoint_returns_capabilities() -> None:
     assert "recommended_backend" in payload
 
 
-def test_official_api_accepts_10000_tournaments_with_mock(monkeypatch) -> None:
+def test_official_api_accepts_public_fast_limit_with_mock(monkeypatch) -> None:
     received = {}
 
     def fake_service(**kwargs):
@@ -36,7 +36,7 @@ def test_official_api_accepts_10000_tournaments_with_mock(monkeypatch) -> None:
     response = client.post(
         "/simulate/world-cup-2026/official",
         json={
-            "n_tournaments": 10000,
+            "n_tournaments": 1000,
             "n_match_simulations": 1000,
             "random_seed": 42,
             "model_version": "ensemble_v3",
@@ -46,7 +46,7 @@ def test_official_api_accepts_10000_tournaments_with_mock(monkeypatch) -> None:
     )
 
     assert response.status_code == 200
-    assert received["n_tournaments"] == 10000
+    assert received["n_tournaments"] == 1000
     assert received["batch_size"] == 500
 
 
@@ -54,7 +54,7 @@ def test_official_api_rejects_tournament_limit() -> None:
     response = client.post(
         "/simulate/world-cup-2026/official",
         json={
-            "n_tournaments": 999999,
+            "n_tournaments": 1001,
             "n_match_simulations": 1000,
             "random_seed": 42,
             "model_version": "ensemble_v3",
@@ -64,4 +64,4 @@ def test_official_api_rejects_tournament_limit() -> None:
     )
 
     assert response.status_code == 400
-    assert "50,000 torneos" in response.json()["detail"]
+    assert "simulación pública" in response.json()["detail"]

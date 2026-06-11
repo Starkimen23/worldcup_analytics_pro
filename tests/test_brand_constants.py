@@ -7,10 +7,10 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 def test_draftanalytica_brand_constants_exist() -> None:
     source = (PROJECT_ROOT / "frontend" / "react_app" / "src" / "lib" / "brand.ts").read_text(encoding="utf-8")
 
-    assert 'PRODUCT_NAME = "WC2026 Analytics Pro"' in source
+    assert 'PRODUCT_NAME = "DraftAnalytica WC2026"' in source
     assert 'COMPANY_NAME = "DraftAnalytica"' in source
     assert 'AUTHOR_NAME = "Harold Castro Chavez"' in source
-    assert 'BRAND_SIGNATURE = "DraftAnalytica by Harold Castro Chavez"' in source
+    assert 'BRAND_SIGNATURE = "WC2026 by DraftAnalytica"' in source
 
 
 def test_watermark_component_has_required_variants() -> None:

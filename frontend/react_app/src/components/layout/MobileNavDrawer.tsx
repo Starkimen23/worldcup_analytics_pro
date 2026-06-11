@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import {
   BarChart3,
   BookOpen,
+  CalendarCheck,
   CreditCard,
   Database,
   Download,
@@ -32,16 +33,20 @@ import { COMPANY_NAME, PRODUCT_NAME } from "@/lib/brand";
 import { NAV_ITEMS, NAV_SECTIONS } from "@/lib/constants";
 import { Button } from "@/components/ui/Button";
 import { DraftAnalyticaWatermark } from "@/components/brand/DraftAnalyticaWatermark";
+import { LanguageToggle } from "@/components/layout/LanguageToggle";
+import { useI18n } from "@/lib/i18n";
 
 type DrawerItem = {
   href: string;
   label: string;
+  labelKey: string;
   icon: ComponentType<{ className?: string }>;
   section?: keyof typeof NAV_SECTIONS;
 };
 
 const iconMap = {
   BookOpen,
+  CalendarCheck,
   Database,
   Download,
   History,
@@ -62,6 +67,7 @@ const iconMap = {
 const drawerItems: DrawerItem[] = NAV_ITEMS.map((item) => ({
   href: item.href,
   label: item.label,
+  labelKey: item.labelKey,
   icon: iconMap[item.icon as keyof typeof iconMap],
   section: item.section
 }));
@@ -70,6 +76,7 @@ export function MobileNavDrawer() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [user, setUser] = useState<BetaUser | null>(null);
+  const { t } = useI18n();
 
   useEffect(() => {
     setUser(getStoredUser());
@@ -147,6 +154,7 @@ export function MobileNavDrawer() {
                 <div className="mt-3 grid gap-2">
                   <QuickAction href="/simulator" icon={Trophy} label="Simulador Mundial 2026" onClose={() => setOpen(false)} />
                   <QuickAction href="/rankings" icon={BarChart3} label="Ver rankings" onClose={() => setOpen(false)} />
+                  <QuickAction href="/results" icon={CalendarCheck} label={t("nav.results")} onClose={() => setOpen(false)} />
                   <QuickAction href="/pricing" icon={CreditCard} label="World Cup Pass" onClose={() => setOpen(false)} />
                   <button
                     onClick={openFeedback}
@@ -162,23 +170,27 @@ export function MobileNavDrawer() {
                 {Object.entries(NAV_SECTIONS).map(([section, title]) => (
                   <NavigationGroup
                     key={section}
-                    title={title}
+                    title={t(`nav.sections.${section}`, title)}
                     items={drawerItems.filter((item) => item.section === section)}
                     pathname={pathname}
                     onClose={() => setOpen(false)}
+                    translateLabel={t}
                   />
                 ))}
               </div>
             </div>
 
             <div className="sticky bottom-0 border-t border-line bg-command-950/96 p-5 backdrop-blur-xl">
+              <div className="mb-3">
+                <LanguageToggle />
+              </div>
               {user ? (
                 <div className="mb-3 rounded-2xl border border-line bg-white/[0.04] p-3">
                   <p className="truncate text-sm font-bold text-white">{user.display_name || user.username}</p>
                   <p className="mt-1 text-xs uppercase tracking-[0.16em] text-slate-500">
                     {user.plan === "premium" || user.plan === "pro" || user.plan === "pro_world_cup_pass" || user.plan === "admin"
                       ? "Acceso completo activo"
-                      : "Beta privada"}
+                      : "World Cup Pass"}
                   </p>
                 </div>
               ) : null}
@@ -202,7 +214,12 @@ function QuickAction({
   icon: Icon,
   label,
   onClose
-}: DrawerItem & { onClose: () => void }) {
+}: {
+  href: string;
+  icon: ComponentType<{ className?: string }>;
+  label: string;
+  onClose: () => void;
+}) {
   return (
     <Link
       href={href}
@@ -219,12 +236,14 @@ function NavigationGroup({
   title,
   items,
   pathname,
-  onClose
+  onClose,
+  translateLabel
 }: {
   title: string;
   items: DrawerItem[];
   pathname: string;
   onClose: () => void;
+  translateLabel: (key: string, fallback?: string) => string;
 }) {
   return (
     <section className="rounded-3xl border border-line bg-white/[0.035] p-3">
@@ -246,7 +265,7 @@ function NavigationGroup({
               )}
             >
               <Icon className="h-4 w-4 shrink-0" />
-              <span className="leading-5">{item.label}</span>
+              <span className="leading-5">{translateLabel(item.labelKey, item.label)}</span>
             </Link>
           );
         })}

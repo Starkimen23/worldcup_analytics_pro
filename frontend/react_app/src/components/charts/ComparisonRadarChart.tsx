@@ -43,7 +43,7 @@ export function ComparisonRadarChart({
         </div>
       ) : (
         <div className="rounded-2xl border border-line bg-white/[0.03] p-8 text-center text-sm leading-6 text-slate-400">
-          No hay suficientes senales comunes para dibujar el radar.
+          No hay suficientes señales comunes para dibujar el radar.
         </div>
       )}
       {note ? <p className="mt-4 text-xs leading-6 text-slate-500">{note}</p> : null}

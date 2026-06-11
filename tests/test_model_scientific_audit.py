@@ -89,7 +89,7 @@ def test_explain_match_prediction_returns_structured_coverage() -> None:
     probabilities = explanation["probabilities"]
     probability_sum = sum(value for value in probabilities.values() if value is not None)
 
-    assert explanation["model_version"] == "ensemble_v3_1"
+    assert explanation["model_version"] == "v4_trained_softmax_elo_form"
     assert abs(probability_sum - 1.0) <= 0.002
     assert explanation["summary"]
     assert explanation["main_drivers"]

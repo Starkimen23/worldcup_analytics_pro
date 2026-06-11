@@ -63,7 +63,7 @@ export default function TeamsPage() {
         <PageHeader
           badge="Selecciones"
           title="Hub de Selecciones"
-          subtitle="Explora selecciones por grupo, confederacion, cobertura, ranking de referencia, valor de plantilla y senales disponibles."
+        subtitle="Explora selecciones por grupo, confederacion, cobertura, ranking de referencia, valor de plantilla y señales disponibles."
         />
         {error ? <Alert title="API no disponible" kind="error">{error}</Alert> : null}
 

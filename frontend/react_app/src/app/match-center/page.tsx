@@ -115,7 +115,7 @@ export default function MatchCenterPage() {
       <PageHeader
         badge="Simulador de Partido"
         title="Simulador de Partido"
-        subtitle="Simula enfrentamientos, compara senales de ambas selecciones y revisa como DraftAnalytica v4 distribuye sus probabilidades."
+        subtitle="Simula enfrentamientos, compara señales de ambas selecciones y revisa como DraftAnalytica v4 distribuye sus probabilidades."
       />
 
       <Card>
@@ -184,11 +184,11 @@ export default function MatchCenterPage() {
 
           <ComparisonRadarChart
             title="Radar comparativo"
-            subtitle="Poder relativo de ambas selecciones en senales disponibles"
+            subtitle="Poder relativo de ambas selecciones en señales disponibles"
             data={radarData}
             teamA={active.teamA}
             teamB={active.teamB}
-            note="Radar normalizado 0-100 con senales disponibles. No todas las selecciones tienen la misma cobertura."
+            note="Radar normalizado 0-100 con señales disponibles. No todas las selecciones tienen la misma cobertura."
           />
 
           <div className="grid gap-6 xl:grid-cols-2">
@@ -206,7 +206,7 @@ export default function MatchCenterPage() {
           </div>
 
           <Card>
-            <CardHeader title="Comparativo de senales" subtitle="Datos cruzados por seleccion; xG y mercado son contexto, no senales centrales de v4" />
+            <CardHeader title="Comparativo de señales" subtitle="Datos cruzados por seleccion; xG y mercado son contexto, no señales centrales de v4" />
             <SignalComparison teamA={active.teamA} teamB={active.teamB} a={active.teamAEnrichment} b={active.teamBEnrichment} ratingA={active.ratingValueA} ratingB={active.ratingValueB} />
           </Card>
 
@@ -425,7 +425,7 @@ function directDrivers(active: UiPrediction, a: TeamSignalProfile, b: TeamSignal
   ].filter(Boolean) as string[];
   rows.push("DraftAnalytica v4 prioriza Elo dinamico, forma reciente, fuerza de rivales, descanso y tipo de partido para el 1X2.");
   if (active.probDraw !== null && active.probDraw >= 0.22) rows.push("El empate mantiene probabilidad relevante aunque no sea el resultado principal.");
-  return rows.length ? rows : ["No hay suficientes senales comunes para una comparacion directa amplia."];
+  return rows.length ? rows : ["No hay suficientes señales comunes para una comparacion directa amplia."];
 }
 
 function riskNotes(active: UiPrediction, a: TeamSignalProfile, b: TeamSignalProfile) {
@@ -434,7 +434,7 @@ function riskNotes(active: UiPrediction, a: TeamSignalProfile, b: TeamSignalProf
   if (outcomes[0] - outcomes[1] <= 0.06) risks.push("Partido cerrado: las probabilidades principales estan muy cercanas.");
   if (!a.hasXg || !b.hasXg) risks.push("La cobertura xG proviene de StatsBomb Open Data y no esta disponible para todas las selecciones.");
   if (!a.hasMarketValue || !b.hasMarketValue) risks.push("Al menos una seleccion tiene cobertura incompleta de valor de plantilla.");
-  if (coverageBadges(a).includes("fallback") || coverageBadges(b).includes("fallback")) risks.push("Una seleccion depende de fallback en parte de las senales disponibles.");
+  if (coverageBadges(a).includes("fallback") || coverageBadges(b).includes("fallback")) risks.push("Una seleccion depende de fallback en parte de las señales disponibles.");
   risks.push("Las probabilidades son estimaciones, no certezas, y no garantizan resultados.");
   return risks;
 }
