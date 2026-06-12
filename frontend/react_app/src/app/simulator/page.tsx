@@ -238,7 +238,7 @@ export default function SimulatorPage() {
       <BrandWatermark variant="badge" />
 
       <Alert title="Modelo activo" kind="info">
-  El simulador usa Draft Analytica v4 para proyectar el Mundial 2026 con grupos oficiales, fuerza de selecciones, contexto competitivo y simulación completa del torneo.
+  El simulador usa Draft Analytica v4.1 para proyectar el Mundial 2026 con grupos oficiales, fuerza de selecciones, contexto competitivo y simulación completa del torneo.
 </Alert>
 
       <Alert title="Como leer esta simulacion" kind="info">
@@ -253,7 +253,7 @@ export default function SimulatorPage() {
 <div className="grid gap-4 md:grid-cols-3">
   <MetricCard title="Grupos oficiales" value={groups.length || "No disponible"} subtitle="A-L, 4 selecciones por grupo" />
   <MetricCard title="Partidos de grupo" value={fixtures.length || "No disponible"} subtitle="72 partidos generados desde calendario oficial" />
-  <MetricCard title="Modelo de torneo" value="Draft Analytica v4" subtitle="Modelo predictivo integral" />
+  <MetricCard title="Modelo de torneo" value="Draft Analytica v4.1" subtitle="Modelo predictivo integral" />
 </div>
 
       <Tabs tabs={tabs} active={active} onChange={setActive} />
@@ -321,7 +321,7 @@ export default function SimulatorPage() {
     <InfoRow label="Fase inicial" value="72 partidos de grupos oficiales" />
     <InfoRow label="Clasificación" value="Avanzan líderes, segundos lugares y mejores terceros" />
     <InfoRow label="Eliminatorias" value="Bracket completo hasta la final" />
-    <InfoRow label="Modelo activo" value="Draft Analytica v4" />
+    <InfoRow label="Modelo activo" value="Draft Analytica v4.1" />
     <InfoRow label="Uso recomendado" value="Comparar escenarios, favoritos y rutas probables" />
   </div>
 </Card>
@@ -424,7 +424,7 @@ export default function SimulatorPage() {
   />
   <MetricCard
     title="Modelo activo"
-    value="Draft Analytica v4"
+    value="Draft Analytica v4.1"
     subtitle="proyeccion integral del torneo"
   />
   <MetricCard

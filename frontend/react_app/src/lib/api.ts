@@ -1,4 +1,4 @@
-import { API_BASE_URL, DEFAULT_MODEL_VERSION } from "@/lib/constants";
+import { API_BASE_URL, DEFAULT_MODEL_VERSION, MATCH_PREDICTOR_MODEL_VERSION } from "@/lib/constants";
 import { getStoredToken } from "@/lib/auth";
 import { logApiDiagnostic } from "@/lib/apiConfig";
 
@@ -112,6 +112,7 @@ export type MatchPrediction = {
   explanation_bullets?: string[];
   methodology_disclaimer?: string;
   model_version?: string;
+  temperature?: number;
   rating_column_used?: string;
   rating_value_team_a?: number;
   rating_value_team_b?: number;
@@ -364,7 +365,7 @@ export async function getRankings(limit = 200, eligibleOnly = false) {
 export async function predictMatch(payload: { team_a: string; team_b: string; model_version?: string }) {
   return request<MatchPrediction>("/predict/match", {
     method: "POST",
-    body: JSON.stringify({ model_version: DEFAULT_MODEL_VERSION, ...payload })
+    body: JSON.stringify({ model_version: MATCH_PREDICTOR_MODEL_VERSION, ...payload })
   });
 }
 

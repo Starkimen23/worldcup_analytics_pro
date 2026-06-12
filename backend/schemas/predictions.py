@@ -8,7 +8,7 @@ from pydantic import BaseModel
 class MatchPredictionRequest(BaseModel):
     team_a: str
     team_b: str
-    model_version: str = "v4_trained_softmax_elo_form"
+    model_version: str = "v4_1_weighted_softmax_elo_form"
 
 
 class MatchPredictionResponse(BaseModel):

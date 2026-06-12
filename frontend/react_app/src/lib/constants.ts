@@ -28,7 +28,7 @@ export const MODEL_OPTIONS = [
 ] as const;
 
 export const DEFAULT_MODEL_VERSION = "ensemble_v3_1";
-export const MATCH_PREDICTOR_MODEL_VERSION = "v4_trained_softmax_elo_form";
+export const MATCH_PREDICTOR_MODEL_VERSION = "v4_1_weighted_softmax_elo_form";
 export const SCORELINE_FALLBACK_MODEL_VERSION = "ensemble_v3_1";
 
 export const BRAND = {

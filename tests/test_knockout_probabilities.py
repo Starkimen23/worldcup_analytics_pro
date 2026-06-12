@@ -1,5 +1,6 @@
 from src.simulation.knockout_probabilities import (
     compute_knockout_advance_probabilities,
+    extra_time_penalty_prior,
     label_knockout_result_surprise,
 )
 
@@ -23,6 +24,8 @@ def test_knockout_advance_probabilities_sum_to_one() -> None:
     assert abs(total - 1.0) < 0.001
     assert result["team_a_advance_probability"] > result["team_a_regular_win_probability"]
     assert result["team_a_advance_probability"] > result["team_b_advance_probability"]
+    assert result["advancement_probability_type"] == "knockout_qualification"
+    assert result["conditional_tiebreak_model"] == "elo_prior_extra_time_penalties"
 
 
 def test_knockout_surprise_label_for_underdog_advancing() -> None:
@@ -37,3 +40,13 @@ def test_knockout_surprise_label_for_underdog_advancing() -> None:
     )
 
     assert label == "Alta sorpresa"
+
+
+def test_extra_time_penalty_prior_is_conservative() -> None:
+    strong_favorite = extra_time_penalty_prior(92, 45)
+    underdog = extra_time_penalty_prior(45, 92)
+    even = extra_time_penalty_prior(70, 70)
+
+    assert 0.52 <= strong_favorite <= 0.55
+    assert 0.45 <= underdog <= 0.48
+    assert even == 0.5

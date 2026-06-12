@@ -108,6 +108,24 @@ def test_official_world_cup_simulation_accepts_ensemble_model_version() -> None:
     assert "group_winner_probabilities" in payload
 
 
+def test_official_world_cup_simulation_accepts_v4_1_model_version() -> None:
+    response = client.post(
+        "/simulate/world-cup-2026/official",
+        json={
+            "n_tournaments": 1,
+            "n_match_simulations": 5,
+            "random_seed": 42,
+            "model_version": "v4_1_weighted_softmax_elo_form",
+        },
+    )
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["model_version"] == "v4_1_weighted_softmax_elo_form"
+    assert payload["poisson_scoreline_fallback_model"] == "ensemble_v3_1"
+    assert "champion_probabilities" in payload
+
+
 def test_official_world_cup_simulation_rejects_invalid_model_version() -> None:
     response = client.post(
         "/simulate/world-cup-2026/official",

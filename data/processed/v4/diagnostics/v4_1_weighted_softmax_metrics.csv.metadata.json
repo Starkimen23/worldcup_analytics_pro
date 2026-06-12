@@ -1,0 +1,25 @@
+{
+  "dataset": "v4_1_weighted_softmax_elo_form",
+  "output_path": "data/processed/v4/diagnostics/v4_1_weighted_softmax_metrics.csv",
+  "source": "match_feature_store_asof",
+  "source_url": "data/processed/v4/match_feature_store_asof.csv",
+  "rows": 3,
+  "generated_at": "2026-06-12T17:18:56+00:00",
+  "dry_run": false,
+  "notes": "Class-weighted multinomial logistic candidate trained on the v4 temporal split and recalibrated with validation temperature scaling.",
+  "epochs": 700,
+  "learning_rate": 0.08,
+  "l2": 0.01,
+  "best_temperature": 0.8,
+  "class_weights": {
+    "home_win": 0.82,
+    "draw": 1.55,
+    "away_win": 1.1
+  },
+  "acceptance_targets": {
+    "validation_non_neutral_hw_argmax_max": 0.58,
+    "validation_draw_f1_min": 0.22,
+    "validation_ece_max": 0.03
+  },
+  "accepted": true
+}

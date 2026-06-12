@@ -3,6 +3,7 @@ export const MODEL_LABELS: Record<string, string> = {
   ensemble_v3_1: "Motor auxiliar Poisson v3.1",
   fifa_weighted_v2: "Benchmark FIFA/Forma",
   baseline_v1: "Benchmark historico",
+  v4_1_weighted_softmax_elo_form: "Draft Analytica v4.1",
   v4_trained_softmax_elo_form: "Draft Analytica v4",
 };
 
@@ -11,6 +12,7 @@ export const MODEL_DESCRIPTIONS: Record<string, string> = {
   ensemble_v3_1: "Motor Poisson auxiliar para marcadores probables, goles esperados, heatmap y simulacion de torneo.",
   fifa_weighted_v2: "Benchmark tecnico que combina ranking de referencia y forma historica reciente.",
   baseline_v1: "Referencia historica basada en desempeno mundialista previo.",
+  v4_1_weighted_softmax_elo_form: "Modelo 1X2 ponderado para reducir sesgo home/draw, calibrado con temperatura en validation y simetrizado en partidos neutrales.",
   v4_trained_softmax_elo_form: "Modelo entrenado con Elo dinamico, forma reciente, fuerza de rivales, descanso y tipo de partido. En partidos neutrales aplica simetrizacion para evitar sesgo por orden.",
 };
 

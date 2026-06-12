@@ -3,6 +3,7 @@ from __future__ import annotations
 import pandas as pd
 
 from backend.services.explainability_service import explain_match_prediction
+from backend.services.v4_prediction_service import V4_MODEL_VERSION
 from scripts import audit_model_scientific as audit
 
 
@@ -89,7 +90,7 @@ def test_explain_match_prediction_returns_structured_coverage() -> None:
     probabilities = explanation["probabilities"]
     probability_sum = sum(value for value in probabilities.values() if value is not None)
 
-    assert explanation["model_version"] == "v4_trained_softmax_elo_form"
+    assert explanation["model_version"] == V4_MODEL_VERSION
     assert abs(probability_sum - 1.0) <= 0.002
     assert explanation["summary"]
     assert explanation["main_drivers"]

@@ -23,7 +23,7 @@ from src.simulation.world_cup_2026_fast import simulate_official_world_cup_once_
 from src.simulation.wc2026_group_stage import generate_group_matches
 from src.wc2026_official_data import load_official_groups
 from src.scenario_builder import normalize_scenario_df, validate_scenario_format
-from backend.services.v4_prediction_service import V4_MODEL_VERSION, predict_match_v4
+from backend.services.v4_prediction_service import SUPPORTED_V4_MODEL_VERSIONS, V4_MODEL_VERSION, predict_match_v4
 
 MAX_MATCH_SIMULATIONS = int(os.getenv("MAX_API_MATCH_SIMULATIONS", "100000"))
 MAX_TOURNAMENTS = int(os.getenv("MAX_API_TOURNAMENTS", "1000"))
@@ -45,7 +45,7 @@ def predict_match(
     v4 supplies calibrated 1X2 probabilities.
     Poisson v3.1 remains as fallback for score matrix, expected goals and heatmap.
     """
-    if model_version == V4_MODEL_VERSION:
+    if model_version in SUPPORTED_V4_MODEL_VERSIONS:
         poisson_payload = get_poisson_model("ensemble_v3_1").predict(team_a, team_b)
         payload = _augment_match_payload(poisson_payload)
 
@@ -55,6 +55,7 @@ def predict_match(
             neutral=True,
             match_importance="major_tournament",
             symmetrize_neutral=True,
+            model_version=model_version,
         )
 
         payload["prob_team_a_win_poisson_fallback"] = payload.get("prob_team_a_win")
@@ -75,6 +76,7 @@ def predict_match(
         payload["model_version"] = v4_payload["model_version"]
         payload["model_family"] = v4_payload["model_family"]
         payload["probability_mode"] = v4_payload["probability_mode"]
+        payload["temperature"] = v4_payload["temperature"]
         payload["v4_features"] = v4_payload["v4_features"]
         payload["v4_feature_summary"] = v4_payload["v4_feature_summary"]
 
@@ -87,7 +89,8 @@ def predict_match(
         ]
 
         payload["calibration_note"] = (
-            "Probabilidades 1X2 calculadas con v4 softmax Elo/Form. "
+            f"Probabilidades 1X2 calculadas con {v4_payload['model_version']} "
+            f"y temperatura de validacion {v4_payload['temperature']}. "
             "Para partidos neutrales se aplica simetrizacion para evitar sesgo por orden de equipos."
         )
 
@@ -213,7 +216,7 @@ def simulate_world_cup_2026_official(
         requested_model_version = model_version
         poisson_model_version = (
              "ensemble_v3_1"
-            if requested_model_version == "v4_trained_softmax_elo_form"
+            if requested_model_version in SUPPORTED_V4_MODEL_VERSIONS
             else requested_model_version
         )
         model = get_poisson_model(poisson_model_version)

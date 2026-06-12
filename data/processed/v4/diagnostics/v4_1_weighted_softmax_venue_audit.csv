@@ -1,0 +1,7 @@
+model,split,venue_group,evaluated_matches,actual_home_win_rate,actual_draw_rate,actual_away_win_rate,predicted_home_win_argmax_rate,predicted_draw_argmax_rate,predicted_away_win_argmax_rate,avg_prob_home_win,avg_prob_draw,avg_prob_away_win
+v4_1_weighted_softmax_elo_form,train,neutral,8241,0.458925,0.211018,0.330057,0.510496,0.06043,0.429074,0.365885,0.305352,0.328762
+v4_1_weighted_softmax_elo_form,train,non_neutral,25347,0.507476,0.22981,0.262714,0.527794,0.248195,0.224011,0.406939,0.331454,0.261606
+v4_1_weighted_softmax_elo_form,validation,neutral,2212,0.417269,0.245931,0.336799,0.482821,0.076854,0.440325,0.366169,0.294475,0.339356
+v4_1_weighted_softmax_elo_form,validation,non_neutral,5497,0.503911,0.228488,0.267601,0.565399,0.214844,0.219756,0.44914,0.307813,0.243048
+v4_1_weighted_softmax_elo_form,test,neutral,2607,0.408899,0.24626,0.344841,0.48715,0.072114,0.440736,0.363506,0.286988,0.349507
+v4_1_weighted_softmax_elo_form,test,non_neutral,5502,0.510542,0.22301,0.266449,0.609051,0.168302,0.222646,0.475423,0.289848,0.234728

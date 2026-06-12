@@ -18,6 +18,8 @@ from src.simulation.fifa_dominance_calibration import (
 )
 from src.simulation.knockout_probabilities import compute_knockout_advance_probabilities
 
+V4_PROBABILITY_MODEL_VERSIONS = {"v4_trained_softmax_elo_form", "v4_1_weighted_softmax_elo_form"}
+
 
 def poisson_score_matrix(
     lambda_a: float,
@@ -111,7 +113,7 @@ def build_match_probability_cache(
 
     poisson_model_version = (
     "ensemble_v3_1"
-    if model_version == "v4_trained_softmax_elo_form"
+    if model_version in V4_PROBABILITY_MODEL_VERSIONS
     else model_version
     )
     model = get_poisson_model(poisson_model_version)
@@ -176,7 +178,8 @@ def _compute_and_store(cache: dict[str, Any], team_a: str, team_b: str) -> None:
         competitive_gap=competitive_gap,
         calibration_mode=str(cache.get("calibration_mode", "fifa_strict")),
     )
-    if cache.get("requested_model_version") == "v4_trained_softmax_elo_form":
+    package["requested_model_version"] = cache.get("requested_model_version")
+    if cache.get("requested_model_version") in V4_PROBABILITY_MODEL_VERSIONS:
         package = _apply_v4_probabilities_to_score_matrix(package)
     package["rating_value_team_a"] = expected.get("rating_value_team_a")
     package["rating_value_team_b"] = expected.get("rating_value_team_b")
@@ -259,6 +262,7 @@ def _apply_v4_probabilities_to_score_matrix(package: dict[str, Any]) -> dict[str
             package["team_b"],
             neutral=True,
             match_importance="major_tournament",
+            model_version=str(package.get("requested_model_version") or "v4_1_weighted_softmax_elo_form"),
         )
     except Exception:
         package["model_version"] = package.get("model_version", "ensemble_v3_1")
@@ -292,8 +296,9 @@ def _apply_v4_probabilities_to_score_matrix(package: dict[str, Any]) -> dict[str
     package["team_a_win_probability"] = round(target["team_a_win"], 6)
     package["draw_probability"] = round(target["draw"], 6)
     package["team_b_win_probability"] = round(target["team_b_win"], 6)
-    package["model_version"] = "v4_trained_softmax_elo_form"
-    package["probability_source"] = "draft_analytica_v4"
+    package["model_version"] = v4.get("model_version", "v4_1_weighted_softmax_elo_form")
+    package["probability_source"] = "draft_analytica_v4_1x2"
+    package["v4_temperature"] = v4.get("temperature")
     package["v4_confidence"] = v4.get("confidence")
     package["v4_uncertainty_label"] = v4.get("uncertainty_label")
 

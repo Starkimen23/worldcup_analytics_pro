@@ -8,6 +8,7 @@ reuse the Poisson v3.1 payload as a fallback while v4 supplies 1X2 probabilities
 from __future__ import annotations
 
 import math
+import json
 from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
@@ -17,8 +18,11 @@ import numpy as np
 import pandas as pd
 
 
-V4_MODEL_VERSION = "v4_trained_softmax_elo_form"
-V4_MODEL_NAME = "SoftmaxEloFormModel"
+V4_LEGACY_MODEL_VERSION = "v4_trained_softmax_elo_form"
+V4_MODEL_VERSION = "v4_1_weighted_softmax_elo_form"
+V4_MODEL_NAME = "WeightedSoftmaxEloFormModel"
+V4_LEGACY_MODEL_NAME = "SoftmaxEloFormModel"
+SUPPORTED_V4_MODEL_VERSIONS = {V4_MODEL_VERSION, V4_LEGACY_MODEL_VERSION}
 LABELS = ["home_win", "draw", "away_win"]
 
 FEATURE_ORDER = [
@@ -39,6 +43,14 @@ V4_DATA_DIR = PROJECT_ROOT / "data" / "processed" / "v4"
 MATCHES_PATH = V4_DATA_DIR / "international_matches_clean.csv"
 ELO_PATH = V4_DATA_DIR / "team_dynamic_elo_asof.csv"
 WEIGHTS_PATH = V4_DATA_DIR / "diagnostics" / "v4_trained_softmax_weights.csv"
+WEIGHTS_PATH_BY_VERSION = {
+    V4_LEGACY_MODEL_VERSION: WEIGHTS_PATH,
+    V4_MODEL_VERSION: V4_DATA_DIR / "diagnostics" / "v4_1_weighted_softmax_weights.csv",
+}
+METADATA_PATH_BY_VERSION = {
+    V4_LEGACY_MODEL_VERSION: V4_DATA_DIR / "diagnostics" / "v4_trained_softmax_metrics.csv.metadata.json",
+    V4_MODEL_VERSION: V4_DATA_DIR / "diagnostics" / "v4_1_weighted_softmax_metrics.csv.metadata.json",
+}
 
 
 def predict_match_v4(
@@ -49,6 +61,7 @@ def predict_match_v4(
     neutral: bool = True,
     match_importance: str = "major_tournament",
     symmetrize_neutral: bool = True,
+    model_version: str = V4_MODEL_VERSION,
 ) -> dict[str, Any]:
     """Return v4 1X2 probabilities for one match.
 
@@ -57,7 +70,8 @@ def predict_match_v4(
     This removes residual order/home-team bias.
     """
 
-    state = _load_v4_state()
+    resolved_model_version = _resolve_v4_model_version(model_version)
+    state = _load_v4_state(resolved_model_version)
     forecast_ts = pd.Timestamp(forecast_date)
 
     probs_ab, features_ab = _predict_ordered(
@@ -101,10 +115,11 @@ def predict_match_v4(
         "confidence": round(float(probs.max()), 4),
         "draw_risk": draw_risk,
         "uncertainty_label": uncertainty,
-        "model_name": V4_MODEL_NAME,
-        "model_version": V4_MODEL_VERSION,
+        "model_name": state["model_name"],
+        "model_version": resolved_model_version,
         "model_family": "multinomial_softmax",
         "probability_mode": probability_mode,
+        "temperature": state["temperature"],
         "is_neutral": bool(neutral),
         "match_importance": match_importance,
         "v4_features": {
@@ -112,11 +127,7 @@ def predict_match_v4(
             for key, value in features_ab.items()
         },
         "v4_feature_summary": _feature_summary(features_ab, team_a, team_b),
-        "v4_methodology_note": (
-            "Modelo v4 entrenado sobre partidos internacionales historicos con Elo dinamico, "
-            "forma reciente, fuerza de rivales, descanso y tipo de partido. Para partidos neutrales "
-            "usa simetrizacion para evitar sesgo por orden de equipos."
-        ),
+        "v4_methodology_note": _methodology_note(resolved_model_version),
         "v4_disclaimer": (
             "Las probabilidades son estimaciones prepartido y no garantizan resultados. "
             "En partidos parejos, el modelo debe interpretarse con mayor incertidumbre."
@@ -159,7 +170,7 @@ def _predict_ordered(
 
     x = (raw - state["means"]) / state["stds"]
     x = np.concatenate([[1.0], x])
-    probs = _softmax(x @ state["weights_matrix"])
+    probs = _softmax((x @ state["weights_matrix"]) / max(float(state["temperature"]), 1e-6))
 
     features = {
         "elo_team_a": a["elo"],
@@ -180,15 +191,20 @@ def _predict_ordered(
     return probs, features
 
 
-@lru_cache(maxsize=1)
-def _load_v4_state() -> dict[str, Any]:
+@lru_cache(maxsize=2)
+def _load_v4_state(model_version: str = V4_MODEL_VERSION) -> dict[str, Any]:
+    model_version = _resolve_v4_model_version(model_version)
+    weights_path = WEIGHTS_PATH_BY_VERSION[model_version]
+    metadata_path = METADATA_PATH_BY_VERSION[model_version]
+
     _require_file(MATCHES_PATH)
     _require_file(ELO_PATH)
-    _require_file(WEIGHTS_PATH)
+    _require_file(weights_path)
 
     matches = pd.read_csv(MATCHES_PATH, low_memory=False)
     elo = pd.read_csv(ELO_PATH, low_memory=False)
-    weights = pd.read_csv(WEIGHTS_PATH)
+    weights = pd.read_csv(weights_path)
+    metadata = _read_json(metadata_path)
 
     matches["match_date"] = pd.to_datetime(matches["match_date"], errors="coerce")
     elo["match_date"] = pd.to_datetime(elo["match_date"], errors="coerce")
@@ -284,6 +300,8 @@ def _load_v4_state() -> dict[str, Any]:
         "means": means,
         "stds": stds,
         "weights_matrix": weights_matrix,
+        "temperature": float(metadata.get("best_temperature") or 1.0),
+        "model_name": V4_MODEL_NAME if model_version == V4_MODEL_VERSION else V4_LEGACY_MODEL_NAME,
     }
 
 
@@ -348,6 +366,22 @@ def _prediction_label(predicted_result: str, team_a: str, team_b: str) -> str:
     return "Empate"
 
 
+def _methodology_note(model_version: str) -> str:
+    if model_version == V4_MODEL_VERSION:
+        return (
+            "Modelo Draft Analytica v4.1 entrenado sobre partidos internacionales historicos "
+            "con Elo dinamico, forma reciente, fuerza de rivales, descanso y tipo de partido. "
+            "V4.1 usa perdida ponderada para reducir sesgo home/draw y temperatura de validacion "
+            "para mantener calibracion. Para partidos neutrales usa simetrizacion para evitar "
+            "sesgo por orden de equipos."
+        )
+    return (
+        "Modelo Draft Analytica v4 entrenado sobre partidos internacionales historicos con Elo "
+        "dinamico, forma reciente, fuerza de rivales, descanso y tipo de partido. Para partidos "
+        "neutrales usa simetrizacion para evitar sesgo por orden de equipos."
+    )
+
+
 def _draw_risk(prob_draw: float) -> str:
     if prob_draw >= 0.30:
         return "muy_relevante"
@@ -402,3 +436,19 @@ def _round_safe(value: Any) -> float | int | None:
 def _require_file(path: Path) -> None:
     if not path.exists():
         raise FileNotFoundError(f"Required v4 file not found: {path}")
+
+
+def _read_json(path: Path) -> dict[str, Any]:
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _resolve_v4_model_version(model_version: str | None) -> str:
+    version = model_version or V4_MODEL_VERSION
+    if version not in SUPPORTED_V4_MODEL_VERSIONS:
+        raise ValueError(
+            f"Unsupported v4 model_version: {version}. "
+            f"Supported v4 versions: {', '.join(sorted(SUPPORTED_V4_MODEL_VERSIONS))}."
+        )
+    return version

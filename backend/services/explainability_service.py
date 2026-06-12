@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from backend.services.v4_prediction_service import V4_MODEL_VERSION
+from backend.services.v4_prediction_service import SUPPORTED_V4_MODEL_VERSIONS, V4_MODEL_VERSION
 from backend.services.simulation_service import predict_match
 
 
@@ -94,7 +94,7 @@ def _main_drivers(prediction: dict[str, Any]) -> list[dict[str, Any]]:
     team_b = str(prediction.get("team_b") or "Equipo B")
     drivers: list[dict[str, Any]] = []
 
-    if prediction.get("model_version") == V4_MODEL_VERSION:
+    if prediction.get("model_version") in SUPPORTED_V4_MODEL_VERSIONS:
         features = prediction.get("v4_features") or {}
 
         elo_gap = _float(features.get("elo_gap"))
@@ -235,7 +235,7 @@ def _risk_factors(prediction: dict[str, Any]) -> list[dict[str, str]]:
     draw_prob = _float(prediction.get("prob_draw"))
     confidence = _float(prediction.get("confidence"))
 
-    if prediction.get("model_version") == V4_MODEL_VERSION:
+    if prediction.get("model_version") in SUPPORTED_V4_MODEL_VERSIONS:
         uncertainty = str(prediction.get("uncertainty_label") or "")
         if uncertainty == "alta":
             risks.append(
