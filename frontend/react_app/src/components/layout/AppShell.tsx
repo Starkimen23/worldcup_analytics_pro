@@ -5,7 +5,7 @@ import { AuthGuard } from "@/components/auth/AuthGuard";
 import { FeedbackButton } from "@/components/feedback/FeedbackButton";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Topbar } from "@/components/layout/Topbar";
-import { DraftAnalyticaWatermark } from "@/components/brand/DraftAnalyticaWatermark";
+import { BrandWatermark } from "@/components/brand/BrandWatermark";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -24,7 +24,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <main className="mx-auto w-full max-w-[1500px] px-4 py-8 lg:px-8">
             {children}
             <footer className="mt-10">
-              <DraftAnalyticaWatermark variant="footer" />
+              <BrandWatermark variant="footer" />
             </footer>
           </main>
         </div>

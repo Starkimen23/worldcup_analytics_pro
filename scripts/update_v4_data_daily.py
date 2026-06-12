@@ -16,6 +16,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pandas as pd
+from dotenv import load_dotenv
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 PROCESSED_V4_DIR = PROJECT_ROOT / "data" / "processed" / "v4"
@@ -32,7 +33,14 @@ CRITICAL_OUTPUTS = {
 }
 
 
+def load_script_env() -> None:
+    """Load project env files only when this script is executed."""
+    load_dotenv(PROJECT_ROOT / ".env", override=False)
+    load_dotenv(PROJECT_ROOT / "backend" / ".env", override=False)
+
+
 def main() -> None:
+    load_script_env()
     parser = argparse.ArgumentParser(description="Refresh v4 WC2026 data and feature store.")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--max-live-requests", type=int, default=5)
@@ -67,12 +75,27 @@ def main() -> None:
 
 def build_steps(args: argparse.Namespace) -> list[dict[str, object]]:
     dry = ["--dry-run"] if args.dry_run else ["--force"]
+    run_date = datetime.now(MEXICO_TZ).date().isoformat()
+    world_cup_league = os.getenv("API_FOOTBALL_WORLD_CUP_LEAGUE_ID", "1")
+    world_cup_season = os.getenv("API_FOOTBALL_WORLD_CUP_SEASON", "2026")
     steps: list[dict[str, object]] = []
     if os.getenv("API_FOOTBALL_KEY"):
         steps.append(
             {
                 "label": "live_worldcup_data",
-                "cmd": [sys.executable, "scripts/update_worldcup_live_data.py", "--max-requests", str(args.max_live_requests), *dry],
+                "cmd": [
+                    sys.executable,
+                    "scripts/update_worldcup_live_data.py",
+                    "--date",
+                    run_date,
+                    "--league",
+                    world_cup_league,
+                    "--season",
+                    world_cup_season,
+                    "--max-requests",
+                    str(args.max_live_requests),
+                    *dry,
+                ],
                 "critical": False,
             }
         )
@@ -83,7 +106,19 @@ def build_steps(args: argparse.Namespace) -> list[dict[str, object]]:
         [
             {
                 "label": "api_football_pre_match",
-                "cmd": [sys.executable, "scripts/v4/ingest_api_football_pre_match.py", "--max-requests", "4", *dry],
+                "cmd": [
+                    sys.executable,
+                    "scripts/v4/ingest_api_football_pre_match.py",
+                    "--date",
+                    run_date,
+                    "--league",
+                    world_cup_league,
+                    "--season",
+                    world_cup_season,
+                    "--max-requests",
+                    "4",
+                    *dry,
+                ],
                 "critical": False,
             },
             {

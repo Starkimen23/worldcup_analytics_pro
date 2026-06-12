@@ -1,4 +1,4 @@
-# DraftAnalytica Beta Deployment
+# Copa del Mundo 2026 Beta Deployment by Draft Analytica
 
 ## Dominio confirmado
 

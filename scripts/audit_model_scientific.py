@@ -1,4 +1,4 @@
-"""Scientific model audit for DraftAnalytica WC2026.
+"""Scientific model audit for Copa del Mundo 2026 by Draft Analytica.
 
 This script writes diagnostics only. It does not overwrite production ratings,
 does not touch auth/billing, and does not read secrets.

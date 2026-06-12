@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Download, Mail, Play, Trophy } from "lucide-react";
 import { FeatureGate } from "@/components/auth/FeatureGate";
@@ -14,7 +15,7 @@ import { GroupTable } from "@/components/tables/GroupTable";
 import { DataTable } from "@/components/tables/DataTable";
 import { BarChartCard } from "@/components/charts/BarChartCard";
 import { BracketView } from "@/components/tournament/BracketView";
-import { DraftAnalyticaWatermark } from "@/components/brand/DraftAnalyticaWatermark";
+import { BrandWatermark } from "@/components/brand/BrandWatermark";
 import { MATCH_PREDICTOR_MODEL_VERSION } from "@/lib/constants";
 import {
   getBracketSlots,
@@ -68,7 +69,6 @@ export default function SimulatorPage() {
   const modelVersion = MATCH_PREDICTOR_MODEL_VERSION;
   const nTournaments = PUBLIC_FAST_TOURNAMENTS;
   const nMatchSimulations = PUBLIC_FAST_MATCH_SIMULATIONS;
-  const randomSeed = 42;
   const performanceBackend = "auto";
   const batchSize = 500;
   const simulationEngine = "fast";
@@ -85,6 +85,7 @@ export default function SimulatorPage() {
   const [loadingOnce, setLoadingOnce] = useState(false);
   const [elapsedLoadingSeconds, setElapsedLoadingSeconds] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const [lastSeed, setLastSeed] = useState<number | null>(null);
 
   useEffect(() => {
     setPlan(getMockPlan());
@@ -133,24 +134,26 @@ export default function SimulatorPage() {
     setLoadingMonteCarlo(true);
     setError(null);
     setUsedFallbackEndpoint(false);
+    const runSeed = Math.floor(Math.random() * 1_000_000_000);
+    const config = resolveSimulationConfig({
+      plan,
+      advancedOpen,
+      simpleType,
+      current: {
+        modelVersion,
+        nTournaments,
+        nMatchSimulations,
+        randomSeed: runSeed,
+        performanceBackend,
+        batchSize,
+        simulationEngine,
+        samplingMode,
+        calibrationMode,
+        maxGoals
+      }
+    });
+    setLastSeed(config.randomSeed);
     try {
-      const config = resolveSimulationConfig({
-        plan,
-        advancedOpen,
-        simpleType,
-        current: {
-          modelVersion,
-          nTournaments,
-          nMatchSimulations,
-          randomSeed,
-          performanceBackend,
-          batchSize,
-          simulationEngine,
-          samplingMode,
-          calibrationMode,
-          maxGoals
-        }
-      });
       const payload = await simulateOfficialWorldCupMonteCarlo({
         n_tournaments: config.nTournaments,
         n_match_simulations: config.nMatchSimulations,
@@ -168,10 +171,10 @@ export default function SimulatorPage() {
     } catch (err) {
       try {
         const fallbackPayload = await simulateWorldCupSample({
-          n_tournaments: nTournaments,
-          n_match_simulations: nMatchSimulations,
-          random_seed: randomSeed,
-          model_version: modelVersion
+          n_tournaments: config.nTournaments,
+          n_match_simulations: config.nMatchSimulations,
+          random_seed: config.randomSeed,
+          model_version: config.modelVersion
         });
         setSummaryRaw(fallbackPayload);
         setUsedFallbackEndpoint(true);
@@ -187,25 +190,27 @@ export default function SimulatorPage() {
   async function runSingleTournament() {
     setLoadingOnce(true);
     setError(null);
+    const runSeed = Math.floor(Math.random() * 1_000_000_000);
+    const config = resolveSimulationConfig({
+      plan,
+      advancedOpen,
+      simpleType,
+      forceMostLikelyPath: true,
+      current: {
+        modelVersion,
+        nTournaments,
+        nMatchSimulations,
+        randomSeed: runSeed,
+        performanceBackend,
+        batchSize,
+        simulationEngine,
+        samplingMode,
+        calibrationMode,
+        maxGoals
+      }
+    });
+    setLastSeed(config.randomSeed);
     try {
-      const config = resolveSimulationConfig({
-        plan,
-        advancedOpen,
-        simpleType,
-        forceMostLikelyPath: true,
-        current: {
-          modelVersion,
-          nTournaments,
-          nMatchSimulations,
-          randomSeed,
-          performanceBackend,
-          batchSize,
-          simulationEngine,
-          samplingMode,
-          calibrationMode,
-          maxGoals
-        }
-      });
       const payload = await simulateOfficialWorldCupOnce({
         random_seed: config.randomSeed,
         model_version: config.modelVersion,
@@ -230,11 +235,20 @@ export default function SimulatorPage() {
         title={t("simulator.title")}
         subtitle={t("simulator.subtitle")}
       />
-      <DraftAnalyticaWatermark variant="badge" />
+      <BrandWatermark variant="badge" />
 
       <Alert title="Modelo activo" kind="info">
   El simulador usa Draft Analytica v4 para proyectar el Mundial 2026 con grupos oficiales, fuerza de selecciones, contexto competitivo y simulación completa del torneo.
 </Alert>
+
+      <Alert title="Como leer esta simulacion" kind="info">
+        Cada corrida usa una semilla distinta y visible. La pestaña <strong>Probabilidades</strong> es la lectura principal
+        del Monte Carlo; las pestañas de grupos, bracket y final son escenarios de una corrida posible. Para analisis
+        partido a partido con 1X2, marcador probable, xG auxiliar y heatmap, usa el{" "}
+        <Link href="/match-center" className="font-bold text-cyan-100 hover:text-white">
+          Simulador de Partido
+        </Link>.
+      </Alert>
 
 <div className="grid gap-4 md:grid-cols-3">
   <MetricCard title="Grupos oficiales" value={groups.length || "No disponible"} subtitle="A-L, 4 selecciones por grupo" />
@@ -267,6 +281,15 @@ export default function SimulatorPage() {
                 <p className="mt-1 font-black text-white">Rápida / Fast</p>
                 <p className="mt-1 text-xs leading-5 text-slate-400">{PUBLIC_FAST_TOURNAMENTS.toLocaleString("es-MX")} corridas máximo público.</p>
               </div>
+            </div>
+            <div className="mt-4 rounded-xl border border-cyan-300/20 bg-cyan-400/10 px-4 py-3 text-sm text-cyan-100">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-200">Semilla de corrida</p>
+              <p className="mt-1 font-semibold text-white">
+                {lastSeed ? lastSeed.toLocaleString("es-MX") : "Se generara automaticamente al correr el simulador"}
+              </p>
+              <p className="mt-1 text-xs leading-5 text-slate-300">
+                Si corres el simulador de nuevo, la semilla cambia y el escenario puede variar. Compara resultados desde Probabilidades.
+              </p>
             </div>
             <div className="mt-5 flex flex-wrap gap-3">
               <Button onClick={runMonteCarlo} disabled={loadingMonteCarlo}>
@@ -382,6 +405,9 @@ export default function SimulatorPage() {
 
       {active === "Probabilidades" ? (
         <div className="space-y-6">
+          <Alert title="Lectura principal" kind="info">
+            Esta vista resume el Monte Carlo. Dale mas peso a probabilidades por ronda, final y campeonato; los marcadores y brackets de otras pestañas son ejemplos de escenarios.
+          </Alert>
           {!summary ? <Alert title="No hay Monte Carlo ejecutado todavia">Ejecuta una simulacion de probabilidades para explorar avance por ronda.</Alert> : null}
           {summary ? (
             <>

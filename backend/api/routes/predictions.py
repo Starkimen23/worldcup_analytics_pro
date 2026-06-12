@@ -10,7 +10,7 @@ router = APIRouter(tags=["predictions"])
 
 @router.post("/predict/match")
 def predict_match_route(request: MatchPredictionRequest) -> dict:
-    """Predict one match using DraftAnalytica v4 with Poisson v3.1 scoreline fallback."""
+    """Predict one match using Draft Analytica v4 with Poisson v3.1 scoreline fallback."""
     try:
         return predict_match(
             request.team_a,

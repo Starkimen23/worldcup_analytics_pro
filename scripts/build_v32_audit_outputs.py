@@ -513,7 +513,7 @@ def task_14_reproducibility_and_model_card(
     segment_perf: pd.DataFrame,
     simulation: pd.DataFrame,
 ) -> None:
-    card = f"""# Model Card: DraftAnalytica WC2026 v3.2 Audit
+    card = f"""# Model Card: Copa del Mundo 2026 by Draft Analytica v3.2 Audit
 
 ## Architecture
 

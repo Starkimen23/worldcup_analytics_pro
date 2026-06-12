@@ -73,7 +73,7 @@ URL: https://github.com/dcaribou/transfermarkt-datasets
 
 ### Open-Meteo
 
-Do not use free non-commercial tier for paid DraftAnalytica product.
+Do not use free non-commercial tier for paid Draft Analytica product.
 
 URL: https://open-meteo.com/en/terms
 

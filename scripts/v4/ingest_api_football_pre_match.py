@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
+from dotenv import load_dotenv
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -27,7 +28,14 @@ FIXTURES_PATH = PROCESSED_V4_DIR / "fixtures_latest.csv"
 ODDS_PATH = PROCESSED_V4_DIR / "odds_latest.csv"
 
 
+def load_script_env() -> None:
+    """Load project env files only when this script is executed."""
+    load_dotenv(PROJECT_ROOT / ".env", override=False)
+    load_dotenv(PROJECT_ROOT / "backend" / ".env", override=False)
+
+
 def main() -> None:
+    load_script_env()
     parser = argparse.ArgumentParser(description="Ingest API-Football v4 pre-match/live data safely.")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--source", default="api_football", choices=["api_football"])

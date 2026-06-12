@@ -10,7 +10,7 @@ import { Alert } from "@/components/ui/Alert";
 import { downloadAuthenticatedFile, getDataCatalog, getOfficialGroups, getRankings, type RankingRow } from "@/lib/api";
 import { adaptOfficialGroups, adaptRankings, type UiOfficialGroup } from "@/lib/adapters";
 import { csvFromRows, downloadText } from "@/lib/formatters";
-import { DraftAnalyticaWatermark } from "@/components/brand/DraftAnalyticaWatermark";
+import { BrandWatermark } from "@/components/brand/BrandWatermark";
 
 export default function ReportsPage() {
   const [rankings, setRankings] = useState<RankingRow[]>([]);
@@ -65,7 +65,7 @@ export default function ReportsPage() {
         title="Centro de Reportes"
         subtitle="Descargas reales cuando la data ya fue cargada desde FastAPI. Los reportes de sesion se habilitan despues de ejecutar analisis."
       />
-      <DraftAnalyticaWatermark variant="badge" />
+      <BrandWatermark variant="badge" />
       <Alert title="PDF disponible" kind="info">
         Ya existen reportes PDF compactos desde FastAPI. El PDF editorial avanzado queda para una fase posterior.
       </Alert>

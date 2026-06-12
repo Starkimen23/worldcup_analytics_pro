@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-label="World tournament celebration football scene">
+  <defs>
+    <linearGradient id="sunset" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#082f49"/>
+      <stop offset=".42" stop-color="#1d4ed8"/>
+      <stop offset=".72" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#166534"/>
+    </linearGradient>
+    <linearGradient id="grass" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#22c55e"/>
+      <stop offset="1" stop-color="#14532d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="760" fill="url(#sunset)"/>
+  <circle cx="930" cy="148" r="86" fill="#fde68a" opacity=".55"/>
+  <path d="M0 300 C230 220 392 270 612 300 C844 332 1010 230 1200 286 L1200 448 L0 448 Z" fill="#0f172a" opacity=".84"/>
+  <g opacity=".6" fill="#f8fafc">
+    <rect x="70" y="310" width="6" height="6" rx="3"/><rect x="140" y="284" width="4" height="4" rx="2"/>
+    <rect x="250" y="306" width="5" height="5" rx="2"/><rect x="420" y="286" width="4" height="4" rx="2"/>
+    <rect x="680" y="306" width="6" height="6" rx="3"/><rect x="830" y="282" width="4" height="4" rx="2"/>
+    <rect x="1040" y="304" width="5" height="5" rx="2"/>
+  </g>
+  <rect y="430" width="1200" height="330" fill="url(#grass)"/>
+  <g fill="none" stroke="#ecfeff" stroke-opacity=".35" stroke-width="4">
+    <path d="M0 540 L1200 540"/>
+    <path d="M280 430 L210 760"/>
+    <path d="M920 430 L990 760"/>
+    <ellipse cx="600" cy="564" rx="130" ry="70"/>
+  </g>
+  <g transform="translate(484 430)">
+    <ellipse cx="82" cy="220" rx="50" ry="10" fill="#020617" opacity=".42"/>
+    <circle cx="82" cy="54" r="18" fill="#e7c09c"/>
+    <path d="M58 78 L105 78 L116 156 L46 156 Z" fill="#facc15"/>
+    <path d="M58 84 L18 128" stroke="#facc15" stroke-width="13" stroke-linecap="round"/>
+    <path d="M105 84 L150 112" stroke="#facc15" stroke-width="13" stroke-linecap="round"/>
+    <path d="M64 156 L46 224" stroke="#1e3a8a" stroke-width="16" stroke-linecap="round"/>
+    <path d="M94 156 L122 216" stroke="#1e3a8a" stroke-width="16" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(355 470)">
+    <ellipse cx="64" cy="176" rx="34" ry="8" fill="#020617" opacity=".45"/>
+    <circle cx="64" cy="38" r="16" fill="#d8a47c"/>
+    <path d="M44 62 L84 62 L90 124 L40 126 Z" fill="#f8fafc"/>
+    <path d="M44 68 L18 96" stroke="#ef4444" stroke-width="12" stroke-linecap="round"/>
+    <path d="M84 68 L118 104" stroke="#ef4444" stroke-width="12" stroke-linecap="round"/>
+    <path d="M52 126 L42 184" stroke="#f8fafc" stroke-width="14" stroke-linecap="round"/>
+    <path d="M76 126 L88 184" stroke="#f8fafc" stroke-width="14" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(660 500)">
+    <ellipse cx="70" cy="150" rx="31" ry="8" fill="#020617" opacity=".4"/>
+    <circle cx="70" cy="36" r="15" fill="#c4a484"/>
+    <path d="M52 58 L88 58 L92 116 L46 116 Z" fill="#38bdf8"/>
+    <path d="M54 64 L30 88" stroke="#38bdf8" stroke-width="11" stroke-linecap="round"/>
+    <path d="M88 64 L120 78" stroke="#38bdf8" stroke-width="11" stroke-linecap="round"/>
+    <path d="M58 116 L52 162" stroke="#0f172a" stroke-width="13" stroke-linecap="round"/>
+    <path d="M80 116 L100 158" stroke="#0f172a" stroke-width="13" stroke-linecap="round"/>
+  </g>
+  <circle cx="615" cy="626" r="18" fill="#f8fafc"/>
+  <path d="M607 612 L623 612 L633 626 L620 640 L604 635 L599 622 Z" fill="none" stroke="#020617" stroke-width="3"/>
+  <g opacity=".75" stroke-linecap="round">
+    <path d="M120 130 L180 160" stroke="#f8fafc" stroke-width="5"/>
+    <path d="M190 170 L250 136" stroke="#fde047" stroke-width="5"/>
+    <path d="M970 260 L1045 220" stroke="#22c55e" stroke-width="5"/>
+    <path d="M760 132 L820 104" stroke="#f97316" stroke-width="5"/>
+  </g>
+</svg>

@@ -115,11 +115,11 @@ export default function MatchCenterPage() {
       <PageHeader
         badge="Simulador de Partido"
         title="Simulador de Partido"
-        subtitle="Simula enfrentamientos, compara señales de ambas selecciones y revisa como DraftAnalytica v4 distribuye sus probabilidades."
+        subtitle="Simula enfrentamientos, compara señales de ambas selecciones y revisa como Draft Analytica v4 distribuye sus probabilidades."
       />
 
       <Card>
-        <CardHeader title="Simulacion" subtitle="Selecciona equipos reales. Las probabilidades usan DraftAnalytica v4; el volumen controla el motor auxiliar de marcadores." />
+        <CardHeader title="Simulacion" subtitle="Selecciona equipos reales. Las probabilidades usan Draft Analytica v4; el volumen controla el motor auxiliar de marcadores." />
         <div className="grid gap-3 lg:grid-cols-[1fr_1fr_1.4fr_180px_auto]">
           <Select value={teamA} onChange={(event) => setTeamA(event.target.value)}>
             {(teams.length ? teams : [{ teamName: teamA, apiTeamName: teamA } as UiRankingRow]).map((team) => (
@@ -140,10 +140,10 @@ export default function MatchCenterPage() {
               Modelo de predicción
             </div>
             <div className="mt-1 font-semibold text-white">
-              DraftAnalytica v4 · Elo dinámico + forma reciente
+              Draft Analytica v4 · Elo dinámico + forma reciente
             </div>
             <div className="mt-1 text-xs text-slate-300">
-              Probabilidades 1X2 generadas con DraftAnalytica v4. Marcadores, xG y heatmap con motor Poisson auxiliar v3.1.
+              Probabilidades 1X2 generadas con Draft Analytica v4. Marcadores, xG y heatmap con motor Poisson auxiliar v3.1.
             </div>
           </div>
           <Input type="number" min={100} max={10000} value={nSimulations} onChange={(event) => setNSimulations(Number(event.target.value))} />
@@ -423,7 +423,7 @@ function directDrivers(active: UiPrediction, a: TeamSignalProfile, b: TeamSignal
     compareDriver(active.teamA, active.teamB, "valor de plantilla agregado", a.marketValue, b.marketValue, eurCompact, true),
     compareDriver(active.teamA, active.teamB, "jugadores con valor disponible", a.playersWithMarketValue, b.playersWithMarketValue, (value) => num(value, 0), true)
   ].filter(Boolean) as string[];
-  rows.push("DraftAnalytica v4 prioriza Elo dinamico, forma reciente, fuerza de rivales, descanso y tipo de partido para el 1X2.");
+  rows.push("Draft Analytica v4 prioriza Elo dinamico, forma reciente, fuerza de rivales, descanso y tipo de partido para el 1X2.");
   if (active.probDraw !== null && active.probDraw >= 0.22) rows.push("El empate mantiene probabilidad relevante aunque no sea el resultado principal.");
   return rows.length ? rows : ["No hay suficientes señales comunes para una comparacion directa amplia."];
 }

@@ -19,6 +19,33 @@ import requests
 from src.config import DEFAULT_ENCODING
 
 DEFAULT_API_FOOTBALL_BASE_URL = "https://v3.football.api-sports.io"
+MATCH_COLUMNS = [
+    "fixture_id",
+    "match_date",
+    "status",
+    "team_a",
+    "team_b",
+    "team_a_goals",
+    "team_b_goals",
+    "league_id",
+    "league_name",
+    "season",
+    "source",
+    "source_updated_at",
+]
+STANDINGS_COLUMNS = [
+    "rank",
+    "team_name",
+    "points",
+    "goals_difference",
+    "group_name",
+    "form",
+    "league_id",
+    "league_name",
+    "season",
+    "source",
+    "source_updated_at",
+]
 
 
 @dataclass
@@ -92,6 +119,7 @@ def normalize_fixtures_to_matches(payload: dict[str, Any]) -> pd.DataFrame:
     rows = []
     for item in payload.get("response", []) if isinstance(payload, dict) else []:
         fixture = item.get("fixture", {}) or {}
+        league = item.get("league", {}) or {}
         teams = item.get("teams", {}) or {}
         goals = item.get("goals", {}) or {}
         rows.append(
@@ -103,11 +131,14 @@ def normalize_fixtures_to_matches(payload: dict[str, Any]) -> pd.DataFrame:
                 "team_b": (teams.get("away") or {}).get("name"),
                 "team_a_goals": goals.get("home"),
                 "team_b_goals": goals.get("away"),
+                "league_id": league.get("id"),
+                "league_name": league.get("name"),
+                "season": league.get("season"),
                 "source": "api_football",
                 "source_updated_at": datetime.now(timezone.utc).isoformat(),
             }
         )
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows, columns=MATCH_COLUMNS)
 
 
 def normalize_events_to_goals(payload: dict[str, Any]) -> pd.DataFrame:
@@ -133,7 +164,8 @@ def normalize_standings(payload: dict[str, Any]) -> pd.DataFrame:
     """Normalize API-Football standings into a live group standings table."""
     rows = []
     for league in payload.get("response", []) if isinstance(payload, dict) else []:
-        standings_blocks = (league.get("league") or {}).get("standings") or []
+        league_payload = league.get("league") or {}
+        standings_blocks = league_payload.get("standings") or []
         for block in standings_blocks:
             for row in block:
                 team = row.get("team") or {}
@@ -145,11 +177,14 @@ def normalize_standings(payload: dict[str, Any]) -> pd.DataFrame:
                         "goals_difference": row.get("goalsDiff"),
                         "group_name": row.get("group"),
                         "form": row.get("form"),
+                        "league_id": league_payload.get("id"),
+                        "league_name": league_payload.get("name"),
+                        "season": league_payload.get("season"),
                         "source": "api_football",
                         "source_updated_at": datetime.now(timezone.utc).isoformat(),
                     }
                 )
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows, columns=STANDINGS_COLUMNS)
 
 
 def normalize_injuries_and_suspensions(payload: dict[str, Any]) -> pd.DataFrame:

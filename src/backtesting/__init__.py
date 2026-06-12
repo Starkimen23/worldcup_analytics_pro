@@ -1,1 +1,1 @@
-"""Backtesting utilities for DraftAnalytica WC2026 models."""
+"""Backtesting utilities for Copa del Mundo 2026 models."""

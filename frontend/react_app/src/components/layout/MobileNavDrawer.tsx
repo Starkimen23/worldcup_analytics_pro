@@ -32,7 +32,7 @@ import { clearSession, getStoredUser, type BetaUser } from "@/lib/auth";
 import { COMPANY_NAME, PRODUCT_NAME } from "@/lib/brand";
 import { NAV_ITEMS, NAV_SECTIONS } from "@/lib/constants";
 import { Button } from "@/components/ui/Button";
-import { DraftAnalyticaWatermark } from "@/components/brand/DraftAnalyticaWatermark";
+import { BrandWatermark } from "@/components/brand/BrandWatermark";
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
 import { useI18n } from "@/lib/i18n";
 
@@ -200,7 +200,7 @@ export function MobileNavDrawer() {
                   Cerrar sesion
                 </Button>
               ) : null}
-              <DraftAnalyticaWatermark variant="subtle" className="mt-4 text-center" />
+              <BrandWatermark variant="subtle" className="mt-4 text-center" />
             </div>
           </aside>
         </div>

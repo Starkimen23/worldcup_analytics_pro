@@ -9,12 +9,14 @@ from __future__ import annotations
 from typing import Any
 
 import pandas as pd
+from pandas.errors import EmptyDataError
 
 from backend.services.simulation_service import get_world_cup_2026_group_matches
 from src.config import DEFAULT_ENCODING
 from src.paths import LIVE_DATA_DIR, PROCESSED_DATA_DIR
 
 LIVE_MATCHES_PATH = LIVE_DATA_DIR / "live_matches.csv"
+LIVE_PROVIDER_STATUS_PATH = LIVE_DATA_DIR / "live_provider_status.csv"
 V4_FIXTURES_PATH = PROCESSED_DATA_DIR / "v4" / "fixtures_latest.csv"
 
 FINAL_STATUS_CODES = {"FT", "AET", "PEN"}
@@ -32,7 +34,7 @@ def get_wc2026_results() -> dict[str, Any]:
         "matches": rows,
         "count": len(rows),
         "sources": _sources(provider_rows, pending_rows),
-        "disclaimer": "Scores are shown only when supplied by live/provider data. Pending rows do not contain invented dates, venues or results.",
+        "disclaimer": _disclaimer(),
     }
 
 
@@ -121,7 +123,10 @@ def _normalize_provider_table(df: pd.DataFrame, source: str) -> list[dict[str, A
 def _read_csv(path) -> pd.DataFrame:
     if not path.exists() or path.stat().st_size == 0:
         return pd.DataFrame()
-    return pd.read_csv(path, encoding=DEFAULT_ENCODING, low_memory=False)
+    try:
+        return pd.read_csv(path, encoding=DEFAULT_ENCODING, low_memory=False)
+    except EmptyDataError:
+        return pd.DataFrame()
 
 
 def _first(raw: dict[str, Any], *keys: str, default: Any = None) -> Any:
@@ -212,3 +217,18 @@ def _sources(provider_rows: list[dict[str, Any]], pending_rows: list[dict[str, A
         source = str(row.get("source") or "unknown")
         counts[source] = counts.get(source, 0) + 1
     return counts
+
+
+def _disclaimer() -> str:
+    base = "Scores are shown only when supplied by live/provider data. Pending rows do not contain invented dates, venues or results."
+    status = _read_csv(LIVE_PROVIDER_STATUS_PATH)
+    if status.empty:
+        return base
+    latest = status.tail(1).to_dict("records")[0]
+    errors = str(latest.get("fixtures_errors") or latest.get("standings_errors") or "").strip()
+    if errors and errors not in {"{}", "nan", "None"}:
+        return f"{base} Provider status: {errors}"
+    results = latest.get("fixtures_results")
+    if str(results) in {"0", "0.0"}:
+        return f"{base} Provider status: no live fixtures returned for the configured World Cup date."
+    return base

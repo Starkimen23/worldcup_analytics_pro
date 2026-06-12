@@ -3,7 +3,7 @@ export const MODEL_LABELS: Record<string, string> = {
   ensemble_v3_1: "Motor auxiliar Poisson v3.1",
   fifa_weighted_v2: "Benchmark FIFA/Forma",
   baseline_v1: "Benchmark historico",
-  v4_trained_softmax_elo_form: "DraftAnalytica v4",
+  v4_trained_softmax_elo_form: "Draft Analytica v4",
 };
 
 export const MODEL_DESCRIPTIONS: Record<string, string> = {

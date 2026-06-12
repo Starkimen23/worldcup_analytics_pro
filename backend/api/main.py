@@ -24,10 +24,10 @@ def _cors_allowed_origins() -> list[str]:
     return [origin.strip() for origin in (configured or default).split(",") if origin.strip()]
 
 app = FastAPI(
-    title="DraftAnalytica WC2026 API",
+    title="Copa del Mundo 2026 API",
     version=APP_VERSION,
     description=(
-        "API for DraftAnalytica v4 match probabilities, auxiliary Poisson v3.1 "
+        "API for Draft Analytica v4 match probabilities, auxiliary Poisson v3.1 "
         "scorelines and World Cup 2026 tournament simulations."
     ),
 )

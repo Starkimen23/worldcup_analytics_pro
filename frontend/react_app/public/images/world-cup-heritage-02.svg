@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-label="Tournament knockout night football scene">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#020617"/>
+      <stop offset=".5" stop-color="#172554"/>
+      <stop offset="1" stop-color="#064e3b"/>
+    </linearGradient>
+    <radialGradient id="beam" cx="52%" cy="22%" r="54%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".74"/>
+      <stop offset=".34" stop-color="#93c5fd" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#020617" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="760" fill="url(#bg)"/>
+  <rect width="1200" height="760" fill="url(#beam)"/>
+  <path d="M0 260 C170 198 384 210 600 244 C825 280 1010 202 1200 242 L1200 430 L0 430 Z" fill="#0f172a" opacity=".9"/>
+  <g opacity=".35" fill="#f8fafc">
+    <circle cx="80" cy="278" r="2"/><circle cx="150" cy="300" r="2"/><circle cx="238" cy="272" r="3"/>
+    <circle cx="336" cy="292" r="2"/><circle cx="492" cy="268" r="2"/><circle cx="656" cy="292" r="3"/>
+    <circle cx="744" cy="268" r="2"/><circle cx="850" cy="286" r="2"/><circle cx="1030" cy="266" r="3"/>
+  </g>
+  <rect y="420" width="1200" height="340" fill="#0f6b4c"/>
+  <path d="M0 640 C260 590 430 650 620 618 C850 578 990 620 1200 590 L1200 760 L0 760 Z" fill="#074c3a" opacity=".72"/>
+  <g fill="none" stroke="#e0f2fe" stroke-opacity=".34" stroke-width="4">
+    <path d="M180 454 L1020 454 L1120 730 L80 730 Z"/>
+    <path d="M600 454 L600 730"/>
+    <path d="M435 454 C455 560 745 560 765 454"/>
+  </g>
+  <g transform="translate(560 468)">
+    <ellipse cx="68" cy="195" rx="38" ry="9" fill="#020617" opacity=".5"/>
+    <circle cx="68" cy="45" r="17" fill="#d6b38d"/>
+    <path d="M46 70 L90 70 L104 138 L55 146 Z" fill="#dc2626"/>
+    <path d="M48 76 L20 120" stroke="#dc2626" stroke-width="12" stroke-linecap="round"/>
+    <path d="M90 76 L132 102" stroke="#dc2626" stroke-width="12" stroke-linecap="round"/>
+    <path d="M60 144 L40 205" stroke="#111827" stroke-width="15" stroke-linecap="round"/>
+    <path d="M82 144 L116 198" stroke="#111827" stroke-width="15" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(720 475)">
+    <ellipse cx="80" cy="185" rx="34" ry="8" fill="#020617" opacity=".45"/>
+    <circle cx="80" cy="40" r="16" fill="#f1c7a6"/>
+    <path d="M60 64 L98 64 L104 130 L54 132 Z" fill="#f8fafc"/>
+    <path d="M60 70 L35 105" stroke="#22c55e" stroke-width="12" stroke-linecap="round"/>
+    <path d="M98 70 L130 96" stroke="#22c55e" stroke-width="12" stroke-linecap="round"/>
+    <path d="M66 132 L58 190" stroke="#f8fafc" stroke-width="14" stroke-linecap="round"/>
+    <path d="M90 132 L95 190" stroke="#f8fafc" stroke-width="14" stroke-linecap="round"/>
+  </g>
+  <circle cx="662" cy="606" r="16" fill="#f8fafc"/>
+  <path d="M654 596 L667 592 L676 604 L670 618 L654 618 L646 606 Z" fill="none" stroke="#111827" stroke-width="3"/>
+  <g stroke-linecap="round" opacity=".7">
+    <path d="M150 140 L230 104" stroke="#fde68a" stroke-width="5"/>
+    <path d="M960 130 L1040 166" stroke="#38bdf8" stroke-width="5"/>
+    <path d="M420 120 L470 92" stroke="#f8fafc" stroke-width="4"/>
+  </g>
+</svg>

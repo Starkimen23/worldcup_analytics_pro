@@ -1505,7 +1505,7 @@ Generado: {GENERATED_AT}
 
 ## 1. Proposito
 
-DraftAnalytica WC2026 estima probabilidades de partido, rankings y resultados
+Copa del Mundo 2026 by Draft Analytica estima probabilidades de partido, rankings y resultados
 de torneo para el Mundial 2026 usando datos historicos, FIFA, Elo, xG, mercado,
 Poisson y Monte Carlo.
 

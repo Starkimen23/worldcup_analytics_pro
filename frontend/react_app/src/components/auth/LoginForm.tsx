@@ -7,7 +7,7 @@ import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { clearSession, fetchCurrentUser, loginBeta, type BetaUser } from "@/lib/auth";
-import { DraftAnalyticaWatermark } from "@/components/brand/DraftAnalyticaWatermark";
+import { BrandWatermark } from "@/components/brand/BrandWatermark";
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
 import { PRODUCT_NAME } from "@/lib/brand";
 import { useI18n } from "@/lib/i18n";
@@ -66,7 +66,7 @@ export function LoginForm() {
         {t("auth.loginHelp")}
       </p>
       <div className="mt-4">
-        <DraftAnalyticaWatermark variant="badge" />
+        <BrandWatermark variant="badge" />
       </div>
       {validUser ? (
         <button

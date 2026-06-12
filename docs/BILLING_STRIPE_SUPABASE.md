@@ -1,9 +1,9 @@
 # Billing: Stripe Checkout + Supabase
 
-DraftAnalytica WC2026 sells one product:
+Copa del Mundo 2026 by Draft Analytica sells one product:
 
 ```text
-Product: DraftAnalytica WC2026 World Cup Pass
+Product: Copa del Mundo 2026 World Cup Pass by Draft Analytica
 Price: 149 MXN
 Payment type: one-time payment
 Plan granted: pro_world_cup_pass
@@ -132,4 +132,3 @@ Confirm active access through API:
 curl "$API_BASE_URL/billing/status" \
   -H "Authorization: Bearer <jwt>"
 ```
-

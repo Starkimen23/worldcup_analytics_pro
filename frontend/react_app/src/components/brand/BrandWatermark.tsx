@@ -1,7 +1,7 @@
 import { clsx } from "clsx";
 import { BRAND_SIGNATURE, COMPANY_NAME } from "@/lib/brand";
 
-export function DraftAnalyticaWatermark({
+export function BrandWatermark({
   variant = "subtle",
   className
 }: {

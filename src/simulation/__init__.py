@@ -1,1 +1,1 @@
-"""Simulation utilities for DraftAnalytica WC2026."""
+"""Simulation utilities for Copa del Mundo 2026."""

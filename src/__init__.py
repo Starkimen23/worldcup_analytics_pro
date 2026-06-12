@@ -1,1 +1,1 @@
-"""Core package for DraftAnalytica WC2026."""
+"""Core package for Copa del Mundo 2026."""

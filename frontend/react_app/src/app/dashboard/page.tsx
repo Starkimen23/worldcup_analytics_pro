@@ -26,7 +26,7 @@ const entryPlans = [
   {
     title: "Empieza gratis",
     label: "Free",
-    description: "La version Free te permite explorar una muestra de DraftAnalytica WC2026 antes de desbloquear el analisis completo.",
+    description: "La version Free te permite explorar una muestra de Copa del Mundo 2026 antes de desbloquear el analisis completo.",
     href: "/rankings",
     cta: "Continuar con Free",
     items: [
@@ -69,7 +69,7 @@ const coreModules: Array<{
   },
   {
     title: "Simulador de Partido",
-    description: "Analiza enfrentamientos con probabilidades DraftAnalytica v4, marcadores probables, xG auxiliar y señales clave.",
+    description: "Analiza enfrentamientos con probabilidades Draft Analytica v4, marcadores probables, xG auxiliar y señales clave.",
     href: "/match-center",
     icon: Swords
   },
@@ -97,6 +97,24 @@ const valuePoints = [
   "Una vista mas serena para seguir favoritos, cruces y cambios de escenario.",
   "Lecturas pensadas para conversacion futbolera, analisis interno y seguimiento diario.",
   "Metodologia disponible sin prometer certezas ni vender resultados como garantizados."
+];
+
+const heritageImages = [
+  {
+    src: "/images/world-cup-heritage-01.svg",
+    label: "Apertura",
+    title: "Grupos"
+  },
+  {
+    src: "/images/world-cup-heritage-02.svg",
+    label: "Eliminatoria",
+    title: "Cruces"
+  },
+  {
+    src: "/images/world-cup-heritage-03.svg",
+    label: "Final",
+    title: "Campeon"
+  }
 ];
 
 const evidenceItems: Array<{
@@ -166,7 +184,7 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-line bg-white/[0.04] p-4">
+          <div className="overflow-hidden rounded-2xl border border-line bg-white/[0.04] p-4">
             <div className="mb-4 flex items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">Vista de torneo</p>
@@ -177,18 +195,37 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <div className="relative overflow-hidden rounded-xl border border-cyan-300/20 bg-command-950 p-4">
-              <div className="absolute inset-x-4 top-1/2 h-px bg-cyan-300/20" />
-              <div className="absolute left-1/2 top-4 h-[calc(100%-2rem)] w-px bg-cyan-300/20" />
-              <div className="relative grid aspect-[1.55] grid-cols-2 gap-3">
-                {["Grupo", "Octavos", "Cuartos", "Final"].map((label, index) => (
-                  <div
-                    key={label}
-                    className="flex items-end rounded-lg border border-white/10 bg-white/[0.04] p-3"
-                  >
-                    <div>
-                      <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">{label}</p>
-                      <p className="mt-1 text-sm font-bold text-white">{index === 3 ? "Campeon" : "Escenario"}</p>
+            <div className="grid gap-3">
+              <div className="relative min-h-[260px] overflow-hidden rounded-xl border border-cyan-300/20 bg-command-950">
+                <div
+                  role="img"
+                  aria-label="Escena futbolera de torneo internacional"
+                  className="absolute inset-0 bg-cover bg-center"
+                  style={{ backgroundImage: `url(${heritageImages[0].src})` }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-command-950 via-command-950/20 to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4">
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-100">Imagen generada</p>
+                  <h2 className="mt-1 text-2xl font-black text-white">El torneo como mapa visual</h2>
+                  <p className="mt-2 text-sm leading-6 text-slate-200">
+                    Escenarios, partidos y rutas se separan de las probabilidades para que la lectura sea clara.
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                {heritageImages.slice(1).map((image) => (
+                  <div key={image.src} className="relative min-h-32 overflow-hidden rounded-xl border border-white/10 bg-command-950">
+                    <div
+                      role="img"
+                      aria-label={`${image.title} de torneo`}
+                      className="absolute inset-0 bg-cover bg-center"
+                      style={{ backgroundImage: `url(${image.src})` }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-command-950 via-command-950/35 to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-cyan-100">{image.label}</p>
+                      <p className="mt-1 text-sm font-black text-white">{image.title}</p>
                     </div>
                   </div>
                 ))}
@@ -205,10 +242,10 @@ export default function DashboardPage() {
 
       <section className="rounded-2xl border border-line bg-white/[0.035] p-6 md:p-7">
         <div className="max-w-4xl">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-200">Que es DraftAnalytica?</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-200">Que es Copa del Mundo 2026?</p>
           <h2 className="mt-2 text-2xl font-black text-white">Futbol sentido, futbol entendido.</h2>
           <p className="mt-4 text-base leading-7 text-slate-300">
-            En DraftAnalytica creemos que el futbol no solo debe sentirse, tambien debe entenderse. Creamos herramientas
+            En Draft Analytica creemos que el futbol no solo debe sentirse, tambien debe entenderse. Creamos herramientas
             que combinan datos, visualizacion y analisis probabilistico para ayudar a interpretar mejor lo que pasa dentro
             y fuera de la cancha.
           </p>
@@ -218,7 +255,7 @@ export default function DashboardPage() {
       <section>
         <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-200">Que incluye DraftAnalytica WC2026</p>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-200">Que incluye Copa del Mundo 2026</p>
             <h2 className="mt-2 text-2xl font-black text-white">La experiencia completa del torneo en modulos claros.</h2>
           </div>
           <Link href="/simulator" className="inline-flex items-center gap-2 text-sm font-bold text-gold transition hover:text-white">
@@ -270,7 +307,7 @@ export default function DashboardPage() {
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-200">Valor del producto</p>
           <h2 className="mt-2 text-2xl font-black text-white">Mas contexto, menos ruido.</h2>
           <p className="mt-3 text-sm leading-6 text-slate-400">
-            DraftAnalytica WC2026 esta pensado como companero de torneo: entrar, revisar el estado del Mundial y decidir que escenario
+            Copa del Mundo 2026 esta pensado como companero de torneo: entrar, revisar el estado del Mundial y decidir que escenario
             quieres explorar.
           </p>
         </div>
@@ -298,7 +335,7 @@ export default function DashboardPage() {
       <section className="rounded-2xl border border-cyan-300/25 bg-cyan-400/10 p-5">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-200">Disclaimer metodologico</p>
         <p className="mt-2 text-sm leading-6 text-slate-300">
-          Las probabilidades y simulaciones son estimaciones analiticas y no garantizan resultados. El objetivo de DraftAnalytica WC2026
+          Las probabilidades y simulaciones son estimaciones analiticas y no garantizan resultados. El objetivo de Copa del Mundo 2026
           es ofrecer una lectura mas informada del torneo.
         </p>
       </section>

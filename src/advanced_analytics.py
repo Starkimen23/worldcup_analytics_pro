@@ -1,4 +1,4 @@
-"""Advanced derived analytics for DraftAnalytica WC2026."""
+"""Advanced derived analytics for Copa del Mundo 2026."""
 
 from __future__ import annotations
 

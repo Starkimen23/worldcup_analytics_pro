@@ -1,6 +1,6 @@
 """Central project configuration."""
 
-PROJECT_NAME = "DraftAnalytica WC2026"
+PROJECT_NAME = "Copa del Mundo 2026"
 APP_VERSION = "0.1.0"
 RANDOM_SEED = 42
 DEFAULT_ENCODING = "utf-8"

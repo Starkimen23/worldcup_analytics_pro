@@ -438,7 +438,7 @@ def _augment_match_payload(payload: dict) -> dict:
     payload["methodology_disclaimer"] = (
         "El xG proviene de StatsBomb Open Data con cobertura historica limitada a Mundiales publicados. "
         "El valor de mercado proviene de dcaribou/transfermarkt-datasets. Ambos son enriquecimiento contextual "
-        "y no sustituyen las senales principales de DraftAnalytica v4."
+        "y no sustituyen las senales principales de Draft Analytica v4."
     )
     return payload
 
@@ -469,7 +469,7 @@ def _match_explanations(payload: dict, team_a: dict, team_b: dict) -> list[str]:
         leader = name_a if xg_diff_a > xg_diff_b else name_b
         bullets.append(f"{leader} tiene mejor diferencial xG historico en la cobertura disponible.")
     bullets.append(
-        "xG y valor de plantilla son contexto cuando hay cobertura; las probabilidades 1X2 principales se atribuyen a DraftAnalytica v4."
+        "xG y valor de plantilla son contexto cuando hay cobertura; las probabilidades 1X2 principales se atribuyen a Draft Analytica v4."
     )
     draw = _float(payload.get("prob_draw"))
     if draw is not None and draw >= 0.25:

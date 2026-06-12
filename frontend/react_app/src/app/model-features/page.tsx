@@ -64,7 +64,7 @@ export default function ModelFeaturesPage() {
       <PageHeader
         badge="Señales"
         title="Señales y Contexto"
-        subtitle="Visibilidad profesional de componentes de referencia, Elo historico y enriquecimientos opcionales. DraftAnalytica v4 usa Elo dinamico, forma reciente, fuerza de rivales, descanso y tipo de partido para el 1X2."
+        subtitle="Visibilidad profesional de componentes de referencia, Elo historico y enriquecimientos opcionales. Draft Analytica v4 usa Elo dinamico, forma reciente, fuerza de rivales, descanso y tipo de partido para el 1X2."
       />
       {error ? <Alert title="No se pudieron cargar features" kind="error">{error}</Alert> : null}
       <div className="grid gap-4 md:grid-cols-4">
@@ -74,7 +74,7 @@ export default function ModelFeaturesPage() {
         <Info label="Con contexto auxiliar" value={formatNumber(Number(teamEnrichment.v31_enriched ?? 0), 0)} />
       </div>
       <Alert title="Uso de señales" kind="info">
-        xG y valor de plantilla son diagnosticos y enriquecimiento contextual cuando hay cobertura. Las probabilidades 1X2 publicas se atribuyen a DraftAnalytica v4; marcadores, xG estimado y heatmap usan Poisson v3.1 auxiliar.
+        xG y valor de plantilla son diagnosticos y enriquecimiento contextual cuando hay cobertura. Las probabilidades 1X2 publicas se atribuyen a Draft Analytica v4; marcadores, xG estimado y heatmap usan Poisson v3.1 auxiliar.
       </Alert>
       <Card>
         <CardHeader title="Cobertura de enriquecimiento" subtitle="Estado real de xG, valor de mercado y API-Football. No se muestran datos inventados." />

@@ -500,7 +500,7 @@ class PoissonGoalModel:
             return (
                 "These probabilities are baseline estimates, not certainties. "
                 "model_score_v2 uses reference ranking points when available, but the "
-                "resulting score is an internal DraftAnalytica WC2026 benchmark, not an "
+                "resulting score is an internal Copa del Mundo 2026 benchmark, not an "
                 "official forecast and not Elo."
             )
         if self.model_version == "ensemble_v3":

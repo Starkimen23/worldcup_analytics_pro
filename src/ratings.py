@@ -1,4 +1,4 @@
-"""Internal team rating builders for DraftAnalytica WC2026."""
+"""Internal team rating builders for Copa del Mundo 2026."""
 
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ TEAM_INTERNAL_RATING_COLUMNS = [
 ]
 
 INTERNAL_RATING_NOTE = (
-    "Internal DraftAnalytica WC2026 rating based only on historical World Cup "
+    "Internal Copa del Mundo 2026 rating based only on historical World Cup "
     "features; not external rank, external points, or Elo."
 )
 

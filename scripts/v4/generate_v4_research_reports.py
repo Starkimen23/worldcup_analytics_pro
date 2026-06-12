@@ -157,7 +157,7 @@ SOURCE_ROWS = [
         "allowed_to_use": "prototype_noncommercial_or_paid_commercial",
         "allowed_for_production": "paid_plan_required_for_commercial_app",
         "allowed_for_backtest": "yes_if_historical_weather_endpoint/licence_used",
-        "notes": "Do not use free non-commercial tier for paid DraftAnalytica product.",
+        "notes": "Do not use free non-commercial tier for paid Draft Analytica product.",
     },
     {
         "source_name": "FIFA WC2026 venues and schedule",

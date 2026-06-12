@@ -1,1 +1,1 @@
-"""Reporting helpers for DraftAnalytica WC2026."""
+"""Reporting helpers for Copa del Mundo 2026."""

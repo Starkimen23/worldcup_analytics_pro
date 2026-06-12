@@ -6,7 +6,7 @@ import { Alert } from "@/components/ui/Alert";
 
 const pipeline = [
   { title: "Datos", icon: Database, text: "Historial internacional, grupos oficiales 2026, aliases controlados y señales contextuales con cobertura verificable." },
-  { title: "DraftAnalytica v4", icon: BrainCircuit, text: "Probabilidades 1X2 con Elo dinamico, forma reciente, fuerza de rivales, descanso y tipo de partido." },
+  { title: "Draft Analytica v4", icon: BrainCircuit, text: "Probabilidades 1X2 con Elo dinamico, forma reciente, fuerza de rivales, descanso y tipo de partido." },
   { title: "Poisson v3.1", icon: LineChart, text: "Motor auxiliar para marcadores probables, goles esperados y heatmap de scorelines." },
   { title: "Simulacion", icon: Shuffle, text: "Monte Carlo del torneo completo de 48 selecciones usando el motor Poisson auxiliar." },
   { title: "Reportes", icon: Trophy, text: "Lecturas por partido, fase, campeon, grupos y outputs descargables." }
@@ -17,7 +17,7 @@ export default function MethodologyPage() {
     <div className="space-y-8">
       <PageHeader
         badge="Metodologia"
-        title="Como funciona DraftAnalytica WC2026"
+        title="Como funciona Copa del Mundo 2026"
         subtitle="Explicacion profesional del pipeline: probabilidades 1X2 con v4, scorelines con Poisson v3.1 auxiliar y limitaciones del producto."
       />
 
@@ -41,10 +41,10 @@ export default function MethodologyPage() {
 
       <div className="grid gap-6 xl:grid-cols-2">
         <Card>
-          <CardHeader title="Modelo principal 1X2" subtitle="DraftAnalytica v4 / v4_trained_softmax_elo_form" />
+          <CardHeader title="Modelo principal 1X2" subtitle="Draft Analytica v4 / v4_trained_softmax_elo_form" />
           <div className="space-y-4 text-sm leading-7 text-slate-300">
             <p>
-              <strong className="text-white">DraftAnalytica v4:</strong> modelo entrenado con partidos internacionales historicos,
+              <strong className="text-white">Draft Analytica v4:</strong> modelo entrenado con partidos internacionales historicos,
               Elo dinamico prepartido, forma reciente, fuerza de rivales, descanso y tipo de partido.
             </p>
             <p>
@@ -53,7 +53,7 @@ export default function MethodologyPage() {
             </p>
             <p>
               xG y valor de plantilla se muestran como contexto/enriquecimiento cuando hay cobertura; no se presentan como señales
-              centrales de DraftAnalytica v4.
+              centrales de Draft Analytica v4.
             </p>
           </div>
         </Card>
