@@ -18,6 +18,8 @@ The job sets:
 
 Critical outputs validated after each run:
 
+- `data/processed/live/live_worldcup_open_results.csv`
+- `data/processed/live/live_open_data_status.csv`
 - `data/processed/v4/international_matches_clean.csv`
 - `data/processed/v4/fifa_rankings_asof.csv`
 - `data/processed/v4/team_dynamic_elo_asof.csv`
@@ -35,9 +37,11 @@ exits with a non-zero code.
 
 The daily job updates the data that feeds the v4 prediction stack:
 
+- Open-data World Cup 2026 results from Wikipedia tables, normalized into `live_worldcup_open_results.csv` with attribution/provenance.
 - API-Football live fixtures/results for the configured World Cup date.
 - API-Football pre-match status, lineups, injuries/suspensions and odds scaffolds when the provider/plan exposes them.
 - International results history from open sources.
+- Current FIFA ranking snapshot via `scripts/update_fifa_ranking.py --prefer-fetch`, with manual CSV fallback.
 - FIFA ranking history/as-of joins.
 - Squad market-value features when source data exists.
 - Venue, rest/travel, dynamic Elo and recent-form features.
@@ -53,6 +57,28 @@ API-Football must expose `league=1` / `season=2026` for the current plan. If the
 provider returns a plan restriction, `live_provider_status.csv` stores the safe
 error message and the public Results page falls back to official pending fixtures
 instead of showing invented scores.
+
+The open-data fallback is intentionally separate from API-Football:
+
+```bash
+python scripts/update_worldcup_results_from_open_data.py --force
+```
+
+It uses Wikipedia's freely reusable World Cup page as a best-effort source for
+published match scores. The parser only accepts rows matched to official group
+fixtures and stores `live_open_data_status.csv` so the app can disclose source,
+coverage and limitations. If no score is published yet, it writes an empty CSV
+with headers and the app continues showing pending official fixtures.
+
+Current FIFA rankings can be refreshed independently:
+
+```bash
+python scripts/update_fifa_ranking.py --prefer-fetch --force
+```
+
+The script tries the official FIFA ranking page first and falls back to
+`data/external/fifa/fifa_mens_ranking_manual.csv` if the page is rendered in a
+way that cannot be parsed safely.
 
 For Render Cron or another scheduler, run the same command at 11:30 pm Mexico
 City time and configure `API_FOOTBALL_KEY` only in the backend/job environment.

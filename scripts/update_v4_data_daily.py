@@ -79,6 +79,17 @@ def build_steps(args: argparse.Namespace) -> list[dict[str, object]]:
     world_cup_league = os.getenv("API_FOOTBALL_WORLD_CUP_LEAGUE_ID", "1")
     world_cup_season = os.getenv("API_FOOTBALL_WORLD_CUP_SEASON", "2026")
     steps: list[dict[str, object]] = []
+    steps.append(
+        {
+            "label": "worldcup_open_results",
+            "cmd": [
+                sys.executable,
+                "scripts/update_worldcup_results_from_open_data.py",
+                *dry,
+            ],
+            "critical": False,
+        }
+    )
     if os.getenv("API_FOOTBALL_KEY"):
         steps.append(
             {
@@ -104,6 +115,11 @@ def build_steps(args: argparse.Namespace) -> list[dict[str, object]]:
 
     steps.extend(
         [
+            {
+                "label": "fifa_current_ranking",
+                "cmd": [sys.executable, "scripts/update_fifa_ranking.py", "--prefer-fetch", *dry],
+                "critical": False,
+            },
             {
                 "label": "api_football_pre_match",
                 "cmd": [

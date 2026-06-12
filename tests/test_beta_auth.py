@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 
 from backend.api.main import app
 from backend.api.routes import simulations as simulation_routes
-from backend.auth import beta_users, supabase_users
+from backend.auth import beta_users, password_reset, supabase_users
 from backend.auth.beta_users import save_beta_users
 from backend.auth.security import create_access_token, decode_access_token, hash_password
 
@@ -274,3 +274,43 @@ def test_login_rejects_placeholder_jwt_secret_when_beta_enabled(monkeypatch, tmp
             "/auth/login",
             json={"username": "beta1", "password": "correct-password"},
         )
+
+
+def test_password_reset_updates_supabase_password_hash(monkeypatch, tmp_path) -> None:
+    fake = _patch_supabase(monkeypatch, [_app_user()])
+    monkeypatch.setattr(password_reset, "RESET_STORE_PATH", tmp_path / "password_reset_tokens.json")
+    monkeypatch.setenv("PASSWORD_RESET_ALLOW_DEBUG_TOKEN", "true")
+    monkeypatch.setenv("JWT_SECRET_KEY", "test-secret-for-private-beta-auth-123")
+
+    request = client.post("/auth/password-reset/request", json={"identifier": "beta1"})
+
+    assert request.status_code == 200
+    reset_token = request.json()["debug_reset_token"]
+    assert reset_token
+
+    confirm = client.post(
+        "/auth/password-reset/confirm",
+        json={"token": reset_token, "new_password": "new-correct-password"},
+    )
+
+    assert confirm.status_code == 200
+    assert confirm.json()["user"]["username"] == "beta1"
+    assert fake.updates[-1]["password_hash"].startswith("$2")
+
+    old_login = client.post("/auth/login", json={"username": "beta1", "password": "correct-password"})
+    new_login = client.post("/auth/login", json={"username": "beta1", "password": "new-correct-password"})
+
+    assert old_login.status_code == 401
+    assert new_login.status_code == 200
+
+
+def test_password_reset_unknown_user_is_generic(monkeypatch, tmp_path) -> None:
+    _patch_supabase(monkeypatch, [])
+    monkeypatch.setattr(password_reset, "RESET_STORE_PATH", tmp_path / "password_reset_tokens.json")
+    monkeypatch.setenv("PASSWORD_RESET_ALLOW_DEBUG_TOKEN", "true")
+
+    response = client.post("/auth/password-reset/request", json={"identifier": "missing-user"})
+
+    assert response.status_code == 200
+    assert response.json()["debug_reset_token"] is None
+    assert not (tmp_path / "password_reset_tokens.json").exists()

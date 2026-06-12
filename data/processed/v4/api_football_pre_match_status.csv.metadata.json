@@ -4,7 +4,15 @@
   "source": "api_football",
   "source_url": "https://www.api-football.com/documentation",
   "rows": 1,
-  "generated_at": "2026-06-06T20:12:26+00:00",
+  "generated_at": "2026-06-12T04:37:55+00:00",
   "dry_run": false,
-  "notes": "Missing API key; this is a safe diagnostic, not a failure."
+  "notes": "Provider requests were attempted; payload normalization remains endpoint-specific.",
+  "errors": [],
+  "request_count": 4,
+  "planned_requests": [
+    "/fixtures",
+    "/fixtures/lineups",
+    "/injuries",
+    "/odds"
+  ]
 }

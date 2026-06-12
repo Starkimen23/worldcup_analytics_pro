@@ -93,6 +93,60 @@ export async function loginBeta(username: string, password: string): Promise<Bet
 }
 
 
+export async function requestPasswordReset(identifier: string): Promise<{ message: string; expires_minutes: number }> {
+  const url = `${API_BASE_URL}/auth/password-reset/request`;
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ identifier })
+    });
+  } catch (error) {
+    logApiDiagnostic("password_reset_request_fetch_error", { path: "/auth/password-reset/request", url, error });
+    throw new Error(`No se pudo conectar con FastAPI en ${API_BASE_URL}.`);
+  }
+  if (!response.ok) {
+    let detail = "No se pudo solicitar la recuperacion.";
+    try {
+      const payload = await response.json();
+      detail = payload.detail || detail;
+    } catch {
+      // Keep fallback.
+    }
+    throw new Error(detail);
+  }
+  return response.json();
+}
+
+
+export async function confirmPasswordReset(token: string, newPassword: string): Promise<{ message: string; user: BetaUser }> {
+  const url = `${API_BASE_URL}/auth/password-reset/confirm`;
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token, new_password: newPassword })
+    });
+  } catch (error) {
+    logApiDiagnostic("password_reset_confirm_fetch_error", { path: "/auth/password-reset/confirm", url, error });
+    throw new Error(`No se pudo conectar con FastAPI en ${API_BASE_URL}.`);
+  }
+  if (!response.ok) {
+    let detail = "No se pudo actualizar la contrasena.";
+    try {
+      const payload = await response.json();
+      detail = payload.detail || detail;
+    } catch {
+      // Keep fallback.
+    }
+    throw new Error(detail);
+  }
+  return response.json();
+}
+
+
 export async function registerBeta(
   username: string,
   email: string,

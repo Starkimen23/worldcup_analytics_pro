@@ -16,7 +16,9 @@ from src.config import DEFAULT_ENCODING
 from src.paths import LIVE_DATA_DIR, PROCESSED_DATA_DIR
 
 LIVE_MATCHES_PATH = LIVE_DATA_DIR / "live_matches.csv"
+LIVE_OPEN_RESULTS_PATH = LIVE_DATA_DIR / "live_worldcup_open_results.csv"
 LIVE_PROVIDER_STATUS_PATH = LIVE_DATA_DIR / "live_provider_status.csv"
+LIVE_OPEN_STATUS_PATH = LIVE_DATA_DIR / "live_open_data_status.csv"
 V4_FIXTURES_PATH = PROCESSED_DATA_DIR / "v4" / "fixtures_latest.csv"
 
 FINAL_STATUS_CODES = {"FT", "AET", "PEN"}
@@ -41,6 +43,7 @@ def get_wc2026_results() -> dict[str, Any]:
 def _provider_result_rows() -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     rows.extend(_normalize_provider_table(_read_csv(LIVE_MATCHES_PATH), source="live_matches"))
+    rows.extend(_normalize_provider_table(_read_csv(LIVE_OPEN_RESULTS_PATH), source="wikipedia_open_data"))
     rows.extend(_normalize_provider_table(_read_csv(V4_FIXTURES_PATH), source="v4_fixtures"))
     deduped: dict[tuple[str, str], dict[str, Any]] = {}
     for row in rows:
@@ -221,14 +224,19 @@ def _sources(provider_rows: list[dict[str, Any]], pending_rows: list[dict[str, A
 
 def _disclaimer() -> str:
     base = "Scores are shown only when supplied by live/provider data. Pending rows do not contain invented dates, venues or results."
+    open_status = _read_csv(LIVE_OPEN_STATUS_PATH)
+    open_note = ""
+    if not open_status.empty:
+        latest_open = open_status.tail(1).to_dict("records")[0]
+        open_note = f" Open-data fallback rows={latest_open.get('rows')} source={latest_open.get('source_url')}."
     status = _read_csv(LIVE_PROVIDER_STATUS_PATH)
     if status.empty:
-        return base
+        return base + open_note
     latest = status.tail(1).to_dict("records")[0]
     errors = str(latest.get("fixtures_errors") or latest.get("standings_errors") or "").strip()
     if errors and errors not in {"{}", "nan", "None"}:
-        return f"{base} Provider status: {errors}"
+        return f"{base} Provider status: {errors}.{open_note}"
     results = latest.get("fixtures_results")
     if str(results) in {"0", "0.0"}:
-        return f"{base} Provider status: no live fixtures returned for the configured World Cup date."
-    return base
+        return f"{base} Provider status: no live fixtures returned for the configured World Cup date.{open_note}"
+    return base + open_note

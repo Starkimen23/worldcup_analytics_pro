@@ -6,6 +6,8 @@ __pycache__/
 .venv/
 venv/
 data/beta_users.json
+data/auth/
+data/raw/v4/wikipedia_wc2026_*.html
 data/feedback/beta_feedback.jsonl
 data/processed/
 data/external/

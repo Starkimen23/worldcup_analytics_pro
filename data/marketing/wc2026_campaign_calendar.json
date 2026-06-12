@@ -1,0 +1,58 @@
+[
+  {
+    "day": 1,
+    "platform": "x_linkedin_substack",
+    "scheduled_for": "2026-06-12T10:00:00-06:00",
+    "copy": "Lanzamos Copa del Mundo 2026 by Draft Analytica. Una plataforma para seguir el Mundial con probabilidades empiricas, simulaciones de torneo, rankings y visualizaciones. No vendemos certezas: medimos incertidumbre.",
+    "hashtags": ["#WorldCup2026", "#SportsAnalytics", "#Futbol", "#DataScience", "#DraftAnalytica"],
+    "asset_notes": "Hero dashboard screenshot with product name and by Draft Analytica."
+  },
+  {
+    "day": 2,
+    "platform": "tiktok_reels_shorts",
+    "scheduled_for": "2026-06-13T12:00:00-06:00",
+    "copy": "Si solo ves un bracket, estas viendo una historia. Si ves probabilidades, estas viendo el torneo. Cada corrida usa una semilla distinta; la distribucion agregada es el producto.",
+    "hashtags": ["#Mundial2026", "#FootballAnalytics", "#Predicciones", "#DataViz"],
+    "asset_notes": "Vertical simulator capture: probabilities tab first, bracket second."
+  },
+  {
+    "day": 3,
+    "platform": "medium_substack_reddit",
+    "scheduled_for": "2026-06-14T09:30:00-06:00",
+    "copy": "Un simulador serio del Mundial no deberia prometer certezas. Deberia mostrar incertidumbre: probabilidades de campeon, final, semifinal y eliminacion despues de miles de rutas posibles.",
+    "hashtags": ["#Analytics", "#Simulation", "#WorldCup"],
+    "asset_notes": "Champion probability chart and methodology disclaimer."
+  },
+  {
+    "day": 4,
+    "platform": "x_tiktok_reels",
+    "scheduled_for": "2026-06-15T18:00:00-06:00",
+    "copy": "Antes de discutir un partido, separa 1X2, marcador probable y contexto. El simulador de partido convierte intuicion en una conversacion medible.",
+    "hashtags": ["#1X2", "#FutbolData", "#WorldCup2026"],
+    "asset_notes": "Match-center screen with 1X2 bars and scoreline heatmap."
+  },
+  {
+    "day": 5,
+    "platform": "linkedin_instagram_carousel",
+    "scheduled_for": "2026-06-16T11:00:00-06:00",
+    "copy": "Draft Analytica nace de una obsesion: el futbol y los datos. Empezamos con WC2026, pero la meta es construir tecnologia seria para entender el juego desde Latinoamerica.",
+    "hashtags": ["#LatAmTech", "#SportsTech", "#Futbol", "#DataProducts"],
+    "asset_notes": "Five-slide carousel: obsession, product, model, dashboard, vision."
+  },
+  {
+    "day": 6,
+    "platform": "micro_influencer_dm",
+    "scheduled_for": "2026-06-17T16:00:00-06:00",
+    "copy": "Hola [Nombre], estoy construyendo Draft Analytica, una plataforma de datos futbolisticos que empieza con Copa del Mundo 2026. Quiero ofrecerte acceso premium para que uses rankings, simulaciones, data explorer y reportes en tus propios analisis.",
+    "hashtags": [],
+    "asset_notes": "Private Loom or three dashboard screenshots."
+  },
+  {
+    "day": 7,
+    "platform": "x_instagram_linkedin",
+    "scheduled_for": "2026-06-18T20:00:00-06:00",
+    "copy": "Sigue el Mundial con menos ruido: probabilidades, simulaciones, rankings, jugadores, equipos y reportes en un solo lugar. World Cup Pass disponible para Copa del Mundo 2026 by Draft Analytica.",
+    "hashtags": ["#CopaDelMundo2026", "#WorldCupPass", "#DraftAnalytica"],
+    "asset_notes": "Pricing/product screenshot with dashboard collage."
+  }
+]

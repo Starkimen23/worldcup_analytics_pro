@@ -5,7 +5,21 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, Depends
 
 from backend.auth.dependencies import is_beta_auth_enabled, require_beta_user
-from backend.auth.models import BetaStatusResponse, LoginRequest, LoginResponse, RegisterRequest
+from backend.auth.models import (
+    BetaStatusResponse,
+    LoginRequest,
+    LoginResponse,
+    PasswordResetConfirmRequest,
+    PasswordResetConfirmResponse,
+    PasswordResetRequest,
+    PasswordResetRequestResponse,
+    RegisterRequest,
+)
+from backend.auth.password_reset import (
+    PasswordResetError,
+    confirm_password_reset,
+    request_password_reset,
+)
 from backend.auth.security import create_access_token
 from backend.auth.supabase_users import (
     AppUserAccessError,
@@ -60,6 +74,30 @@ def login(request: LoginRequest) -> LoginResponse:
     except SupabaseConfigError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     return LoginResponse(access_token=create_access_token(safe_user), user=safe_user)
+
+
+@router.post("/password-reset/request", response_model=PasswordResetRequestResponse)
+def password_reset_request(request: PasswordResetRequest) -> PasswordResetRequestResponse:
+    """Start a safe password reset flow without revealing account existence."""
+    try:
+        payload = request_password_reset(request.identifier)
+    except SupabaseConfigError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    return PasswordResetRequestResponse(**payload)
+
+
+@router.post("/password-reset/confirm", response_model=PasswordResetConfirmResponse)
+def password_reset_confirm(request: PasswordResetConfirmRequest) -> PasswordResetConfirmResponse:
+    """Confirm a reset token and replace password_hash in Supabase."""
+    try:
+        payload = confirm_password_reset(request.token, request.new_password)
+    except AppUserRegistrationError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except PasswordResetError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except SupabaseConfigError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    return PasswordResetConfirmResponse(**payload)
 
 
 @router.get("/me")

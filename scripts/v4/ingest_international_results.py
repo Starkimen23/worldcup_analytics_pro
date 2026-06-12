@@ -34,6 +34,7 @@ from common import (  # noqa: E402
 OUTPUT_PATH = PROCESSED_V4_DIR / "international_matches_clean.csv"
 MARTJ42_RESULTS_URL = "https://raw.githubusercontent.com/martj42/international_results/master/results.csv"
 FACT_MATCHES_PATH = PROJECT_ROOT / "data" / "processed" / "canonical" / "fact_matches.csv"
+LIVE_WORLDCUP_OPEN_RESULTS_PATH = PROJECT_ROOT / "data" / "processed" / "live" / "live_worldcup_open_results.csv"
 
 
 def main() -> None:
@@ -81,6 +82,7 @@ def main() -> None:
         source_url = MARTJ42_RESULTS_URL
         notes = "Complete martj42 international_results source; verify latest license/source before production."
 
+    df = append_live_worldcup_results(df)
     validate_clean_matches(df)
     write_csv(df, OUTPUT_PATH)
     write_metadata(
@@ -177,6 +179,34 @@ def normalize_results(raw: pd.DataFrame, source: str) -> pd.DataFrame:
             "match_key",
         ]
     ]
+
+
+def append_live_worldcup_results(df: pd.DataFrame) -> pd.DataFrame:
+    """Append current WC2026 open-data scores when available."""
+    if not LIVE_WORLDCUP_OPEN_RESULTS_PATH.exists() or LIVE_WORLDCUP_OPEN_RESULTS_PATH.stat().st_size == 0:
+        return df
+    live = pd.read_csv(LIVE_WORLDCUP_OPEN_RESULTS_PATH, encoding=DEFAULT_ENCODING, low_memory=False)
+    if live.empty:
+        return df
+    required = {"match_date", "home_team", "away_team", "home_score", "away_score"}
+    if not required.issubset(live.columns):
+        return df
+    live_raw = pd.DataFrame(
+        {
+            "match_date": live["match_date"],
+            "home_team": live["home_team"],
+            "away_team": live["away_team"],
+            "home_score": live["home_score"],
+            "away_score": live["away_score"],
+            "tournament": live.get("tournament", pd.Series(["FIFA World Cup"] * len(live))),
+            "neutral": True,
+            "country": pd.NA,
+            "city": pd.NA,
+        }
+    )
+    live_clean = normalize_results(live_raw, source="wikipedia_wc2026_open_results")
+    combined = pd.concat([df, live_clean], ignore_index=True)
+    return combined.drop_duplicates("match_key", keep="last").sort_values(["match_date", "home_team", "away_team"]).reset_index(drop=True)
 
 
 def validate_clean_matches(df: pd.DataFrame) -> None:

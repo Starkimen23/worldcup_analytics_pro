@@ -23,6 +23,13 @@ const audiences = [
   "Personas que quieren discutir fútbol moderno con más evidencia"
 ];
 
+const visionParagraphs = [
+  "Draft Analytica nace de una obsesión: el fútbol y los datos.",
+  "No queremos construir solo una app para ver probabilidades del Mundial. Queremos construir una empresa de datos futbolísticos con visión global. Una plataforma que pueda evolucionar hacia modelos predictivos, scouting, APIs deportivas, visualizaciones, inteligencia de jugadores, análisis de selecciones, productos para medios, clubes, creadores y aficionados.",
+  "Hoy empezamos con WC2026 porque el Mundial es el escenario perfecto para demostrarlo. Pero la meta es mucho más grande: que desde Latinoamérica también se pueda construir tecnología seria para entender el juego.",
+  "El fútbol no solo debe sentirse, también debe entenderse."
+];
+
 export default function HomePage() {
   const { t } = useI18n();
 
@@ -122,6 +129,26 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 pb-16">
+        <div className="grid gap-8 rounded-[2rem] border border-cyan-200/20 bg-cyan-200/[0.06] p-6 shadow-2xl shadow-black/20 md:p-10 lg:grid-cols-[0.85fr_1.15fr]">
+          <div>
+            <p className="text-xs font-black uppercase tracking-[0.24em] text-cyan-200">
+              Nuestra visión
+            </p>
+            <h2 className="mt-3 text-3xl font-black leading-tight text-white md:text-5xl">
+              De Latinoamérica para entender el juego con datos.
+            </h2>
+          </div>
+          <div className="space-y-4 text-base leading-8 text-slate-300">
+            {visionParagraphs.map((paragraph) => (
+              <p key={paragraph} className={paragraph === visionParagraphs[3] ? "font-black text-white" : ""}>
+                {paragraph}
+              </p>
+            ))}
           </div>
         </div>
       </section>

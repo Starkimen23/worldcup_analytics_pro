@@ -99,6 +99,13 @@ const valuePoints = [
   "Metodologia disponible sin prometer certezas ni vender resultados como garantizados."
 ];
 
+const visionParagraphs = [
+  "Draft Analytica nace de una obsesion: el futbol y los datos.",
+  "No queremos construir solo una app para ver probabilidades del Mundial. Queremos construir una empresa de datos futbolisticos con vision global: modelos predictivos, scouting, APIs deportivas, visualizaciones, inteligencia de jugadores, analisis de selecciones y productos para medios, clubes, creadores y aficionados.",
+  "Hoy empezamos con WC2026 porque el Mundial es el escenario perfecto para demostrarlo. Pero la meta es mucho mas grande: que desde Latinoamerica tambien se pueda construir tecnologia seria para entender el juego.",
+  "El futbol no solo debe sentirse, tambien debe entenderse."
+];
+
 const heritageImages = [
   {
     src: "/images/world-cup-heritage-01.svg",
@@ -236,6 +243,22 @@ export default function DashboardPage() {
               <MiniStat icon={BarChart3} label="Rankings" value="Comparables" />
               <MiniStat icon={Download} label="Reportes" value="Listos" />
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="rounded-2xl border border-gold/30 bg-gold/10 p-6 md:p-8">
+        <div className="grid gap-7 lg:grid-cols-[0.85fr_1.15fr]">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Vision Draft Analytica</p>
+            <h2 className="mt-2 text-3xl font-black leading-tight text-white">Una empresa de datos futbolisticos con vision global.</h2>
+          </div>
+          <div className="space-y-4 text-sm leading-7 text-slate-300 sm:text-base">
+            {visionParagraphs.map((paragraph) => (
+              <p key={paragraph} className={paragraph === visionParagraphs[3] ? "font-black text-white" : ""}>
+                {paragraph}
+              </p>
+            ))}
           </div>
         </div>
       </section>

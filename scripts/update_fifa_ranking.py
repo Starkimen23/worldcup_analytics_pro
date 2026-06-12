@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -22,14 +23,49 @@ from src.fifa_ranking import (  # noqa: E402
 from src.paths import FIFA_EXTERNAL_DIR, ensure_directories  # noqa: E402
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Update standardized FIFA men's ranking data.")
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--force", action="store_true", help="Accepted for daily orchestration compatibility.")
+    parser.add_argument(
+        "--prefer-fetch",
+        action="store_true",
+        help="Try the official FIFA ranking page first, then fall back to manual CSV.",
+    )
+    return parser.parse_args()
+
+
 def main() -> int:
+    args = parse_args()
     ensure_directories()
     manual_path = FIFA_EXTERNAL_DIR / "fifa_mens_ranking_manual.csv"
     latest_path = FIFA_EXTERNAL_DIR / "fifa_mens_ranking_latest.csv"
     source_used = "none"
     warnings: list[str] = []
 
-    if manual_path.exists():
+    if args.dry_run:
+        print(
+            {
+                "dry_run": True,
+                "manual_path": str(manual_path),
+                "latest_path": str(latest_path),
+                "manual_exists": manual_path.exists(),
+                "prefer_fetch": args.prefer_fetch,
+                "would_write": str(latest_path),
+            }
+        )
+        return 0
+
+    ranking_df = pd.DataFrame(columns=[*FIFA_COLUMNS, "fifa_team_key"])
+
+    if args.prefer_fetch:
+        try:
+            ranking_df = fetch_fifa_ranking_best_effort()
+            source_used = "best_effort_fetch"
+        except RuntimeError as exc:
+            warnings.append(str(exc))
+
+    if ranking_df.empty and manual_path.exists():
         manual_df = load_fifa_ranking_csv(manual_path)
         manual_validation = validate_fifa_ranking_df(manual_df)
         if manual_validation["is_valid"] and not manual_df.empty:
@@ -42,11 +78,11 @@ def main() -> int:
             ranking_df = pd.DataFrame(columns=[*FIFA_COLUMNS, "fifa_team_key"])
             warnings.extend(manual_validation["warnings"])
             warnings.extend(manual_validation["errors"])
-    else:
+    elif ranking_df.empty:
         ranking_df = pd.DataFrame(columns=[*FIFA_COLUMNS, "fifa_team_key"])
         warnings.append(f"Manual CSV not found: {manual_path}")
 
-    if ranking_df.empty:
+    if ranking_df.empty and not args.prefer_fetch:
         try:
             ranking_df = fetch_fifa_ranking_best_effort()
             source_used = "best_effort_fetch"

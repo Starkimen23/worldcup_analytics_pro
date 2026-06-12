@@ -30,6 +30,26 @@ class AppUserAlreadyExistsError(ValueError):
 class AppUserRegistrationError(ValueError):
     """Raised when registration data is invalid."""
 
+
+def update_app_user_password(user_id: str, new_password: str, client: Any | None = None) -> dict[str, Any]:
+    """Update an app user's password_hash and return the public user payload."""
+    user_id = str(user_id or "").strip()
+    if not user_id:
+        raise AppUserRegistrationError("Usuario invalido.")
+    _validate_password(new_password)
+    client = client or get_supabase_admin_client()
+    now = datetime.now(UTC).isoformat()
+    response = _execute(
+        client.table(APP_USERS_TABLE)
+        .update({"password_hash": hash_password(new_password), "updated_at": now})
+        .eq("id", user_id)
+    )
+    data = list(response.data or [])
+    if not data:
+        raise AppUserAuthError("Usuario no encontrado.")
+    return public_app_user(dict(data[0]))
+
+
 def get_app_user_by_username(username: str, client: Any | None = None) -> dict[str, Any] | None:
     """Fetch an app user from public.app_users by username."""
     username = username.strip()
@@ -207,9 +227,13 @@ def _validate_registration_payload(username: str, email: str, password: str) -> 
     if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
         raise AppUserRegistrationError("Ingresa un correo valido.")
 
+    _validate_password(password)
+    
+
+def _validate_password(password: str) -> None:
     if len(password) < 8:
         raise AppUserRegistrationError("La contrasena debe tener al menos 8 caracteres.")
-    
+
 
 def _execute(query: Any) -> Any:
     try:
@@ -240,4 +264,3 @@ def _optional_str(value: Any) -> str | None:
         return None
     text = str(value)
     return text if text else None
-

@@ -4,7 +4,7 @@
   "source": "current_transfermarkt_open_snapshot",
   "source_url": "data/processed/enrichment/team_enrichment_features.csv",
   "rows": 221,
-  "generated_at": "2026-06-06T20:12:38+00:00",
+  "generated_at": "2026-06-12T04:38:00+00:00",
   "dry_run": false,
   "notes": "Current market snapshot. Allowed for WC2026 forecast with disclaimer; excluded from leakage-free historical candidate.",
   "leakage_safe_for_backtest": false,

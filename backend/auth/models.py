@@ -15,6 +15,21 @@ class RegisterRequest(BaseModel):
     display_name: str | None = None
 
 
+class PasswordResetRequest(BaseModel):
+    identifier: str
+
+
+class PasswordResetRequestResponse(BaseModel):
+    message: str
+    expires_minutes: int
+    debug_reset_token: str | None = None
+
+
+class PasswordResetConfirmRequest(BaseModel):
+    token: str
+    new_password: str
+
+
 class BetaUserPublic(BaseModel):
     user_id: str | None = None
     username: str
@@ -29,6 +44,11 @@ class BetaUserPublic(BaseModel):
 class LoginResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
+    user: BetaUserPublic
+
+
+class PasswordResetConfirmResponse(BaseModel):
+    message: str
     user: BetaUserPublic
 
 
