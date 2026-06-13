@@ -81,3 +81,67 @@ def test_wikipedia_open_data_parser_extracts_stadium_and_scorers_from_footballbo
     assert row["venue"] == "Estadio Azteca, Mexico City"
     assert row["home_scorers"] == "Quinones 9'; Jimenez 67'"
     assert row["away_scorers"] is None
+
+
+def test_wikipedia_open_data_parser_ignores_long_non_match_tables() -> None:
+    html = """
+    <html>
+      <body>
+        <table>
+          <tr>
+            <th>Team</th><th>Pts</th><th>Notes</th><th>Last</th><th>Next</th>
+          </tr>
+          <tr>
+            <td>South Africa</td>
+            <td>1-2</td>
+            <td>Table metadata, not a match row</td>
+            <td>Korea Republic</td>
+            <td>Estadio Akron</td>
+          </tr>
+        </table>
+      </body>
+    </html>
+    """
+
+    rows = parse_wikipedia_worldcup_html(html, source_url="unit-test")
+
+    assert rows == []
+
+
+def test_wikipedia_open_data_parser_matches_footballbox_teams_only() -> None:
+    html = """
+    <html>
+      <body>
+        <div class="footballbox">
+          <p>Adjacent fixture text: South Africa v Korea Republic</p>
+          <table class="fevent">
+            <tbody>
+              <tr>
+                <th class="fhome"><span itemprop="name"><a>Korea Republic</a></span></th>
+                <th class="fscore"><a>2-1</a></th>
+                <th class="faway"><span itemprop="name"><a>Czechia</a></span></th>
+              </tr>
+              <tr class="fgoals">
+                <td class="fhgoal">
+                  <ul><li><a>Hwang In-beom</a> <span>67'</span></li></ul>
+                </td>
+                <td>Report</td>
+                <td class="fagoal"><a>Krejci</a> <span>12'</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div itemprop="location"><span itemprop="name address"><a>Estadio Akron</a>, <a>Zapopan</a></span></div>
+        </div>
+      </body>
+    </html>
+    """
+
+    rows = parse_wikipedia_worldcup_html(html, source_url="unit-test")
+
+    assert len(rows) == 1
+    row = rows[0]
+    assert row["home_team"] == "Korea Republic"
+    assert row["away_team"] == "Czechia"
+    assert row["home_score"] == 2
+    assert row["away_score"] == 1
+    assert row["away_scorers"] == "Krejci 12'"

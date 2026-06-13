@@ -29,6 +29,10 @@ from src.config import DEFAULT_ENCODING  # noqa: E402
 from src.paths import LIVE_DATA_DIR, RAW_DATA_DIR, ensure_directories  # noqa: E402
 
 WIKIPEDIA_WC2026_URL = "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup"
+WIKIPEDIA_WC2026_GROUP_URLS = [
+    f"https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_Group_{group}"
+    for group in "ABCDEFGHIJKL"
+]
 OUTPUT_PATH = LIVE_DATA_DIR / "live_worldcup_open_results.csv"
 STATUS_PATH = LIVE_DATA_DIR / "live_open_data_status.csv"
 REFRESH_INTERVAL_HOURS = 12
@@ -151,17 +155,24 @@ def update_open_results(
     include_pending: bool = False,
 ) -> dict[str, Any]:
     ensure_directories()
-    html, source_url = _load_html(source, source_path)
-    rows = parse_wikipedia_worldcup_html(html, include_pending=include_pending, source_url=source_url)
+    pages = _load_html_pages(source, source_path)
+    rows_by_match: dict[str, dict[str, Any]] = {}
+    for html, source_url in pages:
+        for row in parse_wikipedia_worldcup_html(html, include_pending=include_pending, source_url=source_url):
+            match_id = str(row.get("match_id") or "")
+            if match_id not in rows_by_match or _row_completeness(row) > _row_completeness(rows_by_match[match_id]):
+                rows_by_match[match_id] = row
+    rows = sorted(rows_by_match.values(), key=lambda item: str(item.get("match_id") or ""))
     df = pd.DataFrame(rows, columns=OUTPUT_COLUMNS)
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(OUTPUT_PATH, index=False, encoding=DEFAULT_ENCODING)
+    source_urls = [source_url for _, source_url in pages]
     status = pd.DataFrame(
         [
             {
                 "checked_at": datetime.now(timezone.utc).isoformat(),
                 "source": source,
-                "source_url": source_url,
+                "source_url": ";".join(source_urls),
                 "rows": len(df),
                 "include_pending": include_pending,
                 "refresh_interval_hours": REFRESH_INTERVAL_HOURS,
@@ -175,7 +186,7 @@ def update_open_results(
         "output_path": OUTPUT_PATH.as_posix(),
         "status_path": STATUS_PATH.as_posix(),
         "rows": len(df),
-        "source_url": source_url,
+        "source_url": ";".join(source_urls),
         "refresh_interval_hours": REFRESH_INTERVAL_HOURS,
     }
 
@@ -193,12 +204,14 @@ def parse_wikipedia_worldcup_html(
         rows[row["match_id"]] = row
     for table in tables:
         for cells in table:
+            if len(cells) > 4:
+                continue
             text = _clean_text(" | ".join(cells))
             normalized_text = normalize_team(text)
             for match in official:
                 if not _row_contains_match(normalized_text, match):
                     continue
-                score = _score_from_text(text)
+                score = _score_from_cells(cells)
                 if score is None and not include_pending:
                     continue
                 home_score, away_score = score if score else (None, None)
@@ -227,18 +240,30 @@ def parse_wikipedia_worldcup_html(
     return sorted(rows.values(), key=lambda item: str(item.get("match_id") or ""))
 
 
-def _load_html(source: str, source_path: Path | None) -> tuple[str, str]:
+def _load_html_pages(source: str, source_path: Path | None) -> list[tuple[str, str]]:
     if source == "local_html":
         if not source_path:
             raise SystemExit("--source-path is required for --source=local_html")
-        return source_path.read_text(encoding=DEFAULT_ENCODING), source_path.as_posix()
-    response = requests.get(WIKIPEDIA_WC2026_URL, timeout=30, headers={"User-Agent": "DraftAnalytica/0.1"})
-    response.raise_for_status()
+        source_url = WIKIPEDIA_WC2026_URL if "wikipedia_wc2026" in source_path.name else source_path.as_posix()
+        return [(source_path.read_text(encoding=DEFAULT_ENCODING), source_url)]
+    pages = [WIKIPEDIA_WC2026_URL, *WIKIPEDIA_WC2026_GROUP_URLS]
     raw_dir = RAW_DATA_DIR / "v4"
     raw_dir.mkdir(parents=True, exist_ok=True)
-    raw_path = raw_dir / f"wikipedia_wc2026_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}.html"
-    raw_path.write_text(response.text, encoding=DEFAULT_ENCODING)
-    return response.text, WIKIPEDIA_WC2026_URL
+    loaded = []
+    timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    for url in pages:
+        response = requests.get(url, timeout=30, headers={"User-Agent": "DraftAnalytica/0.1"})
+        response.raise_for_status()
+        slug = url.rstrip("/").rsplit("/", 1)[-1].lower()
+        raw_path = raw_dir / f"wikipedia_{slug}_{timestamp}.html"
+        raw_path.write_text(response.text, encoding=DEFAULT_ENCODING)
+        loaded.append((response.text, url))
+    return loaded
+
+
+def _row_completeness(row: dict[str, Any]) -> int:
+    keys = ("venue", "home_scorers", "away_scorers", "home_score", "away_score")
+    return sum(1 for key in keys if row.get(key) not in (None, ""))
 
 
 def _parse_tables(html: str) -> list[list[list[str]]]:
@@ -260,7 +285,10 @@ def _parse_footballbox_rows(
         end = starts[index + 1] if index + 1 < len(starts) else html.find("</body>", start)
         block = html[start : end if end > start else len(html)]
         text = _text_from_html(block)
-        normalized_text = normalize_team(text)
+        home_label = _text_from_html(_class_fragment(block, "th", "fhome"))
+        away_label = _text_from_html(_class_fragment(block, "th", "faway"))
+        match_text = f"{home_label} {away_label}".strip() or text
+        normalized_text = normalize_team(match_text)
         match = next((candidate for candidate in official if _row_contains_match(normalized_text, candidate)), None)
         if not match:
             continue
@@ -270,7 +298,7 @@ def _parse_footballbox_rows(
         home_score, away_score = score
         home_scorers = _scorers_from_fragment(_class_fragment(block, "td", "fhgoal"))
         away_scorers = _scorers_from_fragment(_class_fragment(block, "td", "fagoal"))
-        if _row_team_order_is_reversed(text, match):
+        if _row_team_order_is_reversed(match_text, match):
             home_score, away_score = away_score, home_score
             home_scorers, away_scorers = away_scorers, home_scorers
         rows.append(
@@ -338,10 +366,18 @@ def _row_team_order_is_reversed(text: str, match: dict[str, Any]) -> bool:
 
 
 def _score_from_text(text: str) -> tuple[int, int] | None:
-    for match in re.finditer(r"(?<![\d:])(\d{1,2})\s*(?:-|–|−)\s*(\d{1,2})(?![\d:])", text):
+    for match in re.finditer(r"(?<![\d:])(\d{1,2})\s*(?:-|\u2013|\u2212)\s*(\d{1,2})(?![\d:])", text):
         left, right = int(match.group(1)), int(match.group(2))
         if left <= 30 and right <= 30:
             return left, right
+    return None
+
+
+def _score_from_cells(cells: list[str]) -> tuple[int, int] | None:
+    for cell in cells:
+        score = _score_from_text(cell)
+        if score is not None:
+            return score
     return None
 
 
@@ -391,7 +427,8 @@ def _class_fragment(block: str, tag: str, class_name: str) -> str:
 
 def _scorers_from_fragment(fragment: str) -> str | None:
     scorers = []
-    for item in re.findall(r"<li\b[^>]*>(.*?)</li>", fragment, flags=re.S):
+    items = re.findall(r"<li\b[^>]*>(.*?)</li>", fragment, flags=re.S) or [fragment]
+    for item in items:
         scorer = _clean_text(_text_from_html(item))
         if scorer:
             scorers.append(scorer)
@@ -406,7 +443,9 @@ def _text_from_html(fragment: str) -> str:
 
 def _clean_text(value: str) -> str:
     text = " ".join(str(value or "").replace("\xa0", " ").split())
-    return re.sub(r"\s+([,.;:])", r"\1", text)
+    text = re.sub(r"\s+([,.;:])", r"\1", text)
+    text = re.sub(r"\(\s+", "(", text)
+    return re.sub(r"\s+\)", ")", text)
 
 
 if __name__ == "__main__":
