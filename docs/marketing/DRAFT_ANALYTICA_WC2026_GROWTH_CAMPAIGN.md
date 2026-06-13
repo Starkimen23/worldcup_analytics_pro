@@ -10,6 +10,80 @@ Core message:
 
 > Draft Analytica nace de una obsesion: el futbol y los datos. El futbol no solo debe sentirse, tambien debe entenderse.
 
+## 72-Hour Sales Sprint
+
+Goal: convert the current beta into first paid traction without pretending the product is a betting signal.
+
+North Star metric for the sprint: paid World Cup Pass purchases.
+
+Supporting metrics:
+
+- Visitors to `/pricing`.
+- Users who run Match Center.
+- Users who run the tournament simulator and land on the Probabilidades tab.
+- Checkout sessions created.
+- Successful Stripe payments.
+- Reddit/community replies from analysts and fans.
+
+Day 0 setup:
+
+- Confirm Stripe checkout is live.
+- Confirm `/pricing` shows the $149 MXN World Cup Pass.
+- Pin one launch post on X/LinkedIn/Reddit.
+- Send 20 direct messages to micro-creators, analysts and football pages.
+- Use Match Center's share button to publish one concrete matchup example per day.
+
+Day 1 offer:
+
+- Offer: "World Cup Pass: $149 MXN pago unico para seguir Copa del Mundo 2026 con simulador, Match Center, data explorer, selecciones, jugadores y reportes."
+- Positioning: "No es app de apuestas. Es inteligencia futbolistica para entender escenarios."
+- CTA: "Compra el World Cup Pass y prueba el simulador completo."
+
+Day 2 proof:
+
+- Publish three screenshots: champion probabilities, Match Center 1X2 and team profile.
+- Explain V4.1 in one sentence: "Modelo calibrado con partidos internacionales historicos; mide incertidumbre y corrige sesgos de home/draw."
+- Ask for feedback in public: "Que vista agregarias para seguir mejor el Mundial?"
+
+Day 3 conversion:
+
+- Post a limited beta angle without fake scarcity: "Estoy abriendo la primera ola de usuarios para pulir la plataforma antes de hacerla mas publica."
+- DM everyone who replied or upvoted with a respectful one-liner and direct link.
+- Review Stripe after each publishing block.
+
+Do not use:
+
+- "Pick seguro", "apuesta segura", "garantizado", "free money", "lock".
+- Fake revenue, fake users, fake testimonials or fake partnerships.
+- Claims that a specific team will win.
+
+Use:
+
+- "Probabilidades empiricas".
+- "Simulaciones de torneo".
+- "Incertidumbre medible".
+- "Modelo calibrado".
+- "Contexto para discutir futbol con mas datos."
+
+## Reddit Launch Protocol
+
+Recommended communities: sports analytics, football data, soccer discussion, data science Spanish/LatAm communities. Always check each subreddit rules before posting.
+
+Posting order:
+
+1. Technical/value post first. No aggressive sales.
+2. Reply to comments with methodology and screenshots.
+3. Add the link only after context, or in a soft CTA.
+4. If moderators remove a post, do not repost immediately; adapt to rules or ask permission.
+
+Primary Reddit CTA:
+
+> Estoy abriendo la primera ola de usuarios para probar el World Cup Pass. Me interesa feedback real de gente que analiza futbol, no solo clicks.
+
+Reddit DM follow-up:
+
+> Gracias por comentar. Si quieres probarlo, te puedo pasar el link del World Cup Pass. Tambien me sirve feedback sobre que vista te gustaria para el Mundial: calibracion, comparador de selecciones o historico de jugadores.
+
 ## Channel Strategy
 
 ### TikTok, Instagram Reels, YouTube Shorts

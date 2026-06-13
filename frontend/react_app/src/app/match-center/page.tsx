@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Download } from "lucide-react";
+import { Download, Share2 } from "lucide-react";
 import { FeatureGate } from "@/components/auth/FeatureGate";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardHeader } from "@/components/ui/Card";
@@ -32,6 +32,7 @@ export default function MatchCenterPage() {
   const [simulation, setSimulation] = useState<SimulationSummary | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
 
   useEffect(() => {
     getRankings(500, false)
@@ -63,11 +64,30 @@ export default function MatchCenterPage() {
       ]);
       setPrediction(pred);
       setSimulation(sim);
+      setShareCopied(false);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Error desconocido");
     } finally {
       setLoading(false);
     }
+  }
+
+  async function shareMatchInsight() {
+    if (!active) return;
+    const text = [
+      `Analisis Draft Analytica: ${active.teamA} vs ${active.teamB}`,
+      `${active.teamA}: ${pct(active.probTeamAWin || 0)} | Empate: ${pct(active.probDraw || 0)} | ${active.teamB}: ${pct(active.probTeamBWin || 0)}`,
+      `Modelo principal: Draft Analytica v4.1. Scorelines y xG auxiliar: Poisson v3.1.`,
+      `Copa del Mundo 2026 by Draft Analytica: menos ruido, mas contexto.`,
+      `${window.location.origin}/match-center`
+    ].join("\n");
+    if (navigator.share) {
+      await navigator.share({ title: `${active.teamA} vs ${active.teamB}`, text, url: `${window.location.origin}/match-center` });
+      return;
+    }
+    await navigator.clipboard.writeText(text);
+    setShareCopied(true);
+    window.setTimeout(() => setShareCopied(false), 2200);
   }
 
   const activeRaw = useMemo<MatchCenterPayload | null>(() => {
@@ -214,10 +234,16 @@ export default function MatchCenterPage() {
             <CardHeader title="Lectura del modelo" subtitle="Interpretacion automatica, no afirmacion absoluta" />
             <ModelReading active={active} teamAProfile={activeTeamAProfile} teamBProfile={activeTeamBProfile} />
             <div className="mt-5">
-              <Button variant="secondary" onClick={() => window.open(matchupPdfReportUrl(teamA, teamB), "_blank")}>
-                <Download className="h-4 w-4" />
-                Descargar reporte PDF del partido
-              </Button>
+              <div className="flex flex-wrap gap-3">
+                <Button variant="secondary" onClick={shareMatchInsight}>
+                  <Share2 className="h-4 w-4" />
+                  {shareCopied ? "Texto copiado" : "Compartir analisis"}
+                </Button>
+                <Button variant="secondary" onClick={() => window.open(matchupPdfReportUrl(teamA, teamB), "_blank")}>
+                  <Download className="h-4 w-4" />
+                  Descargar reporte PDF del partido
+                </Button>
+              </div>
             </div>
           </Card>
         </>

@@ -1,0 +1,62 @@
+[
+  {
+    "day": 0,
+    "platform": "x_linkedin_reddit",
+    "scheduled_for": "2026-06-12T19:00:00-06:00",
+    "goal": "launch_offer",
+    "copy": "Ya esta abierto el World Cup Pass de Copa del Mundo 2026 by Draft Analytica. Simulador del Mundial, Match Center 1X2, rankings, jugadores, selecciones, data explorer y reportes. No vendemos certezas: medimos incertidumbre para entender mejor el futbol.",
+    "cta": "Compra el World Cup Pass y prueba la plataforma completa.",
+    "hashtags": ["#CopaDelMundo2026", "#WorldCup2026", "#SportsAnalytics", "#DraftAnalytica"],
+    "asset_notes": "Pricing page screenshot plus dashboard hero."
+  },
+  {
+    "day": 1,
+    "platform": "reddit_sportsanalytics",
+    "scheduled_for": "2026-06-13T09:30:00-06:00",
+    "goal": "technical_feedback",
+    "copy": "I built a WC2026 simulator that treats brackets as scenarios, not predictions. The real output is the probability distribution: champion, final, semifinal, qualification and group-elimination probabilities across many tournament paths.",
+    "cta": "Ask for feedback first; share the product link only after value or in a follow-up comment.",
+    "hashtags": [],
+    "asset_notes": "Use docs/marketing/REDDIT_LAUNCH_KIT.md Post 1."
+  },
+  {
+    "day": 1,
+    "platform": "tiktok_reels_shorts",
+    "scheduled_for": "2026-06-13T12:00:00-06:00",
+    "goal": "product_demo",
+    "copy": "Un bracket cuenta una historia. Las probabilidades cuentan el torneo. Draft Analytica corre escenarios del Mundial 2026 y convierte esas rutas en probabilidades empiricas.",
+    "cta": "World Cup Pass disponible para seguir el Mundial con datos.",
+    "hashtags": ["#Mundial2026", "#FootballAnalytics", "#DataScience", "#Futbol"],
+    "asset_notes": "Vertical capture: simulator probabilities tab, then bracket tab."
+  },
+  {
+    "day": 2,
+    "platform": "micro_influencer_dm",
+    "scheduled_for": "2026-06-14T10:00:00-06:00",
+    "goal": "creator_partnerships",
+    "copy": "Hola [Nombre], estoy construyendo Draft Analytica, una plataforma de datos futbolisticos que empieza con Copa del Mundo 2026. Quiero ofrecerte acceso premium para que pruebes rankings, simulaciones, Match Center, data explorer y reportes en tus propios analisis.",
+    "cta": "Pedir feedback y ofrecer acceso al producto.",
+    "hashtags": [],
+    "asset_notes": "Send 3 screenshots: Match Center, champion probabilities, team profile."
+  },
+  {
+    "day": 2,
+    "platform": "x_instagram_linkedin",
+    "scheduled_for": "2026-06-14T18:00:00-06:00",
+    "goal": "founder_story",
+    "copy": "Draft Analytica nace de una obsesion: el futbol y los datos. Empezamos con WC2026, pero la meta es construir tecnologia seria para entender el juego desde Latinoamerica.",
+    "cta": "Sigue el proyecto y desbloquea el World Cup Pass.",
+    "hashtags": ["#LatAmTech", "#SportsTech", "#Futbol", "#DraftAnalytica"],
+    "asset_notes": "Founder/product carousel with vision statement."
+  },
+  {
+    "day": 3,
+    "platform": "x_reddit_whatsapp",
+    "scheduled_for": "2026-06-15T11:00:00-06:00",
+    "goal": "match_center_viral_loop",
+    "copy": "Hoy analiza un partido con Match Center: 1X2 con Draft Analytica v4.1, scorelines y xG auxiliar con Poisson v3.1. Copia el insight y compartelo para discutir con datos.",
+    "cta": "Usa el boton Compartir analisis dentro del Simulador de Partido.",
+    "hashtags": ["#1X2", "#FutbolData", "#WorldCup2026"],
+    "asset_notes": "Use a concrete matchup screenshot and the copied share text."
+  }
+]
