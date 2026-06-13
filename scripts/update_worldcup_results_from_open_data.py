@@ -11,6 +11,7 @@ import argparse
 import re
 import sys
 from datetime import datetime, timezone
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
@@ -30,6 +31,7 @@ from src.paths import LIVE_DATA_DIR, RAW_DATA_DIR, ensure_directories  # noqa: E
 WIKIPEDIA_WC2026_URL = "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup"
 OUTPUT_PATH = LIVE_DATA_DIR / "live_worldcup_open_results.csv"
 STATUS_PATH = LIVE_DATA_DIR / "live_open_data_status.csv"
+REFRESH_INTERVAL_HOURS = 12
 
 OUTPUT_COLUMNS = [
     "match_id",
@@ -43,6 +45,8 @@ OUTPUT_COLUMNS = [
     "phase",
     "group_name",
     "venue",
+    "home_scorers",
+    "away_scorers",
     "source",
     "source_url",
     "updated_at",
@@ -58,12 +62,6 @@ TEAM_ALIASES = {
     "turkiye": ["turkey"],
     "turkey": ["turkiye"],
 }
-
-FALLBACK_GROUP_MATCH_DATES = {
-    ("Group A", 1): "2026-06-11",
-    ("Group A", 6): "2026-06-11",
-}
-
 
 class TableParser(HTMLParser):
     """Collect text from HTML tables with only stdlib dependencies."""
@@ -105,6 +103,17 @@ class TableParser(HTMLParser):
                 self.tables.append(self._current_table)
 
 
+class TextParser(HTMLParser):
+    """Extract visible text from small HTML fragments."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.parts: list[str] = []
+
+    def handle_data(self, data: str) -> None:
+        self.parts.append(data)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Update WC2026 scores from open web data.")
     parser.add_argument("--dry-run", action="store_true")
@@ -131,8 +140,19 @@ def main() -> None:
         )
         return
 
-    html, source_url = _load_html(args.source, args.source_path)
-    rows = parse_wikipedia_worldcup_html(html, include_pending=args.include_pending, source_url=source_url)
+    result = update_open_results(source=args.source, source_path=args.source_path, include_pending=args.include_pending)
+    print(f"written: {result['output_path']} rows={result['rows']}")
+    print(f"written: {result['status_path']}")
+
+
+def update_open_results(
+    source: str = "wikipedia",
+    source_path: Path | None = None,
+    include_pending: bool = False,
+) -> dict[str, Any]:
+    ensure_directories()
+    html, source_url = _load_html(source, source_path)
+    rows = parse_wikipedia_worldcup_html(html, include_pending=include_pending, source_url=source_url)
     df = pd.DataFrame(rows, columns=OUTPUT_COLUMNS)
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(OUTPUT_PATH, index=False, encoding=DEFAULT_ENCODING)
@@ -140,18 +160,24 @@ def main() -> None:
         [
             {
                 "checked_at": datetime.now(timezone.utc).isoformat(),
-                "source": args.source,
+                "source": source,
                 "source_url": source_url,
                 "rows": len(df),
-                "include_pending": args.include_pending,
+                "include_pending": include_pending,
+                "refresh_interval_hours": REFRESH_INTERVAL_HOURS,
                 "license_note": "Wikipedia content is CC BY-SA; preserve attribution in downstream product surfaces.",
                 "limitation": "HTML tables can change; only rows matched to official group fixtures are accepted.",
             }
         ]
     )
     status.to_csv(STATUS_PATH, index=False, encoding=DEFAULT_ENCODING)
-    print(f"written: {OUTPUT_PATH} rows={len(df)}")
-    print(f"written: {STATUS_PATH}")
+    return {
+        "output_path": OUTPUT_PATH.as_posix(),
+        "status_path": STATUS_PATH.as_posix(),
+        "rows": len(df),
+        "source_url": source_url,
+        "refresh_interval_hours": REFRESH_INTERVAL_HOURS,
+    }
 
 
 def parse_wikipedia_worldcup_html(
@@ -163,6 +189,8 @@ def parse_wikipedia_worldcup_html(
     official = _official_group_pairs()
     rows: dict[str, dict[str, Any]] = {}
     now = datetime.now(timezone.utc).isoformat()
+    for row in _parse_footballbox_rows(html, official, source_url, now):
+        rows[row["match_id"]] = row
     for table in tables:
         for cells in table:
             text = _clean_text(" | ".join(cells))
@@ -178,7 +206,7 @@ def parse_wikipedia_worldcup_html(
                     home_score, away_score = away_score, home_score
                 row = {
                     "match_id": match["match_id"],
-                    "match_date": _date_from_text(text) or match.get("match_date") or _fallback_match_date(match),
+                    "match_date": _date_from_text(text) or match.get("match_date"),
                     "status": "FT" if score else "NS",
                     "home_team": match["home_team"],
                     "away_team": match["away_team"],
@@ -188,11 +216,14 @@ def parse_wikipedia_worldcup_html(
                     "phase": "Fase de grupos",
                     "group_name": match.get("group_name"),
                     "venue": _venue_from_cells(cells),
+                    "home_scorers": None,
+                    "away_scorers": None,
                     "source": "wikipedia_open_data",
                     "source_url": source_url,
                     "updated_at": now,
                 }
-                rows[row["match_id"]] = row
+                if row["match_id"] not in rows:
+                    rows[row["match_id"]] = row
     return sorted(rows.values(), key=lambda item: str(item.get("match_id") or ""))
 
 
@@ -214,6 +245,55 @@ def _parse_tables(html: str) -> list[list[list[str]]]:
     parser = TableParser()
     parser.feed(html)
     return parser.tables
+
+
+def _parse_footballbox_rows(
+    html: str,
+    official: list[dict[str, Any]],
+    source_url: str,
+    now: str,
+) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    starts = [html.rfind("<div", 0, match.start()) for match in re.finditer(r'class="[^"]*\bfootballbox\b', html)]
+    starts = [start for start in starts if start >= 0]
+    for index, start in enumerate(starts):
+        end = starts[index + 1] if index + 1 < len(starts) else html.find("</body>", start)
+        block = html[start : end if end > start else len(html)]
+        text = _text_from_html(block)
+        normalized_text = normalize_team(text)
+        match = next((candidate for candidate in official if _row_contains_match(normalized_text, candidate)), None)
+        if not match:
+            continue
+        score = _score_from_text(_text_from_html(_class_fragment(block, "th", "fscore")))
+        if score is None:
+            continue
+        home_score, away_score = score
+        home_scorers = _scorers_from_fragment(_class_fragment(block, "td", "fhgoal"))
+        away_scorers = _scorers_from_fragment(_class_fragment(block, "td", "fagoal"))
+        if _row_team_order_is_reversed(text, match):
+            home_score, away_score = away_score, home_score
+            home_scorers, away_scorers = away_scorers, home_scorers
+        rows.append(
+            {
+                "match_id": match["match_id"],
+                "match_date": _date_from_block(block) or _date_from_text(text) or match.get("match_date"),
+                "status": "FT",
+                "home_team": match["home_team"],
+                "away_team": match["away_team"],
+                "home_score": home_score,
+                "away_score": away_score,
+                "tournament": "FIFA World Cup",
+                "phase": "Fase de grupos",
+                "group_name": match.get("group_name"),
+                "venue": _venue_from_block(block),
+                "home_scorers": home_scorers,
+                "away_scorers": away_scorers,
+                "source": "wikipedia_open_data",
+                "source_url": source_url,
+                "updated_at": now,
+            }
+        )
+    return rows
 
 
 def _official_group_pairs() -> list[dict[str, Any]]:
@@ -288,13 +368,45 @@ def _venue_from_cells(cells: list[str]) -> str | None:
     return None
 
 
-def _fallback_match_date(match: dict[str, Any]) -> str | None:
-    key = (str(match.get("group_name") or ""), int(match.get("match_number_in_group") or 0))
-    return FALLBACK_GROUP_MATCH_DATES.get(key)
+def _venue_from_block(block: str) -> str | None:
+    location = re.search(r'<div[^>]*itemprop="location"[^>]*>(.*?)</div>', block, flags=re.S)
+    if not location:
+        return None
+    return _clean_text(_text_from_html(location.group(1)))
+
+
+def _date_from_block(block: str) -> str | None:
+    match = re.search(r"\b(\d{4}-\d{2}-\d{2})\b", block)
+    return match.group(1) if match else None
+
+
+def _class_fragment(block: str, tag: str, class_name: str) -> str:
+    match = re.search(
+        rf'<{tag}\b[^>]*class="[^"]*\b{re.escape(class_name)}\b[^"]*"[^>]*>(.*?)</{tag}>',
+        block,
+        flags=re.S,
+    )
+    return match.group(1) if match else ""
+
+
+def _scorers_from_fragment(fragment: str) -> str | None:
+    scorers = []
+    for item in re.findall(r"<li\b[^>]*>(.*?)</li>", fragment, flags=re.S):
+        scorer = _clean_text(_text_from_html(item))
+        if scorer:
+            scorers.append(scorer)
+    return "; ".join(scorers) if scorers else None
+
+
+def _text_from_html(fragment: str) -> str:
+    parser = TextParser()
+    parser.feed(unescape(fragment))
+    return _clean_text(" ".join(parser.parts))
 
 
 def _clean_text(value: str) -> str:
-    return " ".join(str(value or "").replace("\xa0", " ").split())
+    text = " ".join(str(value or "").replace("\xa0", " ").split())
+    return re.sub(r"\s+([,.;:])", r"\1", text)
 
 
 if __name__ == "__main__":

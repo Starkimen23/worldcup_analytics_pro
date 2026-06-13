@@ -36,7 +36,7 @@ export default function ResultsPage() {
       <PageHeader badge={t("results.badge")} title={t("results.title")} subtitle={t("results.subtitle")} />
 
       {error ? <Alert title={t("results.error")} kind="error">{error}</Alert> : null}
-      {disclaimer ? <Alert title="Data provenance" kind="info">{disclaimer}</Alert> : null}
+      {disclaimer ? <Alert title={t("results.refreshTitle")} kind="info">{disclaimer}</Alert> : null}
 
       {loading ? (
         <div className="grid gap-4 lg:grid-cols-2">
@@ -98,6 +98,13 @@ function ResultCard({ match }: { match: Wc2026ResultMatch }) {
         <p className="min-w-0 truncate text-base font-black text-white">{match.away_team}</p>
       </div>
 
+      {match.home_scorers || match.away_scorers ? (
+        <div className="mt-3 grid gap-3 rounded-xl border border-line bg-white/[0.025] p-3 text-xs text-slate-300 sm:grid-cols-2">
+          <ScorersBlock team={match.home_team} scorers={match.home_scorers} align="right" />
+          <ScorersBlock team={match.away_team} scorers={match.away_scorers} />
+        </div>
+      ) : null}
+
       <div className="mt-4 grid gap-2 text-xs text-slate-400 sm:grid-cols-2">
         <span className="inline-flex items-center gap-2">
           <CalendarCheck className="h-3.5 w-3.5 text-cyan-200" />
@@ -123,6 +130,16 @@ function ResultCard({ match }: { match: Wc2026ResultMatch }) {
         </div>
       ) : null}
     </article>
+  );
+}
+
+function ScorersBlock({ team, scorers, align = "left" }: { team: string; scorers?: string | null; align?: "left" | "right" }) {
+  if (!scorers) return <div className="hidden sm:block" />;
+  return (
+    <div className={align === "right" ? "text-right" : "text-left"}>
+      <p className="truncate text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">{team}</p>
+      <p className="mt-1 leading-5 text-slate-200">{scorers}</p>
+    </div>
   );
 }
 

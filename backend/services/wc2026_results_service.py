@@ -20,6 +20,7 @@ LIVE_OPEN_RESULTS_PATH = LIVE_DATA_DIR / "live_worldcup_open_results.csv"
 LIVE_PROVIDER_STATUS_PATH = LIVE_DATA_DIR / "live_provider_status.csv"
 LIVE_OPEN_STATUS_PATH = LIVE_DATA_DIR / "live_open_data_status.csv"
 V4_FIXTURES_PATH = PROCESSED_DATA_DIR / "v4" / "fixtures_latest.csv"
+DATA_REFRESH_MESSAGE = "La data se actualiza cada 12 horas."
 
 FINAL_STATUS_CODES = {"FT", "AET", "PEN"}
 LIVE_STATUS_CODES = {"1H", "2H", "HT", "ET", "BT", "P", "LIVE", "INT"}
@@ -76,6 +77,8 @@ def _official_pending_rows() -> list[dict[str, Any]]:
                 "group_name": match.get("group_name"),
                 "venue": None,
                 "stadium": None,
+                "home_scorers": None,
+                "away_scorers": None,
                 "source": "official_group_pairs",
                 "updated_at": None,
                 "advanced_stats": {},
@@ -115,6 +118,8 @@ def _normalize_provider_table(df: pd.DataFrame, source: str) -> list[dict[str, A
                 "group_name": _first(raw, "group_name", "group"),
                 "venue": _first(raw, "venue", "stadium"),
                 "stadium": _first(raw, "stadium", "venue"),
+                "home_scorers": _first(raw, "home_scorers", "home_goal_scorers", "team_a_scorers"),
+                "away_scorers": _first(raw, "away_scorers", "away_goal_scorers", "team_b_scorers"),
                 "source": source,
                 "updated_at": _first(raw, "updated_at", "source_updated_at"),
                 "advanced_stats": _advanced_stats(raw),
@@ -223,20 +228,4 @@ def _sources(provider_rows: list[dict[str, Any]], pending_rows: list[dict[str, A
 
 
 def _disclaimer() -> str:
-    base = "Scores are shown only when supplied by live/provider data. Pending rows do not contain invented dates, venues or results."
-    open_status = _read_csv(LIVE_OPEN_STATUS_PATH)
-    open_note = ""
-    if not open_status.empty:
-        latest_open = open_status.tail(1).to_dict("records")[0]
-        open_note = f" Open-data fallback rows={latest_open.get('rows')} source={latest_open.get('source_url')}."
-    status = _read_csv(LIVE_PROVIDER_STATUS_PATH)
-    if status.empty:
-        return base + open_note
-    latest = status.tail(1).to_dict("records")[0]
-    errors = str(latest.get("fixtures_errors") or latest.get("standings_errors") or "").strip()
-    if errors and errors not in {"{}", "nan", "None"}:
-        return f"{base} Provider status: {errors}.{open_note}"
-    results = latest.get("fixtures_results")
-    if str(results) in {"0", "0.0"}:
-        return f"{base} Provider status: no live fixtures returned for the configured World Cup date.{open_note}"
-    return base + open_note
+    return DATA_REFRESH_MESSAGE

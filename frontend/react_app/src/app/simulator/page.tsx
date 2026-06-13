@@ -527,10 +527,10 @@ export default function SimulatorPage() {
             </div>
           </Card>
           <Card>
-            <CardHeader title="Notas tecnicas visibles" subtitle="Sin fixture oficial de fechas hardcodeado ni datos inventados." />
+            <CardHeader title="Estado de datos" subtitle="Lectura actual de grupos, partidos y bracket cargados." />
             <div className="grid gap-3 text-sm text-slate-300 md:grid-cols-2">
               <InfoRow label="Grupos" value={`${groups.length || 0} grupos cargados desde CSV oficial local.`} />
-              <InfoRow label="Fixtures" value={`${fixtures.length || 0} partidos de grupo generados sin fechas inventadas.`} />
+              <InfoRow label="Fixtures" value={`${fixtures.length || 0} partidos de grupo disponibles para simulacion.`} />
               <InfoRow label="Bracket" value={`${bracketTemplate.length || 0} slots cargados desde configuracion local.`} />
               <InfoRow label="Ultimo campeon" value={safeValue(tournament?.champion || summary?.mostCommonChampion)} />
             </div>

@@ -31,3 +31,53 @@ def test_wikipedia_open_data_parser_extracts_real_scores() -> None:
     assert mexico["away_score"] == 1
     assert mexico["match_date"] == "2026-06-11"
     assert mexico["source"] == "wikipedia_open_data"
+
+
+def test_wikipedia_open_data_parser_extracts_stadium_and_scorers_from_footballbox() -> None:
+    html = """
+    <html>
+      <body>
+        <div class="footballbox">
+          <div class="fleft">
+            <time>
+              <div class="fdate">June 11, 2026<span class="bday dtstart published updated itvstart">2026-06-11</span></div>
+            </time>
+          </div>
+          <table class="fevent">
+            <tbody>
+              <tr>
+                <th class="fhome"><span itemprop="name"><a>Mexico</a></span></th>
+                <th class="fscore"><a>2-0</a></th>
+                <th class="faway"><span itemprop="name"><a>South Africa</a></span></th>
+              </tr>
+              <tr class="fgoals">
+                <td class="fhgoal">
+                  <ul>
+                    <li><a>Quinones</a> <span>9'</span></li>
+                    <li><a>Jimenez</a> <span>67'</span></li>
+                  </ul>
+                </td>
+                <td>Report</td>
+                <td class="fagoal"></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="fright">
+            <div itemprop="location"><span itemprop="name address"><a>Estadio Azteca</a>, <a>Mexico City</a></span></div>
+          </div>
+        </div>
+      </body>
+    </html>
+    """
+
+    rows = parse_wikipedia_worldcup_html(html, source_url="unit-test")
+
+    assert len(rows) == 1
+    row = rows[0]
+    assert row["home_team"] == "Mexico"
+    assert row["away_team"] == "South Africa"
+    assert row["home_score"] == 2
+    assert row["away_score"] == 0
+    assert row["venue"] == "Estadio Azteca, Mexico City"
+    assert row["home_scorers"] == "Quinones 9'; Jimenez 67'"
+    assert row["away_scorers"] is None

@@ -13,7 +13,7 @@ def test_wc2026_results_returns_pending_official_matches() -> None:
     assert payload["count"] >= 72
     assert payload["matches"]
     first = payload["matches"][0]
-    assert {"home_team", "away_team", "status", "status_label", "score", "source"}.issubset(first)
+    assert {"home_team", "away_team", "status", "status_label", "score", "source", "home_scorers", "away_scorers"}.issubset(first)
     assert any(row["status"] == "pending" for row in payload["matches"])
 
 

@@ -69,6 +69,8 @@ export type Wc2026ResultMatch = {
   group_name?: string | null;
   venue?: string | null;
   stadium?: string | null;
+  home_scorers?: string | null;
+  away_scorers?: string | null;
   source?: string | null;
   updated_at?: string | null;
   advanced_stats?: Record<string, unknown>;
