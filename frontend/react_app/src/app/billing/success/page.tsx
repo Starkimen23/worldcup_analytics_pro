@@ -6,6 +6,7 @@ import { CheckCircle, Clock } from "lucide-react";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { getBillingStatus, type BillingStatus } from "@/lib/api";
+import { SUPPORT_EMAIL, SUPPORT_MAILTO } from "@/lib/brand";
 
 export default function BillingSuccessPage() {
   const [status, setStatus] = useState<BillingStatus | null>(null);
@@ -50,6 +51,13 @@ export default function BillingSuccessPage() {
             <p className="mt-2 text-sm leading-6 text-slate-300">
               Esta pagina no otorga acceso directamente. La fuente de verdad es Supabase actualizado por el webhook de Stripe.
             </p>
+            <p className="mt-2 text-sm leading-6 text-slate-400">
+              Si el acceso tarda en reflejarse, escribe a{" "}
+              <a className="font-bold text-cyan-100 hover:text-white" href={SUPPORT_MAILTO}>
+                {SUPPORT_EMAIL}
+              </a>
+              .
+            </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link href="/account">
                 <Button>Ver mi cuenta</Button>
@@ -64,4 +72,3 @@ export default function BillingSuccessPage() {
     </div>
   );
 }
-

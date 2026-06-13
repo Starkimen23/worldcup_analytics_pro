@@ -6,6 +6,7 @@ import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { getBillingStatus, type BillingStatus } from "@/lib/api";
 import { getStoredToken } from "@/lib/auth";
+import { SUPPORT_EMAIL, SUPPORT_MAILTO } from "@/lib/brand";
 import { canAccessFeature, FEATURE_MIN_PLAN, getMockPlan, normalizePlanName, PLAN_LABELS, type FeatureKey, type PlanName } from "@/lib/plans";
 
 export function FeatureGate({
@@ -68,7 +69,9 @@ export function FeatureGate({
             <h2 className="text-xl font-black text-white">Upgrade requerido</h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">
               Compra el World Cup Pass para desbloquear simulador completo, xG, heatmaps, Data Explorer,
-              jugadores, selecciones y reportes hasta el 20 de julio de 2026.
+              jugadores, selecciones y exportaciones ligeras hasta el 20 de julio de 2026.
+              Si tu acceso no se refleja, escribe a{" "}
+              <a className="font-bold text-cyan-100 hover:text-white" href={SUPPORT_MAILTO}>{SUPPORT_EMAIL}</a>.
             </p>
             <Button
               className="mt-4"

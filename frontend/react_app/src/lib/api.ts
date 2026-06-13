@@ -346,12 +346,6 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return response.json() as Promise<T>;
 }
 
-function authHeaders() {
-  return {
-    ...(getStoredToken() ? { Authorization: `Bearer ${getStoredToken()}` } : {})
-  };
-}
-
 export async function getHealth() {
   return request<ApiHealth>("/health");
 }
@@ -580,27 +574,6 @@ export async function getTeamProfile(team: string) {
   return request<Record<string, unknown>>(`/data/team/${encodeURIComponent(team)}/profile`);
 }
 
-export function pdfReportUrl(path: string) {
-  return `${API_BASE_URL}${path}`;
-}
-
-export function teamPdfReportUrl(team: string) {
-  return pdfReportUrl(`/reports/team/${encodeURIComponent(team)}/pdf`);
-}
-
-export function matchupPdfReportUrl(home: string, away: string) {
-  const params = new URLSearchParams({ home, away });
-  return pdfReportUrl(`/reports/matchup/pdf?${params.toString()}`);
-}
-
-export function tournamentPdfReportUrl() {
-  return pdfReportUrl("/reports/tournament-summary/pdf");
-}
-
-export function groupPdfReportUrl(group: string) {
-  return pdfReportUrl(`/reports/group/${encodeURIComponent(group)}/pdf`);
-}
-
 export async function getTeamHistoricalProfiles() {
   return request<{ teams: Record<string, unknown>[] }>("/analytics/teams/historical");
 }
@@ -640,26 +613,6 @@ export async function createCheckoutSession() {
 
 export async function getBillingStatus() {
   return request<BillingStatus>("/billing/status");
-}
-
-export async function downloadAuthenticatedFile(path: string, filename: string) {
-  const url = `${API_BASE_URL}${path}`;
-  const response = await fetch(url, {
-    headers: authHeaders(),
-    cache: "no-store"
-  });
-  if (!response.ok) {
-    throw new Error(`API ${response.status}: ${response.statusText}`);
-  }
-  const blob = await response.blob();
-  const objectUrl = window.URL.createObjectURL(blob);
-  const anchor = document.createElement("a");
-  anchor.href = objectUrl;
-  anchor.download = filename;
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-  window.URL.revokeObjectURL(objectUrl);
 }
 
 export async function submitFeedback(payload: {

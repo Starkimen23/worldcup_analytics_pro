@@ -9,6 +9,7 @@ def test_nav_config_keeps_inicio_on_dashboard() -> None:
 
     assert '{ href: "/dashboard", label: "Inicio"' in constants
     assert '{ href: "/", label: "Inicio"' not in constants
+    assert 'href: "/reports"' not in constants
 
 
 def test_sidebar_uses_flex_scroll_layout_not_absolute_footer() -> None:

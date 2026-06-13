@@ -24,7 +24,6 @@ import {
   simulateOfficialWorldCupMonteCarlo,
   simulateOfficialWorldCupOnce,
   simulateWorldCupSample,
-  tournamentPdfReportUrl,
   type TournamentOnceSummary,
   type WorldCupSummary
 } from "@/lib/api";
@@ -42,6 +41,7 @@ import {
 import { csvFromRows, downloadText, num, pct, safeValue, topEntries } from "@/lib/formatters";
 import { getMockPlan, type PlanName } from "@/lib/plans";
 import { useI18n } from "@/lib/i18n";
+import { SUPPORT_EMAIL, SUPPORT_MAILTO } from "@/lib/brand";
 
 const tabs = [
   "Configuracion",
@@ -56,7 +56,7 @@ const tabs = [
 
 const PUBLIC_FAST_TOURNAMENTS = 1000;
 const PUBLIC_FAST_MATCH_SIMULATIONS = 500;
-const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contacto@draftanalytica.com";
+const CONTACT_EMAIL = SUPPORT_EMAIL;
 
 type SimpleSimulationType = "realistic" | "conservative" | "upsets";
 
@@ -304,7 +304,7 @@ export default function SimulatorPage() {
             <Alert title="Análisis personalizado" kind="info">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <span>{t("simulator.ctaCustom")}</span>
-                <a className="inline-flex items-center gap-2 font-bold text-cyan-100 hover:text-white" href={`mailto:${CONTACT_EMAIL}`}>
+                <a className="inline-flex items-center gap-2 font-bold text-cyan-100 hover:text-white" href={SUPPORT_MAILTO}>
                   <Mail className="h-4 w-4" />
                   {CONTACT_EMAIL}
                 </a>
@@ -523,10 +523,6 @@ export default function SimulatorPage() {
               <Button variant="secondary" disabled={!fixtures.length} onClick={() => downloadText("wc2026_group_fixtures.csv", csvFromRows(fixtures.map(matchToCsvRow)), "text/csv")}>
                 <Download className="h-4 w-4" />
                 Fixtures de grupo CSV
-              </Button>
-              <Button variant="secondary" onClick={() => window.open(tournamentPdfReportUrl(), "_blank")}>
-                <Download className="h-4 w-4" />
-                Resumen PDF
               </Button>
             </div>
           </Card>

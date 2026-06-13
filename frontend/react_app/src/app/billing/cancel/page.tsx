@@ -2,6 +2,7 @@
 
 import { XCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { SUPPORT_EMAIL, SUPPORT_MAILTO } from "@/lib/brand";
 
 export default function BillingCancelPage() {
   return (
@@ -12,6 +13,12 @@ export default function BillingCancelPage() {
         <p className="mt-2 text-sm leading-6 text-slate-300">
           No se realizo ningun cargo. Puedes volver a pricing cuando quieras completar el World Cup Pass.
         </p>
+        <p className="mt-2 text-sm leading-6 text-slate-400">
+          Soporte:{" "}
+          <a className="font-bold text-cyan-100 hover:text-white" href={SUPPORT_MAILTO}>
+            {SUPPORT_EMAIL}
+          </a>
+        </p>
         <Button className="mt-6" onClick={() => (window.location.href = "/pricing")}>
           Volver a pricing
         </Button>
@@ -19,4 +26,3 @@ export default function BillingCancelPage() {
     </main>
   );
 }
-

@@ -16,7 +16,7 @@ import {
 } from "@/lib/auth";
 import { BrandWatermark } from "@/components/brand/BrandWatermark";
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
-import { PRODUCT_NAME } from "@/lib/brand";
+import { PRODUCT_NAME, SUPPORT_EMAIL, SUPPORT_MAILTO } from "@/lib/brand";
 import { useI18n } from "@/lib/i18n";
 
 export function LoginForm() {
@@ -232,6 +232,12 @@ export function LoginForm() {
         {t("auth.clearSession")}
       </button>
       {sessionMessage ? <p className="mt-3 text-center text-xs text-cyan-200">{sessionMessage}</p> : null}
+      <p className="mt-4 text-center text-xs leading-5 text-slate-500">
+        Soporte:{" "}
+        <a className="font-bold text-cyan-100 hover:text-white" href={SUPPORT_MAILTO}>
+          {SUPPORT_EMAIL}
+        </a>
+      </p>
     </form>
   );
 }

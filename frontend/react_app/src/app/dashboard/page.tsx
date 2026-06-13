@@ -9,7 +9,6 @@ import {
   BookOpen,
   CheckCircle2,
   Database,
-  Download,
   FileText,
   Network,
   Shield,
@@ -19,7 +18,7 @@ import {
   Users
 } from "lucide-react";
 import { Card } from "@/components/ui/Card";
-import { COMPANY_NAME, PRODUCT_NAME } from "@/lib/brand";
+import { COMPANY_NAME, MISSION_STATEMENT, PRODUCT_NAME, SUPPORT_EMAIL, SUPPORT_MAILTO, VISION_STATEMENT } from "@/lib/brand";
 import { useI18n } from "@/lib/i18n";
 
 const entryPlans = [
@@ -50,7 +49,7 @@ const entryPlans = [
       "Probabilidades v4, xG auxiliar y heatmap de marcadores",
       "Explorador de datos",
       "Jugadores y selecciones",
-      "Reportes y escenarios"
+      "Escenarios y exportaciones ligeras"
     ]
   }
 ];
@@ -84,12 +83,6 @@ const coreModules: Array<{
     description: "Sigue la estructura del Mundial 2026 y revisa como se acomodan los escenarios.",
     href: "/groups",
     icon: Network
-  },
-  {
-    title: "Reportes",
-    description: "Accede a insights y visualizaciones para seguir el torneo con mas criterio.",
-    href: "/reports",
-    icon: Download
   }
 ];
 
@@ -144,9 +137,9 @@ const evidenceItems: Array<{
   },
   {
     title: "Escenarios de torneo",
-    description: "Simulacion y reportes para convertir preguntas del Mundial en recorridos explorables.",
+    description: "Simulaciones para convertir preguntas del Mundial en recorridos explorables.",
     icon: Network,
-    href: "/reports"
+    href: "/simulator"
   },
   {
     title: "Metodologia abierta",
@@ -241,7 +234,7 @@ export default function DashboardPage() {
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <MiniStat icon={BarChart3} label="Rankings" value="Comparables" />
-              <MiniStat icon={Download} label="Reportes" value="Listos" />
+              <MiniStat icon={Database} label="Exportaciones" value="Ligeras" />
             </div>
           </div>
         </div>
@@ -254,6 +247,16 @@ export default function DashboardPage() {
             <h2 className="mt-2 text-3xl font-black leading-tight text-white">Una empresa de datos futbolisticos con vision global.</h2>
           </div>
           <div className="space-y-4 text-sm leading-7 text-slate-300 sm:text-base">
+            <div className="grid gap-3 md:grid-cols-2">
+              <div className="rounded-2xl border border-gold/25 bg-command-950/45 p-4">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold">Mision</p>
+                <p className="mt-2 text-sm leading-6 text-slate-200">{MISSION_STATEMENT}</p>
+              </div>
+              <div className="rounded-2xl border border-cyan-300/25 bg-command-950/45 p-4">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-200">Vision</p>
+                <p className="mt-2 text-sm leading-6 text-slate-200">{VISION_STATEMENT}</p>
+              </div>
+            </div>
             {visionParagraphs.map((paragraph) => (
               <p key={paragraph} className={paragraph === visionParagraphs[3] ? "font-black text-white" : ""}>
                 {paragraph}
@@ -286,7 +289,7 @@ export default function DashboardPage() {
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {coreModules.map((module) => (
             <ModuleCard key={module.title} {...module} />
           ))}
@@ -370,7 +373,13 @@ export default function DashboardPage() {
             <h2 className="mt-2 text-3xl font-black text-white">Explora hoy o desbloquea la experiencia completa.</h2>
             <p className="mt-3 text-sm leading-6 text-slate-300">
               El acceso gratuito sirve para conocer la experiencia; el World Cup Pass esta pensado para seguir el Mundial
-              completo con simulaciones, comparativas y reportes.
+              completo con simulaciones, comparativas y exportaciones ligeras.
+            </p>
+            <p className="mt-2 text-sm leading-6 text-slate-400">
+              Soporte:{" "}
+              <a className="font-bold text-cyan-100 hover:text-white" href={SUPPORT_MAILTO}>
+                {SUPPORT_EMAIL}
+              </a>
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">

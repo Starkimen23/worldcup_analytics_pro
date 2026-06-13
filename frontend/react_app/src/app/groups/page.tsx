@@ -1,15 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Download } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardHeader } from "@/components/ui/Card";
-import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Input";
 import { GroupTable } from "@/components/tables/GroupTable";
 import { DataTable } from "@/components/tables/DataTable";
 import { Alert } from "@/components/ui/Alert";
-import { getOfficialGroups, groupPdfReportUrl } from "@/lib/api";
+import { getOfficialGroups } from "@/lib/api";
 import { adaptOfficialGroups, type UiOfficialGroup } from "@/lib/adapters";
 import { formatRank, num } from "@/lib/formatters";
 
@@ -88,12 +86,6 @@ export default function GroupsPage() {
               { key: "cobertura", label: "Cobertura" }
             ]}
           />
-          <div className="mt-5">
-            <Button variant="secondary" onClick={() => window.open(groupPdfReportUrl(selectedGroup), "_blank")}>
-              <Download className="h-4 w-4" />
-              Descargar reporte PDF del grupo
-            </Button>
-          </div>
         </Card>
       ) : null}
     </div>

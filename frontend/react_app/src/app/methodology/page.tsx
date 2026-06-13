@@ -9,7 +9,7 @@ const pipeline = [
   { title: "Draft Analytica v4.1", icon: BrainCircuit, text: "Probabilidades 1X2 con Elo dinamico, forma reciente, sede neutral, pesos de clase y calibracion por temperatura." },
   { title: "Poisson v3.1", icon: LineChart, text: "Motor auxiliar para marcadores probables, goles esperados y heatmap de scorelines." },
   { title: "Simulacion", icon: Shuffle, text: "Monte Carlo del torneo completo de 48 selecciones usando el motor Poisson auxiliar." },
-  { title: "Reportes", icon: Trophy, text: "Lecturas por partido, fase, campeon, grupos y outputs descargables." }
+  { title: "Exportaciones", icon: Trophy, text: "Lecturas por partido, fase, campeon, grupos y outputs descargables ligeros." }
 ];
 
 export default function MethodologyPage() {

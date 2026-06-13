@@ -8,7 +8,7 @@ import { Card, CardHeader } from "@/components/ui/Card";
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
 import { createCheckoutSession, getBillingStatus, type BillingStatus } from "@/lib/api";
 import { getStoredToken } from "@/lib/auth";
-import { PRODUCT_NAME } from "@/lib/brand";
+import { PRODUCT_NAME, SUPPORT_EMAIL, SUPPORT_MAILTO } from "@/lib/brand";
 import { useI18n } from "@/lib/i18n";
 
 export default function PricingPage() {
@@ -95,7 +95,7 @@ export default function PricingPage() {
               "xG y heatmap de marcadores",
               "Data Explorer",
               "Jugadores y selecciones",
-              "Reportes y escenarios disponibles"
+              "Escenarios y exportaciones ligeras"
             ]}
           />
           <Button className="mt-6 w-full" variant="gold" disabled={loading || checkoutLoading || status?.has_pro_access} onClick={startCheckout}>
@@ -118,6 +118,12 @@ export default function PricingPage() {
           </Button>
         </Card>
       </div>
+      <p className="mt-6 text-center text-sm text-slate-400">
+        Soporte:{" "}
+        <a className="font-bold text-cyan-100 hover:text-white" href={SUPPORT_MAILTO}>
+          {SUPPORT_EMAIL}
+        </a>
+      </p>
     </main>
   );
 }

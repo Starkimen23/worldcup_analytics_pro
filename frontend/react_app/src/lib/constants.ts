@@ -1,5 +1,5 @@
 import { MODEL_DESCRIPTIONS, MODEL_LABELS } from "@/lib/displayLabels";
-import { AUTHOR_NAME, PRODUCT_NAME } from "@/lib/brand";
+import { AUTHOR_NAME, PRODUCT_NAME, SUPPORT_EMAIL } from "@/lib/brand";
 import { API_BASE_URL } from "@/lib/apiConfig";
 
 export { API_BASE_URL };
@@ -34,6 +34,7 @@ export const SCORELINE_FALLBACK_MODEL_VERSION = "ensemble_v3_1";
 export const BRAND = {
   name: PRODUCT_NAME,
   author: AUTHOR_NAME,
+  supportEmail: SUPPORT_EMAIL,
   disclaimer:
     "Analisis probabilistico. No garantiza resultados deportivos y no constituye asesoria financiera ni recomendacion de apuestas."
 };
@@ -53,7 +54,6 @@ export const NAV_ITEMS = [
   { href: "/simulator", label: "Simulador Mundial 2026", labelKey: "nav.simulator", icon: "Trophy", section: "tournament", feature: "simulator_full" },
   { href: "/results", label: "Resultados", labelKey: "nav.results", icon: "CalendarCheck", section: "tournament", feature: "rankings_limited" },
   { href: "/groups", label: "Grupos Oficiales", labelKey: "nav.groups", icon: "Network", section: "tournament", feature: "rankings_limited" },
-  { href: "/reports", label: "Reportes", labelKey: "nav.reports", icon: "Download", section: "tournament", feature: "pdf_reports" },
   { href: "/data-explorer", label: "Explorador de Datos", labelKey: "nav.dataExplorer", icon: "Database", section: "data", feature: "data_explorer" },
   { href: "/players", label: "Jugadores", labelKey: "nav.players", icon: "Users", section: "data", feature: "players_explorer" },
   { href: "/matches", label: "Historial de Partidos", labelKey: "nav.matches", icon: "History", section: "data", feature: "data_explorer" },

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
 import { registerBeta } from "@/lib/auth";
-import { PRODUCT_NAME } from "@/lib/brand";
+import { PRODUCT_NAME, SUPPORT_EMAIL, SUPPORT_MAILTO } from "@/lib/brand";
 import { useI18n } from "@/lib/i18n";
 
 export function RegisterForm() {
@@ -143,6 +143,12 @@ function RegisterFormInner() {
       <p className="mt-5 text-center text-xs leading-5 text-slate-500">
         Draft Analytica no ofrece servicios de apuestas. El pase da acceso a herramientas de análisis,
         visualización y comprensión del fútbol.
+      </p>
+      <p className="mt-3 text-center text-xs leading-5 text-slate-500">
+        Soporte:{" "}
+        <a className="font-bold text-cyan-100 hover:text-white" href={SUPPORT_MAILTO}>
+          {SUPPORT_EMAIL}
+        </a>
       </p>
     </div>
   );

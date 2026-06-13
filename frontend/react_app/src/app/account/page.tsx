@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { getBillingStatus, type BillingStatus } from "@/lib/api";
 import { getStoredUser } from "@/lib/auth";
+import { SUPPORT_EMAIL, SUPPORT_MAILTO } from "@/lib/brand";
 
 export default function AccountPage() {
   const [status, setStatus] = useState<BillingStatus | null>(null);
@@ -44,8 +45,14 @@ export default function AccountPage() {
             <p className="font-bold text-white">{active ? "World Cup Pass activo" : "World Cup Pass no activo"}</p>
             <p className="mt-1 text-sm leading-6 text-slate-300">
               {active
-                ? "Tienes acceso a simulador completo, Match Center, Data Explorer, jugadores, selecciones y reportes."
+                ? "Tienes acceso a simulador completo, Match Center, Data Explorer, jugadores, selecciones y exportaciones ligeras."
                 : "Compra el pass para desbloquear la experiencia completa del Mundial 2026."}
+            </p>
+            <p className="mt-2 text-sm leading-6 text-slate-400">
+              Soporte:{" "}
+              <a className="font-bold text-cyan-100 hover:text-white" href={SUPPORT_MAILTO}>
+                {SUPPORT_EMAIL}
+              </a>
             </p>
             {!active ? (
               <Link href="/pricing">
@@ -67,4 +74,3 @@ function Info({ label, value }: { label: string; value: string }) {
     </div>
   );
 }
-

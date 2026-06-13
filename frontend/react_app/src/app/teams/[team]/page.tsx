@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Download } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { FeatureGate } from "@/components/auth/FeatureGate";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { MetricCard } from "@/components/cards/MetricCard";
@@ -10,13 +10,11 @@ import { RatingRadarChart } from "@/components/charts/RatingRadarChart";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { Alert } from "@/components/ui/Alert";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
 import { DataTable } from "@/components/tables/DataTable";
 import {
   getOfficialGroups,
   getPlayerSummary,
   getRankings,
-  teamPdfReportUrl,
   type RankingRow,
   type SummaryTableResponse
 } from "@/lib/api";
@@ -121,10 +119,6 @@ export default function TeamDetailPage({ params }: { params: { team: string } })
           Cobertura: {badges.join(", ")}. Las señales avanzadas dependen de disponibilidad por seleccion.
               </p>
             </div>
-            <Button className="mt-5" variant="secondary" onClick={() => window.open(teamPdfReportUrl(displayName), "_blank")}>
-              <Download className="h-4 w-4" />
-              Descargar reporte de seleccion
-            </Button>
           </Card>
         </div>
 
