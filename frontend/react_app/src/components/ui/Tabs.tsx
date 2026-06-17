@@ -5,18 +5,22 @@ import { clsx } from "clsx";
 export function Tabs({
   tabs,
   active,
-  onChange
+  onChange,
+  className
 }: {
   tabs: string[];
   active: string;
   onChange: (tab: string) => void;
+  className?: string;
 }) {
   return (
-    <div className="flex flex-wrap gap-2 rounded-2xl border border-line bg-white/[0.03] p-1">
+    <div className={clsx("flex flex-wrap gap-2 rounded-xl border border-line bg-command-950/95 p-1 backdrop-blur-xl", className)} role="tablist">
       {tabs.map((tab) => (
         <button
           key={tab}
           onClick={() => onChange(tab)}
+          role="tab"
+          aria-selected={active === tab}
           className={clsx(
             "rounded-xl px-3 py-2 text-sm font-semibold transition",
             active === tab

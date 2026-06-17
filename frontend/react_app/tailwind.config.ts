@@ -10,22 +10,22 @@ const config: Config = {
     extend: {
       colors: {
         command: {
-          950: "#07111f",
-          900: "#0b1628",
-          850: "#101d32",
-          800: "#14243d",
-          700: "#1E3A5F"
+          950: "rgb(var(--command-950) / <alpha-value>)",
+          900: "rgb(var(--command-900) / <alpha-value>)",
+          850: "rgb(var(--command-850) / <alpha-value>)",
+          800: "rgb(var(--command-800) / <alpha-value>)",
+          700: "rgb(var(--command-700) / <alpha-value>)"
         },
         pitch: {
-          500: "#2dd46f",
-          600: "#16a34a"
+          500: "rgb(var(--pitch-500) / <alpha-value>)",
+          600: "rgb(var(--pitch-600) / <alpha-value>)"
         },
         cyan: {
-          400: "#22d3ee",
-          500: "#06b6d4"
+          400: "rgb(var(--cyan-400) / <alpha-value>)",
+          500: "rgb(var(--cyan-500) / <alpha-value>)"
         },
-        gold: "#C4A84B",
-        line: "rgba(148, 163, 184, 0.22)"
+        gold: "rgb(var(--gold) / <alpha-value>)",
+        line: "rgb(var(--line) / <alpha-value>)"
       },
       fontFamily: {
         sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],

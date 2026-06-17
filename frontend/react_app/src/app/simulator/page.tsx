@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
-import { Download, Mail, Play, Trophy } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { CircleStop, Download, Mail, Play, Trophy } from "lucide-react";
 import { FeatureGate } from "@/components/auth/FeatureGate";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardHeader } from "@/components/ui/Card";
@@ -11,6 +11,7 @@ import { Select } from "@/components/ui/Input";
 import { Tabs } from "@/components/ui/Tabs";
 import { Alert } from "@/components/ui/Alert";
 import { MetricCard } from "@/components/cards/MetricCard";
+import { ModelContextPanel } from "@/components/cards/ModelContextPanel";
 import { GroupTable } from "@/components/tables/GroupTable";
 import { DataTable } from "@/components/tables/DataTable";
 import { BarChartCard } from "@/components/charts/BarChartCard";
@@ -86,6 +87,7 @@ export default function SimulatorPage() {
   const [elapsedLoadingSeconds, setElapsedLoadingSeconds] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [lastSeed, setLastSeed] = useState<number | null>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     setPlan(getMockPlan());
@@ -101,7 +103,7 @@ export default function SimulatorPage() {
   }, []);
 
   useEffect(() => {
-    if (!loadingMonteCarlo) {
+    if (!loadingMonteCarlo && !loadingOnce) {
       setElapsedLoadingSeconds(0);
       return;
     }
@@ -110,7 +112,12 @@ export default function SimulatorPage() {
       setElapsedLoadingSeconds(Math.round((Date.now() - startedAt) / 1000));
     }, 1000);
     return () => window.clearInterval(timer);
-  }, [loadingMonteCarlo]);
+  }, [loadingMonteCarlo, loadingOnce]);
+
+  const isSimulating = loadingMonteCarlo || loadingOnce;
+  const estimatedProgress = isSimulating
+    ? Math.min(92, Math.max(8, Math.round((1 - Math.exp(-(elapsedLoadingSeconds + 1) / 8)) * 100)))
+    : 0;
 
   const summary = useMemo(() => adaptWorldCupSummary(summaryRaw), [summaryRaw]);
   const once = useMemo(() => adaptTournamentSimulation(onceRaw), [onceRaw]);
@@ -131,6 +138,8 @@ export default function SimulatorPage() {
   );
 
   async function runMonteCarlo() {
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
     setLoadingMonteCarlo(true);
     setError(null);
     setUsedFallbackEndpoint(false);
@@ -165,29 +174,36 @@ export default function SimulatorPage() {
         sampling_mode: config.samplingMode,
         calibration_mode: config.calibrationMode,
         max_goals: config.maxGoals
-      });
+      }, controller.signal);
       setSummaryRaw(payload);
       setActive("Probabilidades");
+      scrollToSimulationResults();
     } catch (err) {
+      if (isAbortError(err)) return;
       try {
         const fallbackPayload = await simulateWorldCupSample({
           n_tournaments: config.nTournaments,
           n_match_simulations: config.nMatchSimulations,
           random_seed: config.randomSeed,
           model_version: config.modelVersion
-        });
+        }, controller.signal);
         setSummaryRaw(fallbackPayload);
         setUsedFallbackEndpoint(true);
         setActive("Probabilidades");
-      } catch {
+        scrollToSimulationResults();
+      } catch (fallbackError) {
+        if (isAbortError(fallbackError)) return;
         setError(err instanceof Error ? err.message : "Error desconocido");
       }
     } finally {
       setLoadingMonteCarlo(false);
+      abortControllerRef.current = null;
     }
   }
 
   async function runSingleTournament() {
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
     setLoadingOnce(true);
     setError(null);
     const runSeed = Math.floor(Math.random() * 1_000_000_000);
@@ -217,14 +233,22 @@ export default function SimulatorPage() {
         sampling_mode: config.samplingMode,
         calibration_mode: config.calibrationMode,
         max_goals: config.maxGoals
-      });
+      }, controller.signal);
       setOnceRaw(payload);
       setActive("Fase de Grupos");
+      scrollToSimulationResults();
     } catch (err) {
+      if (isAbortError(err)) return;
       setError(err instanceof Error ? err.message : "Error desconocido");
     } finally {
       setLoadingOnce(false);
+      abortControllerRef.current = null;
     }
+  }
+
+  function cancelSimulation() {
+    abortControllerRef.current?.abort();
+    setError(null);
   }
 
   return (
@@ -250,13 +274,16 @@ export default function SimulatorPage() {
         </Link>.
       </Alert>
 
+      <ModelContextPanel compact />
+
 <div className="grid gap-4 md:grid-cols-3">
   <MetricCard title="Grupos oficiales" value={groups.length || "No disponible"} subtitle="A-L, 4 selecciones por grupo" />
   <MetricCard title="Partidos de grupo" value={fixtures.length || "No disponible"} subtitle="72 partidos generados desde calendario oficial" />
   <MetricCard title="Modelo de torneo" value="Draft Analytica v4.1" subtitle="Modelo predictivo integral" />
 </div>
 
-      <Tabs tabs={tabs} active={active} onChange={setActive} />
+      <Tabs tabs={tabs} active={active} onChange={setActive} className="sticky top-20 z-20" />
+      <div id="simulation-results" className="scroll-mt-32" />
       {error ? <Alert title="Error de simulacion" kind="error">{error}</Alert> : null}
       {usedFallbackEndpoint ? (
         <Alert title="Simulacion de respaldo" kind="warning">
@@ -292,15 +319,33 @@ export default function SimulatorPage() {
               </p>
             </div>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Button onClick={runMonteCarlo} disabled={loadingMonteCarlo}>
+              <Button onClick={runMonteCarlo} disabled={isSimulating}>
                 <Play className="h-4 w-4" />
-                {loadingMonteCarlo ? `${t("simulator.running")} ${elapsedLoadingSeconds}s` : t("simulator.run")}
+                {loadingMonteCarlo ? t("simulator.running") : t("simulator.run")}
               </Button>
-              <Button variant="gold" onClick={runSingleTournament} disabled={loadingOnce}>
+              <Button variant="gold" onClick={runSingleTournament} disabled={isSimulating}>
                 <Trophy className="h-4 w-4" />
                 {loadingOnce ? "Simulando camino..." : t("simulator.path")}
               </Button>
+              {isSimulating ? (
+                <Button variant="secondary" onClick={cancelSimulation}>
+                  <CircleStop className="h-4 w-4" />
+                  Cancelar
+                </Button>
+              ) : null}
             </div>
+            {isSimulating ? (
+              <div className="mt-4 rounded-xl border border-cyan-300/30 bg-cyan-400/10 p-4" role="status" aria-live="polite">
+                <div className="flex items-center justify-between gap-3 text-sm">
+                  <span className="font-semibold text-cyan-100">Procesando escenarios</span>
+                  <span className="data-mono text-slate-200">{estimatedProgress}% · {elapsedLoadingSeconds}s</span>
+                </div>
+                <div className="mt-3 h-2 overflow-hidden rounded-full bg-command-950" role="progressbar" aria-label="Progreso estimado de simulación" aria-valuemin={0} aria-valuemax={100} aria-valuenow={estimatedProgress}>
+                  <div className="h-full rounded-full bg-cyan-400 transition-[width] duration-500" style={{ width: `${estimatedProgress}%` }} />
+                </div>
+                <p className="mt-2 text-xs leading-5 text-slate-300">Progreso estimado según el tiempo transcurrido. Puedes cancelar sin perder resultados anteriores.</p>
+              </div>
+            ) : null}
             <Alert title="Análisis personalizado" kind="info">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <span>{t("simulator.ctaCustom")}</span>
@@ -540,6 +585,16 @@ export default function SimulatorPage() {
     </div>
     </FeatureGate>
   );
+}
+
+function scrollToSimulationResults() {
+  window.setTimeout(() => {
+    document.getElementById("simulation-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 80);
+}
+
+function isAbortError(error: unknown) {
+  return error instanceof DOMException && error.name === "AbortError";
 }
 
 function LabeledControl({ label, children }: { label: string; children: React.ReactNode }) {

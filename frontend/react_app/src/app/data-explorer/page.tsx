@@ -33,6 +33,9 @@ export default function DataExplorerPage() {
   const [result, setResult] = useState("");
   const [venue, setVenue] = useState("");
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(50);
+  const [sortBy, setSortBy] = useState("date");
+  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
   const [table, setTable] = useState<DataTableResponse | SummaryTableResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -52,13 +55,13 @@ export default function DataExplorerPage() {
     setError(null);
     const request =
       selected === "matches"
-        ? getMatchHistory({ page, page_size: 50, search, team, tournament, year, phase, result, venue, sort_by: "date", sort_dir: "asc" })
-        : getDataTable(selected, { page, page_size: 50, search });
+        ? getMatchHistory({ page, page_size: pageSize, search, team, tournament, year, phase, result, venue, sort_by: sortBy || "date", sort_dir: sortDirection })
+        : getDataTable(selected, { page, page_size: pageSize, search, sort_by: sortBy || undefined, sort_dir: sortDirection });
     request
       .then(setTable)
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
-  }, [selected, page, search, team, tournament, year, phase, result, venue]);
+  }, [selected, page, pageSize, search, team, tournament, year, phase, result, venue, sortBy, sortDirection]);
 
   const dataset = datasets.find((row) => row.dataset === selected);
   const columns = useMemo(
@@ -82,7 +85,7 @@ export default function DataExplorerPage() {
         <Card>
           <CardHeader title="Dataset" subtitle="Partidos usa vista curada con marcador, resultado y filtros dedicados; otros datasets mantienen columnas priorizadas." />
           <div className="grid gap-3 lg:grid-cols-[1fr_1fr_auto]">
-            <Select value={selected} onChange={(event) => { setSelected(event.target.value); setPage(1); setSearch(""); }}>
+            <Select value={selected} onChange={(event) => { const value = event.target.value; setSelected(value); setPage(1); setSearch(""); setSortBy(value === "matches" ? "date" : ""); setSortDirection("asc"); }}>
               {datasets.map((row) => (
                 <option key={String(row.dataset)} value={String(row.dataset)}>
                   {safeValue(row.description)} ({safeValue(row.dataset)})
@@ -131,11 +134,24 @@ export default function DataExplorerPage() {
             title={safeValue(dataset?.description, "Tabla seleccionada")}
             subtitle={`Pagina ${page} de datos reales. Columnas priorizadas para lectura de usuario final.`}
           />
-          <DataTable rows={table?.rows || []} columns={columns} empty="No hay filas para esta busqueda." />
-          <div className="mt-4 flex gap-3">
-            <Button variant="ghost" disabled={page <= 1} onClick={() => setPage((value) => Math.max(1, value - 1))}>Anterior</Button>
-            <Button variant="ghost" disabled={!table || table.page * table.page_size >= table.filtered_rows} onClick={() => setPage((value) => value + 1)}>Siguiente</Button>
-          </div>
+          <DataTable
+            rows={table?.rows || []}
+            columns={columns}
+            empty="No hay filas para esta busqueda."
+            searchable={false}
+            serverPagination={{
+              page: table?.page || page,
+              pageSize: table?.page_size || pageSize,
+              totalRows: table?.filtered_rows || 0,
+              onPageChange: setPage,
+              onPageSizeChange: (value) => { setPageSize(value); setPage(1); }
+            }}
+            sort={{
+              key: sortBy,
+              direction: sortDirection,
+              onChange: (key, direction) => { setSortBy(key); setSortDirection(direction); setPage(1); }
+            }}
+          />
         </Card>
       </div>
     </FeatureGate>

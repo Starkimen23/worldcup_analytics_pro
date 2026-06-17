@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/Badge";
 import { MobileNavDrawer } from "@/components/layout/MobileNavDrawer";
 import { COMPANY_NAME, PRODUCT_NAME } from "@/lib/brand";
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
+import { AccessibilityControls } from "@/components/layout/AccessibilityControls";
 import { useI18n } from "@/lib/i18n";
 
 export function Topbar() {
@@ -37,6 +38,7 @@ export function Topbar() {
           </div>
         </div>
         <div className="flex min-w-0 flex-wrap items-center justify-end gap-3">
+          <AccessibilityControls compact />
           <LanguageToggle compact />
           <Badge variant={hasFullAccess ? "gold" : "blue"}>
             <Sparkles className="h-3 w-3" />

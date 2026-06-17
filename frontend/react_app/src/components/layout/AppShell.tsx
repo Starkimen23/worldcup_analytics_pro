@@ -6,13 +6,21 @@ import { FeedbackButton } from "@/components/feedback/FeedbackButton";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Topbar } from "@/components/layout/Topbar";
 import { BrandWatermark } from "@/components/brand/BrandWatermark";
+import { AccessibilityControls } from "@/components/layout/AccessibilityControls";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const publicRoutes = ["/", "/login", "/register", "/pricing", "/wc2026-pass", "/billing/cancel"];
 
   if (publicRoutes.includes(pathname)) {
-    return <div className="min-h-screen">{children}</div>;
+    return (
+      <div className="min-h-screen">
+        <div className="fixed right-4 top-4 z-50">
+          <AccessibilityControls compact />
+        </div>
+        {children}
+      </div>
+    );
   }
 
   return (

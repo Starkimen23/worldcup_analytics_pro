@@ -22,12 +22,16 @@ export default function MatchesPage() {
   const [tournament, setTournament] = useState("");
   const [table, setTable] = useState<SummaryTableResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(50);
+  const [sortBy, setSortBy] = useState("date");
+  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
 
   useEffect(() => {
-    getMatchHistory({ page: 1, page_size: 100, search, team, phase, result, venue, year, tournament, sort_by: "date", sort_dir: "asc" })
+    getMatchHistory({ page, page_size: pageSize, search, team, phase, result, venue, year, tournament, sort_by: sortBy, sort_dir: sortDirection })
       .then(setTable)
       .catch((err) => setError(err.message));
-  }, [search, team, phase, result, venue, year, tournament]);
+  }, [page, pageSize, phase, result, search, sortBy, sortDirection, team, tournament, venue, year]);
 
   const columns = useMemo(
     () => [
@@ -68,24 +72,40 @@ export default function MatchesPage() {
       <Card>
         <CardHeader title="Filtros" subtitle="Busca por seleccion, torneo, fase, anio o texto libre." />
         <div className="grid gap-3 md:grid-cols-3 xl:grid-cols-[1fr_1fr_1fr_120px_auto]">
-          <Input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Buscar texto" />
-          <Input value={team} onChange={(event) => setTeam(event.target.value)} placeholder="Seleccion" />
-          <Input value={phase} onChange={(event) => setPhase(event.target.value)} placeholder="Fase" />
-          <Input value={year} onChange={(event) => setYear(event.target.value)} placeholder="Anio" />
+          <Input value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} placeholder="Buscar texto" />
+          <Input value={team} onChange={(event) => { setTeam(event.target.value); setPage(1); }} placeholder="Seleccion" />
+          <Input value={phase} onChange={(event) => { setPhase(event.target.value); setPage(1); }} placeholder="Fase" />
+          <Input value={year} onChange={(event) => { setYear(event.target.value); setPage(1); }} placeholder="Anio" />
           <Button variant="secondary" disabled={!table?.rows?.length} onClick={() => table && downloadText("historial_partidos.csv", csvFromRows(table.rows), "text/csv")}>
             <Download className="h-4 w-4" />
             Descargar CSV
           </Button>
         </div>
         <div className="mt-3 grid gap-3 md:grid-cols-3">
-          <Input value={tournament} onChange={(event) => setTournament(event.target.value)} placeholder="Torneo especifico, por ejemplo 2022 FIFA Men's World Cup" />
-          <Input value={result} onChange={(event) => setResult(event.target.value)} placeholder="Resultado: Gana local, Gana visitante, Empate" />
-          <Input value={venue} onChange={(event) => setVenue(event.target.value)} placeholder="Local/visitante: home o away" />
+          <Input value={tournament} onChange={(event) => { setTournament(event.target.value); setPage(1); }} placeholder="Torneo especifico, por ejemplo 2022 FIFA Men's World Cup" />
+          <Input value={result} onChange={(event) => { setResult(event.target.value); setPage(1); }} placeholder="Resultado: Gana local, Gana visitante, Empate" />
+          <Input value={venue} onChange={(event) => { setVenue(event.target.value); setPage(1); }} placeholder="Local/visitante: home o away" />
         </div>
       </Card>
       <Card>
         <CardHeader title="Partidos historicos" subtitle={`${table?.filtered_rows ?? 0} filas encontradas. Marcador calculado desde matches.score con fallback a goles local/visitante.`} />
-        <DataTable rows={table?.rows || []} columns={columns} />
+        <DataTable
+          rows={table?.rows || []}
+          columns={columns}
+          searchable={false}
+          serverPagination={{
+            page: table?.page || page,
+            pageSize: table?.page_size || pageSize,
+            totalRows: table?.filtered_rows || 0,
+            onPageChange: setPage,
+            onPageSizeChange: (value) => { setPageSize(value); setPage(1); }
+          }}
+          sort={{
+            key: sortBy,
+            direction: sortDirection,
+            onChange: (key, direction) => { setSortBy(key); setSortDirection(direction); setPage(1); }
+          }}
+        />
       </Card>
     </div>
     </FeatureGate>

@@ -108,6 +108,9 @@ const translations: Record<Language, Record<string, string>> = {
     "results.subtitle": "Partidos jugados, en vivo y pendientes con marcador solo cuando existe dato real.",
     "results.empty": "Todavía no hay resultados cargados.",
     "results.error": "No se pudieron cargar resultados.",
+    "results.liveSection": "En vivo",
+    "results.finalSection": "Finalizados",
+    "results.pendingSection": "Pendientes",
     "signals.badge": "Señales",
     "signals.title": "Señales y Contexto"
   },
@@ -206,6 +209,9 @@ const translations: Record<Language, Record<string, string>> = {
     "results.subtitle": "Played, live and pending matches. Scores appear only when real data exists.",
     "results.empty": "No results have been loaded yet.",
     "results.error": "Results could not be loaded.",
+    "results.liveSection": "Live",
+    "results.finalSection": "Completed",
+    "results.pendingSection": "Upcoming",
     "signals.badge": "Signals",
     "signals.title": "Signals & Context"
   }

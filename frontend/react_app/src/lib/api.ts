@@ -338,6 +338,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       cache: "no-store"
     });
   } catch (error) {
+    if (error instanceof DOMException && error.name === "AbortError") {
+      throw error;
+    }
     logApiDiagnostic("fetch_error", { path, url, error });
     throw new Error(`No se pudo conectar con FastAPI en ${API_BASE_URL}. Verifica backend, CORS y NEXT_PUBLIC_API_BASE_URL.`);
   }
@@ -402,9 +405,10 @@ export async function simulateWorldCupOfficial(payload: {
   calibration_mode?: string;
   engine?: string;
   max_goals?: number;
-}) {
+}, signal?: AbortSignal) {
   return request<WorldCupSummary>("/simulate/world-cup-2026/official", {
     method: "POST",
+    signal,
     body: JSON.stringify({
       n_tournaments: 1000,
       n_match_simulations: 1000,
@@ -432,8 +436,8 @@ export async function simulateOfficialWorldCupMonteCarlo(payload: {
   calibration_mode?: string;
   engine?: string;
   max_goals?: number;
-}) {
-  return simulateWorldCupOfficial(payload);
+}, signal?: AbortSignal) {
+  return simulateWorldCupOfficial(payload, signal);
 }
 
 export async function simulateOfficialWorldCupOnce(payload: {
@@ -442,9 +446,10 @@ export async function simulateOfficialWorldCupOnce(payload: {
   sampling_mode?: string;
   calibration_mode?: string;
   max_goals?: number;
-}) {
+}, signal?: AbortSignal) {
   return request<TournamentOnceSummary>("/simulate/world-cup-2026/official/once", {
     method: "POST",
+    signal,
     body: JSON.stringify({
       random_seed: 42,
       model_version: DEFAULT_MODEL_VERSION,
@@ -461,9 +466,10 @@ export async function simulateWorldCupSample(payload: {
   n_match_simulations?: number;
   random_seed?: number;
   model_version?: string;
-}) {
+}, signal?: AbortSignal) {
   return request<WorldCupSummary>("/simulate/world-cup-2026/sample", {
     method: "POST",
+    signal,
     body: JSON.stringify({
       n_tournaments: 50,
       n_match_simulations: 200,

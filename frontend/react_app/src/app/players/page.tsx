@@ -23,15 +23,19 @@ export default function PlayersPage() {
   const [table, setTable] = useState<SummaryTableResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(50);
+  const [sortBy, setSortBy] = useState("goals");
+  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc");
 
   useEffect(() => {
     setLoading(true);
     setError(null);
-    getPlayerSummary({ page: 1, page_size: 100, search, team, position, tournament, sort_by: "goals", sort_dir: "desc" })
+    getPlayerSummary({ page, page_size: pageSize, search, team, position, tournament, sort_by: sortBy, sort_dir: sortDirection })
       .then(setTable)
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
-  }, [search, team, position, tournament]);
+  }, [page, pageSize, position, search, sortBy, sortDirection, team, tournament]);
 
   const rows = table?.rows || [];
   const hasMarketValue = rows.some((row) => row.market_value_eur !== null && row.market_value_eur !== undefined && row.market_value_eur !== "");
@@ -83,16 +87,16 @@ export default function PlayersPage() {
       <Card>
         <CardHeader title="Filtros" subtitle="La posicion se consolida en un solo campo; se ocultan columnas vacias o de bajo valor para el usuario final." />
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-[1fr_1fr_220px_1fr_auto]">
-          <Input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Buscar jugador o seleccion" />
-          <Input value={team} onChange={(event) => setTeam(event.target.value)} placeholder="Seleccion" />
-          <Select value={position} onChange={(event) => setPosition(event.target.value)}>
+          <Input value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} placeholder="Buscar jugador o seleccion" />
+          <Input value={team} onChange={(event) => { setTeam(event.target.value); setPage(1); }} placeholder="Seleccion" />
+          <Select value={position} onChange={(event) => { setPosition(event.target.value); setPage(1); }}>
             {positions.map((item) => (
               <option key={item || "all"} value={item}>
                 {item || "Todas las posiciones"}
               </option>
             ))}
           </Select>
-          <Input value={tournament} onChange={(event) => setTournament(event.target.value)} placeholder="Torneo o anio" />
+          <Input value={tournament} onChange={(event) => { setTournament(event.target.value); setPage(1); }} placeholder="Torneo o anio" />
           <Button variant="secondary" disabled={!rows.length} onClick={() => downloadText("jugadores_resumen.csv", csvFromRows(rows), "text/csv")}>
             <Download className="h-4 w-4" />
             Descargar CSV
@@ -107,7 +111,24 @@ export default function PlayersPage() {
       ) : null}
       <Card>
         <CardHeader title="Resumen de jugadores" subtitle={`${table?.filtered_rows ?? 0} jugadores encontrados. Goles y tarjetas se agregan desde CSVs historicos reales.`} />
-        <DataTable rows={rows} columns={columns} empty="No hay jugadores para los filtros seleccionados." />
+        <DataTable
+          rows={rows}
+          columns={columns}
+          empty="No hay jugadores para los filtros seleccionados."
+          searchable={false}
+          serverPagination={{
+            page: table?.page || page,
+            pageSize: table?.page_size || pageSize,
+            totalRows: table?.filtered_rows || 0,
+            onPageChange: setPage,
+            onPageSizeChange: (value) => { setPageSize(value); setPage(1); }
+          }}
+          sort={{
+            key: sortBy,
+            direction: sortDirection,
+            onChange: (key, direction) => { setSortBy(key); setSortDirection(direction); setPage(1); }
+          }}
+        />
       </Card>
     </div>
     </FeatureGate>
