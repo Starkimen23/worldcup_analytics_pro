@@ -1,13 +1,16 @@
-name: Calibrate WC2026 Model Weekly
+name: Calibrate WC2026 Model After Matchday
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Update WC2026 Results Daily"]
+    types: [completed]
   schedule:
-    # GitHub cron is UTC. 07:30 UTC == 01:30 America/Mexico_City.
-    - cron: "30 7 * * 1"
+    # Daily safety retry. GitHub cron is UTC; 08:30 UTC == 02:30 Mexico City.
+    - cron: "30 8 * * *"
 
 concurrency:
-  group: calibrate-wc2026-model-weekly
+  group: calibrate-wc2026-model-after-matchday
   cancel-in-progress: false
 
 permissions:
@@ -15,11 +18,14 @@ permissions:
 
 jobs:
   calibrate-wc2026-model:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     env:
       TZ: America/Mexico_City
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -31,7 +37,12 @@ jobs:
           python -m pip install numpy pandas requests
 
       - name: Calibrate ratings and v4 model from WC2026 results
-        run: python scripts/calibrate_wc2026_model_from_results.py --force
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python scripts/calibrate_wc2026_model_from_results.py --force
+          else
+            python scripts/calibrate_wc2026_model_from_results.py --force --only-new-complete-matchday
+          fi
 
       - name: Upload calibration log
         if: always()
@@ -49,6 +60,7 @@ jobs:
             data/processed/live/live_open_data_status.csv \
             data/processed/live/live_worldcup_group_standings.csv \
             data/processed/live/live_worldcup_matchdays.csv \
+            data/processed/live/wc2026_calibration_state.json \
             data/processed/ratings/team_model_ratings.csv \
             data/processed/ratings/team_model_ratings_v31.csv \
             data/processed/ratings/wc2026_live_rating_adjustments.csv \

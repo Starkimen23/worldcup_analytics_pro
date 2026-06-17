@@ -17,6 +17,7 @@ data/processed/*
 data/processed/live/*
 !data/processed/live/live_worldcup_group_standings.csv
 !data/processed/live/live_worldcup_matchdays.csv
+!data/processed/live/wc2026_calibration_state.json
 !data/processed/v4/
 data/processed/v4/*
 !data/processed/v4/diagnostics/
