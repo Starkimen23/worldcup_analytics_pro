@@ -13,6 +13,8 @@ import { getWc2026Results, type Wc2026ResultMatch } from "@/lib/api";
 import { safeValue } from "@/lib/formatters";
 import { useI18n } from "@/lib/i18n";
 
+const RESULTS_BATCH_SIZE = 24;
+
 export default function ResultsPage() {
   const { t, language } = useI18n();
   const [matches, setMatches] = useState<Wc2026ResultMatch[]>([]);
@@ -23,6 +25,12 @@ export default function ResultsPage() {
   const [statusFilter, setStatusFilter] = useState("");
   const [groupFilter, setGroupFilter] = useState("");
   const [teamFilter, setTeamFilter] = useState("");
+  const [visibleCount, setVisibleCount] = useState(RESULTS_BATCH_SIZE);
+
+  useEffect(() => {
+    const requestedTeam = new URLSearchParams(window.location.search).get("team");
+    if (requestedTeam) setTeamFilter(requestedTeam);
+  }, []);
 
   useEffect(() => {
     setLoading(true);
@@ -50,7 +58,12 @@ export default function ResultsPage() {
         && (!teamFilter || match.home_team === teamFilter || match.away_team === teamFilter);
     });
   }, [dedupedMatches, groupFilter, search, statusFilter, teamFilter]);
-  const grouped = useMemo(() => groupMatches(filteredMatches, t), [filteredMatches, t]);
+  const visibleMatches = useMemo(() => filteredMatches.slice(0, visibleCount), [filteredMatches, visibleCount]);
+  const grouped = useMemo(() => groupMatches(visibleMatches, t), [t, visibleMatches]);
+
+  useEffect(() => {
+    setVisibleCount(RESULTS_BATCH_SIZE);
+  }, [groupFilter, search, statusFilter, teamFilter]);
 
   return (
     <div className="space-y-8">
@@ -63,7 +76,7 @@ export default function ResultsPage() {
         <Card>
           <CardHeader
             title={language === "en" ? "Find a match" : "Encuentra un partido"}
-            subtitle={`${filteredMatches.length} ${language === "en" ? "of" : "de"} ${dedupedMatches.length} ${language === "en" ? "unique matches" : "partidos únicos"}`}
+            subtitle={`${filteredMatches.length} ${language === "en" ? "of" : "de"} ${dedupedMatches.length} ${t("results.uniqueMatches")}`}
           />
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-[1.4fr_1fr_1fr_1fr_auto]">
             <label className="relative">
@@ -87,7 +100,7 @@ export default function ResultsPage() {
             </Select>
             <Button variant="secondary" onClick={() => { setSearch(""); setStatusFilter(""); setGroupFilter(""); setTeamFilter(""); }}>
               <RotateCcw className="h-4 w-4" />
-              {language === "en" ? "Reset" : "Limpiar"}
+              {t("common.reset")}
             </Button>
           </div>
         </Card>
@@ -117,11 +130,21 @@ export default function ResultsPage() {
               />
               <div className="grid gap-3 lg:grid-cols-2">
                 {group.matches.map((match) => (
-                  <ResultCard key={`${match.match_id || "match"}-${match.home_team}-${match.away_team}`} match={match} />
+                  <ResultCard key={matchIdentity(match)} match={match} />
                 ))}
               </div>
             </Card>
           ))}
+          {visibleMatches.length < filteredMatches.length ? (
+            <div className="flex flex-col items-center gap-3 rounded-lg border border-line bg-white/[0.025] p-4 text-center">
+              <p className="text-sm text-slate-300" aria-live="polite">
+                {t("results.showing")} {visibleMatches.length} {language === "en" ? "of" : "de"} {filteredMatches.length}
+              </p>
+              <Button variant="secondary" onClick={() => setVisibleCount((count) => count + RESULTS_BATCH_SIZE)}>
+                {t("common.loadMore")}
+              </Button>
+            </div>
+          ) : null}
         </div>
       ) : null}
     </div>
@@ -201,11 +224,16 @@ function groupMatches(matches: Wc2026ResultMatch[], t: (key: string, fallback?: 
 function deduplicateMatches(matches: Wc2026ResultMatch[]) {
   const unique = new Map<string, Wc2026ResultMatch>();
   matches.forEach((match) => {
-    const key = [normalize(match.group_name || match.phase), normalize(match.home_team), normalize(match.away_team)].join("|");
+    const key = matchIdentity(match);
     const existing = unique.get(key);
     if (!existing || matchQuality(match) > matchQuality(existing)) unique.set(key, match);
   });
   return Array.from(unique.values());
+}
+
+function matchIdentity(match: Wc2026ResultMatch) {
+  const teams = [normalize(match.home_team), normalize(match.away_team)].sort();
+  return [normalize(match.group_name || match.phase), ...teams].join("|");
 }
 
 function matchQuality(match: Wc2026ResultMatch) {

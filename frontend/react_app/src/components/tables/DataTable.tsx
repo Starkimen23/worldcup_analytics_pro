@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight, Download, Search } from "lucide-react";
 import { clsx } from "clsx";
 import { csvFromRows, downloadText, safeValue } from "@/lib/formatters";
@@ -57,11 +57,19 @@ export function DataTable<T extends Record<string, unknown>>({
   stickyFirstColumn?: boolean;
 }) {
   const [query, setQuery] = useState("");
+  const searchListId = useId();
   const [localPage, setLocalPage] = useState(1);
   const [localPageSize, setLocalPageSize] = useState(pageSize);
   const [localSort, setLocalSort] = useState<{ key: string; direction: SortDirection } | null>(null);
   const showSearch = searchable ?? rows.length > 8;
   const activeSort = sort || localSort;
+  const searchSuggestions = useMemo(() => {
+    const values = rows.flatMap((row) => Object.values(row))
+      .filter((value) => typeof value === "string" || typeof value === "number")
+      .map((value) => String(value).trim())
+      .filter((value) => value.length > 1 && value.length <= 80);
+    return Array.from(new Set(values)).slice(0, 80);
+  }, [rows]);
 
   const filteredRows = useMemo(() => {
     const normalized = normalizeSearch(query);
@@ -137,8 +145,18 @@ export function DataTable<T extends Record<string, unknown>>({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={searchPlaceholder}
+                list={searchSuggestions.length ? searchListId : undefined}
+                aria-describedby={`${searchListId}-status`}
                 className="w-full rounded-xl border border-line bg-command-950/70 py-2 pl-9 pr-3 text-sm text-white outline-none placeholder:text-slate-400 focus:border-cyan-400"
               />
+              {searchSuggestions.length ? (
+                <datalist id={searchListId}>
+                  {searchSuggestions.map((value) => <option key={value} value={value} />)}
+                </datalist>
+              ) : null}
+              <span id={`${searchListId}-status`} className="sr-only" aria-live="polite">
+                {filteredRows.length} coincidencias
+              </span>
             </label>
           ) : <span />}
           {exportFileName ? (

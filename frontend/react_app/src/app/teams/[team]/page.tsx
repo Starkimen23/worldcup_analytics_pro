@@ -6,6 +6,8 @@ import { ArrowLeft } from "lucide-react";
 import { FeatureGate } from "@/components/auth/FeatureGate";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { MetricCard } from "@/components/cards/MetricCard";
+import { ModelContextPanel } from "@/components/cards/ModelContextPanel";
+import { FavoriteTeamButton } from "@/components/teams/FavoriteTeamButton";
 import { RatingRadarChart } from "@/components/charts/RatingRadarChart";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { Alert } from "@/components/ui/Alert";
@@ -21,6 +23,7 @@ import {
 import { adaptOfficialGroups, adaptRankings, attachGroupsToRankings, type UiOfficialGroup } from "@/lib/adapters";
 import { eurCompact, formatRank, num, safeValue } from "@/lib/formatters";
 import { buildSingleRadar, coverageBadges, findRankingByTeam, profileFromRanking, profilesFromRankings } from "@/lib/teamSignals";
+import { useFavoriteTeams } from "@/lib/favorites";
 
 export default function TeamDetailPage({ params }: { params: { team: string } }) {
   const teamParam = decodeURIComponent(params.team);
@@ -28,6 +31,7 @@ export default function TeamDetailPage({ params }: { params: { team: string } })
   const [groups, setGroups] = useState<UiOfficialGroup[]>([]);
   const [players, setPlayers] = useState<SummaryTableResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const { isFavorite, toggleFavorite } = useFavoriteTeams();
 
   useEffect(() => {
     setError(null);
@@ -80,6 +84,7 @@ export default function TeamDetailPage({ params }: { params: { team: string } })
           title={displayName}
           subtitle="Perfil de seleccion con grupo, ranking de referencia, indice, xG contextual, valor de plantilla, cobertura y jugadores disponibles."
         />
+        <FavoriteTeamButton team={displayName} active={isFavorite(displayName)} onToggle={() => toggleFavorite(displayName)} />
         {error ? <Alert title="No se pudo cargar seleccion" kind="error">{error}</Alert> : null}
 
         <div className="flex flex-wrap gap-2">
@@ -102,6 +107,8 @@ export default function TeamDetailPage({ params }: { params: { team: string } })
             subtitle={officialGroup?.teams.filter((team) => team.teamName !== displayName).map((team) => team.teamName).join(" / ") || "Rivales no disponibles"}
           />
         </div>
+
+        <ModelContextPanel compact />
 
         <div className="grid gap-6 xl:grid-cols-[0.85fr_1.15fr]">
           <RatingRadarChart title={`Radar ${displayName}`} data={radar} />

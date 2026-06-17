@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ListFilter, X } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardHeader } from "@/components/ui/Card";
@@ -18,6 +18,8 @@ export default function GroupsPage() {
   const [selectedGroup, setSelectedGroup] = useState("Group A");
   const [detailOpen, setDetailOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const detailPanelRef = useRef<HTMLElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     getOfficialGroups()
@@ -31,11 +33,32 @@ export default function GroupsPage() {
 
   useEffect(() => {
     if (!detailOpen) return;
+    const previousActive = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.requestAnimationFrame(() => closeButtonRef.current?.focus());
     function closeOnEscape(event: KeyboardEvent) {
       if (event.key === "Escape") setDetailOpen(false);
+      if (event.key === "Tab" && detailPanelRef.current) {
+        const focusable = Array.from(detailPanelRef.current.querySelectorAll<HTMLElement>('button, a[href], select, input, [tabindex]:not([tabindex="-1"])'));
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     }
     document.addEventListener("keydown", closeOnEscape);
-    return () => document.removeEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      document.body.style.overflow = previousOverflow;
+      previousActive?.focus();
+    };
   }, [detailOpen]);
 
   const group = useMemo(
@@ -79,7 +102,7 @@ export default function GroupsPage() {
             <Select value={selectedGroup} onChange={(event) => openGroup(event.target.value)} className="max-w-sm" aria-label="Seleccionar grupo">
               {groups.map((item) => <option key={item.groupName} value={item.groupName}>{item.groupLabel}</option>)}
             </Select>
-            <button type="button" className="inline-flex items-center justify-center gap-2 rounded-xl border border-line px-4 py-2 text-sm font-semibold text-slate-200 hover:border-cyan-300/60 hover:text-white" onClick={() => setDetailOpen(true)}>
+            <button type="button" className="inline-flex items-center justify-center gap-2 rounded-xl border border-line px-4 py-2 text-sm font-semibold text-slate-200 hover:border-cyan-300/60 hover:text-white" onClick={() => setDetailOpen(true)} aria-haspopup="dialog" aria-expanded={detailOpen}>
               <ListFilter className="h-4 w-4" />
               Abrir detalle
             </button>
@@ -102,14 +125,14 @@ export default function GroupsPage() {
       {detailOpen && group ? (
         <>
           <button type="button" className="fixed inset-0 z-40 bg-black/65" onClick={() => setDetailOpen(false)} aria-label="Cerrar detalle de grupo" />
-          <aside className="fixed inset-y-0 right-0 z-50 w-full max-w-3xl overflow-y-auto border-l border-line bg-command-950 p-4 shadow-2xl sm:p-6" role="dialog" aria-modal="true" aria-labelledby="group-detail-title">
+          <aside ref={detailPanelRef} className="fixed inset-y-0 right-0 z-50 w-full max-w-3xl overflow-y-auto border-l border-line bg-command-950 p-4 shadow-2xl sm:p-6" role="dialog" aria-modal="true" aria-labelledby="group-detail-title">
             <div className="mb-5 flex items-start justify-between gap-4 border-b border-line pb-4">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-200">{group.groupLabel}</p>
                 <h2 id="group-detail-title" className="mt-1 text-xl font-black text-white">Detalle y comparativa</h2>
                 <p className="mt-1 text-sm text-slate-300">Las cuatro selecciones del grupo y sus señales disponibles.</p>
               </div>
-              <button type="button" className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line text-slate-200 hover:text-white" onClick={() => setDetailOpen(false)} aria-label="Cerrar panel" title="Cerrar">
+              <button ref={closeButtonRef} type="button" className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line text-slate-200 hover:text-white" onClick={() => setDetailOpen(false)} aria-label="Cerrar panel" title="Cerrar">
                 <X className="h-5 w-5" />
               </button>
             </div>

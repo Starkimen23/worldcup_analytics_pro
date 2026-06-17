@@ -51,20 +51,22 @@ export function FeedbackButton() {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-400/15 px-4 py-3 text-sm font-bold text-cyan-100 shadow-glow backdrop-blur-xl transition hover:bg-cyan-400/25"
+        className="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-400/15 px-4 py-3 text-sm font-bold text-cyan-100 shadow-glow backdrop-blur-xl transition hover:bg-cyan-400/25 sm:inline-flex"
+        aria-label="Enviar sugerencia"
+        title="Enviar sugerencia"
       >
         <MessageSquare className="h-4 w-4" />
-        Enviar sugerencia
+        <span className="sr-only sm:not-sr-only">Enviar sugerencia</span>
       </button>
       {open ? (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg rounded-3xl border border-line bg-command-950 p-6 shadow-glow">
+          <div className="max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-3xl border border-line bg-command-950 p-6 shadow-glow" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-200">Feedback de producto</p>
-                <h3 className="mt-1 text-xl font-black text-white">Enviar sugerencia</h3>
+                <h3 id="feedback-title" className="mt-1 text-xl font-black text-white">Enviar sugerencia</h3>
               </div>
-              <button onClick={() => setOpen(false)} className="rounded-xl p-2 text-slate-400 hover:bg-white/10 hover:text-white">
+              <button onClick={() => setOpen(false)} className="rounded-xl p-2 text-slate-400 hover:bg-white/10 hover:text-white" aria-label="Cerrar formulario de sugerencias">
                 <X className="h-5 w-5" />
               </button>
             </div>

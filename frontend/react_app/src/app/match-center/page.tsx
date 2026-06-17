@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { CircleStop } from "lucide-react";
 import { FeatureGate } from "@/components/auth/FeatureGate";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardHeader } from "@/components/ui/Card";
@@ -10,6 +11,7 @@ import { Alert } from "@/components/ui/Alert";
 import { Badge } from "@/components/ui/Badge";
 import { ProbabilityCard } from "@/components/cards/ProbabilityCard";
 import { MetricCard } from "@/components/cards/MetricCard";
+import { ModelContextPanel } from "@/components/cards/ModelContextPanel";
 import { ComparisonRadarChart } from "@/components/charts/ComparisonRadarChart";
 import { ProbabilityBarChart } from "@/components/charts/ProbabilityBarChart";
 import { ScorelineHeatmap } from "@/components/charts/ScorelineHeatmap";
@@ -35,6 +37,7 @@ export default function MatchCenterPage() {
   const [simulation, setSimulation] = useState<SimulationSummary | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const abortControllerRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     Promise.all([getRankings(500, false), getOfficialGroups()])
@@ -47,8 +50,10 @@ export default function MatchCenterPage() {
 
         setMatchTeams(officialTeams);
         setTeams(rankings.filter((team) => officialApiNames.has(team.apiTeamName) || officialDisplayNames.has(team.teamName)));
-        setTeamA(preferredTeam(officialTeams, "France", 0));
-        setTeamB(preferredTeam(officialTeams, "Brazil", 1));
+        const requestedTeam = new URLSearchParams(window.location.search).get("team") || "France";
+        const preferredA = preferredTeam(officialTeams, requestedTeam, 0);
+        setTeamA(preferredA);
+        setTeamB(preferredTeam(officialTeams.filter((team) => team.apiTeamName !== preferredA), "Brazil", 0));
       })
       .catch(() => {
         setTeams([]);
@@ -57,6 +62,8 @@ export default function MatchCenterPage() {
   }, []);
 
   async function run() {
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
     setLoading(true);
     setError(null);
     try {
@@ -65,21 +72,29 @@ export default function MatchCenterPage() {
           team_a: teamA,
           team_b: teamB,
           model_version: MATCH_PREDICTOR_MODEL_VERSION
-        }),
+        }, controller.signal),
         simulateMatch({
           team_a: teamA,
           team_b: teamB,
           model_version: SCORELINE_FALLBACK_MODEL_VERSION,
           n_simulations: MATCH_SIMULATIONS
-        })
+        }, controller.signal)
       ]);
       setPrediction(pred);
       setSimulation(sim);
+      window.setTimeout(() => document.getElementById("match-results")?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
     } catch (err) {
+      if (isAbortError(err)) return;
       setError(err instanceof Error ? err.message : "Error desconocido");
     } finally {
       setLoading(false);
+      abortControllerRef.current = null;
     }
+  }
+
+  function cancel() {
+    abortControllerRef.current?.abort();
+    setError(null);
   }
 
   const activeRaw = useMemo<MatchCenterPayload | null>(() => {
@@ -155,16 +170,40 @@ export default function MatchCenterPage() {
               Probabilidades 1X2 generadas con Draft Analytica v4. Marcadores, xG y heatmap con 10,000 simulaciones del motor Poisson auxiliar v3.1.
             </div>
           </div>
-          <Button className="self-end" onClick={run} disabled={loading}>{loading ? "Simulando..." : "Simular partido"}</Button>
+          <div className="flex self-end gap-2">
+            <Button onClick={run} disabled={loading}>{loading ? "Simulando..." : "Simular partido"}</Button>
+            {loading ? (
+              <Button variant="secondary" onClick={cancel}>
+                <CircleStop className="h-4 w-4" />
+                Cancelar
+              </Button>
+            ) : null}
+          </div>
         </div>
+        {loading ? (
+          <div className="mt-4 rounded-lg border border-cyan-300/30 bg-cyan-400/10 p-4" role="status" aria-live="polite">
+            <div className="h-2 overflow-hidden rounded-full bg-command-950">
+              <div className="h-full w-2/3 animate-pulse rounded-full bg-cyan-400" />
+            </div>
+            <p className="mt-2 text-xs text-slate-300">Calculando probabilidades y distribución de marcadores. Puedes cancelar la solicitud.</p>
+          </div>
+        ) : null}
       </Card>
+
+      <ModelContextPanel compact />
 
       {error ? <Alert title="No se pudo simular" kind="error">{error}</Alert> : null}
       {!active ? <Alert title="No hay simulacion ejecutada todavia">Ejecuta una simulacion para explorar probabilidades, goles esperados y marcadores.</Alert> : null}
 
       {active ? (
         <>
-          <div className="grid gap-4 md:grid-cols-5">
+          <nav className="sticky top-20 z-20 flex flex-wrap gap-2 rounded-lg border border-line bg-command-950/95 p-2 backdrop-blur-xl" aria-label="Navegación de resultados">
+            <a className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white" href="#match-probabilities">Probabilidades</a>
+            <a className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white" href="#match-scorelines">Marcadores</a>
+            <a className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white" href="#match-reading">Lectura del modelo</a>
+          </nav>
+          <div id="match-results" className="scroll-mt-32" />
+          <div id="match-probabilities" className="grid scroll-mt-32 gap-4 md:grid-cols-5">
             <ProbabilityCard team={active.teamA} label="Probabilidad local" probability={active.probTeamAWin || 0} variant="blue" />
             <ProbabilityCard team="Empate" label="Empate" probability={active.probDraw || 0} variant="green" />
             <ProbabilityCard team={active.teamB} label="Probabilidad visitante" probability={active.probTeamBWin || 0} variant="gold" />
@@ -199,7 +238,7 @@ export default function MatchCenterPage() {
             note="Radar normalizado 0-100 con señales disponibles. No todas las selecciones tienen la misma cobertura."
           />
 
-          <div className="grid gap-6 xl:grid-cols-2">
+          <div id="match-scorelines" className="grid scroll-mt-32 gap-6 xl:grid-cols-2">
             <Card>
               <CardHeader title="Marcadores mas probables" subtitle="Distribucion de marcadores del motor Poisson auxiliar v3.1" />
               <DataTable
@@ -213,7 +252,7 @@ export default function MatchCenterPage() {
             <ScorelineHeatmap scorelines={activeRaw?.top_scorelines} scoreMatrix={active.scoreMatrix} />
           </div>
 
-          <Card>
+          <Card id="match-reading" className="scroll-mt-32">
             <CardHeader title="Comparativo de señales" subtitle="Datos cruzados por seleccion; xG y mercado son contexto, no señales centrales de v4" />
             <SignalComparison teamA={active.teamA} teamB={active.teamB} a={active.teamAEnrichment} b={active.teamBEnrichment} ratingA={active.ratingValueA} ratingB={active.ratingValueB} />
           </Card>
@@ -231,6 +270,10 @@ export default function MatchCenterPage() {
     </div>
     </FeatureGate>
   );
+}
+
+function isAbortError(error: unknown) {
+  return error instanceof DOMException && error.name === "AbortError";
 }
 
 function TeamCombobox({

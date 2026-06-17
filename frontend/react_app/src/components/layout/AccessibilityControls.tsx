@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ALargeSmall, Contrast, Moon, Sun } from "lucide-react";
 import { clsx } from "clsx";
+import { useI18n } from "@/lib/i18n";
 
 type Theme = "dark" | "light";
 type FontSize = "normal" | "large";
@@ -12,6 +13,7 @@ const CONTRAST_KEY = "draft_analytica_high_contrast";
 const FONT_SIZE_KEY = "draft_analytica_font_size";
 
 export function AccessibilityControls({ compact = false }: { compact?: boolean }) {
+  const { t } = useI18n();
   const [theme, setTheme] = useState<Theme>("dark");
   const [highContrast, setHighContrast] = useState(false);
   const [fontSize, setFontSize] = useState<FontSize>("normal");
@@ -50,13 +52,13 @@ export function AccessibilityControls({ compact = false }: { compact?: boolean }
   );
 
   return (
-    <div className="inline-flex items-center gap-1 rounded-xl border border-line bg-command-900/80 p-1" role="group" aria-label="Opciones de accesibilidad">
+    <div className="inline-flex items-center gap-1 rounded-xl border border-line bg-command-900/80 p-1" role="group" aria-label={t("accessibility.group")}>
       <button
         type="button"
         className={buttonClass}
         onClick={() => updateTheme(theme === "dark" ? "light" : "dark")}
-        aria-label={theme === "dark" ? "Activar tema claro" : "Activar tema oscuro"}
-        title={theme === "dark" ? "Tema claro" : "Tema oscuro"}
+        aria-label={theme === "dark" ? t("accessibility.light") : t("accessibility.dark")}
+        title={theme === "dark" ? t("accessibility.light") : t("accessibility.dark")}
       >
         {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
       </button>
@@ -65,8 +67,8 @@ export function AccessibilityControls({ compact = false }: { compact?: boolean }
         className={clsx(buttonClass, highContrast && "border-cyan-300 bg-cyan-400/15 text-cyan-100")}
         onClick={() => updateContrast(!highContrast)}
         aria-pressed={highContrast}
-        aria-label="Alternar alto contraste"
-        title="Alto contraste"
+        aria-label={t("accessibility.contrast")}
+        title={t("accessibility.contrast")}
       >
         <Contrast className="h-4 w-4" />
       </button>
@@ -75,8 +77,8 @@ export function AccessibilityControls({ compact = false }: { compact?: boolean }
         className={clsx(buttonClass, fontSize === "large" && "border-cyan-300 bg-cyan-400/15 text-cyan-100")}
         onClick={() => updateFontSize(fontSize === "large" ? "normal" : "large")}
         aria-pressed={fontSize === "large"}
-        aria-label="Alternar tamaño de texto grande"
-        title="Tamaño de texto"
+        aria-label={t("accessibility.fontSize")}
+        title={t("accessibility.fontSize")}
       >
         <ALargeSmall className="h-4 w-4" />
       </button>

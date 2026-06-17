@@ -49,10 +49,10 @@ export default function ReportsPage() {
   );
 
   const reportCards = [
-    { title: "Rankings actuales", format: "CSV", available: rankingRows.length > 0, download: () => downloadText("wc2026_rankings_react.csv", csvFromRows(rankingExportRows), "text/csv") },
-    { title: "Grupos oficiales", format: "CSV", available: groupRows.length > 0, download: () => downloadText("wc2026_groups_react.csv", csvFromRows(groupRows), "text/csv") },
+    { title: "Rankings actuales", format: "CSV / Excel", available: rankingRows.length > 0, download: () => downloadText("wc2026_rankings_react.csv", csvFromRows(rankingExportRows), "text/csv;charset=utf-8") },
+    { title: "Grupos oficiales", format: "CSV / Excel", available: groupRows.length > 0, download: () => downloadText("wc2026_groups_react.csv", csvFromRows(groupRows), "text/csv;charset=utf-8") },
     { title: "Grupos oficiales JSON", format: "JSON", available: groups.length > 0, download: () => downloadText("wc2026_groups_react.json", JSON.stringify(groups, null, 2), "application/json") },
-    { title: "Catalogo de datasets", format: "CSV", available: catalog.length > 0, download: () => downloadText("catalogo_datasets.csv", csvFromRows(catalog), "text/csv") }
+    { title: "Catalogo de datasets", format: "CSV / Excel", available: catalog.length > 0, download: () => downloadText("catalogo_datasets.csv", csvFromRows(catalog), "text/csv;charset=utf-8") }
   ];
 
   return (
@@ -60,7 +60,7 @@ export default function ReportsPage() {
       <PageHeader
         badge="Exportaciones"
         title="Exportaciones ligeras"
-        subtitle="Descargas reales desde el navegador cuando la data ya fue cargada. Los PDF pesados estan desactivados para mantener rapido el backend del servidor."
+        subtitle="Descargas reales desde el navegador en CSV UTF-8 compatible con Excel y JSON. Los PDF pesados se mantienen desactivados para proteger el servidor."
       />
       <BrandWatermark variant="badge" />
       <Alert title="PDF pesados desactivados" kind="info">

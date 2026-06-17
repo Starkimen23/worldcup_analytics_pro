@@ -44,7 +44,8 @@ export function csvFromRows<T extends Record<string, unknown>>(rows: T[]): strin
   if (!rows.length) return "";
   const headers = Object.keys(rows[0]);
   const escape = (value: unknown) => `"${String(value ?? "").replace(/"/g, '""')}"`;
-  return [headers.join(","), ...rows.map((row) => headers.map((header) => escape(row[header])).join(","))].join("\n");
+  const csv = [headers.join(","), ...rows.map((row) => headers.map((header) => escape(row[header])).join(","))].join("\n");
+  return `\uFEFF${csv}`;
 }
 
 export function downloadText(filename: string, text: string, mime = "text/plain") {

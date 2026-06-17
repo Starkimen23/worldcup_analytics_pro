@@ -10,10 +10,12 @@ import { Card, CardHeader } from "@/components/ui/Card";
 import { Input, Select } from "@/components/ui/Input";
 import { Alert } from "@/components/ui/Alert";
 import { Badge } from "@/components/ui/Badge";
+import { FavoriteTeamButton } from "@/components/teams/FavoriteTeamButton";
 import { getOfficialGroups, getRankings, type RankingRow } from "@/lib/api";
 import { adaptOfficialGroups, adaptRankings, attachGroupsToRankings, type UiOfficialGroup, type UiRankingRow } from "@/lib/adapters";
 import { eurCompact, formatRank, num } from "@/lib/formatters";
 import { coverageBadges, coverageFilterValue, profileFromRanking } from "@/lib/teamSignals";
+import { useFavoriteTeams } from "@/lib/favorites";
 
 type SortBy = "modelScore" | "marketValue" | "fifaRank" | "groupName";
 
@@ -25,7 +27,9 @@ export default function TeamsPage() {
   const [confederation, setConfederation] = useState("Todas");
   const [coverage, setCoverage] = useState("Todas");
   const [sortBy, setSortBy] = useState<SortBy>("modelScore");
+  const [favoriteOnly, setFavoriteOnly] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { favorites, isFavorite, toggleFavorite } = useFavoriteTeams();
 
   useEffect(() => {
     Promise.all([getRankings(500, false), getOfficialGroups()])
@@ -51,8 +55,9 @@ export default function TeamsPage() {
       .filter((row) => (group === "Todos" ? true : row.groupName === group))
       .filter((row) => (confederation === "Todas" ? true : row.confederation === confederation))
       .filter((row) => (coverage === "Todas" ? true : coverageFilterValue(profileFromRanking(row)) === coverage))
+      .filter((row) => (!favoriteOnly ? true : isFavorite(row.teamName)))
       .sort((a, b) => compareTeams(a, b, sortBy));
-  }, [confederation, coverage, group, query, rankings, sortBy]);
+  }, [confederation, coverage, favoriteOnly, group, isFavorite, query, rankings, sortBy]);
 
   const withMarket = rankings.filter((row) => profileFromRanking(row).hasMarketValue).length;
   const withXg = rankings.filter((row) => profileFromRanking(row).hasXg).length;
@@ -75,7 +80,7 @@ export default function TeamsPage() {
 
         <Card>
           <CardHeader title="Filtros" subtitle="Busca, filtra y ordena antes de abrir el detalle de una seleccion" />
-          <div className="grid gap-3 lg:grid-cols-[1.2fr_160px_180px_190px_190px]">
+          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-[1.2fr_150px_170px_180px_180px_auto]">
             <div className="relative">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
               <Input className="pl-9" placeholder="Buscar seleccion..." value={query} onChange={(event) => setQuery(event.target.value)} />
@@ -103,12 +108,44 @@ export default function TeamsPage() {
               <option value="fifaRank">Ordenar por ranking ref.</option>
               <option value="groupName">Ordenar por grupo</option>
             </Select>
+            <button
+              type="button"
+              className={favoriteOnly ? "rounded-xl border border-gold/60 bg-gold/15 px-3 py-2 text-sm font-bold text-gold" : "rounded-xl border border-line bg-command-950/70 px-3 py-2 text-sm font-bold text-slate-300 hover:text-white"}
+              onClick={() => setFavoriteOnly((value) => !value)}
+              aria-pressed={favoriteOnly}
+            >
+              Favoritas ({favorites.length})
+            </button>
           </div>
+        </Card>
+
+        <Card>
+          <CardHeader title="Tus selecciones favoritas" subtitle="Guarda selecciones en este dispositivo y abre rápidamente su perfil, resultados, jugadores o probabilidades." />
+          {favorites.length ? (
+            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              {favorites.map((team) => (
+                <article key={team} className="rounded-lg border border-line bg-white/[0.03] p-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="font-black text-white">{team}</h3>
+                    <FavoriteTeamButton team={team} active onToggle={() => toggleFavorite(team)} compact />
+                  </div>
+                  <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
+                    <QuickLink href={`/teams/${encodeURIComponent(team)}`}>Perfil</QuickLink>
+                    <QuickLink href={`/results?team=${encodeURIComponent(team)}`}>Resultados</QuickLink>
+                    <QuickLink href={`/players?team=${encodeURIComponent(team)}`}>Jugadores</QuickLink>
+                    <QuickLink href={`/match-center?team=${encodeURIComponent(team)}`}>Probabilidades</QuickLink>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm leading-6 text-slate-300">Marca la estrella de una selección para crear tu lista personal.</p>
+          )}
         </Card>
 
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((row) => (
-            <TeamHubCard key={row.teamName} row={row} />
+            <TeamHubCard key={row.teamName} row={row} favorite={isFavorite(row.teamName)} onToggleFavorite={() => toggleFavorite(row.teamName)} />
           ))}
         </div>
 
@@ -118,20 +155,17 @@ export default function TeamsPage() {
   );
 }
 
-function TeamHubCard({ row }: { row: UiRankingRow }) {
+function TeamHubCard({ row, favorite, onToggleFavorite }: { row: UiRankingRow; favorite: boolean; onToggleFavorite: () => void }) {
   const profile = profileFromRanking(row);
   const badges = coverageBadges(profile);
   return (
-    <Link
-      href={`/teams/${encodeURIComponent(row.apiTeamName || row.teamName)}`}
-      className="group rounded-2xl border border-line bg-white/[0.035] p-5 transition hover:border-cyan-300/40 hover:bg-white/[0.07]"
-    >
+    <article className="group relative rounded-2xl border border-line bg-white/[0.035] p-5 transition hover:border-cyan-300/40 hover:bg-white/[0.07]">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-xl font-black text-white">{row.teamName}</h3>
+          <Link href={`/teams/${encodeURIComponent(row.apiTeamName || row.teamName)}`} className="text-xl font-black text-white hover:text-cyan-100">{row.teamName}</Link>
           <p className="mt-1 text-sm text-slate-400">{row.groupName || "Grupo no disponible"}</p>
         </div>
-        <ArrowRight className="h-5 w-5 text-slate-500 transition group-hover:text-cyan-200" />
+        <FavoriteTeamButton team={row.teamName} active={favorite} onToggle={onToggleFavorite} compact />
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
         {badges.map((badge) => (
@@ -144,8 +178,15 @@ function TeamHubCard({ row }: { row: UiRankingRow }) {
         <MiniMetric label="Valor plantilla" value={eurCompact(profile.marketValue)} />
         <MiniMetric label="xG diff" value={num(profile.xgDiff)} />
       </div>
-    </Link>
+      <Link href={`/teams/${encodeURIComponent(row.apiTeamName || row.teamName)}`} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-cyan-100 hover:text-white">
+        Abrir perfil <ArrowRight className="h-4 w-4" />
+      </Link>
+    </article>
   );
+}
+
+function QuickLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return <Link href={href} className="rounded-full border border-line bg-command-950/60 px-3 py-1.5 text-slate-200 hover:border-cyan-300/50 hover:text-white">{children}</Link>;
 }
 
 function MiniMetric({ label, value }: { label: string; value: string }) {

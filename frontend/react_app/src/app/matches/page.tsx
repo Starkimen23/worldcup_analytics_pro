@@ -42,6 +42,7 @@ export default function MatchesPage() {
       {
         key: "match",
         label: "Partido y marcador",
+        sortable: false,
         render: (row: Record<string, unknown>) => (
           <div>
             <p className="font-bold text-white">
@@ -60,6 +61,10 @@ export default function MatchesPage() {
     []
   );
 
+  const teamSuggestions = useMemo(() => uniqueSuggestions(table?.rows || [], ["home_team", "away_team"]), [table?.rows]);
+  const phaseSuggestions = useMemo(() => uniqueSuggestions(table?.rows || [], ["phase"]), [table?.rows]);
+  const tournamentSuggestions = useMemo(() => uniqueSuggestions(table?.rows || [], ["tournament"]), [table?.rows]);
+
   return (
     <FeatureGate feature="data_explorer">
     <div className="space-y-8">
@@ -73,8 +78,8 @@ export default function MatchesPage() {
         <CardHeader title="Filtros" subtitle="Busca por seleccion, torneo, fase, anio o texto libre." />
         <div className="grid gap-3 md:grid-cols-3 xl:grid-cols-[1fr_1fr_1fr_120px_auto]">
           <Input value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} placeholder="Buscar texto" />
-          <Input value={team} onChange={(event) => { setTeam(event.target.value); setPage(1); }} placeholder="Seleccion" />
-          <Input value={phase} onChange={(event) => { setPhase(event.target.value); setPage(1); }} placeholder="Fase" />
+          <Input value={team} onChange={(event) => { setTeam(event.target.value); setPage(1); }} placeholder="Seleccion" list="match-team-suggestions" />
+          <Input value={phase} onChange={(event) => { setPhase(event.target.value); setPage(1); }} placeholder="Fase" list="match-phase-suggestions" />
           <Input value={year} onChange={(event) => { setYear(event.target.value); setPage(1); }} placeholder="Anio" />
           <Button variant="secondary" disabled={!table?.rows?.length} onClick={() => table && downloadText("historial_partidos.csv", csvFromRows(table.rows), "text/csv")}>
             <Download className="h-4 w-4" />
@@ -82,10 +87,13 @@ export default function MatchesPage() {
           </Button>
         </div>
         <div className="mt-3 grid gap-3 md:grid-cols-3">
-          <Input value={tournament} onChange={(event) => { setTournament(event.target.value); setPage(1); }} placeholder="Torneo especifico, por ejemplo 2022 FIFA Men's World Cup" />
+          <Input value={tournament} onChange={(event) => { setTournament(event.target.value); setPage(1); }} placeholder="Torneo especifico, por ejemplo 2022 FIFA Men's World Cup" list="match-tournament-suggestions" />
           <Input value={result} onChange={(event) => { setResult(event.target.value); setPage(1); }} placeholder="Resultado: Gana local, Gana visitante, Empate" />
           <Input value={venue} onChange={(event) => { setVenue(event.target.value); setPage(1); }} placeholder="Local/visitante: home o away" />
         </div>
+        <SuggestionList id="match-team-suggestions" values={teamSuggestions} />
+        <SuggestionList id="match-phase-suggestions" values={phaseSuggestions} />
+        <SuggestionList id="match-tournament-suggestions" values={tournamentSuggestions} />
       </Card>
       <Card>
         <CardHeader title="Partidos historicos" subtitle={`${table?.filtered_rows ?? 0} filas encontradas. Marcador calculado desde matches.score con fallback a goles local/visitante.`} />
@@ -110,4 +118,12 @@ export default function MatchesPage() {
     </div>
     </FeatureGate>
   );
+}
+
+function uniqueSuggestions(rows: Record<string, unknown>[], keys: string[]) {
+  return Array.from(new Set(rows.flatMap((row) => keys.map((key) => String(row[key] ?? "").trim())).filter(Boolean))).sort((a, b) => a.localeCompare(b, "es", { sensitivity: "base" })).slice(0, 100);
+}
+
+function SuggestionList({ id, values }: { id: string; values: string[] }) {
+  return <datalist id={id}>{values.map((value) => <option key={value} value={value} />)}</datalist>;
 }

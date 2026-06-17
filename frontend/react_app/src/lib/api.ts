@@ -368,9 +368,10 @@ export async function getRankings(limit = 200, eligibleOnly = false) {
   );
 }
 
-export async function predictMatch(payload: { team_a: string; team_b: string; model_version?: string }) {
+export async function predictMatch(payload: { team_a: string; team_b: string; model_version?: string }, signal?: AbortSignal) {
   return request<MatchPrediction>("/predict/match", {
     method: "POST",
+    signal,
     body: JSON.stringify({ model_version: MATCH_PREDICTOR_MODEL_VERSION, ...payload })
   });
 }
@@ -382,9 +383,10 @@ export async function simulateMatch(payload: {
   random_seed?: number;
   model_version?: string;
   performance_backend?: string;
-}) {
+}, signal?: AbortSignal) {
   return request<SimulationSummary>("/simulate/match", {
     method: "POST",
+    signal,
     body: JSON.stringify({
       n_simulations: 1000,
       random_seed: 42,

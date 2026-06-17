@@ -60,6 +60,7 @@ export const NAV_ITEMS = [
   { href: "/goals", label: "Goles", labelKey: "nav.goals", icon: "Target", section: "data", feature: "data_explorer" },
   { href: "/model-features", label: "Señales y Contexto", labelKey: "nav.signals", icon: "SlidersHorizontal", section: "data", feature: "data_explorer" },
   { href: "/methodology", label: "Metodología", labelKey: "nav.methodology", icon: "BookOpen", section: "product", feature: "methodology" },
+  { href: "/developers", label: "API para desarrolladores", labelKey: "nav.developers", icon: "Database", section: "product", feature: "api_access" },
   { href: "/pricing", label: "World Cup Pass", labelKey: "nav.pricing", icon: "CreditCard", section: "product", feature: "home" },
   { href: "/account", label: "Cuenta", labelKey: "nav.account", icon: "UserCircle", section: "product", feature: "home" },
   { href: "/admin/feedback", label: "Sugerencias", labelKey: "nav.feedback", icon: "MessageSquare", section: "product", feature: "home" }

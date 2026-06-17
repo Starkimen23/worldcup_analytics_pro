@@ -29,6 +29,11 @@ export default function PlayersPage() {
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc");
 
   useEffect(() => {
+    const requestedTeam = new URLSearchParams(window.location.search).get("team");
+    if (requestedTeam) setTeam(requestedTeam);
+  }, []);
+
+  useEffect(() => {
     setLoading(true);
     setError(null);
     getPlayerSummary({ page, page_size: pageSize, search, team, position, tournament, sort_by: sortBy, sort_dir: sortDirection })
@@ -37,7 +42,9 @@ export default function PlayersPage() {
       .finally(() => setLoading(false));
   }, [page, pageSize, position, search, sortBy, sortDirection, team, tournament]);
 
-  const rows = table?.rows || [];
+  const rows = useMemo(() => table?.rows || [], [table?.rows]);
+  const playerSuggestions = useMemo(() => suggestions(rows, "display_name"), [rows]);
+  const teamSuggestions = useMemo(() => suggestions(rows, "teams"), [rows]);
   const hasMarketValue = rows.some((row) => row.market_value_eur !== null && row.market_value_eur !== undefined && row.market_value_eur !== "");
   const hasAge = rows.some((row) => row.age !== null && row.age !== undefined && row.age !== "");
   const columns = useMemo(() => {
@@ -87,8 +94,8 @@ export default function PlayersPage() {
       <Card>
         <CardHeader title="Filtros" subtitle="La posicion se consolida en un solo campo; se ocultan columnas vacias o de bajo valor para el usuario final." />
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-[1fr_1fr_220px_1fr_auto]">
-          <Input value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} placeholder="Buscar jugador o seleccion" />
-          <Input value={team} onChange={(event) => { setTeam(event.target.value); setPage(1); }} placeholder="Seleccion" />
+          <Input value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} placeholder="Buscar jugador o seleccion" list="player-name-suggestions" />
+          <Input value={team} onChange={(event) => { setTeam(event.target.value); setPage(1); }} placeholder="Seleccion" list="player-team-suggestions" />
           <Select value={position} onChange={(event) => { setPosition(event.target.value); setPage(1); }}>
             {positions.map((item) => (
               <option key={item || "all"} value={item}>
@@ -102,6 +109,8 @@ export default function PlayersPage() {
             Descargar CSV
           </Button>
         </div>
+        <datalist id="player-name-suggestions">{playerSuggestions.map((value) => <option key={value} value={value} />)}</datalist>
+        <datalist id="player-team-suggestions">{teamSuggestions.map((value) => <option key={value} value={value} />)}</datalist>
       </Card>
       {table?.missing_fields_note ? <Alert title="Campos no disponibles" kind="info">{table.missing_fields_note}</Alert> : null}
       {!hasMarketValue ? (
@@ -133,4 +142,8 @@ export default function PlayersPage() {
     </div>
     </FeatureGate>
   );
+}
+
+function suggestions(rows: Record<string, unknown>[], key: string) {
+  return Array.from(new Set(rows.map((row) => String(row[key] ?? "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b, "es", { sensitivity: "base" })).slice(0, 100);
 }
