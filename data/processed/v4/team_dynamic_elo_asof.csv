@@ -49405,3 +49405,18 @@ match_index,match_date,home_team,away_team,home_score,away_score,actual_result,m
 49404,2026-06-10,Portugal,Nigeria,2,1,home_win,friendly,False,50.0,1972.6183,1786.9101,235.7083,0.795247,15.0,3.0713,1975.6896,1783.8388,portugal,nigeria,True
 49405,2026-06-11,Korea Republic,Czechia,2,1,home_win,major_tournament,True,0.0,1500.0,1500.0,0.0,0.5,45.0,22.5,1522.5,1477.5,korea republic,czechia,True
 49406,2026-06-11,Mexico,South Africa,2,0,home_win,major_tournament,True,0.0,1921.5058,1646.0616,275.4442,0.829994,56.25,9.5628,1931.0686,1636.4988,mexico,south africa,True
+49407,2026-06-12,Canada,Bosnia and Herzegovina,1,1,draw,major_tournament,True,0.0,1833.2375,1616.7793,216.4582,0.776612,45.0,-12.4476,1820.79,1629.2269,canada,bosnia and herzegovina,True
+49408,2026-06-12,United States,Paraguay,4,1,home_win,major_tournament,True,0.0,1819.6876,1826.6879,-7.0003,0.489927,67.5,34.4299,1854.1175,1792.2579,united states,paraguay,True
+49409,2026-06-13,Australia,Türkiye,2,0,home_win,major_tournament,True,0.0,1843.9326,1500.0,343.9326,0.878664,56.25,6.8252,1850.7578,1493.1748,australia,turkiye,True
+49410,2026-06-13,Brazil,Morocco,1,1,draw,major_tournament,True,0.0,1984.3645,1923.6102,60.7543,0.586552,45.0,-3.8948,1980.4697,1927.505,brazil,morocco,True
+49411,2026-06-13,Haiti,Scotland,0,1,away_win,major_tournament,True,0.0,1657.6877,1773.7081,-116.0204,0.338975,45.0,-15.2539,1642.4338,1788.9619,haiti,scotland,True
+49412,2026-06-13,Qatar,Switzerland,1,1,draw,major_tournament,True,0.0,1604.3442,1877.7742,-273.43,0.171648,45.0,14.7758,1619.1201,1862.9984,qatar,switzerland,True
+49413,2026-06-14,Germany,Curaçao,7,1,home_win,major_tournament,True,0.0,1944.3487,1568.5718,375.7769,0.896891,67.5,6.9599,1951.3086,1561.6119,germany,curacao,True
+49414,2026-06-14,Netherlands,Japan,2,2,draw,major_tournament,True,0.0,1943.454,1926.3283,17.1258,0.524626,45.0,-1.1082,1942.3459,1927.4364,netherlands,japan,True
+49415,2026-06-14,Sweden,Tunisia,5,1,home_win,major_tournament,True,0.0,1727.1838,1720.1214,7.0624,0.510162,67.5,33.064,1760.2478,1687.0573,sweden,tunisia,True
+49416,2026-06-15,Belgium,Egypt,1,1,draw,major_tournament,True,0.0,1878.5269,1752.4143,126.1126,0.673919,45.0,-7.8263,1870.7005,1760.2406,belgium,egypt,True
+49417,2026-06-15,Iran,New Zealand,2,2,draw,major_tournament,True,0.0,1853.2466,1692.2545,160.9922,0.716415,45.0,-9.7387,1843.508,1701.9931,iran,new zealand,True
+49418,2026-06-15,Saudi Arabia,Uruguay,1,1,draw,major_tournament,True,0.0,1677.0256,1900.8736,-223.848,0.216094,45.0,12.7757,1689.8013,1888.0979,saudi arabia,uruguay,True
+49419,2026-06-15,Spain,Cape Verde,0,0,draw,major_tournament,True,0.0,2117.9222,1615.7825,502.1397,0.947377,45.0,-20.132,2097.7902,1635.9144,spain,cape verde,True
+49420,2026-06-16,France,Senegal,3,1,home_win,major_tournament,True,0.0,2030.295,1845.3768,184.9182,0.743545,56.25,14.4256,2044.7207,1830.9512,france,senegal,True
+49421,2026-06-16,Iraq,Norway,1,4,away_win,major_tournament,True,0.0,1716.8271,1868.0091,-151.182,0.295197,67.5,-19.9258,1696.9013,1887.9349,iraq,norway,True

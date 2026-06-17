@@ -20,7 +20,7 @@ LIVE_OPEN_RESULTS_PATH = LIVE_DATA_DIR / "live_worldcup_open_results.csv"
 LIVE_PROVIDER_STATUS_PATH = LIVE_DATA_DIR / "live_provider_status.csv"
 LIVE_OPEN_STATUS_PATH = LIVE_DATA_DIR / "live_open_data_status.csv"
 V4_FIXTURES_PATH = PROCESSED_DATA_DIR / "v4" / "fixtures_latest.csv"
-DATA_REFRESH_MESSAGE = "La data se actualiza cada 12 horas."
+DATA_REFRESH_MESSAGE = "La data se actualiza diariamente."
 
 FINAL_STATUS_CODES = {"FT", "AET", "PEN"}
 LIVE_STATUS_CODES = {"1H", "2H", "HT", "ET", "BT", "P", "LIVE", "INT"}

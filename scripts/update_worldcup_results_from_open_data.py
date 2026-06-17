@@ -13,6 +13,7 @@ import sys
 from datetime import datetime, timezone
 from html import unescape
 from html.parser import HTMLParser
+from itertools import combinations
 from pathlib import Path
 from typing import Any
 
@@ -23,19 +24,19 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from backend.services.simulation_service import get_world_cup_2026_group_matches  # noqa: E402
 from scripts.v4.common import normalize_team  # noqa: E402
 from src.config import DEFAULT_ENCODING  # noqa: E402
-from src.paths import LIVE_DATA_DIR, RAW_DATA_DIR, ensure_directories  # noqa: E402
+from src.paths import FIFA_EXTERNAL_DIR, LIVE_DATA_DIR, RAW_DATA_DIR, ensure_directories  # noqa: E402
 
 WIKIPEDIA_WC2026_URL = "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup"
 WIKIPEDIA_WC2026_GROUP_URLS = [
     f"https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_Group_{group}"
     for group in "ABCDEFGHIJKL"
 ]
+OFFICIAL_GROUPS_PATH = FIFA_EXTERNAL_DIR / "world_cup_2026_groups_official.csv"
 OUTPUT_PATH = LIVE_DATA_DIR / "live_worldcup_open_results.csv"
 STATUS_PATH = LIVE_DATA_DIR / "live_open_data_status.csv"
-REFRESH_INTERVAL_HOURS = 12
+REFRESH_INTERVAL_HOURS = 24
 
 OUTPUT_COLUMNS = [
     "match_id",
@@ -326,22 +327,39 @@ def _parse_footballbox_rows(
 
 def _official_group_pairs() -> list[dict[str, Any]]:
     rows = []
-    for index, match in enumerate(get_world_cup_2026_group_matches(), start=1):
-        home = str(match.get("team_a_original_name") or match.get("team_a") or "").strip()
-        away = str(match.get("team_b_original_name") or match.get("team_b") or "").strip()
-        rows.append(
-            {
-                "match_id": f"WC2026-G{str(match.get('group_name', '')).replace('Group ', '')}-{index:03d}",
-                "home_team": home,
-                "away_team": away,
-                "home_candidates": _team_candidates(home),
-                "away_candidates": _team_candidates(away),
-                "group_name": match.get("group_name"),
-                "match_number_in_group": match.get("match_number_in_group"),
-                "match_date": match.get("match_date"),
-            }
-        )
+    if not OFFICIAL_GROUPS_PATH.exists():
+        raise FileNotFoundError(f"Official WC2026 groups file not found: {OFFICIAL_GROUPS_PATH}")
+    groups = pd.read_csv(OFFICIAL_GROUPS_PATH, encoding=DEFAULT_ENCODING)
+    required = {"group_name", "team_name", "seed"}
+    missing = required - set(groups.columns)
+    if missing:
+        raise ValueError(f"Official groups file missing columns: {sorted(missing)}")
+    groups["_group_order"] = groups["group_name"].map(_group_order)
+    groups["_seed"] = pd.to_numeric(groups["seed"], errors="coerce").fillna(99).astype(int)
+    global_index = 1
+    for group_name, group_df in groups.sort_values(["_group_order", "_seed", "team_name"]).groupby("group_name", sort=False):
+        teams = [str(value).strip() for value in group_df["team_name"].tolist() if str(value).strip()]
+        for match_number, (home, away) in enumerate(combinations(teams, 2), start=1):
+            rows.append(
+                {
+                    "match_id": f"WC2026-G{str(group_name).replace('Group ', '')}-{global_index:03d}",
+                    "home_team": home,
+                    "away_team": away,
+                    "home_candidates": _team_candidates(home),
+                    "away_candidates": _team_candidates(away),
+                    "group_name": group_name,
+                    "match_number_in_group": match_number,
+                    "match_date": None,
+                }
+            )
+            global_index += 1
     return rows
+
+
+def _group_order(group_name: object) -> int:
+    text = str(group_name or "")
+    match = re.search(r"Group\s+([A-L])", text)
+    return ord(match.group(1)) - ord("A") if match else 99
 
 
 def _row_contains_match(normalized_text: str, match: dict[str, Any]) -> bool:

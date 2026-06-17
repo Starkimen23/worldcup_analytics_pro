@@ -1,11 +1,11 @@
 {
   "dataset": "international_matches_clean",
   "output_path": "data/processed/v4/international_matches_clean.csv",
-  "source": "martj42_github",
-  "source_url": "https://raw.githubusercontent.com/martj42/international_results/master/results.csv",
-  "rows": 49406,
-  "generated_at": "2026-06-12T04:37:57+00:00",
+  "source": "local_file",
+  "source_url": "data/processed/v4/international_matches_clean.csv",
+  "rows": 49421,
+  "generated_at": "2026-06-17T00:26:28+00:00",
   "dry_run": false,
-  "notes": "Complete martj42 international_results source; verify latest license/source before production.",
+  "notes": "Local external international results file supplied by operator.",
   "force": true
 }

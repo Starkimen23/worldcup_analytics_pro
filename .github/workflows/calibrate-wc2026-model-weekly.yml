@@ -1,0 +1,68 @@
+name: Calibrate WC2026 Model Weekly
+
+on:
+  workflow_dispatch:
+  schedule:
+    # GitHub cron is UTC. 07:30 UTC == 01:30 America/Mexico_City.
+    - cron: "30 7 * * 1"
+
+concurrency:
+  group: calibrate-wc2026-model-weekly
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  calibrate-wc2026-model:
+    runs-on: ubuntu-latest
+    env:
+      TZ: America/Mexico_City
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install calibration dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy pandas requests
+
+      - name: Calibrate ratings and v4 model from WC2026 results
+        run: python scripts/calibrate_wc2026_model_from_results.py --force
+
+      - name: Upload calibration log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wc2026-calibration-log
+          path: data/processed/v4/diagnostics/wc2026_calibration_*.log
+
+      - name: Commit calibrated artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            data/processed/live/live_worldcup_open_results.csv \
+            data/processed/live/live_open_data_status.csv \
+            data/processed/ratings/team_model_ratings.csv \
+            data/processed/ratings/team_model_ratings_v31.csv \
+            data/processed/ratings/wc2026_live_rating_adjustments.csv \
+            data/processed/v4/international_matches_clean.csv \
+            data/processed/v4/international_matches_clean.csv.metadata.json \
+            data/processed/v4/team_dynamic_elo_asof.csv \
+            data/processed/v4/team_dynamic_elo_asof.csv.metadata.json \
+            data/processed/v4/team_form_asof_features.csv \
+            data/processed/v4/team_form_asof_features.csv.metadata.json \
+            data/processed/v4/match_feature_store_asof.csv \
+            data/processed/v4/match_feature_store_asof.csv.metadata.json \
+            data/processed/v4/diagnostics/v4_1_weighted_softmax_*.csv \
+            data/processed/v4/diagnostics/v4_1_weighted_softmax_metrics.csv.metadata.json
+          if git diff --cached --quiet; then
+            echo "No calibrated artifact changes to commit."
+          else
+            git commit -m "Calibrate WC2026 model from live results"
+            git push
+          fi

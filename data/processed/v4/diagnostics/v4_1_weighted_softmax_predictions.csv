@@ -15817,3 +15817,18 @@ test,2026-06-10,England,Costa Rica,home_win,True,0.687358,0.243982,0.06866
 test,2026-06-10,Portugal,Nigeria,home_win,False,0.611755,0.302055,0.08619
 test,2026-06-11,Korea Republic,Czechia,home_win,True,0.299664,0.362839,0.337497
 test,2026-06-11,Mexico,South Africa,home_win,True,0.714832,0.220399,0.064769
+test,2026-06-12,Canada,Bosnia and Herzegovina,draw,True,0.611468,0.27532,0.113212
+test,2026-06-12,United States,Paraguay,home_win,True,0.309046,0.362633,0.32832
+test,2026-06-13,Australia,Türkiye,home_win,True,0.971431,0.027414,0.001155
+test,2026-06-13,Brazil,Morocco,draw,True,0.405749,0.346441,0.24781
+test,2026-06-13,Haiti,Scotland,away_win,True,0.149514,0.330439,0.520047
+test,2026-06-13,Qatar,Switzerland,draw,True,0.035654,0.206871,0.757475
+test,2026-06-14,Germany,Curaçao,home_win,True,0.79441,0.170402,0.035188
+test,2026-06-14,Netherlands,Japan,draw,True,0.279101,0.367843,0.353056
+test,2026-06-14,Sweden,Tunisia,home_win,True,0.311921,0.35862,0.329459
+test,2026-06-15,Belgium,Egypt,draw,True,0.494655,0.331311,0.174034
+test,2026-06-15,Iran,New Zealand,draw,True,0.536372,0.314963,0.148665
+test,2026-06-15,Saudi Arabia,Uruguay,draw,True,0.097406,0.308785,0.593809
+test,2026-06-15,Spain,Cape Verde,draw,True,0.887312,0.10067,0.012017
+test,2026-06-16,France,Senegal,home_win,True,0.568824,0.2977,0.133476
+test,2026-06-16,Iraq,Norway,away_win,True,0.086921,0.283334,0.629745

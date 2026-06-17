@@ -8,6 +8,7 @@ venv/
 data/beta_users.json
 data/auth/
 data/raw/v4/wikipedia_wc2026_*.html
+data/raw/v4/wikipedia_2026_fifa_world_cup*.html
 data/feedback/beta_feedback.jsonl
 data/processed/
 !data/processed/
@@ -18,6 +19,9 @@ data/processed/v4/*
 data/processed/v4/diagnostics/*
 !data/processed/v4/diagnostics/v4_1_weighted_softmax_*.csv
 !data/processed/v4/diagnostics/v4_1_weighted_softmax_*.json
+!data/processed/ratings/
+data/processed/ratings/*
+!data/processed/ratings/wc2026_live_rating_adjustments.csv
 data/external/
 data/ratings/
 data/reports/

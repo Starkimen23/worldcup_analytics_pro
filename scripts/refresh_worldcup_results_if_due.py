@@ -1,4 +1,4 @@
-"""Refresh WC2026 open results when the 12-hour window has elapsed."""
+"""Refresh WC2026 open results when the configured window has elapsed."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ from src.config import DEFAULT_ENCODING
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Refresh WC2026 results from open data every 12 hours.")
+    parser = argparse.ArgumentParser(description="Refresh WC2026 results from open data when due.")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--interval-hours", type=int, default=REFRESH_INTERVAL_HOURS)
