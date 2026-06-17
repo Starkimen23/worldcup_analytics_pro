@@ -10,9 +10,11 @@ from __future__ import annotations
 import math
 import json
 from collections import defaultdict
+from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
+import unicodedata
 
 import numpy as np
 import pandas as pd
@@ -42,6 +44,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 V4_DATA_DIR = PROJECT_ROOT / "data" / "processed" / "v4"
 MATCHES_PATH = V4_DATA_DIR / "international_matches_clean.csv"
 ELO_PATH = V4_DATA_DIR / "team_dynamic_elo_asof.csv"
+LIVE_RATINGS_PATH = PROJECT_ROOT / "data" / "processed" / "ratings" / "team_model_ratings_v31.csv"
 WEIGHTS_PATH = V4_DATA_DIR / "diagnostics" / "v4_trained_softmax_weights.csv"
 WEIGHTS_PATH_BY_VERSION = {
     V4_LEGACY_MODEL_VERSION: WEIGHTS_PATH,
@@ -57,7 +60,7 @@ def predict_match_v4(
     team_a: str,
     team_b: str,
     *,
-    forecast_date: str = "2026-06-11",
+    forecast_date: str | None = None,
     neutral: bool = True,
     match_importance: str = "major_tournament",
     symmetrize_neutral: bool = True,
@@ -72,7 +75,7 @@ def predict_match_v4(
 
     resolved_model_version = _resolve_v4_model_version(model_version)
     state = _load_v4_state(resolved_model_version)
-    forecast_ts = pd.Timestamp(forecast_date)
+    forecast_ts = _resolve_forecast_ts(forecast_date, state)
 
     probs_ab, features_ab = _predict_ordered(
         state,
@@ -100,9 +103,16 @@ def predict_match_v4(
         probs = probs_ab
         probability_mode = "ordered"
 
+    probs, live_overlay = _apply_wc2026_live_overlay(probs, team_a, team_b)
+    if live_overlay["applied"]:
+        probability_mode = f"{probability_mode}_wc2026_live_overlay"
+
     pred_idx = int(np.argmax(probs))
     draw_risk = _draw_risk(float(probs[1]))
     uncertainty = _uncertainty_label(float(probs.max()), abs(float(features_ab["elo_gap"])))
+    feature_summary = _feature_summary(features_ab, team_a, team_b)
+    if live_overlay["applied"]:
+        feature_summary.insert(0, _live_overlay_summary(live_overlay, team_a, team_b))
 
     return {
         "team_a": team_a,
@@ -122,11 +132,13 @@ def predict_match_v4(
         "temperature": state["temperature"],
         "is_neutral": bool(neutral),
         "match_importance": match_importance,
+        "forecast_date": forecast_ts.date().isoformat(),
+        "wc2026_live_overlay": live_overlay,
         "v4_features": {
             key: _round_safe(value)
             for key, value in features_ab.items()
         },
-        "v4_feature_summary": _feature_summary(features_ab, team_a, team_b),
+        "v4_feature_summary": feature_summary,
         "v4_methodology_note": _methodology_note(resolved_model_version),
         "v4_disclaimer": (
             "Las probabilidades son estimaciones prepartido y no garantizan resultados. "
@@ -324,9 +336,97 @@ def _team_state(state: dict[str, Any], team: str, forecast_ts: pd.Timestamp) -> 
             [float(row["opponent_elo"]) for row in last_10],
             default=1500.0,
         ),
-        "days_since_last_match": int((forecast_ts - latest_date).days),
+        "days_since_last_match": max(0, int((forecast_ts - latest_date).days)),
         "matches_available": len(history),
     }
+
+
+def _resolve_forecast_ts(forecast_date: str | None, state: dict[str, Any]) -> pd.Timestamp:
+    if forecast_date:
+        return pd.Timestamp(forecast_date)
+    current = pd.Timestamp(datetime.now(timezone.utc).date())
+    latest_dates = [date for date in state["latest_date"].values() if pd.notna(date)]
+    latest_data_date = max(latest_dates) if latest_dates else current
+    return max(current, latest_data_date)
+
+
+def _apply_wc2026_live_overlay(
+    probs: np.ndarray,
+    team_a: str,
+    team_b: str,
+) -> tuple[np.ndarray, dict[str, Any]]:
+    overlay = _wc2026_live_overlay(team_a, team_b)
+    if not overlay["applied"]:
+        return probs, overlay
+    logits = np.log(np.clip(probs, 1e-9, 1.0))
+    signal = float(overlay["logit_signal"])
+    logits[0] += signal
+    logits[2] -= signal
+    adjusted = _softmax(logits)
+    overlay["pre_overlay_prob_team_a_win"] = round(float(probs[0]), 4)
+    overlay["pre_overlay_prob_draw"] = round(float(probs[1]), 4)
+    overlay["pre_overlay_prob_team_b_win"] = round(float(probs[2]), 4)
+    return adjusted, overlay
+
+
+def _wc2026_live_overlay(team_a: str, team_b: str) -> dict[str, Any]:
+    ratings = _load_wc2026_live_rating_state()
+    a = ratings.get(_norm_live(team_a), {})
+    b = ratings.get(_norm_live(team_b), {})
+    matches_a = int(float(a.get("wc2026_live_matches", 0) or 0))
+    matches_b = int(float(b.get("wc2026_live_matches", 0) or 0))
+    if matches_a == 0 and matches_b == 0:
+        return {"applied": False, "reason": "no_wc2026_live_matches"}
+    rating_a = _safe_float(a.get("model_score_v31"))
+    rating_b = _safe_float(b.get("model_score_v31"))
+    if rating_a is None or rating_b is None:
+        return {"applied": False, "reason": "missing_live_rating"}
+    points_a = _safe_float(a.get("wc2026_live_points"), 0.0) or 0.0
+    points_b = _safe_float(b.get("wc2026_live_points"), 0.0) or 0.0
+    gd_a = _safe_float(a.get("wc2026_live_goal_difference"), 0.0) or 0.0
+    gd_b = _safe_float(b.get("wc2026_live_goal_difference"), 0.0) or 0.0
+    rating_diff = rating_a - rating_b
+    points_diff = points_a - points_b
+    gd_diff = gd_a - gd_b
+    signal = (rating_diff * 0.16) + (points_diff * 0.06) + (gd_diff * 0.04)
+    signal = max(-0.75, min(0.75, signal))
+    return {
+        "applied": True,
+        "rating_team_a": round(rating_a, 4),
+        "rating_team_b": round(rating_b, 4),
+        "rating_diff": round(rating_diff, 4),
+        "points_team_a": points_a,
+        "points_team_b": points_b,
+        "points_diff": round(points_diff, 4),
+        "goal_difference_team_a": gd_a,
+        "goal_difference_team_b": gd_b,
+        "goal_difference_diff": round(gd_diff, 4),
+        "matches_team_a": matches_a,
+        "matches_team_b": matches_b,
+        "logit_signal": round(signal, 6),
+    }
+
+
+@lru_cache(maxsize=1)
+def _load_wc2026_live_rating_state() -> dict[str, dict[str, Any]]:
+    if not LIVE_RATINGS_PATH.exists():
+        return {}
+    ratings = pd.read_csv(LIVE_RATINGS_PATH, low_memory=False)
+    lookup: dict[str, dict[str, Any]] = {}
+    for row in ratings.to_dict("records"):
+        for column in ("model_team_name", "team_name", "fifa_team_name"):
+            key = _norm_live(row.get(column))
+            if key and key not in lookup:
+                lookup[key] = row
+    return lookup
+
+
+def _live_overlay_summary(overlay: dict[str, Any], team_a: str, team_b: str) -> str:
+    return (
+        "Ajuste WC2026 live: "
+        f"{team_a} {int(overlay['points_team_a'])} pts / DG {int(overlay['goal_difference_team_a'])}; "
+        f"{team_b} {int(overlay['points_team_b'])} pts / DG {int(overlay['goal_difference_team_b'])}."
+    )
 
 
 def _feature_summary(features: dict[str, float], team_a: str, team_b: str) -> list[str]:
@@ -421,6 +521,26 @@ def _average(values: list[float], default: float = 1500.0) -> float:
 
 def _norm(value: str) -> str:
     return str(value).strip().lower()
+
+
+def _norm_live(value: Any) -> str:
+    if value is None or (isinstance(value, float) and math.isnan(value)):
+        return ""
+    text = str(value).strip().casefold()
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(char for char in text if not unicodedata.combining(char))
+    text = "".join(char if char.isalnum() else " " for char in text)
+    return " ".join(text.split())
+
+
+def _safe_float(value: Any, default: float | None = None) -> float | None:
+    try:
+        parsed = float(value)
+    except (TypeError, ValueError):
+        return default
+    if math.isnan(parsed):
+        return default
+    return parsed
 
 
 def _round_safe(value: Any) -> float | int | None:

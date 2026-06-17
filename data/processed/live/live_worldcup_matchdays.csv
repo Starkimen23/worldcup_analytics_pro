@@ -1,0 +1,18 @@
+match_id,group_name,matchday_in_group,match_date,home_team,away_team,home_score,away_score,home_points,away_points,venue,home_scorers,away_scorers
+WC2026-GA-001,Group A,1,2026-06-11,Mexico,South Africa,2,0,3,0,"Estadio Azteca, Mexico City",Quiñones 9'; Jiménez 67',
+WC2026-GA-006,Group A,1,2026-06-11,Korea Republic,Czechia,2,1,3,0,"Estadio Akron, Zapopan",Hwang In-beom 67'; Oh Hyeon-gyu 80',Krejčí 59'
+WC2026-GB-007,Group B,1,2026-06-12,Canada,Bosnia and Herzegovina,1,1,1,1,"BMO Field, Toronto",Larin 78',Lukić 21'
+WC2026-GB-012,Group B,1,2026-06-13,Qatar,Switzerland,1,1,1,1,"Levi's Stadium, Santa Clara",Muheim 90+4' (o.g.),Embolo 17' (pen.)
+WC2026-GC-013,Group C,1,2026-06-13,Brazil,Morocco,1,1,1,1,"MetLife Stadium, East Rutherford",Vinícius 32',Saibari 21'
+WC2026-GC-018,Group C,1,2026-06-13,Haiti,Scotland,0,1,0,3,"Gillette Stadium, Foxborough",,McGinn 28'
+WC2026-GD-019,Group D,1,2026-06-12,United States,Paraguay,4,1,3,0,"SoFi Stadium, Inglewood","Bobadilla 7' (o.g.); Balogun 31', 45+5'; Reyna 90+8'",Maurício 73'
+WC2026-GD-024,Group D,1,2026-06-13,Australia,Türkiye,2,0,3,0,"BC Place, Vancouver",Irankunda 27'; Metcalfe 75',
+WC2026-GE-025,Group E,1,2026-06-14,Germany,Curaçao,7,1,3,0,"NRG Stadium, Houston","Nmecha 6'; Schlotterbeck 38'; Havertz 45+5' (pen.), 88'; Musiala 47'; Brown 68'; Undav 78'",Comenencia 21'
+WC2026-GF-031,Group F,1,2026-06-14,Netherlands,Japan,2,2,1,1,"AT&T Stadium, Arlington",Van Dijk 50'; Summerville 64',Nakamura 57'; Kamada 88'
+WC2026-GF-036,Group F,1,2026-06-14,Sweden,Tunisia,5,1,3,0,"Estadio BBVA, Guadalupe","Ayari 7', 90+6'; Isak 30'; Gyökeres 59'; Svanberg 84'",Rekik 43'
+WC2026-GG-037,Group G,1,2026-06-15,Belgium,Egypt,1,1,1,1,"Lumen Field, Seattle",Mohamed Hany 66' (o.g.),Emam Ashour 19'
+WC2026-GG-042,Group G,1,2026-06-15,Iran,New Zealand,2,2,1,1,"SoFi Stadium, Inglewood",Rezaeian 32'; Mohebi 64',"Just 7', 54'"
+WC2026-GH-043,Group H,1,2026-06-15,Spain,Cape Verde,0,0,1,1,"Mercedes-Benz Stadium, Atlanta",,
+WC2026-GH-048,Group H,1,2026-06-15,Saudi Arabia,Uruguay,1,1,1,1,"Hard Rock Stadium, Miami Gardens",Al-Amri 41',M. Araújo 80'
+WC2026-GI-049,Group I,1,2026-06-16,France,Senegal,3,1,3,0,"MetLife Stadium, East Rutherford","Mbappé 66', 90+6'; Barcola 82'",Mbaye 90+5'
+WC2026-GI-054,Group I,1,2026-06-16,Iraq,Norway,1,4,0,3,"Gillette Stadium, Foxborough",Hussein 39',"Haaland 29', 43'; Østigård 76'; Hussein 90+6' (o.g.)"

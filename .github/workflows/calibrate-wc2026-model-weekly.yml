@@ -47,6 +47,8 @@ jobs:
           git add \
             data/processed/live/live_worldcup_open_results.csv \
             data/processed/live/live_open_data_status.csv \
+            data/processed/live/live_worldcup_group_standings.csv \
+            data/processed/live/live_worldcup_matchdays.csv \
             data/processed/ratings/team_model_ratings.csv \
             data/processed/ratings/team_model_ratings_v31.csv \
             data/processed/ratings/wc2026_live_rating_adjustments.csv \

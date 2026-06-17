@@ -77,6 +77,8 @@ def predict_match(
         payload["model_family"] = v4_payload["model_family"]
         payload["probability_mode"] = v4_payload["probability_mode"]
         payload["temperature"] = v4_payload["temperature"]
+        payload["forecast_date"] = v4_payload.get("forecast_date")
+        payload["wc2026_live_overlay"] = v4_payload.get("wc2026_live_overlay")
         payload["v4_features"] = v4_payload["v4_features"]
         payload["v4_feature_summary"] = v4_payload["v4_feature_summary"]
 

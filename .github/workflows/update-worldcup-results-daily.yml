@@ -33,6 +33,9 @@ jobs:
       - name: Refresh WC2026 open results
         run: python scripts/update_worldcup_results_from_open_data.py --force
 
+      - name: Build live standings
+        run: python scripts/build_wc2026_live_group_standings.py --force
+
       - name: Validate refreshed results
         run: |
           python - <<'PY'
@@ -56,7 +59,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/processed/live/live_worldcup_open_results.csv data/processed/live/live_open_data_status.csv
+          git add \
+            data/processed/live/live_worldcup_open_results.csv \
+            data/processed/live/live_open_data_status.csv \
+            data/processed/live/live_worldcup_group_standings.csv \
+            data/processed/live/live_worldcup_matchdays.csv
           if git diff --cached --quiet; then
             echo "No result file changes to commit."
           else

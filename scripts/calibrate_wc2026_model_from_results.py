@@ -40,6 +40,7 @@ def main() -> int:
 
     steps = [
         ["scripts/update_worldcup_results_from_open_data.py", *force, *dry],
+        ["scripts/build_wc2026_live_group_standings.py", *force, *dry],
         ["scripts/calibrate_wc2026_live_ratings.py", *force, *dry],
         ["scripts/v4/ingest_international_results.py", *ingest_source, *force, *dry],
         ["scripts/v4/build_dynamic_elo_asof.py", *force, *dry],
@@ -83,6 +84,8 @@ def validate_outputs(min_results: int, logger: "Logger") -> None:
         raise RuntimeError(f"V4 clean matches only include {live_in_v4}/{len(live)} WC2026 live results")
     logger.log(f"[VALIDATE] WC2026 live rows in v4={live_in_v4}")
     required = [
+        PROJECT_ROOT / "data" / "processed" / "live" / "live_worldcup_group_standings.csv",
+        PROJECT_ROOT / "data" / "processed" / "live" / "live_worldcup_matchdays.csv",
         PROCESSED_V4_DIR / "team_dynamic_elo_asof.csv",
         PROCESSED_V4_DIR / "team_form_asof_features.csv",
         PROCESSED_V4_DIR / "match_feature_store_asof.csv",

@@ -13,6 +13,10 @@ data/feedback/beta_feedback.jsonl
 data/processed/
 !data/processed/
 data/processed/*
+!data/processed/live/
+data/processed/live/*
+!data/processed/live/live_worldcup_group_standings.csv
+!data/processed/live/live_worldcup_matchdays.csv
 !data/processed/v4/
 data/processed/v4/*
 !data/processed/v4/diagnostics/

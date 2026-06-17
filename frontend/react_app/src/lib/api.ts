@@ -114,7 +114,14 @@ export type MatchPrediction = {
   explanation_bullets?: string[];
   methodology_disclaimer?: string;
   model_version?: string;
+  model_name?: string;
+  model_family?: string;
+  probability_mode?: string;
   temperature?: number;
+  forecast_date?: string;
+  wc2026_live_overlay?: Record<string, unknown>;
+  v4_features?: Record<string, unknown>;
+  v4_feature_summary?: string[];
   rating_column_used?: string;
   rating_value_team_a?: number;
   rating_value_team_b?: number;

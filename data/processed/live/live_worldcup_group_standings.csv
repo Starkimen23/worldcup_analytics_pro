@@ -1,0 +1,49 @@
+group_name,group_rank,team_name,played,wins,draws,losses,goals_for,goals_against,goal_difference,points,current_status
+Group A,1,Mexico,1,1,0,0,2,0,2,3,top_2_current
+Group A,2,Korea Republic,1,1,0,0,2,1,1,3,top_2_current
+Group A,3,Czechia,1,0,0,1,1,2,-1,0,third_current
+Group A,4,South Africa,1,0,0,1,0,2,-2,0,bottom_current
+Group B,1,Bosnia and Herzegovina,1,0,1,0,1,1,0,1,top_2_current
+Group B,2,Canada,1,0,1,0,1,1,0,1,top_2_current
+Group B,3,Qatar,1,0,1,0,1,1,0,1,third_current
+Group B,4,Switzerland,1,0,1,0,1,1,0,1,bottom_current
+Group C,1,Scotland,1,1,0,0,1,0,1,3,top_2_current
+Group C,2,Brazil,1,0,1,0,1,1,0,1,top_2_current
+Group C,3,Morocco,1,0,1,0,1,1,0,1,third_current
+Group C,4,Haiti,1,0,0,1,0,1,-1,0,bottom_current
+Group D,1,United States,1,1,0,0,4,1,3,3,top_2_current
+Group D,2,Australia,1,1,0,0,2,0,2,3,top_2_current
+Group D,3,Türkiye,1,0,0,1,0,2,-2,0,third_current
+Group D,4,Paraguay,1,0,0,1,1,4,-3,0,bottom_current
+Group E,1,Germany,1,1,0,0,7,1,6,3,top_2_current
+Group E,2,Côte d'Ivoire,0,0,0,0,0,0,0,0,top_2_current
+Group E,3,Ecuador,0,0,0,0,0,0,0,0,third_current
+Group E,4,Curaçao,1,0,0,1,1,7,-6,0,bottom_current
+Group F,1,Sweden,1,1,0,0,5,1,4,3,top_2_current
+Group F,2,Japan,1,0,1,0,2,2,0,1,top_2_current
+Group F,3,Netherlands,1,0,1,0,2,2,0,1,third_current
+Group F,4,Tunisia,1,0,0,1,1,5,-4,0,bottom_current
+Group G,1,Iran,1,0,1,0,2,2,0,1,top_2_current
+Group G,2,New Zealand,1,0,1,0,2,2,0,1,top_2_current
+Group G,3,Belgium,1,0,1,0,1,1,0,1,third_current
+Group G,4,Egypt,1,0,1,0,1,1,0,1,bottom_current
+Group H,1,Saudi Arabia,1,0,1,0,1,1,0,1,top_2_current
+Group H,2,Uruguay,1,0,1,0,1,1,0,1,top_2_current
+Group H,3,Cape Verde,1,0,1,0,0,0,0,1,third_current
+Group H,4,Spain,1,0,1,0,0,0,0,1,bottom_current
+Group I,1,Norway,1,1,0,0,4,1,3,3,top_2_current
+Group I,2,France,1,1,0,0,3,1,2,3,top_2_current
+Group I,3,Senegal,1,0,0,1,1,3,-2,0,third_current
+Group I,4,Iraq,1,0,0,1,1,4,-3,0,bottom_current
+Group J,1,Algeria,0,0,0,0,0,0,0,0,top_2_current
+Group J,2,Argentina,0,0,0,0,0,0,0,0,top_2_current
+Group J,3,Austria,0,0,0,0,0,0,0,0,third_current
+Group J,4,Jordan,0,0,0,0,0,0,0,0,bottom_current
+Group K,1,Colombia,0,0,0,0,0,0,0,0,top_2_current
+Group K,2,DR Congo,0,0,0,0,0,0,0,0,top_2_current
+Group K,3,Portugal,0,0,0,0,0,0,0,0,third_current
+Group K,4,Uzbekistan,0,0,0,0,0,0,0,0,bottom_current
+Group L,1,Croatia,0,0,0,0,0,0,0,0,top_2_current
+Group L,2,England,0,0,0,0,0,0,0,0,top_2_current
+Group L,3,Ghana,0,0,0,0,0,0,0,0,third_current
+Group L,4,Panama,0,0,0,0,0,0,0,0,bottom_current
