@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
 import { FeatureGate } from "@/components/auth/FeatureGate";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardHeader } from "@/components/ui/Card";
-import { Input, Select } from "@/components/ui/Input";
+import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { Alert } from "@/components/ui/Alert";
 import { Badge } from "@/components/ui/Badge";
@@ -14,34 +14,46 @@ import { ComparisonRadarChart } from "@/components/charts/ComparisonRadarChart";
 import { ProbabilityBarChart } from "@/components/charts/ProbabilityBarChart";
 import { ScorelineHeatmap } from "@/components/charts/ScorelineHeatmap";
 import { DataTable } from "@/components/tables/DataTable";
-import { getRankings, predictMatch, simulateMatch, type MatchPrediction, type SimulationSummary, type TeamEnrichment } from "@/lib/api";
-import { adaptPrediction, adaptRankings, type UiPrediction, type UiRankingRow } from "@/lib/adapters";
+import { getOfficialGroups, getRankings, predictMatch, simulateMatch, type MatchPrediction, type SimulationSummary, type TeamEnrichment } from "@/lib/api";
+import { adaptOfficialGroups, adaptPrediction, adaptRankings, type UiOfficialGroup, type UiPrediction, type UiRankingRow } from "@/lib/adapters";
 import { MATCH_PREDICTOR_MODEL_VERSION, SCORELINE_FALLBACK_MODEL_VERSION } from "@/lib/constants";
 import { eurCompact, formatRank, num, pct } from "@/lib/formatters";
 import { buildComparisonRadar, coverageBadges, findRankingByTeam, profileFromRanking, profilesFromRankings, type TeamSignalProfile } from "@/lib/teamSignals";
 import { SUPPORT_EMAIL, SUPPORT_MAILTO } from "@/lib/brand";
 
 type MatchCenterPayload = (MatchPrediction & Partial<SimulationSummary>) | (SimulationSummary & Partial<MatchPrediction>);
+type MatchTeam = { displayName: string; apiTeamName: string; groupLabel: string; aliases: string[] };
+
+const MATCH_SIMULATIONS = 10000;
 
 export default function MatchCenterPage() {
   const [teams, setTeams] = useState<UiRankingRow[]>([]);
+  const [matchTeams, setMatchTeams] = useState<MatchTeam[]>([]);
   const [teamA, setTeamA] = useState("France");
   const [teamB, setTeamB] = useState("Brazil");
-  const [nSimulations, setNSimulations] = useState(1000);
   const [prediction, setPrediction] = useState<MatchPrediction | null>(null);
   const [simulation, setSimulation] = useState<SimulationSummary | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    getRankings(500, false)
-      .then((payload) => {
-        const names = adaptRankings(payload.rankings || []);
-        setTeams(names);
-        if (names[0]) setTeamA(names[0].apiTeamName);
-        if (names[1]) setTeamB(names[1].apiTeamName);
+    Promise.all([getRankings(500, false), getOfficialGroups()])
+      .then(([rankingsPayload, groupsPayload]) => {
+        const rankings = adaptRankings(rankingsPayload.rankings || []);
+        const groups = adaptOfficialGroups(groupsPayload);
+        const officialTeams = buildOfficialMatchTeams(groups, rankings);
+        const officialApiNames = new Set(officialTeams.map((team) => team.apiTeamName));
+        const officialDisplayNames = new Set(officialTeams.map((team) => team.displayName));
+
+        setMatchTeams(officialTeams);
+        setTeams(rankings.filter((team) => officialApiNames.has(team.apiTeamName) || officialDisplayNames.has(team.teamName)));
+        setTeamA(preferredTeam(officialTeams, "France", 0));
+        setTeamB(preferredTeam(officialTeams, "Brazil", 1));
       })
-      .catch(() => setTeams([]));
+      .catch(() => {
+        setTeams([]);
+        setMatchTeams([]);
+      });
   }, []);
 
   async function run() {
@@ -58,7 +70,7 @@ export default function MatchCenterPage() {
           team_a: teamA,
           team_b: teamB,
           model_version: SCORELINE_FALLBACK_MODEL_VERSION,
-          n_simulations: nSimulations
+          n_simulations: MATCH_SIMULATIONS
         })
       ]);
       setPrediction(pred);
@@ -108,6 +120,15 @@ export default function MatchCenterPage() {
     () => (active ? buildComparisonRadar(activeTeamAProfile, activeTeamBProfile, populationProfiles) : []),
     [active, activeTeamAProfile, activeTeamBProfile, populationProfiles]
   );
+  const selectableTeams = useMemo(() => {
+    if (matchTeams.length) return matchTeams;
+    return Array.from(new Set([teamA, teamB])).map((team) => ({
+      displayName: team,
+      apiTeamName: team,
+      groupLabel: "Fallback",
+      aliases: [team]
+    }));
+  }, [matchTeams, teamA, teamB]);
 
   return (
     <FeatureGate feature="match_center">
@@ -119,22 +140,10 @@ export default function MatchCenterPage() {
       />
 
       <Card>
-        <CardHeader title="Simulacion" subtitle="Selecciona equipos reales. Las probabilidades usan Draft Analytica v4; el volumen controla el motor auxiliar de marcadores." />
-        <div className="grid gap-3 lg:grid-cols-[1fr_1fr_1.4fr_180px_auto]">
-          <Select value={teamA} onChange={(event) => setTeamA(event.target.value)}>
-            {(teams.length ? teams : [{ teamName: teamA, apiTeamName: teamA } as UiRankingRow]).map((team) => (
-              <option key={team.apiTeamName} value={team.apiTeamName}>
-                {team.teamName}
-              </option>
-            ))}
-          </Select>
-          <Select value={teamB} onChange={(event) => setTeamB(event.target.value)}>
-            {(teams.length ? teams : [{ teamName: teamB, apiTeamName: teamB } as UiRankingRow]).map((team) => (
-              <option key={team.apiTeamName} value={team.apiTeamName}>
-                {team.teamName}
-              </option>
-            ))}
-          </Select>
+        <CardHeader title="Simulacion" subtitle="Selecciona selecciones del Mundial 2026. El motor corre 10,000 simulaciones para scorelines y heatmap." />
+        <div className="grid gap-3 lg:grid-cols-[1fr_1fr_1.4fr_auto]">
+          <TeamCombobox label="Seleccion A" teams={selectableTeams} value={teamA} onChange={setTeamA} />
+          <TeamCombobox label="Seleccion B" teams={selectableTeams} value={teamB} onChange={setTeamB} />
           <div className="rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-4 py-3 text-sm text-cyan-100">
             <div className="text-[11px] uppercase tracking-[0.22em] text-cyan-300">
               Modelo de predicción
@@ -143,11 +152,10 @@ export default function MatchCenterPage() {
               Draft Analytica v4 · Elo dinámico + forma reciente
             </div>
             <div className="mt-1 text-xs text-slate-300">
-              Probabilidades 1X2 generadas con Draft Analytica v4. Marcadores, xG y heatmap con motor Poisson auxiliar v3.1.
+              Probabilidades 1X2 generadas con Draft Analytica v4. Marcadores, xG y heatmap con 10,000 simulaciones del motor Poisson auxiliar v3.1.
             </div>
           </div>
-          <Input type="number" min={100} max={10000} value={nSimulations} onChange={(event) => setNSimulations(Number(event.target.value))} />
-          <Button onClick={run} disabled={loading}>{loading ? "Simulando..." : "Simular partido"}</Button>
+          <Button className="self-end" onClick={run} disabled={loading}>{loading ? "Simulando..." : "Simular partido"}</Button>
         </div>
       </Card>
 
@@ -224,6 +232,230 @@ export default function MatchCenterPage() {
     </FeatureGate>
   );
 }
+
+function TeamCombobox({
+  label,
+  teams,
+  value,
+  onChange
+}: {
+  label: string;
+  teams: MatchTeam[];
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  const selected = useMemo(() => teams.find((team) => team.apiTeamName === value), [teams, value]);
+  const [query, setQuery] = useState(selected?.displayName || value);
+  const [open, setOpen] = useState(false);
+  const filteredTeams = useMemo(() => {
+    const search = normalizeTeamSearch(query);
+    if (!search) return teams;
+    return teams.filter((team) => team.aliases.some((alias) => normalizeTeamSearch(alias).includes(search)));
+  }, [query, teams]);
+
+  useEffect(() => {
+    setQuery(selected?.displayName || value);
+  }, [selected?.displayName, value]);
+
+  function selectTeam(team: MatchTeam) {
+    onChange(team.apiTeamName);
+    setQuery(team.displayName);
+    setOpen(false);
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === "Enter" && filteredTeams[0]) {
+      event.preventDefault();
+      selectTeam(filteredTeams[0]);
+    }
+    if (event.key === "Escape") {
+      setOpen(false);
+      setQuery(selected?.displayName || value);
+    }
+  }
+
+  return (
+    <div className="relative">
+      <label className="mb-1 block text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">
+        {label}
+      </label>
+      <Input
+        role="combobox"
+        aria-expanded={open}
+        aria-autocomplete="list"
+        value={query}
+        placeholder="Buscar seleccion"
+        onChange={(event) => {
+          setQuery(event.target.value);
+          setOpen(true);
+        }}
+        onFocus={() => setOpen(true)}
+        onBlur={() => {
+          setTimeout(() => {
+            setOpen(false);
+            setQuery(selected?.displayName || value);
+          }, 120);
+        }}
+        onKeyDown={handleKeyDown}
+      />
+      {open ? (
+        <div className="absolute z-30 mt-2 max-h-72 w-full overflow-y-auto rounded-xl border border-line bg-command-950 shadow-xl shadow-black/30">
+          {filteredTeams.length ? (
+            filteredTeams.map((team) => (
+              <button
+                key={team.apiTeamName}
+                type="button"
+                className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm text-slate-200 transition hover:bg-white/10 hover:text-white"
+                onMouseDown={(event) => {
+                  event.preventDefault();
+                  selectTeam(team);
+                }}
+              >
+                <span className="font-semibold">{team.displayName}</span>
+                <span className="shrink-0 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">
+                  {team.groupLabel}
+                </span>
+              </button>
+            ))
+          ) : (
+            <div className="px-3 py-3 text-sm text-slate-500">Sin coincidencias</div>
+          )}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function buildOfficialMatchTeams(groups: UiOfficialGroup[], rankings: UiRankingRow[]): MatchTeam[] {
+  const rankingsByAlias = new Map<string, UiRankingRow>();
+  rankings.forEach((ranking) => {
+    teamSearchAliases(ranking.teamName, ranking.apiTeamName, ranking.raw.team_name, ranking.raw.fifa_team_name).forEach((alias) => {
+      const key = normalizeTeamSearch(alias);
+      if (key && !rankingsByAlias.has(key)) rankingsByAlias.set(key, ranking);
+    });
+  });
+
+  const teams = new Map<string, MatchTeam>();
+  groups.forEach((group) => {
+    group.teams.forEach((team) => {
+      const aliases = teamSearchAliases(
+        team.teamName,
+        team.canonicalTeamName,
+        team.raw.team_name,
+        team.raw.canonical_team_name
+      );
+      const ranking = aliases.map((alias) => rankingsByAlias.get(normalizeTeamSearch(alias))).find(Boolean);
+      const apiTeamName = ranking?.apiTeamName || team.canonicalTeamName || team.teamName;
+      const displayName = ranking?.teamName || team.teamName || apiTeamName;
+      const key = normalizeTeamSearch(apiTeamName);
+
+      if (!key || teams.has(key)) return;
+      teams.set(key, {
+        displayName,
+        apiTeamName,
+        groupLabel: team.groupLabel || group.groupLabel,
+        aliases: uniqueText([displayName, apiTeamName, group.groupLabel, team.groupLabel, ...aliases])
+      });
+    });
+  });
+
+  return Array.from(teams.values()).sort((a, b) =>
+    a.displayName.localeCompare(b.displayName, "es", { sensitivity: "base" })
+  );
+}
+
+function preferredTeam(teams: MatchTeam[], name: string, fallbackIndex: number) {
+  return teams.find((team) => normalizeTeamSearch(team.apiTeamName) === normalizeTeamSearch(name))?.apiTeamName
+    || teams[fallbackIndex]?.apiTeamName
+    || name;
+}
+
+function teamSearchAliases(...values: unknown[]) {
+  const base = uniqueText(values);
+  const aliases = new Set<string>(base);
+  base.forEach((value) => {
+    (TEAM_ALIASES[normalizeTeamSearch(value)] || []).forEach((alias) => aliases.add(alias));
+  });
+  return Array.from(aliases);
+}
+
+function uniqueText(values: unknown[]) {
+  const seen = new Set<string>();
+  const result: string[] = [];
+  values.forEach((value) => {
+    const text = String(value ?? "").trim();
+    const key = normalizeTeamSearch(text);
+    if (!text || !key || seen.has(key)) return;
+    seen.add(key);
+    result.push(text);
+  });
+  return result;
+}
+
+function normalizeTeamSearch(value?: unknown) {
+  return String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+const TEAM_ALIASES: Record<string, string[]> = {
+  algeria: ["Argelia"],
+  argentina: ["Arg"],
+  australia: ["Australia"],
+  austria: ["Austria"],
+  belgium: ["Belgica"],
+  bosnia: ["Bosnia and Herzegovina", "Bosnia Herzegovina"],
+  "bosnia and herzegovina": ["Bosnia", "Bosnia Herzegovina"],
+  brazil: ["Brasil"],
+  canada: ["Canada"],
+  "cape verde": ["Cabo Verde"],
+  colombia: ["Colombia"],
+  croatia: ["Croacia"],
+  curacao: ["Curacao"],
+  "cote d ivoire": ["Ivory Coast", "Costa de Marfil"],
+  "czech republic": ["Czechia", "Republica Checa", "Chequia"],
+  czechia: ["Czech Republic", "Republica Checa", "Chequia"],
+  "dr congo": ["Congo DR", "RD Congo", "Republica Democratica del Congo"],
+  ecuador: ["Ecuador"],
+  egypt: ["Egipto"],
+  england: ["Inglaterra"],
+  france: ["Francia"],
+  germany: ["Alemania"],
+  haiti: ["Haiti"],
+  iran: ["Iran"],
+  iraq: ["Irak"],
+  "ivory coast": ["Cote d Ivoire", "Costa de Marfil"],
+  japan: ["Japon"],
+  jordan: ["Jordania"],
+  "korea republic": ["South Korea", "Corea del Sur", "Republic of Korea"],
+  mexico: ["Mexico"],
+  morocco: ["Marruecos"],
+  netherlands: ["Paises Bajos", "Holanda", "Holland"],
+  "new zealand": ["Nueva Zelanda"],
+  norway: ["Noruega"],
+  panama: ["Panama"],
+  paraguay: ["Paraguay"],
+  portugal: ["Portugal"],
+  qatar: ["Catar"],
+  "saudi arabia": ["Arabia Saudita"],
+  scotland: ["Escocia"],
+  senegal: ["Senegal"],
+  "south africa": ["Sudafrica"],
+  "south korea": ["Korea Republic", "Corea del Sur", "Republic of Korea"],
+  spain: ["Espana"],
+  sweden: ["Suecia"],
+  switzerland: ["Suiza"],
+  tunisia: ["Tunez"],
+  turkey: ["Turkiye", "Turquia"],
+  turkiye: ["Turkey", "Turquia"],
+  "united states": ["USA", "USMNT", "Estados Unidos", "EEUU", "EUA", "United States of America"],
+  usa: ["United States", "Estados Unidos", "EEUU", "EUA"],
+  uruguay: ["Uruguay"],
+  uzbekistan: ["Uzbekistan"]
+};
 
 function SignalComparison({
   teamA,
