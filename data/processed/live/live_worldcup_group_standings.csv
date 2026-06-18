@@ -39,11 +39,11 @@ Group J,1,Argentina,1,1,0,0,3,0,3,3,top_2_current
 Group J,2,Austria,1,1,0,0,3,1,2,3,top_2_current
 Group J,3,Jordan,1,0,0,1,1,3,-2,0,third_current
 Group J,4,Algeria,1,0,0,1,0,3,-3,0,bottom_current
-Group K,1,Colombia,0,0,0,0,0,0,0,0,top_2_current
-Group K,2,DR Congo,0,0,0,0,0,0,0,0,top_2_current
-Group K,3,Portugal,0,0,0,0,0,0,0,0,third_current
-Group K,4,Uzbekistan,0,0,0,0,0,0,0,0,bottom_current
-Group L,1,Croatia,0,0,0,0,0,0,0,0,top_2_current
-Group L,2,England,0,0,0,0,0,0,0,0,top_2_current
-Group L,3,Ghana,0,0,0,0,0,0,0,0,third_current
-Group L,4,Panama,0,0,0,0,0,0,0,0,bottom_current
+Group K,1,Colombia,1,1,0,0,3,1,2,3,top_2_current
+Group K,2,DR Congo,1,0,1,0,1,1,0,1,top_2_current
+Group K,3,Portugal,1,0,1,0,1,1,0,1,third_current
+Group K,4,Uzbekistan,1,0,0,1,1,3,-2,0,bottom_current
+Group L,1,England,1,1,0,0,4,2,2,3,top_2_current
+Group L,2,Ghana,1,1,0,0,1,0,1,3,top_2_current
+Group L,3,Panama,1,0,0,1,0,1,-1,0,third_current
+Group L,4,Croatia,1,0,0,1,2,4,-2,0,bottom_current
