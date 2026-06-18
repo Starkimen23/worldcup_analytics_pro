@@ -2,13 +2,13 @@
 
 WC2026 Analytics Pro is the technical foundation for a future premium sports analytics platform focused on the 2026 FIFA World Cup.
 
-This repository is progressing through phased analytics foundations: portable data ingestion, canonical tables, historical team features, internal model-ready ratings, FIFA ranking integration, internally computed Elo, ensemble ratings, a calibrated Poisson baseline, backtesting diagnostics, individual-match simulation tools, the 48-team World Cup 2026 format engine, official WC2026 group simulation, a minimal FastAPI backend, a Streamlit UI premium foundation, report exports, and mock product access tiers.
+This repository contains a temporally evaluated v4.1 1X2 softmax model, an auxiliary Poisson v3.1 scoreline layer, backtesting diagnostics, and a hybrid 48-team World Cup simulator. Each layer is reported separately; the system does not claim a single end-to-end calibrated model.
 
 It does not include payment flows, real login, notebooks, XGBoost, scraping, official FIFA fixture scheduling, official FIFA bracket mapping, or real billing. FIFA/Coca-Cola Men's World Ranking fields are supported as a separate external data source when manually provided or successfully fetched.
 
 ## Product Overview
 
-The current product MVP includes a FastAPI analytics backend and a Streamlit SaaS-style frontend. The recommended premium model is `ensemble_v3`, combining FIFA fields, internal Elo, `model_score_v2` and data-quality signals. `fifa_weighted_v2` remains the stable current-form forecast, and `baseline_v1` remains available as a historical benchmark.
+The canonical FastAPI match predictor uses `v4_1_weighted_softmax_elo_form` for 1X2. Auxiliary lambdas and scorelines use `ensemble_v3_1`. The React tournament simulator combines both layers and reports both versions. Streamlit is a legacy comparison surface.
 
 Streamlit pages:
 
@@ -139,7 +139,9 @@ Archivos principales:
 
 Modelos disponibles:
 
-- `ensemble_v3`: modelo premium recomendado. Combina FIFA, Elo interno, `model_score_v2`, historico y calidad de datos.
+- `v4_1_weighted_softmax_elo_form`: modelo principal 1X2 con Elo y forma as-of.
+- `ensemble_v3_1`: motor Poisson auxiliar para lambdas y marcadores; incorpora ratings y enriquecimiento parcial.
+- `ensemble_v3`: capa legacy para comparativas, no el default canonico del predictor React.
 - `fifa_weighted_v2`: forecast estable de forma actual basado principalmente en FIFA points.
 - `baseline_v1`: benchmark historico.
 
@@ -583,9 +585,9 @@ python scripts/predict_match_poisson.py --team-a "Mexico" --team-b "United State
 
 ## Predictive Model Versions
 
-The prediction and simulation services support three Poisson model versions:
+The legacy Poisson routes support these model versions. The canonical match predictor instead uses v4.1 for 1X2 and v3.1 for auxiliary scorelines:
 
-- `ensemble_v3`: professional ensemble recommended for premium product views. It uses `model_score_v3`, which combines FIFA fields, internally computed Elo, `model_score_v2`, historical strength and data-quality signals.
+- `ensemble_v3`: legacy comparison layer. It uses `model_score_v3`, which combines FIFA fields, internally computed Elo, `model_score_v2`, historical strength and data-quality signals.
 - `fifa_weighted_v2`: forecast-oriented stable version for 2026. It uses `model_score_v2` with fallback to `ranking_score` and `adjusted_power_rating`.
 - `baseline_v1`: historical baseline used for continuity and backtesting. It uses `ranking_score` with fallback to `adjusted_power_rating`, and keeps the original Poisson calibration.
 
@@ -599,9 +601,9 @@ Poisson calibration profiles:
 
 The v2 calibration intentionally reduces dependence on historical goal averages and makes `model_score_v2` the dominant match-strength signal. This keeps `baseline_v1` available while making `fifa_weighted_v2` better aligned with a current-form World Cup 2026 forecast.
 
-Recommended API and Streamlit model version:
+Legacy Poisson API and Streamlit compatibility:
 
-- `ensemble_v3` when `team_model_ratings_v3.csv` exists.
+- `ensemble_v3_1` when `team_model_ratings_v3.csv` exists; it falls back conservatively where enrichment is absent.
 - `fifa_weighted_v2` remains the stable fallback.
 
 Compare model versions:

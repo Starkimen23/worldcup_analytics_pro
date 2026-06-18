@@ -43,7 +43,7 @@ from ui.layout import configure_page, render_page_header, render_sidebar  # noqa
 
 
 MODEL_LABELS = {
-    "ensemble_v3": "ensemble_v3 - Ensemble profesional FIFA + Elo + historico",
+    "ensemble_v3": "ensemble_v3 - Rating legacy FIFA + Elo + historico",
     "fifa_weighted_v2": "fifa_weighted_v2 - Forecast de forma actual",
     "baseline_v1": "baseline_v1 - Benchmark historico",
 }
@@ -68,7 +68,7 @@ def _model_selector(key: str) -> str:
         index=0,
         format_func=lambda value: MODEL_LABELS[value],
         key=key,
-        help="ensemble_v3 es el modelo premium recomendado; fifa_weighted_v2 queda como modelo estable y baseline_v1 como benchmark historico.",
+        help="Comparativa legacy de motores Poisson/rating; el simulador React canonico reporta v4.1 y Poisson v3.1 por separado.",
     )
 
 

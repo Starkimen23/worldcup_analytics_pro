@@ -1,4 +1,10 @@
-import { API_BASE_URL, DEFAULT_MODEL_VERSION, MATCH_PREDICTOR_MODEL_VERSION } from "@/lib/constants";
+import {
+  API_BASE_URL,
+  DEFAULT_MODEL_VERSION,
+  MATCH_PREDICTOR_MODEL_VERSION,
+  TOURNAMENT_MODEL_VERSION,
+  TOURNAMENT_SIMULATION_MODE
+} from "@/lib/constants";
 import { getStoredToken } from "@/lib/auth";
 import { logApiDiagnostic } from "@/lib/apiConfig";
 
@@ -171,6 +177,11 @@ export type SimulationSummary = MatchPrediction & {
 export type WorldCupSummary = {
   n_tournaments?: number;
   model_version?: string;
+  "1x2_model_version"?: string;
+  scoreline_model_version?: string;
+  tournament_engine_version?: string;
+  simulation_mode?: string;
+  as_of?: string;
   engine?: string;
   sampling_mode?: string;
   effective_sampling_mode?: string;
@@ -368,7 +379,14 @@ export async function getRankings(limit = 200, eligibleOnly = false) {
   );
 }
 
-export async function predictMatch(payload: { team_a: string; team_b: string; model_version?: string }, signal?: AbortSignal) {
+export async function predictMatch(payload: {
+  team_a: string;
+  team_b: string;
+  model_version?: string;
+  prediction_mode?: string;
+  forecast_date?: string;
+  live_overlay_enabled?: boolean;
+}, signal?: AbortSignal) {
   return request<MatchPrediction>("/predict/match", {
     method: "POST",
     signal,
@@ -407,6 +425,8 @@ export async function simulateWorldCupOfficial(payload: {
   calibration_mode?: string;
   engine?: string;
   max_goals?: number;
+  simulation_mode?: string;
+  as_of?: string;
 }, signal?: AbortSignal) {
   return request<WorldCupSummary>("/simulate/world-cup-2026/official", {
     method: "POST",
@@ -415,13 +435,14 @@ export async function simulateWorldCupOfficial(payload: {
       n_tournaments: 1000,
       n_match_simulations: 1000,
       random_seed: 42,
-      model_version: DEFAULT_MODEL_VERSION,
+      model_version: TOURNAMENT_MODEL_VERSION,
       performance_backend: "auto",
       batch_size: 500,
       sampling_mode: "monte_carlo",
       calibration_mode: "fifa_strict",
       engine: "fast",
       max_goals: 10,
+      simulation_mode: TOURNAMENT_SIMULATION_MODE,
       ...payload
     })
   });
@@ -438,6 +459,8 @@ export async function simulateOfficialWorldCupMonteCarlo(payload: {
   calibration_mode?: string;
   engine?: string;
   max_goals?: number;
+  simulation_mode?: string;
+  as_of?: string;
 }, signal?: AbortSignal) {
   return simulateWorldCupOfficial(payload, signal);
 }
@@ -448,16 +471,19 @@ export async function simulateOfficialWorldCupOnce(payload: {
   sampling_mode?: string;
   calibration_mode?: string;
   max_goals?: number;
+  simulation_mode?: string;
+  as_of?: string;
 }, signal?: AbortSignal) {
   return request<TournamentOnceSummary>("/simulate/world-cup-2026/official/once", {
     method: "POST",
     signal,
     body: JSON.stringify({
       random_seed: 42,
-      model_version: DEFAULT_MODEL_VERSION,
+      model_version: TOURNAMENT_MODEL_VERSION,
       sampling_mode: "monte_carlo",
       calibration_mode: "fifa_strict",
       max_goals: 10,
+      simulation_mode: TOURNAMENT_SIMULATION_MODE,
       ...payload
     })
   });

@@ -111,6 +111,8 @@ def simulate_world_cup_2026_official_route(
             calibration_mode=request.calibration_mode,
             engine=request.engine,
             max_goals=request.max_goals,
+            simulation_mode=request.simulation_mode.value,
+            as_of=request.as_of,
         )
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error)) from error
@@ -130,6 +132,8 @@ def simulate_world_cup_2026_official_once_route(
             sampling_mode=request.sampling_mode,
             calibration_mode=request.calibration_mode,
             max_goals=request.max_goals,
+            simulation_mode=request.simulation_mode.value,
+            as_of=request.as_of,
         )
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error)) from error

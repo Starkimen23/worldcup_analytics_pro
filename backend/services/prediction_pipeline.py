@@ -1,0 +1,193 @@
+"""Pure, testable assembly of the exact match-prediction payload served by API."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from backend.services.model_service import get_poisson_model_for_mode
+from backend.services.v4_prediction_service import (
+    SUPPORTED_V4_MODEL_VERSIONS,
+    V4_MODEL_VERSION,
+    predict_match_v4,
+)
+from src.match_distribution import MatchDistribution
+from src.prediction_modes import (
+    CANONICAL_SCORELINE_MODEL_VERSION,
+    PredictionMode,
+    parse_prediction_mode,
+)
+
+
+def predict_match_distribution(
+    team_a: str,
+    team_b: str,
+    *,
+    model_version: str = V4_MODEL_VERSION,
+    prediction_mode: str = PredictionMode.PRE_MATCH.value,
+    as_of: str | None = None,
+    neutral: bool = True,
+    match_importance: str = "major_tournament",
+    live_overlay_enabled: bool | None = None,
+) -> MatchDistribution:
+    """Build the versioned distribution consumed by API and backtesting."""
+    mode = parse_prediction_mode(prediction_mode)
+    if model_version not in SUPPORTED_V4_MODEL_VERSIONS:
+        raise ValueError(
+            "predict_match_distribution requires a v4 1X2 model. "
+            f"Unsupported model_version: {model_version}."
+        )
+    v4 = predict_match_v4(
+        team_a,
+        team_b,
+        forecast_date=as_of,
+        neutral=neutral,
+        match_importance=match_importance,
+        symmetrize_neutral=True,
+        model_version=model_version,
+        prediction_mode=mode.value,
+        live_overlay_enabled=live_overlay_enabled,
+    )
+    warnings = list(v4.get("warnings") or [])
+    poisson_payload: dict[str, Any] | None = None
+
+    if mode == PredictionMode.HISTORICAL_REPLAY_ASOF:
+        warnings.append(
+            {
+                "code": "temporal_poisson_unavailable",
+                "severity": "medium",
+                "message": (
+                    "Scorelines are omitted in historical replay because v3.1 has no "
+                    "point-in-time historical ratings snapshot."
+                ),
+            }
+        )
+    else:
+        poisson_model = get_poisson_model_for_mode(
+            CANONICAL_SCORELINE_MODEL_VERSION,
+            prediction_mode=mode.value,
+        )
+        poisson_payload = poisson_model.predict(team_a, team_b)
+
+    score_matrix = list(poisson_payload.get("score_matrix", [])) if poisson_payload else []
+    expected_a = poisson_payload.get("expected_goals_team_a") if poisson_payload else None
+    expected_b = poisson_payload.get("expected_goals_team_b") if poisson_payload else None
+    scoreline_model = poisson_payload.get("model_version") if poisson_payload else None
+    scoreline_source = (
+        f"poisson_{scoreline_model}"
+        if scoreline_model
+        else "unavailable_asof_no_temporal_poisson_snapshot"
+    )
+    sources = {
+        "1x2_model_version": v4["model_version"],
+        "scoreline_model_version": scoreline_model,
+        "tournament_engine_version": None,
+        "data_cutoff": v4.get("data_cutoff"),
+        "feature_store_cutoff": v4.get("feature_store_cutoff"),
+        "live_overlay_source_cutoff": v4.get("live_overlay_source_cutoff"),
+        "live_overlay_enabled": v4.get("live_overlay_enabled"),
+        "live_overlay": dict(v4.get("wc2026_live_overlay") or {}),
+        "scoreline_matrix_source": scoreline_source,
+        "probability_mode": v4.get("probability_mode"),
+        "temperature": v4.get("temperature"),
+        "feature_summary": v4.get("v4_feature_summary") or {},
+        "draw_risk": v4.get("draw_risk"),
+        "uncertainty_label": v4.get("uncertainty_label"),
+        "most_likely_score": poisson_payload.get("most_likely_score") if poisson_payload else None,
+        "top_scorelines": list(poisson_payload.get("top_scorelines", [])) if poisson_payload else [],
+        "rating_column_used": poisson_payload.get("rating_column_used") if poisson_payload else None,
+    }
+    return MatchDistribution(
+        home_team=team_a,
+        away_team=team_b,
+        as_of=v4["as_of"],
+        model_version=v4["model_version"],
+        prediction_mode=mode.value,
+        p_home_win=float(v4["prob_team_a_win"]),
+        p_draw=float(v4["prob_draw"]),
+        p_away_win=float(v4["prob_team_b_win"]),
+        expected_goals_home=_nullable_float(expected_a),
+        expected_goals_away=_nullable_float(expected_b),
+        scoreline_matrix=score_matrix,
+        scoreline_source=scoreline_source,
+        features=dict(v4.get("v4_features") or {}),
+        sources=sources,
+        warnings=warnings,
+        data_quality=dict(v4.get("data_quality") or {}),
+        raw_model_probs=dict(v4.get("raw_model_probs") or {}),
+        postprocessed_probs=dict(v4.get("postprocessed_probs") or {}),
+        calibrator_version=f"temperature_scaling_t={v4.get('temperature')}",
+        overlay_applied=bool(v4.get("wc2026_live_overlay", {}).get("applied")),
+    )
+
+
+def build_match_prediction_payload(*args: Any, **kwargs: Any) -> dict[str, Any]:
+    """Return MatchDistribution plus backwards-compatible API fields."""
+    distribution = predict_match_distribution(*args, **kwargs)
+    payload = distribution.to_dict()
+    payload.update(
+        {
+            "model_name": "WeightedSoftmaxEloFormModel",
+            "model_family": "multinomial_softmax_plus_poisson_auxiliary",
+            "model_version": distribution.model_version,
+            "1x2_model_version": distribution.sources.get("1x2_model_version"),
+            "scoreline_model_version": distribution.sources.get("scoreline_model_version"),
+            "tournament_engine_version": distribution.sources.get("tournament_engine_version"),
+            "most_likely_score": distribution.sources.get("most_likely_score"),
+            "top_scorelines": distribution.sources.get("top_scorelines", []),
+            "total_expected_goals": (
+                round(distribution.expected_goals_home + distribution.expected_goals_away, 4)
+                if distribution.expected_goals_home is not None
+                and distribution.expected_goals_away is not None
+                else None
+            ),
+            "rating_column_used": distribution.sources.get("rating_column_used"),
+            "predicted_result": _predicted_result(distribution),
+            "prediction_label": _prediction_label(distribution),
+            "confidence": round(
+                max(distribution.p_home_win, distribution.p_draw, distribution.p_away_win), 4
+            ),
+            "forecast_date": distribution.as_of,
+            "probability_mode": distribution.sources.get("probability_mode"),
+            "temperature": distribution.sources.get("temperature"),
+            "draw_risk": distribution.sources.get("draw_risk"),
+            "uncertainty_label": distribution.sources.get("uncertainty_label"),
+            "v4_features": distribution.features,
+            "v4_feature_summary": distribution.sources.get("feature_summary", {}),
+            "wc2026_live_overlay": distribution.sources.get("live_overlay")
+            or {
+                "applied": distribution.overlay_applied,
+                "source_cutoff": distribution.sources.get("live_overlay_source_cutoff"),
+            },
+            "calibration_note": (
+                "Temperature scaling is applied to the v4 1X2 distribution; "
+                "scorelines remain a separate Poisson auxiliary output."
+            ),
+            "methodology_note": (
+                "v4.1 estimates 1X2 probabilities; Poisson v3.1 supplies auxiliary "
+                "lambdas and scorelines only when a temporally valid snapshot is available."
+            ),
+            "disclaimer": "Probabilistic estimate; it does not guarantee sporting results.",
+        }
+    )
+    return payload
+
+
+def _nullable_float(value: Any) -> float | None:
+    try:
+        return float(value) if value is not None else None
+    except (TypeError, ValueError):
+        return None
+
+
+def _predicted_result(distribution: MatchDistribution) -> str:
+    values = [distribution.p_home_win, distribution.p_draw, distribution.p_away_win]
+    return ["home_win", "draw", "away_win"][values.index(max(values))]
+
+
+def _prediction_label(distribution: MatchDistribution) -> str:
+    result = _predicted_result(distribution)
+    if result == "home_win":
+        return distribution.home_team
+    if result == "away_win":
+        return distribution.away_team
+    return "Empate"

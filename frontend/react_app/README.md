@@ -74,11 +74,11 @@ npm run build
 - No hay login real.
 - No hay pagos reales.
 - Los estados de datos pendientes indican cuando una pagina no tiene respuesta real del backend.
-- El modelo recomendado es `ensemble_v3`; `fifa_weighted_v2` y `baseline_v1` siguen disponibles.
-- `ensemble_v3` usa calibracion FIFA-dominant: 95% componente FIFA y 5% datos de soporte.
-- La app muestra "Fortaleza estimada", "Modelo Realista FIFA" y etiquetas de producto; evita mostrar nombres crudos como `model_score_v3` al usuario final.
+- El predictor de partido usa v4.1 para probabilidades 1X2 y Poisson v3.1 para lambdas/marcadores auxiliares.
+- El simulador oficial es hibrido: combina ambas capas y reporta sus versiones por separado.
+- xG, mercado y jugadores son contexto con cobertura parcial; no son senales centrales del softmax v4.1 salvo indicacion explicita.
 - El acceso beta privado puede activarse con `BETA_AUTH_ENABLED=true` en FastAPI.
-- El modo default del simulador es "Realista FIFA" (`calibration_mode=fifa_strict`).
+- El modo publico default del torneo es `remaining_conditional`; fija resultados completados y simula pendientes.
 - Streamlit sigue disponible como interfaz legacy/admin en `frontend/streamlit_app`.
 - El frontend consume FastAPI mediante `NEXT_PUBLIC_API_BASE_URL`.
 - Las paginas no deben mostrar nombres tecnicos de columnas al usuario final. Usa `displayLabels.ts`, `formatters.ts` y `adapters.ts`.

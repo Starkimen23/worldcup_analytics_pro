@@ -17,7 +17,11 @@ import { DataTable } from "@/components/tables/DataTable";
 import { BarChartCard } from "@/components/charts/BarChartCard";
 import { BracketView } from "@/components/tournament/BracketView";
 import { BrandWatermark } from "@/components/brand/BrandWatermark";
-import { MATCH_PREDICTOR_MODEL_VERSION } from "@/lib/constants";
+import {
+  MATCH_PREDICTOR_MODEL_VERSION,
+  SCORELINE_FALLBACK_MODEL_VERSION,
+  TOURNAMENT_SIMULATION_MODE
+} from "@/lib/constants";
 import {
   getBracketSlots,
   getOfficialGroupMatches,
@@ -173,7 +177,8 @@ export default function SimulatorPage() {
         engine: config.simulationEngine,
         sampling_mode: config.samplingMode,
         calibration_mode: config.calibrationMode,
-        max_goals: config.maxGoals
+        max_goals: config.maxGoals,
+        simulation_mode: TOURNAMENT_SIMULATION_MODE
       }, controller.signal);
       setSummaryRaw(payload);
       setActive("Probabilidades");
@@ -185,7 +190,7 @@ export default function SimulatorPage() {
           n_tournaments: config.nTournaments,
           n_match_simulations: config.nMatchSimulations,
           random_seed: config.randomSeed,
-          model_version: config.modelVersion
+          model_version: SCORELINE_FALLBACK_MODEL_VERSION
         }, controller.signal);
         setSummaryRaw(fallbackPayload);
         setUsedFallbackEndpoint(true);
@@ -232,7 +237,8 @@ export default function SimulatorPage() {
         model_version: config.modelVersion,
         sampling_mode: config.samplingMode,
         calibration_mode: config.calibrationMode,
-        max_goals: config.maxGoals
+        max_goals: config.maxGoals,
+        simulation_mode: TOURNAMENT_SIMULATION_MODE
       }, controller.signal);
       setOnceRaw(payload);
       setActive("Fase de Grupos");
@@ -262,7 +268,7 @@ export default function SimulatorPage() {
       <BrandWatermark variant="badge" />
 
       <Alert title="Modelo activo" kind="info">
-  El simulador usa Draft Analytica v4.1 para proyectar el Mundial 2026 con grupos oficiales, fuerza de selecciones, contexto competitivo y simulación completa del torneo.
+  El simulador combina v4.1 para probabilidades 1X2 con Poisson v3.1 para lambdas y marcadores auxiliares. Los resultados completados se fijan en modo condicional.
 </Alert>
 
       <Alert title="Como leer esta simulacion" kind="info">
@@ -278,8 +284,8 @@ export default function SimulatorPage() {
 
 <div className="grid gap-4 md:grid-cols-3">
   <MetricCard title="Grupos oficiales" value={groups.length || "No disponible"} subtitle="A-L, 4 selecciones por grupo" />
-  <MetricCard title="Partidos de grupo" value={fixtures.length || "No disponible"} subtitle="72 partidos generados desde calendario oficial" />
-  <MetricCard title="Modelo de torneo" value="Draft Analytica v4.1" subtitle="Modelo predictivo integral" />
+  <MetricCard title="Partidos de grupo" value={fixtures.length || "No disponible"} subtitle="72 cruces generados desde los grupos oficiales" />
+  <MetricCard title="Modelo de torneo" value="v4.1 + Poisson v3.1" subtitle="Sistema híbrido con capas identificadas" />
 </div>
 
       <Tabs tabs={tabs} active={active} onChange={setActive} className="sticky top-20 z-20" />

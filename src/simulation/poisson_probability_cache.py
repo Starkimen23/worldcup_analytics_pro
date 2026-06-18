@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 from src.fifa_ranking import normalize_team_name_for_fifa_merge
+from src.match_distribution import MatchDistribution
 from src.simulation.fifa_dominance_calibration import (
     adjust_lambdas_for_competitive_gap,
     build_competitive_gap_lookup,
@@ -107,17 +108,23 @@ def build_match_probability_cache(
     model_version: str = "ensemble_v3",
     max_goals: int = 10,
     calibration_mode: str = "fifa_strict",
+    prediction_mode: str = "pre_match",
+    as_of: str | None = None,
 ) -> dict[str, Any]:
     """Precompute analytical packages for all directed team matchups."""
-    from backend.services.model_service import get_poisson_model, load_team_model_ratings
+    from backend.services.model_service import get_poisson_model_for_mode, load_team_model_ratings
 
     poisson_model_version = (
-    "ensemble_v3_1"
-    if model_version in V4_PROBABILITY_MODEL_VERSIONS
-    else model_version
+        "ensemble_v3_1"
+        if model_version in V4_PROBABILITY_MODEL_VERSIONS
+        else model_version
     )
-    model = get_poisson_model(poisson_model_version)
-    ratings_df = ratings_df if ratings_df is not None else load_team_model_ratings()
+    model = get_poisson_model_for_mode(poisson_model_version, prediction_mode=prediction_mode)
+    ratings_df = ratings_df.copy() if ratings_df is not None else load_team_model_ratings().copy()
+    if prediction_mode == "pre_tournament_frozen" and "model_score_v31_pre_wc2026_live" in ratings_df.columns:
+        ratings_df["model_score_v31"] = pd.to_numeric(
+            ratings_df["model_score_v31_pre_wc2026_live"], errors="coerce"
+        ).combine_first(pd.to_numeric(ratings_df.get("model_score_v31"), errors="coerce"))
     team_lookup = _build_model_team_lookup(model)
     clean_teams = sorted({_resolve_model_team_name(team_lookup, str(team)) for team in teams if team})
     cache: dict[str, Any] = {
@@ -128,6 +135,8 @@ def build_match_probability_cache(
         "requested_model_version": model_version,
         "max_goals": max_goals,
         "calibration_mode": calibration_mode,
+        "prediction_mode": prediction_mode,
+        "as_of": as_of,
         "model": model,
         "team_strengths": {},
         "ratings_df": ratings_df,
@@ -179,6 +188,8 @@ def _compute_and_store(cache: dict[str, Any], team_a: str, team_b: str) -> None:
         calibration_mode=str(cache.get("calibration_mode", "fifa_strict")),
     )
     package["requested_model_version"] = cache.get("requested_model_version")
+    package["prediction_mode"] = cache.get("prediction_mode")
+    package["as_of"] = cache.get("as_of")
     if cache.get("requested_model_version") in V4_PROBABILITY_MODEL_VERSIONS:
         package = _apply_v4_probabilities_to_score_matrix(package)
     package["rating_value_team_a"] = expected.get("rating_value_team_a")
@@ -196,6 +207,42 @@ def _compute_and_store(cache: dict[str, Any], team_a: str, team_b: str) -> None:
         rating_b=package.get("rating_value_team_b") or 50.0,
         competitive_gap=competitive_gap,
     )
+    package["match_distribution"] = MatchDistribution(
+        home_team=package["team_a"],
+        away_team=package["team_b"],
+        as_of=str(cache.get("as_of") or "unspecified"),
+        model_version=str(package.get("model_version") or model.model_version),
+        prediction_mode=str(cache.get("prediction_mode") or "pre_match"),
+        p_home_win=float(package["team_a_win_probability"]),
+        p_draw=float(package["draw_probability"]),
+        p_away_win=float(package["team_b_win_probability"]),
+        expected_goals_home=float(package["expected_goals_team_a"]),
+        expected_goals_away=float(package["expected_goals_team_b"]),
+        scoreline_matrix=[
+            {
+                "team_a_goals": int(score[0]),
+                "team_b_goals": int(score[1]),
+                "probability": float(probability),
+            }
+            for score, probability in zip(
+                package["flattened_scores"],
+                package["flattened_probabilities"],
+            )
+        ],
+        scoreline_source=f"poisson_{model.model_version}_reweighted_1x2",
+        knockout_advance_probs=package["advance_probabilities"],
+        features={"competitive_gap": competitive_gap},
+        sources={
+            "1x2_model_version": cache.get("requested_model_version"),
+            "scoreline_model_version": model.model_version,
+            "data_cutoff": cache.get("as_of"),
+        },
+        postprocessed_probs={
+            "home_win": float(package["team_a_win_probability"]),
+            "draw": float(package["draw_probability"]),
+            "away_win": float(package["team_b_win_probability"]),
+        },
+    ).to_dict()
     cache["packages"][_cache_key(team_a, team_b)] = package
 
 
@@ -263,6 +310,9 @@ def _apply_v4_probabilities_to_score_matrix(package: dict[str, Any]) -> dict[str
             neutral=True,
             match_importance="major_tournament",
             model_version=str(package.get("requested_model_version") or "v4_1_weighted_softmax_elo_form"),
+            prediction_mode=str(package.get("prediction_mode") or "pre_match"),
+            forecast_date=package.get("as_of"),
+            live_overlay_enabled=False if package.get("prediction_mode") == "pre_tournament_frozen" else None,
         )
     except Exception:
         package["model_version"] = package.get("model_version", "ensemble_v3_1")

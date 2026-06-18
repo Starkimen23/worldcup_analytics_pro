@@ -128,7 +128,7 @@ const translations: Record<Language, Record<string, string>> = {
     "model.index": "Señal comparativa de fuerza del modelo. Sirve para ordenar, no equivale a una probabilidad.",
     "model.uncertainty": "Partidos con probabilidades cercanas deben leerse como abiertos. Ninguna predicción garantiza el resultado.",
     "model.sourcesTitle": "Fuentes y fiabilidad",
-    "model.sourcesBody": "El modelo combina resultados internacionales, ranking FIFA, Elo dinámico, forma reciente, fuerza de rivales, descanso y resultados oficiales del Mundial 2026. La cobertura varía por selección; xG y valor de plantilla se muestran como contexto cuando existen. Las probabilidades son estimaciones prepartido y no ofrecen un margen de error fijo ni garantizan resultados.",
+    "model.sourcesBody": "v4.1 estima el 1X2 con resultados internacionales, Elo dinámico, forma reciente, fuerza de rivales y descanso. Poisson v3.1 aporta lambdas y marcadores auxiliares; FIFA interviene en esa capa del torneo. xG, mercado y jugadores tienen cobertura parcial y no son señales centrales del softmax v4.1. Las estimaciones no ofrecen un margen de error fijo ni garantizan resultados.",
     "signals.badge": "Señales",
     "signals.title": "Señales y Contexto"
   },
@@ -247,7 +247,7 @@ const translations: Record<Language, Record<string, string>> = {
     "model.index": "A comparative model-strength signal used for ranking. It is not a probability.",
     "model.uncertainty": "Matches with close probabilities should be read as open. No prediction guarantees an outcome.",
     "model.sourcesTitle": "Sources and reliability",
-    "model.sourcesBody": "The model combines international results, FIFA rankings, dynamic Elo, recent form, opponent strength, rest and official 2026 World Cup results. Coverage varies by team; xG and squad value appear as context when available. Probabilities are pre-match estimates with no fixed margin of error and do not guarantee results.",
+    "model.sourcesBody": "v4.1 estimates 1X2 from international results, dynamic Elo, recent form, opponent strength and rest. Poisson v3.1 supplies auxiliary lambdas and scorelines; FIFA is used in that tournament layer. xG, market and player data have partial coverage and are not core softmax v4.1 signals. Estimates have no fixed margin of error and do not guarantee results.",
     "signals.badge": "Signals",
     "signals.title": "Signals & Context"
   }

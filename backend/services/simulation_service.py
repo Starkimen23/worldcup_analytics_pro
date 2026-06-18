@@ -8,7 +8,6 @@ import time
 import pandas as pd
 
 from backend.services.model_service import (
-    ENSEMBLE_MODEL_VERSION,
     get_official_world_cup_2026_simulator,
     get_match_simulator,
     get_poisson_model,
@@ -23,7 +22,17 @@ from src.simulation.world_cup_2026_fast import simulate_official_world_cup_once_
 from src.simulation.wc2026_group_stage import generate_group_matches
 from src.wc2026_official_data import load_official_groups
 from src.scenario_builder import normalize_scenario_df, validate_scenario_format
-from backend.services.v4_prediction_service import SUPPORTED_V4_MODEL_VERSIONS, V4_MODEL_VERSION, predict_match_v4
+from backend.services.v4_prediction_service import SUPPORTED_V4_MODEL_VERSIONS, V4_MODEL_VERSION
+from backend.services.prediction_pipeline import build_match_prediction_payload
+from src.prediction_modes import (
+    CANONICAL_SCORELINE_MODEL_VERSION,
+    CANONICAL_TOURNAMENT_MODEL_VERSION,
+    CANONICAL_TOURNAMENT_SIMULATION_MODE,
+    PredictionMode,
+    SimulationMode,
+    TOURNAMENT_ENGINE_VERSION,
+    validate_tournament_mode,
+)
 
 MAX_MATCH_SIMULATIONS = int(os.getenv("MAX_API_MATCH_SIMULATIONS", "100000"))
 MAX_TOURNAMENTS = int(os.getenv("MAX_API_TOURNAMENTS", "1000"))
@@ -39,6 +48,9 @@ def predict_match(
     team_a: str,
     team_b: str,
     model_version: str = V4_MODEL_VERSION,
+    prediction_mode: str = PredictionMode.PRE_MATCH.value,
+    as_of: str | None = None,
+    live_overlay_enabled: bool | None = None,
 ) -> dict:
     """Return single-match prediction.
 
@@ -46,57 +58,17 @@ def predict_match(
     Poisson v3.1 remains as fallback for score matrix, expected goals and heatmap.
     """
     if model_version in SUPPORTED_V4_MODEL_VERSIONS:
-        poisson_payload = get_poisson_model("ensemble_v3_1").predict(team_a, team_b)
-        payload = _augment_match_payload(poisson_payload)
-
-        v4_payload = predict_match_v4(
+        payload = build_match_prediction_payload(
             team_a,
             team_b,
+            model_version=model_version,
+            prediction_mode=prediction_mode,
+            as_of=as_of,
             neutral=True,
             match_importance="major_tournament",
-            symmetrize_neutral=True,
-            model_version=model_version,
+            live_overlay_enabled=live_overlay_enabled,
         )
-
-        payload["prob_team_a_win_poisson_fallback"] = payload.get("prob_team_a_win")
-        payload["prob_draw_poisson_fallback"] = payload.get("prob_draw")
-        payload["prob_team_b_win_poisson_fallback"] = payload.get("prob_team_b_win")
-        payload["model_version_poisson_fallback"] = payload.get("model_version")
-
-        payload["prob_team_a_win"] = v4_payload["prob_team_a_win"]
-        payload["prob_draw"] = v4_payload["prob_draw"]
-        payload["prob_team_b_win"] = v4_payload["prob_team_b_win"]
-        payload["predicted_result"] = v4_payload["predicted_result"]
-        payload["prediction_label"] = v4_payload["prediction_label"]
-        payload["confidence"] = v4_payload["confidence"]
-        payload["draw_risk"] = v4_payload["draw_risk"]
-        payload["uncertainty_label"] = v4_payload["uncertainty_label"]
-
-        payload["model_name"] = v4_payload["model_name"]
-        payload["model_version"] = v4_payload["model_version"]
-        payload["model_family"] = v4_payload["model_family"]
-        payload["probability_mode"] = v4_payload["probability_mode"]
-        payload["temperature"] = v4_payload["temperature"]
-        payload["forecast_date"] = v4_payload.get("forecast_date")
-        payload["wc2026_live_overlay"] = v4_payload.get("wc2026_live_overlay")
-        payload["v4_features"] = v4_payload["v4_features"]
-        payload["v4_feature_summary"] = v4_payload["v4_feature_summary"]
-
-        payload["methodology_note"] = v4_payload["v4_methodology_note"]
-        payload["disclaimer"] = v4_payload["v4_disclaimer"]
-
-        payload["explanation_bullets"] = [
-            *v4_payload["v4_feature_summary"],
-            "El heatmap de marcadores y los goles esperados se mantienen temporalmente con el motor Poisson v3.1 como referencia de scorelines.",
-        ]
-
-        payload["calibration_note"] = (
-            f"Probabilidades 1X2 calculadas con {v4_payload['model_version']} "
-            f"y temperatura de validacion {v4_payload['temperature']}. "
-            "Para partidos neutrales se aplica simetrizacion para evitar sesgo por orden de equipos."
-        )
-
-        return payload
+        return _augment_match_payload(payload)
 
     return _augment_match_payload(get_poisson_model(model_version).predict(team_a, team_b))
 
@@ -106,7 +78,7 @@ def simulate_match(
     team_b: str,
     n_simulations: int = 10000,
     random_seed: int = 42,
-    model_version: str = ENSEMBLE_MODEL_VERSION,
+    model_version: str = CANONICAL_SCORELINE_MODEL_VERSION,
     performance_backend: str = "auto",
 ) -> dict:
     """Run a Monte Carlo match simulation and return only the summary."""
@@ -147,7 +119,7 @@ def simulate_world_cup_2026_sample(
     n_tournaments: int = 100,
     n_match_simulations: int = 500,
     random_seed: int = 42,
-    model_version: str = ENSEMBLE_MODEL_VERSION,
+    model_version: str = CANONICAL_SCORELINE_MODEL_VERSION,
 ) -> dict:
     """Run the synthetic sample World Cup 2026 format simulation."""
     _validate_world_cup_simulation_limits(n_tournaments, n_match_simulations)
@@ -167,7 +139,7 @@ def simulate_world_cup_2026_custom(
     n_tournaments: int = 100,
     n_match_simulations: int = 500,
     random_seed: int = 42,
-    model_version: str = ENSEMBLE_MODEL_VERSION,
+    model_version: str = CANONICAL_SCORELINE_MODEL_VERSION,
 ) -> dict:
     """Run the World Cup 2026 format simulation for caller-provided teams."""
     _validate_world_cup_simulation_limits(n_tournaments, n_match_simulations)
@@ -193,13 +165,15 @@ def simulate_world_cup_2026_official(
     n_tournaments: int = 1000,
     n_match_simulations: int = 1000,
     random_seed: int = 42,
-    model_version: str = ENSEMBLE_MODEL_VERSION,
+    model_version: str = CANONICAL_TOURNAMENT_MODEL_VERSION,
     performance_backend: str = "auto",
     batch_size: int = DEFAULT_OFFICIAL_BATCH_SIZE,
     sampling_mode: str = "monte_carlo",
     calibration_mode: str = "fifa_strict",
     engine: str = "fast",
     max_goals: int = 10,
+    simulation_mode: str = CANONICAL_TOURNAMENT_SIMULATION_MODE.value,
+    as_of: str | None = None,
 ) -> dict:
     """Run official WC2026 group simulation with detailed output."""
     _validate_performance_backend(performance_backend)
@@ -207,6 +181,7 @@ def simulate_world_cup_2026_official(
     _validate_sampling_mode(sampling_mode)
     _validate_calibration_mode(calibration_mode)
     _validate_batch_size(batch_size)
+    resolved_simulation_mode = validate_tournament_mode(simulation_mode)
     _validate_world_cup_simulation_limits(
         n_tournaments,
         n_match_simulations,
@@ -217,7 +192,7 @@ def simulate_world_cup_2026_official(
     if engine == "fast":
         requested_model_version = model_version
         poisson_model_version = (
-             "ensemble_v3_1"
+            "ensemble_v3_1"
             if requested_model_version in SUPPORTED_V4_MODEL_VERSIONS
             else requested_model_version
         )
@@ -230,8 +205,14 @@ def simulate_world_cup_2026_official(
             calibration_mode=calibration_mode,
             batch_size=batch_size,
             max_goals=max_goals,
+            simulation_mode=resolved_simulation_mode.value,
+            as_of=as_of,
         )
         summary["model_version"] = requested_model_version
+        summary["1x2_model_version"] = requested_model_version if requested_model_version in SUPPORTED_V4_MODEL_VERSIONS else None
+        summary["scoreline_model_version"] = model.model_version
+        summary["tournament_engine_version"] = TOURNAMENT_ENGINE_VERSION
+        summary["simulation_mode"] = resolved_simulation_mode.value
         summary["poisson_scoreline_fallback_model"] = model.model_version
         summary["rating_column_used"] = model.rating_column or "ranking_score"
         summary["engine"] = "fast"
@@ -242,6 +223,12 @@ def simulate_world_cup_2026_official(
         summary["runtime_stats"]["performance_backend_used"] = "analytical_probability_cache"
         summary["runtime_stats"]["n_match_simulations_requested"] = n_match_simulations
         return summary
+
+    if model_version in SUPPORTED_V4_MODEL_VERSIONS:
+        raise ValueError(
+            "The legacy engine only accepts Poisson model versions. "
+            "Use engine='fast' for the canonical v4.1 tournament model."
+        )
 
     simulator = get_official_world_cup_2026_simulator(
         n_match_simulations=n_match_simulations,
@@ -279,14 +266,17 @@ def get_world_cup_2026_bracket_slots() -> dict:
 
 def simulate_world_cup_2026_official_once(
     random_seed: int = 42,
-    model_version: str = ENSEMBLE_MODEL_VERSION,
+    model_version: str = CANONICAL_TOURNAMENT_MODEL_VERSION,
     sampling_mode: str = "monte_carlo",
     calibration_mode: str = "fifa_strict",
     max_goals: int = 10,
+    simulation_mode: str = CANONICAL_TOURNAMENT_SIMULATION_MODE.value,
+    as_of: str | None = None,
 ) -> dict:
     """Run one complete official WC2026 tournament and return full breakdown."""
     _validate_sampling_mode(sampling_mode)
     _validate_calibration_mode(calibration_mode)
+    resolved_simulation_mode = validate_tournament_mode(simulation_mode)
     if max_goals < 3 or max_goals > 15:
         raise ValueError("max_goals must be between 3 and 15.")
     result = simulate_official_world_cup_once_fast(
@@ -295,9 +285,16 @@ def simulate_world_cup_2026_official_once(
         sampling_mode=sampling_mode,
         calibration_mode=calibration_mode,
         max_goals=max_goals,
+        simulation_mode=resolved_simulation_mode.value,
+        as_of=as_of,
     )
     return {
         "model_version": result["model_version"],
+        "1x2_model_version": result.get("1x2_model_version"),
+        "scoreline_model_version": result.get("scoreline_model_version"),
+        "tournament_engine_version": TOURNAMENT_ENGINE_VERSION,
+        "simulation_mode": resolved_simulation_mode.value,
+        "as_of": result.get("as_of"),
         "rating_column_used": result["rating_column_used"],
         "sampling_mode": result["sampling_mode"],
         "effective_sampling_mode": result["effective_sampling_mode"],

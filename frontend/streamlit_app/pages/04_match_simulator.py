@@ -57,7 +57,7 @@ model_version = st.selectbox(
     ["ensemble_v3", "fifa_weighted_v2", "baseline_v1"],
     index=0,
     format_func=lambda value: {
-        "ensemble_v3": "ensemble_v3 - Ensemble profesional FIFA + Elo + historico",
+        "ensemble_v3": "ensemble_v3 - Rating legacy FIFA + Elo + historico",
         "fifa_weighted_v2": "fifa_weighted_v2 - Forecast de forma actual",
         "baseline_v1": "baseline_v1 - Benchmark histórico",
     }[value],
@@ -68,7 +68,7 @@ model_version = st.selectbox(
 )
 info_callout(
     "Versión de modelo",
-    "ensemble_v3 es el modelo premium recomendado; fifa_weighted_v2 queda como modelo estable y baseline_v1 como benchmark historico.",
+    "Pantalla legacy de motores Poisson/rating; no representa por si sola el pipeline hibrido v4.1 + Poisson v3.1 del producto React.",
     kind="info",
 )
 

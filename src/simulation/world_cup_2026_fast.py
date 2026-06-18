@@ -9,6 +9,16 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from src.fifa_ranking import normalize_team_name_for_fifa_merge
+from src.paths import LIVE_DATA_DIR
+from src.prediction_modes import (
+    CANONICAL_TOURNAMENT_MODEL_VERSION,
+    SimulationMode,
+    TOURNAMENT_ENGINE_VERSION,
+    prediction_mode_for_simulation,
+    resolve_as_of,
+    validate_tournament_mode,
+)
 from src.simulation.fast_match_sampler import VALID_SAMPLING_MODES, sample_match_outcome_mode
 from src.simulation.fifa_dominance_calibration import VALID_CALIBRATION_MODES
 from src.simulation.poisson_probability_cache import (
@@ -35,7 +45,7 @@ ROUND_KEYS = {
 
 
 def simulate_official_world_cup_once_fast(
-    model_version: str = "ensemble_v3",
+    model_version: str = CANONICAL_TOURNAMENT_MODEL_VERSION,
     random_seed: int | None = 42,
     sampling_mode: str = "monte_carlo",
     calibration_mode: str = "fifa_strict",
@@ -43,18 +53,44 @@ def simulate_official_world_cup_once_fast(
     groups: dict[str, list[dict[str, Any]]] | None = None,
     bracket_slots: list[dict[str, Any]] | None = None,
     max_goals: int = 10,
+    simulation_mode: str = SimulationMode.PRE_TOURNAMENT_FROZEN.value,
+    as_of: str | None = None,
+    completed_results: dict[tuple[str, str], Any] | None = None,
 ) -> dict[str, Any]:
     """Simulate one official WC2026 tournament with fast cached probabilities."""
     if sampling_mode not in VALID_SAMPLING_MODES:
         raise ValueError(f"Invalid sampling_mode: {sampling_mode}.")
     if calibration_mode not in VALID_CALIBRATION_MODES:
         raise ValueError(f"Invalid calibration_mode: {calibration_mode}.")
+    resolved_simulation_mode = validate_tournament_mode(simulation_mode)
+    prediction_mode = prediction_mode_for_simulation(resolved_simulation_mode)
+    effective_as_of = resolve_as_of(prediction_mode, as_of).isoformat()
     rng = np.random.default_rng(random_seed)
     groups = groups or _load_group_structure()
     bracket_slots = bracket_slots or _load_bracket_records()
-    cache = probability_cache or _build_cache_for_groups(groups, model_version, max_goals, calibration_mode)
+    cache = probability_cache or _build_cache_for_groups(
+        groups,
+        model_version,
+        max_goals,
+        calibration_mode,
+        prediction_mode=prediction_mode.value,
+        as_of=effective_as_of,
+    )
     effective_sampling_mode = _effective_sampling_mode(sampling_mode, calibration_mode)
-    group_stage = _simulate_group_stage_fast(groups, cache, rng, effective_sampling_mode)
+    fixed_results = completed_results
+    if fixed_results is None:
+        fixed_results = (
+            _load_completed_results(effective_as_of)
+            if resolved_simulation_mode == SimulationMode.REMAINING_CONDITIONAL
+            else {}
+        )
+    group_stage = _simulate_group_stage_fast(
+        groups,
+        cache,
+        rng,
+        effective_sampling_mode,
+        completed_results=fixed_results,
+    )
     bracket_result = _simulate_bracket_fast(
         group_stage["group_standings"],
         group_stage["third_place_table"],
@@ -62,9 +98,17 @@ def simulate_official_world_cup_once_fast(
         rng,
         effective_sampling_mode,
         bracket_slots,
+        completed_results=fixed_results,
     )
     return {
-        "model_version": cache["model"].model_version,
+        "model_version": model_version,
+        "1x2_model_version": model_version if model_version in {"v4_trained_softmax_elo_form", "v4_1_weighted_softmax_elo_form"} else None,
+        "scoreline_model_version": cache["model"].model_version,
+        "tournament_engine_version": TOURNAMENT_ENGINE_VERSION,
+        "simulation_mode": resolved_simulation_mode.value,
+        "as_of": effective_as_of,
+        "completed_matches": _completed_result_count(fixed_results),
+        "completed_group_matches": _completed_group_result_count(fixed_results),
         "rating_column_used": cache["model"].rating_column or "ranking_score",
         "sampling_mode": sampling_mode,
         "effective_sampling_mode": effective_sampling_mode,
@@ -94,6 +138,7 @@ def simulate_official_world_cup_once_fast(
             "champion": bracket_result["champion"],
             "runner_up": bracket_result["runner_up"],
             "model_version": model_version,
+            "tournament_engine_version": TOURNAMENT_ENGINE_VERSION,
             "sampling_mode": sampling_mode,
             "effective_sampling_mode": effective_sampling_mode,
             "calibration_mode": calibration_mode,
@@ -104,12 +149,14 @@ def simulate_official_world_cup_once_fast(
 
 def simulate_official_world_cup_monte_carlo_fast(
     n_tournaments: int = 10000,
-    model_version: str = "ensemble_v3",
+    model_version: str = CANONICAL_TOURNAMENT_MODEL_VERSION,
     random_seed: int | None = 42,
     sampling_mode: str = "monte_carlo",
     calibration_mode: str = "fifa_strict",
     batch_size: int = 1000,
     max_goals: int = 10,
+    simulation_mode: str = SimulationMode.PRE_TOURNAMENT_FROZEN.value,
+    as_of: str | None = None,
 ) -> dict[str, Any]:
     """Run fast official WC2026 Monte Carlo with a single probability cache."""
     if n_tournaments < 1:
@@ -120,11 +167,26 @@ def simulate_official_world_cup_monte_carlo_fast(
         raise ValueError(f"Invalid sampling_mode: {sampling_mode}.")
     if calibration_mode not in VALID_CALIBRATION_MODES:
         raise ValueError(f"Invalid calibration_mode: {calibration_mode}.")
+    resolved_simulation_mode = validate_tournament_mode(simulation_mode)
+    prediction_mode = prediction_mode_for_simulation(resolved_simulation_mode)
+    effective_as_of = resolve_as_of(prediction_mode, as_of).isoformat()
 
     start = time.perf_counter()
     groups = _load_group_structure()
     bracket_slots = _load_bracket_records()
-    cache = _build_cache_for_groups(groups, model_version, max_goals, calibration_mode)
+    cache = _build_cache_for_groups(
+        groups,
+        model_version,
+        max_goals,
+        calibration_mode,
+        prediction_mode=prediction_mode.value,
+        as_of=effective_as_of,
+    )
+    completed_results = (
+        _load_completed_results(effective_as_of)
+        if resolved_simulation_mode == SimulationMode.REMAINING_CONDITIONAL
+        else {}
+    )
     effective_sampling_mode = _effective_sampling_mode(sampling_mode, calibration_mode)
     aggregators = initialize_tournament_aggregators()
     base_seed = random_seed if random_seed is not None else 42
@@ -140,6 +202,9 @@ def simulate_official_world_cup_monte_carlo_fast(
                 groups=groups,
                 bracket_slots=bracket_slots,
                 max_goals=max_goals,
+                simulation_mode=resolved_simulation_mode.value,
+                as_of=effective_as_of,
+                completed_results=completed_results,
             )
             update_tournament_aggregators(aggregators, result)
 
@@ -150,6 +215,13 @@ def simulate_official_world_cup_monte_carlo_fast(
             "n_tournaments": n_tournaments,
             "n_match_simulations": None,
             "model_version": model_version,
+            "1x2_model_version": model_version if model_version in {"v4_trained_softmax_elo_form", "v4_1_weighted_softmax_elo_form"} else None,
+            "scoreline_model_version": cache["model"].model_version,
+            "tournament_engine_version": TOURNAMENT_ENGINE_VERSION,
+            "simulation_mode": resolved_simulation_mode.value,
+            "as_of": effective_as_of,
+            "completed_matches": _completed_result_count(completed_results),
+            "completed_group_matches": _completed_group_result_count(completed_results),
             "sampling_mode": sampling_mode,
             "effective_sampling_mode": effective_sampling_mode,
             "calibration_mode": calibration_mode,
@@ -199,6 +271,8 @@ def _build_cache_for_groups(
     model_version: str,
     max_goals: int,
     calibration_mode: str,
+    prediction_mode: str,
+    as_of: str,
 ) -> dict[str, Any]:
     teams = [team["team_name"] for group in groups.values() for team in group]
     return build_match_probability_cache(
@@ -206,6 +280,8 @@ def _build_cache_for_groups(
         model_version=model_version,
         max_goals=max_goals,
         calibration_mode=calibration_mode,
+        prediction_mode=prediction_mode,
+        as_of=as_of,
     )
 
 
@@ -214,6 +290,7 @@ def _simulate_group_stage_fast(
     cache: dict[str, Any],
     rng: np.random.Generator,
     sampling_mode: str,
+    completed_results: dict[tuple[str, str], Any] | None = None,
 ) -> dict[str, Any]:
     group_matches: list[dict[str, Any]] = []
     standings: list[dict[str, Any]] = []
@@ -221,7 +298,18 @@ def _simulate_group_stage_fast(
         stats = _initial_group_stats(group_name, teams, cache)
         for match_number, (team_a, team_b) in enumerate(combinations(teams, 2), start=1):
             package = get_match_package_from_cache(cache, team_a["team_name"], team_b["team_name"])
-            outcome = sample_match_outcome_mode(package, rng, mode=sampling_mode)
+            fixed = _completed_result_for_pair(
+                completed_results or {},
+                package["team_a"],
+                package["team_b"],
+                stage="group",
+            )
+            outcome = (
+                _fixed_outcome_from_result(package, fixed)
+                if fixed is not None
+                else sample_match_outcome_mode(package, rng, mode=sampling_mode)
+            )
+            outcome["fixed_real_result"] = fixed is not None
             _apply_group_result(stats, outcome)
             group_matches.append(
                 {
@@ -264,6 +352,7 @@ def _simulate_bracket_fast(
     rng: np.random.Generator,
     sampling_mode: str,
     bracket_slots: list[dict[str, Any]],
+    completed_results: dict[tuple[str, str], Any] | None = None,
 ) -> dict[str, Any]:
     slot_lookup = _build_slot_lookup(group_standings, third_place_table)
     winners: dict[str, str] = {}
@@ -275,7 +364,18 @@ def _simulate_bracket_fast(
             if not team_a or not team_b:
                 continue
             package = get_match_package_from_cache(cache, team_a, team_b)
-            outcome = sample_match_outcome_mode(package, rng, mode=sampling_mode, knockout=True)
+            fixed = _completed_result_for_pair(
+                completed_results or {},
+                package["team_a"],
+                package["team_b"],
+                stage="knockout",
+            )
+            outcome = (
+                _fixed_outcome_from_result(package, fixed, knockout=True)
+                if fixed is not None
+                else sample_match_outcome_mode(package, rng, mode=sampling_mode, knockout=True)
+            )
+            outcome["fixed_real_result"] = fixed is not None
             match = {
                 "round": round_name,
                 "round_name": round_name,
@@ -442,7 +542,151 @@ def _public_match_fields(outcome: dict[str, Any]) -> dict[str, Any]:
         "team_b_advance_probability": outcome.get("team_b_advance_probability"),
         "dominance_label": outcome.get("dominance_label"),
         "favorite": outcome.get("favorite"),
+        "fixed_real_result": bool(outcome.get("fixed_real_result", False)),
+        "result_source": outcome.get("result_source"),
     }
+
+
+def _load_completed_results(as_of: str) -> dict[tuple[str, str], Any]:
+    path = LIVE_DATA_DIR / "live_worldcup_open_results.csv"
+    if not path.exists() or path.stat().st_size == 0:
+        return {}
+    frame = pd.read_csv(path, low_memory=False)
+    required = {"match_date", "home_team", "away_team", "home_score", "away_score"}
+    if frame.empty or not required.issubset(frame.columns):
+        return {}
+    frame["match_date_parsed"] = pd.to_datetime(frame["match_date"], errors="coerce")
+    cutoff = pd.Timestamp(as_of)
+    if cutoff.tzinfo is not None:
+        cutoff = cutoff.tz_convert("UTC").tz_localize(None)
+    frame = frame[
+        frame["match_date_parsed"].notna()
+        & (frame["match_date_parsed"] < cutoff)
+        & frame["home_score"].notna()
+        & frame["away_score"].notna()
+    ]
+    output: dict[tuple[str, str], Any] = {}
+    for row in frame.to_dict("records"):
+        home_key = normalize_team_name_for_fifa_merge(row["home_team"]) or str(row["home_team"])
+        away_key = normalize_team_name_for_fifa_merge(row["away_team"]) or str(row["away_team"])
+        output.setdefault(tuple(sorted((home_key, away_key))), []).append(row)
+    return output
+
+
+def _completed_result_for_pair(
+    completed: dict[tuple[str, str], Any],
+    team_a: str,
+    team_b: str,
+    *,
+    stage: str | None = None,
+) -> dict[str, Any] | None:
+    a_key = normalize_team_name_for_fifa_merge(team_a) or team_a
+    b_key = normalize_team_name_for_fifa_merge(team_b) or team_b
+    value = completed.get(tuple(sorted((a_key, b_key))))
+    if value is None:
+        return None
+    candidates = value if isinstance(value, list) else [value]
+    if stage == "knockout":
+        candidates = [row for row in candidates if not _is_group_result(row)]
+    elif stage == "group":
+        candidates = [
+            row
+            for row in candidates
+            if _is_group_result(row) or not str(row.get("phase") or "").strip()
+        ]
+    if not candidates:
+        return None
+    row = candidates[-1]
+    home_key = normalize_team_name_for_fifa_merge(row.get("home_team")) or str(row.get("home_team"))
+    if a_key == home_key:
+        goals_a, goals_b = int(row["home_score"]), int(row["away_score"])
+    else:
+        goals_a, goals_b = int(row["away_score"]), int(row["home_score"])
+    return {**row, "team_a_goals": goals_a, "team_b_goals": goals_b}
+
+
+def _is_group_result(row: dict[str, Any]) -> bool:
+    row_group = row.get("group_name")
+    phase = str(row.get("phase") or "").casefold()
+    return bool(pd.notna(row_group) and str(row_group).strip()) or any(
+        token in phase for token in ("group", "grupo")
+    )
+
+
+def _completed_result_count(completed: dict[tuple[str, str], Any]) -> int:
+    return sum(len(value) if isinstance(value, list) else 1 for value in completed.values())
+
+
+def _completed_group_result_count(completed: dict[tuple[str, str], Any]) -> int:
+    return sum(
+        1
+        for value in completed.values()
+        for row in (value if isinstance(value, list) else [value])
+        if _is_group_result(row)
+    )
+
+
+def _fixed_outcome_from_result(
+    package: dict[str, Any],
+    result: dict[str, Any],
+    *,
+    knockout: bool = False,
+) -> dict[str, Any]:
+    goals_a = int(result["team_a_goals"])
+    goals_b = int(result["team_b_goals"])
+    if goals_a > goals_b:
+        winner, loser, result_type = package["team_a"], package["team_b"], "team_a_win"
+    elif goals_b > goals_a:
+        winner, loser, result_type = package["team_b"], package["team_a"], "team_b_win"
+    else:
+        winner, loser, result_type = _fixed_knockout_winner(package, result, knockout)
+    return {
+        "team_a": package["team_a"],
+        "team_b": package["team_b"],
+        "team_a_goals": goals_a,
+        "team_b_goals": goals_b,
+        "winner": winner,
+        "loser": loser,
+        "result_type": result_type,
+        "decided_by": "regular_time",
+        "sampling_mode": "fixed_real_result",
+        "upset_label": "Resultado real fijado",
+        "team_a_win_probability": package["team_a_win_probability"],
+        "draw_probability": package["draw_probability"],
+        "team_b_win_probability": package["team_b_win_probability"],
+        "expected_goals_team_a": package["expected_goals_team_a"],
+        "expected_goals_team_b": package["expected_goals_team_b"],
+        "result_source": result.get("source") or "live_worldcup_open_results",
+    }
+
+
+def _fixed_knockout_winner(
+    package: dict[str, Any],
+    result: dict[str, Any],
+    knockout: bool,
+) -> tuple[str | None, str | None, str]:
+    if not knockout:
+        return None, None, "draw"
+    winner_name = normalize_team_name_for_fifa_merge(result.get("winner"))
+    team_a_key = normalize_team_name_for_fifa_merge(package["team_a"])
+    team_b_key = normalize_team_name_for_fifa_merge(package["team_b"])
+    if winner_name == team_a_key:
+        return package["team_a"], package["team_b"], "team_a_win"
+    if winner_name == team_b_key:
+        return package["team_b"], package["team_a"], "team_b_win"
+    home_penalties = pd.to_numeric(result.get("home_penalty_score"), errors="coerce")
+    away_penalties = pd.to_numeric(result.get("away_penalty_score"), errors="coerce")
+    if pd.notna(home_penalties) and pd.notna(away_penalties) and home_penalties != away_penalties:
+        home_key = normalize_team_name_for_fifa_merge(result.get("home_team"))
+        home_won = home_penalties > away_penalties
+        package_a_won = home_won if team_a_key == home_key else not home_won
+        if package_a_won:
+            return package["team_a"], package["team_b"], "team_a_win"
+        return package["team_b"], package["team_a"], "team_b_win"
+    raise ValueError(
+        "A completed knockout match is tied but has no winner or penalty score; "
+        "refusing to re-simulate a completed result."
+    )
 
 
 def _groups_to_records(groups: dict[str, list[dict[str, Any]]]) -> list[dict[str, Any]]:

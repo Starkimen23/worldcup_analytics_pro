@@ -9,8 +9,8 @@ from __future__ import annotations
 
 import math
 import json
+from bisect import bisect_left
 from collections import defaultdict
-from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -18,6 +18,8 @@ import unicodedata
 
 import numpy as np
 import pandas as pd
+
+from src.prediction_modes import PredictionMode, parse_prediction_mode, resolve_as_of
 
 
 V4_LEGACY_MODEL_VERSION = "v4_trained_softmax_elo_form"
@@ -45,6 +47,7 @@ V4_DATA_DIR = PROJECT_ROOT / "data" / "processed" / "v4"
 MATCHES_PATH = V4_DATA_DIR / "international_matches_clean.csv"
 ELO_PATH = V4_DATA_DIR / "team_dynamic_elo_asof.csv"
 LIVE_RATINGS_PATH = PROJECT_ROOT / "data" / "processed" / "ratings" / "team_model_ratings_v31.csv"
+LIVE_CALIBRATION_STATE_PATH = PROJECT_ROOT / "data" / "processed" / "live" / "wc2026_calibration_state.json"
 WEIGHTS_PATH = V4_DATA_DIR / "diagnostics" / "v4_trained_softmax_weights.csv"
 WEIGHTS_PATH_BY_VERSION = {
     V4_LEGACY_MODEL_VERSION: WEIGHTS_PATH,
@@ -65,6 +68,8 @@ def predict_match_v4(
     match_importance: str = "major_tournament",
     symmetrize_neutral: bool = True,
     model_version: str = V4_MODEL_VERSION,
+    prediction_mode: str = PredictionMode.PRE_MATCH.value,
+    live_overlay_enabled: bool | None = None,
 ) -> dict[str, Any]:
     """Return v4 1X2 probabilities for one match.
 
@@ -74,8 +79,9 @@ def predict_match_v4(
     """
 
     resolved_model_version = _resolve_v4_model_version(model_version)
+    mode = parse_prediction_mode(prediction_mode)
     state = _load_v4_state(resolved_model_version)
-    forecast_ts = _resolve_forecast_ts(forecast_date, state)
+    forecast_ts = resolve_as_of(mode, forecast_date)
 
     probs_ab, features_ab = _predict_ordered(
         state,
@@ -103,7 +109,19 @@ def predict_match_v4(
         probs = probs_ab
         probability_mode = "ordered"
 
-    probs, live_overlay = _apply_wc2026_live_overlay(probs, team_a, team_b)
+    pre_overlay_probs = probs.copy()
+    overlay_policy = _live_overlay_policy(
+        state,
+        mode,
+        requested=live_overlay_enabled,
+    )
+    probs, live_overlay = _apply_wc2026_live_overlay(
+        probs,
+        team_a,
+        team_b,
+        enabled=overlay_policy["enabled"],
+        policy=overlay_policy,
+    )
     if live_overlay["applied"]:
         probability_mode = f"{probability_mode}_wc2026_live_overlay"
 
@@ -128,17 +146,37 @@ def predict_match_v4(
         "model_name": state["model_name"],
         "model_version": resolved_model_version,
         "model_family": "multinomial_softmax",
+        "prediction_mode": mode.value,
         "probability_mode": probability_mode,
         "temperature": state["temperature"],
         "is_neutral": bool(neutral),
         "match_importance": match_importance,
         "forecast_date": forecast_ts.date().isoformat(),
+        "as_of": forecast_ts.isoformat(),
+        "data_cutoff": _max_iso(features_ab.get("data_cutoff_team_a"), features_ab.get("data_cutoff_team_b")),
+        "feature_store_cutoff": state.get("feature_store_cutoff"),
+        "live_overlay_source_cutoff": overlay_policy.get("live_overlay_source_cutoff"),
+        "live_overlay_enabled": bool(overlay_policy["enabled"]),
+        "raw_model_probs": _probability_dict(probs_ab),
+        "post_symmetry_probs": _probability_dict(pre_overlay_probs),
+        "postprocessed_probs": _probability_dict(probs),
         "wc2026_live_overlay": live_overlay,
         "v4_features": {
             key: _round_safe(value)
             for key, value in features_ab.items()
+            if not key.startswith("data_")
         },
         "v4_feature_summary": feature_summary,
+        "warnings": overlay_policy.get("warnings", []),
+        "data_quality": {
+            "team_a": features_ab.get("data_quality_team_a", {}),
+            "team_b": features_ab.get("data_quality_team_b", {}),
+            "strictly_before_as_of": True,
+            "fallback_used": bool(
+                features_ab.get("data_quality_team_a", {}).get("fallback_used")
+                or features_ab.get("data_quality_team_b", {}).get("fallback_used")
+            ),
+        },
         "v4_methodology_note": _methodology_note(resolved_model_version),
         "v4_disclaimer": (
             "Las probabilidades son estimaciones prepartido y no garantizan resultados. "
@@ -155,9 +193,9 @@ def _predict_ordered(
     forecast_ts: pd.Timestamp,
     neutral: bool,
     match_importance: str,
-) -> tuple[np.ndarray, dict[str, float]]:
-    a = _team_state(state, team_a, forecast_ts)
-    b = _team_state(state, team_b, forecast_ts)
+) -> tuple[np.ndarray, dict[str, Any]]:
+    a = get_team_state_asof(state, team_a, forecast_ts)
+    b = get_team_state_asof(state, team_b, forecast_ts)
 
     home_advantage = 0.0 if neutral else 50.0
 
@@ -198,6 +236,10 @@ def _predict_ordered(
         "days_since_last_match_team_b": b["days_since_last_match"],
         "matches_available_team_a": a["matches_available"],
         "matches_available_team_b": b["matches_available"],
+        "data_cutoff_team_a": a.get("data_cutoff"),
+        "data_cutoff_team_b": b.get("data_cutoff"),
+        "data_quality_team_a": a.get("data_quality", {}),
+        "data_quality_team_b": b.get("data_quality", {}),
     }
 
     return probs, features
@@ -222,6 +264,7 @@ def _load_v4_state(model_version: str = V4_MODEL_VERSION) -> dict[str, Any]:
     elo["match_date"] = pd.to_datetime(elo["match_date"], errors="coerce")
 
     history: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    history_dates: dict[str, list[pd.Timestamp]] = defaultdict(list)
     latest_date: dict[str, pd.Timestamp] = {}
     latest_elo: dict[str, float] = defaultdict(lambda: 1500.0)
 
@@ -255,6 +298,7 @@ def _load_v4_state(model_version: str = V4_MODEL_VERSION) -> dict[str, Any]:
         home_score = int(row["home_score"])
         away_score = int(row["away_score"])
         importance = str(row.get("match_importance", "other"))
+        source = str(row.get("source", ""))
 
         history[home_key].append(
             {
@@ -265,6 +309,8 @@ def _load_v4_state(model_version: str = V4_MODEL_VERSION) -> dict[str, Any]:
                 "opponent": away,
                 "opponent_elo": away_pre,
                 "importance": importance,
+                "elo_post": home_post,
+                "source": source,
             }
         )
         history[away_key].append(
@@ -276,6 +322,8 @@ def _load_v4_state(model_version: str = V4_MODEL_VERSION) -> dict[str, Any]:
                 "opponent": home,
                 "opponent_elo": home_pre,
                 "importance": importance,
+                "elo_post": away_post,
+                "source": source,
             }
         )
 
@@ -283,6 +331,17 @@ def _load_v4_state(model_version: str = V4_MODEL_VERSION) -> dict[str, Any]:
         latest_date[away_key] = date
         latest_elo[home_key] = home_post
         latest_elo[away_key] = away_post
+
+    for key, events in history.items():
+        history_dates[key] = [event["date"] for event in events]
+
+    feature_store_cutoff = ordered["match_date"].max()
+    live_rows = ordered[
+        ordered.get("source", pd.Series("", index=ordered.index))
+        .astype(str)
+        .str.contains("wc2026_open_results", case=False, na=False)
+    ]
+    live_feature_cutoff = live_rows["match_date"].max() if not live_rows.empty else pd.NaT
 
     weight_table = weights.set_index("feature")
     means = np.array([float(weight_table.loc[f, "train_mean"]) for f in FEATURE_ORDER])
@@ -307,6 +366,7 @@ def _load_v4_state(model_version: str = V4_MODEL_VERSION) -> dict[str, Any]:
 
     return {
         "history": history,
+        "history_dates": history_dates,
         "latest_date": latest_date,
         "latest_elo": latest_elo,
         "means": means,
@@ -314,20 +374,33 @@ def _load_v4_state(model_version: str = V4_MODEL_VERSION) -> dict[str, Any]:
         "weights_matrix": weights_matrix,
         "temperature": float(metadata.get("best_temperature") or 1.0),
         "model_name": V4_MODEL_NAME if model_version == V4_MODEL_VERSION else V4_LEGACY_MODEL_NAME,
+        "feature_store_cutoff": _timestamp_iso(feature_store_cutoff),
+        "live_feature_cutoff": _timestamp_iso(live_feature_cutoff),
+        "live_feature_count": int(len(live_rows)),
     }
 
 
-def _team_state(state: dict[str, Any], team: str, forecast_ts: pd.Timestamp) -> dict[str, float]:
+def get_team_state_asof(
+    state: dict[str, Any],
+    team: str,
+    as_of: str | pd.Timestamp,
+) -> dict[str, Any]:
+    """Return team state using only events strictly older than ``as_of``."""
     team_key = _norm(team)
     history = state["history"].get(team_key, [])
-    if not history:
-        raise ValueError(f"No v4 history available for team: {team}")
-
-    last_10 = history[-10:]
-    latest_date = state["latest_date"][team_key]
+    dates = state.get("history_dates", {}).get(team_key, [])
+    cutoff = pd.Timestamp(as_of)
+    if cutoff.tzinfo is not None:
+        cutoff = cutoff.tz_convert("UTC").tz_localize(None)
+    end = bisect_left(dates, cutoff)
+    available = history[:end]
+    last_10 = available[-10:]
+    latest = available[-1] if available else None
+    latest_date = latest["date"] if latest else None
+    fallback_used = not available
 
     return {
-        "elo": float(state["latest_elo"][team_key]),
+        "elo": float(latest.get("elo_post", 1500.0)) if latest else 1500.0,
         "last_10_points": sum(float(row["points"]) for row in last_10),
         "goal_diff_last_10": sum(
             float(row["goals_for"]) - float(row["goals_against"]) for row in last_10
@@ -336,26 +409,36 @@ def _team_state(state: dict[str, Any], team: str, forecast_ts: pd.Timestamp) -> 
             [float(row["opponent_elo"]) for row in last_10],
             default=1500.0,
         ),
-        "days_since_last_match": max(0, int((forecast_ts - latest_date).days)),
-        "matches_available": len(history),
+        "days_since_last_match": max(0, int((cutoff - latest_date).days)) if latest_date is not None else 30,
+        "matches_available": len(available),
+        "data_cutoff": _timestamp_iso(latest_date),
+        "data_quality": {
+            "team": team,
+            "matches_available_before_as_of": len(available),
+            "recent_window_matches": len(last_10),
+            "coverage": "full" if len(available) >= 10 else "limited" if available else "fallback",
+            "fallback_used": fallback_used,
+            "fallback": "neutral_elo_1500_zero_form_rest_30" if fallback_used else None,
+        },
     }
-
-
-def _resolve_forecast_ts(forecast_date: str | None, state: dict[str, Any]) -> pd.Timestamp:
-    if forecast_date:
-        return pd.Timestamp(forecast_date)
-    current = pd.Timestamp(datetime.now(timezone.utc).date())
-    latest_dates = [date for date in state["latest_date"].values() if pd.notna(date)]
-    latest_data_date = max(latest_dates) if latest_dates else current
-    return max(current, latest_data_date)
 
 
 def _apply_wc2026_live_overlay(
     probs: np.ndarray,
     team_a: str,
     team_b: str,
+    *,
+    enabled: bool,
+    policy: dict[str, Any],
 ) -> tuple[np.ndarray, dict[str, Any]]:
+    if not enabled:
+        return probs, {
+            "applied": False,
+            "reason": policy.get("reason", "disabled_by_policy"),
+            "guardrail": policy,
+        }
     overlay = _wc2026_live_overlay(team_a, team_b)
+    overlay["guardrail"] = policy
     if not overlay["applied"]:
         return probs, overlay
     logits = np.log(np.clip(probs, 1e-9, 1.0))
@@ -367,6 +450,87 @@ def _apply_wc2026_live_overlay(
     overlay["pre_overlay_prob_draw"] = round(float(probs[1]), 4)
     overlay["pre_overlay_prob_team_b_win"] = round(float(probs[2]), 4)
     return adjusted, overlay
+
+
+def _live_overlay_policy(
+    state: dict[str, Any],
+    mode: PredictionMode,
+    *,
+    requested: bool | None,
+) -> dict[str, Any]:
+    calibration_state = _read_json(LIVE_CALIBRATION_STATE_PATH)
+    source_cutoff = calibration_state.get("last_result_date")
+    source_rows = int(calibration_state.get("result_rows") or 0)
+    feature_cutoff = state.get("live_feature_cutoff")
+    feature_rows = int(state.get("live_feature_count") or 0)
+    warnings: list[dict[str, Any]] = []
+    default_enabled = mode in {PredictionMode.PRE_MATCH, PredictionMode.REMAINING_CONDITIONAL}
+    wants_overlay = default_enabled if requested is None else bool(requested)
+
+    if mode in {PredictionMode.PRE_TOURNAMENT_FROZEN, PredictionMode.HISTORICAL_REPLAY_ASOF}:
+        return {
+            "enabled": False,
+            "requested": wants_overlay,
+            "reason": "disabled_for_frozen_or_historical_mode",
+            "feature_store_cutoff": feature_cutoff,
+            "live_overlay_source_cutoff": source_cutoff,
+            "warnings": warnings,
+        }
+    if not wants_overlay:
+        return {
+            "enabled": False,
+            "requested": False,
+            "reason": "disabled_by_request",
+            "feature_store_cutoff": feature_cutoff,
+            "live_overlay_source_cutoff": source_cutoff,
+            "warnings": warnings,
+        }
+
+    duplicate = source_rows > 0 and feature_rows >= source_rows
+    if source_cutoff and feature_cutoff:
+        duplicate = duplicate or pd.Timestamp(feature_cutoff) >= pd.Timestamp(source_cutoff)
+    if duplicate:
+        warnings.append(
+            {
+                "code": "live_overlay_duplicate_guard",
+                "severity": "high",
+                "message": "Live overlay disabled because its calibrated results are already present in Elo/form.",
+            }
+        )
+        return {
+            "enabled": False,
+            "requested": True,
+            "reason": "live_results_already_in_feature_store",
+            "feature_store_cutoff": feature_cutoff,
+            "feature_store_live_rows": feature_rows,
+            "live_overlay_source_cutoff": source_cutoff,
+            "live_overlay_source_rows": source_rows,
+            "warnings": warnings,
+        }
+    if not source_cutoff or source_rows == 0:
+        warnings.append(
+            {
+                "code": "live_overlay_missing_cutoff",
+                "severity": "medium",
+                "message": "Live overlay disabled because its source cutoff cannot be verified.",
+            }
+        )
+        return {
+            "enabled": False,
+            "requested": True,
+            "reason": "unverified_live_overlay_cutoff",
+            "feature_store_cutoff": feature_cutoff,
+            "live_overlay_source_cutoff": source_cutoff,
+            "warnings": warnings,
+        }
+    return {
+        "enabled": True,
+        "requested": True,
+        "reason": "verified_incremental_live_source",
+        "feature_store_cutoff": feature_cutoff,
+        "live_overlay_source_cutoff": source_cutoff,
+        "warnings": warnings,
+    }
 
 
 def _wc2026_live_overlay(team_a: str, team_b: str) -> dict[str, Any]:
@@ -429,7 +593,7 @@ def _live_overlay_summary(overlay: dict[str, Any], team_a: str, team_b: str) -> 
     )
 
 
-def _feature_summary(features: dict[str, float], team_a: str, team_b: str) -> list[str]:
+def _feature_summary(features: dict[str, Any], team_a: str, team_b: str) -> list[str]:
     bullets: list[str] = []
 
     elo_gap = float(features["elo_gap"])
@@ -551,6 +715,25 @@ def _round_safe(value: Any) -> float | int | None:
     if parsed.is_integer():
         return int(parsed)
     return round(parsed, 4)
+
+
+def _probability_dict(values: np.ndarray) -> dict[str, float]:
+    return {
+        "home_win": round(float(values[0]), 6),
+        "draw": round(float(values[1]), 6),
+        "away_win": round(float(values[2]), 6),
+    }
+
+
+def _timestamp_iso(value: Any) -> str | None:
+    if value is None or pd.isna(value):
+        return None
+    return pd.Timestamp(value).isoformat()
+
+
+def _max_iso(*values: Any) -> str | None:
+    timestamps = [pd.Timestamp(value) for value in values if value is not None and not pd.isna(value)]
+    return max(timestamps).isoformat() if timestamps else None
 
 
 def _require_file(path: Path) -> None:

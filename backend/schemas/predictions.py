@@ -4,11 +4,16 @@ from typing import Any
 
 from pydantic import BaseModel
 
+from src.prediction_modes import CANONICAL_MATCH_1X2_MODEL_VERSION, PredictionMode
+
 
 class MatchPredictionRequest(BaseModel):
     team_a: str
     team_b: str
-    model_version: str = "v4_1_weighted_softmax_elo_form"
+    model_version: str = CANONICAL_MATCH_1X2_MODEL_VERSION
+    prediction_mode: PredictionMode = PredictionMode.PRE_MATCH
+    forecast_date: str | None = None
+    live_overlay_enabled: bool | None = None
 
 
 class MatchPredictionResponse(BaseModel):

@@ -12,7 +12,7 @@ The main model-risk issue is evaluation leakage: historical backtests that use c
 - v3.1 overlays xG and market value conservatively on top of v3.
 - Poisson/Monte Carlo converts ratings into 1X2 probabilities and scorelines.
 - Fallback to v3 remains necessary because advanced data coverage is partial.
-- `backend.services.model_service.DEFAULT_MODEL_VERSION` currently resolves to `ensemble_v3`; surfaces that intend v3.1 must request `ensemble_v3_1` explicitly.
+- `backend.services.model_service.DEFAULT_MODEL_VERSION` resolves to `ensemble_v3_1` for Poisson-only compatibility routes; the canonical 1X2 predictor is v4.1.
 - `backend.services.explainability_service.explain_match_prediction()` provides structured drivers, risks and data coverage for Match Center/report use.
 
 ## 3. Data Used
@@ -114,7 +114,7 @@ Validated sampled score matrices and 1X2 probability sums. See `simulation_valid
 
 - "Modelo probabilistico."
 - "Usa ranking, historico, xG y valor de plantilla cuando hay cobertura."
-- "Probabilidades calibradas con backtesting historico."
+- "El softmax v4.1 base usa calibracion por temperatura en un split temporal; los postprocesos y la capa Poisson se reportan por separado."
 - "No garantiza resultados."
 
 ### Claims prohibidos

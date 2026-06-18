@@ -28,7 +28,7 @@ current_plan = normalize_plan(st.session_state.get("current_plan"))
 plan_badge(current_plan)
 info_callout(
     "ranking_score interno",
-    "model_score_v3 es el ensemble profesional interno. ranking_score es historico. FIFA rank/points y Elo se muestran como campos separados.",
+    "model_score_v3 es un rating legacy interno. ranking_score es historico. FIFA rank/points y Elo se muestran como campos separados.",
 )
 info_callout(
     "Campos FIFA",

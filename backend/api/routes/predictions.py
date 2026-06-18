@@ -16,6 +16,9 @@ def predict_match_route(request: MatchPredictionRequest) -> dict:
             request.team_a,
             request.team_b,
             model_version=request.model_version,
+            prediction_mode=request.prediction_mode.value,
+            as_of=request.forecast_date,
+            live_overlay_enabled=request.live_overlay_enabled,
         )
     except ValueError as error:
         status_code = 404 if "Team not found" in str(error) else 400

@@ -13,12 +13,17 @@ from src.ratings import RATINGS_DATA_DIR
 from src.simulation.match_simulator import MonteCarloMatchSimulator
 from src.simulation.world_cup_2026 import WorldCup2026Simulator
 from src.simulation.world_cup_2026_official import OfficialWorldCup2026Simulator
+from src.prediction_modes import (
+    CANONICAL_SCORELINE_MODEL_VERSION,
+    PredictionMode,
+    parse_prediction_mode,
+)
 
 BASELINE_MODEL_VERSION = "baseline_v1"
 FIFA_WEIGHTED_MODEL_VERSION = "fifa_weighted_v2"
 ENSEMBLE_MODEL_VERSION = "ensemble_v3"
 ENSEMBLE_V31_MODEL_VERSION = "ensemble_v3_1"
-DEFAULT_MODEL_VERSION = ENSEMBLE_MODEL_VERSION
+DEFAULT_MODEL_VERSION = CANONICAL_SCORELINE_MODEL_VERSION
 SUPPORTED_MODEL_VERSIONS = {BASELINE_MODEL_VERSION, FIFA_WEIGHTED_MODEL_VERSION, ENSEMBLE_MODEL_VERSION, ENSEMBLE_V31_MODEL_VERSION}
 
 BASELINE_POISSON_PARAMETERS = {
@@ -94,6 +99,30 @@ def get_poisson_model(model_version: str = DEFAULT_MODEL_VERSION) -> PoissonGoal
     """Return a cached PoissonGoalModel fitted from model-ready ratings."""
     resolved_version = _normalize_model_version(model_version)
     ratings = load_team_model_ratings()
+    return _build_poisson_model(ratings, resolved_version)
+
+
+def get_poisson_model_for_mode(
+    model_version: str = DEFAULT_MODEL_VERSION,
+    prediction_mode: str = PredictionMode.PRE_MATCH.value,
+) -> PoissonGoalModel:
+    """Return a mode-aware model; frozen mode removes WC2026 live adjustments."""
+    resolved_version = _normalize_model_version(model_version)
+    mode = parse_prediction_mode(prediction_mode)
+    if mode != PredictionMode.PRE_TOURNAMENT_FROZEN:
+        return get_poisson_model(resolved_version)
+    ratings = load_team_model_ratings().copy()
+    if "model_score_v31_pre_wc2026_live" in ratings.columns:
+        ratings["model_score_v31"] = pd.to_numeric(
+            ratings["model_score_v31_pre_wc2026_live"], errors="coerce"
+        ).combine_first(pd.to_numeric(ratings.get("model_score_v31"), errors="coerce"))
+    for column in ("wc2026_live_adjustment", "wc2026_live_matches", "wc2026_live_points", "wc2026_live_goal_difference"):
+        if column in ratings.columns:
+            ratings[column] = 0
+    return _build_poisson_model(ratings, resolved_version)
+
+
+def _build_poisson_model(ratings: pd.DataFrame, resolved_version: str) -> PoissonGoalModel:
     if resolved_version == ENSEMBLE_V31_MODEL_VERSION and "model_score_v31" in ratings.columns:
         return PoissonGoalModel(
             **ENSEMBLE_POISSON_PARAMETERS,
@@ -166,7 +195,7 @@ def get_world_cup_2026_simulator(
 def get_official_world_cup_2026_simulator(
     n_match_simulations: int = 500,
     random_seed: int = 42,
-    model_version: str = ENSEMBLE_MODEL_VERSION,
+    model_version: str = ENSEMBLE_V31_MODEL_VERSION,
 ) -> OfficialWorldCup2026Simulator:
     """Return a fresh official group simulator."""
     match_simulator = MonteCarloMatchSimulator(
