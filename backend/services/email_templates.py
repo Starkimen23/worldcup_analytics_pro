@@ -56,12 +56,12 @@ def _purchase_email(name: str, unsubscribe_url: str) -> RenderedEmail:
     subject = "Gracias por ser parte de Draft Analytica"
     paragraphs = [
         f"Hola {name},",
-        "Gracias por ser parte del pase especial de la Copa del Mundo 2026. Tu apoyo ayuda directamente al crecimiento de Draft Analytica.",
-        "Seguimos en mejora continua, añadiendo más contenido, más análisis y nuevas capas de información.",
+        "Gracias por comprar y formar parte del World Cup Pass 2026. Tu apoyo ayuda directamente al crecimiento de Draft Analytica.",
+        "Seguimos en mejora continua y añadiremos más contenido, más análisis y nuevas capas de información.",
         "También incorporaremos cobertura e información de jugadores alimentada por SportMonks.",
-        "Por haber estado suscrito al World Cup Pass 2026, tendrás el primer mes gratis cuando lancemos las plataformas de Liga MX, Premier League y LaLiga.",
-        "Nuestra visión es construir desde México una plataforma seria de inteligencia futbolística, comprometida con el fútbol mexicano e internacional.",
-        "Gracias por ayudarnos a crecer desde esta primera etapa. Esto apenas empieza.",
+        "Nuestra visión es construir desde México una plataforma seria de inteligencia futbolística, con compromiso hacia el fútbol mexicano e internacional.",
+        "Gracias por ayudarnos a crecer desde esta primera etapa.",
+        "Esto apenas empieza.",
         "Harold Castro Chávez\nFundador de Draft Analytica",
     ]
     return RenderedEmail(

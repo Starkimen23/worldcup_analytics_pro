@@ -25,7 +25,10 @@ from backend.billing.repository import (
     grant_world_cup_pass_access,
     record_billing_event,
 )
-from backend.services.benefits_service import reserve_world_cup_pass_benefit
+from backend.services.benefits_service import (
+    is_future_platform_benefit_enabled,
+    reserve_world_cup_pass_benefit,
+)
 from backend.services.email_queue_service import enqueue_email
 from backend.services.email_templates import WORLD_CUP_PASS_THANK_YOU_CAMPAIGN
 
@@ -204,14 +207,22 @@ def handle_checkout_session_completed(event: Any) -> dict[str, Any]:
         raise StripeBillingProcessingError("Could not grant World Cup Pass access.") from exc
 
     ancillary_errors: list[str] = []
-    try:
-        reserve_world_cup_pass_benefit(
+    future_benefit_enabled = is_future_platform_benefit_enabled()
+    if future_benefit_enabled:
+        try:
+            reserve_world_cup_pass_benefit(
+                user_id,
+                metadata={"stripe_session_id": session_id, "stripe_event_id": event_id},
+            )
+        except Exception as exc:
+            ancillary_errors.append("benefit: " + _safe_error(exc))
+            logger.exception("stripe benefit reservation failed: event_id=%s user_id=%s", event_id, user_id)
+    else:
+        logger.info(
+            "stripe future benefit disabled; no benefit created: event_id=%s user_id=%s",
+            event_id,
             user_id,
-            metadata={"stripe_session_id": session_id, "stripe_event_id": event_id},
         )
-    except Exception as exc:
-        ancillary_errors.append("benefit: " + _safe_error(exc))
-        logger.exception("stripe benefit reservation failed: event_id=%s user_id=%s", event_id, user_id)
 
     try:
         recipient = str(user.get("email") or email or "").strip().lower()
@@ -225,8 +236,6 @@ def handle_checkout_session_completed(event: Any) -> dict[str, Any]:
                     "display_name": user.get("display_name"),
                     "username": user.get("username"),
                     "plan": WORLD_CUP_PASS_PLAN,
-                    "benefit_key": "first_month_free_next_platforms",
-                    "future_leagues": ["Liga MX", "Premier League", "LaLiga"],
                 },
             )
     except Exception as exc:
@@ -259,6 +268,7 @@ def handle_checkout_session_completed(event: Any) -> dict[str, Any]:
         "event_type": event_type,
         "grant": grant,
         "ancillary_errors": ancillary_errors,
+        "future_benefit_enabled": future_benefit_enabled,
     }
 
 

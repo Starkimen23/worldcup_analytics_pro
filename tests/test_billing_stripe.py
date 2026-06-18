@@ -18,6 +18,7 @@ client = TestClient(app)
 
 @pytest.fixture(autouse=True)
 def _isolate_stripe_event_side_effects(monkeypatch):
+    monkeypatch.delenv("ENABLE_FUTURE_PLATFORM_BENEFIT", raising=False)
     monkeypatch.setattr(stripe_service, "claim_stripe_event", lambda event_id, event_type: True)
     monkeypatch.setattr(stripe_service, "finish_stripe_event", lambda *args, **kwargs: None)
     monkeypatch.setattr(
@@ -181,8 +182,9 @@ def test_checkout_session_completed_grants_pro(monkeypatch) -> None:
     assert captured["stripe_data"]["stripe_session_id"] == "cs_1"
 
 
-def test_checkout_session_completed_reserves_benefit_and_enqueues_thank_you(monkeypatch) -> None:
+def test_checkout_session_completed_reserves_benefit_when_flag_enabled(monkeypatch) -> None:
     captured = {"benefits": [], "emails": [], "finished": []}
+    monkeypatch.setenv("ENABLE_FUTURE_PLATFORM_BENEFIT", "true")
     monkeypatch.setattr(
         stripe_service,
         "grant_world_cup_pass_access",
@@ -218,6 +220,45 @@ def test_checkout_session_completed_reserves_benefit_and_enqueues_thank_you(monk
     assert len(captured["benefits"]) == 1
     assert captured["emails"][0][0][2] == "worldcup_pass_purchase_thank_you_2026"
     assert captured["finished"][0][0][1] == "processed"
+
+
+def test_checkout_session_completed_skips_benefit_when_flag_disabled(monkeypatch) -> None:
+    captured = {"emails": []}
+    monkeypatch.setenv("ENABLE_FUTURE_PLATFORM_BENEFIT", "false")
+    monkeypatch.setattr(
+        stripe_service,
+        "grant_world_cup_pass_access",
+        lambda *args, **kwargs: {"after": {"has_pro_access": True}},
+    )
+    monkeypatch.setattr(
+        stripe_service,
+        "reserve_world_cup_pass_benefit",
+        lambda *args, **kwargs: (_ for _ in ()).throw(AssertionError("benefit must stay disabled")),
+    )
+    monkeypatch.setattr(
+        stripe_service,
+        "enqueue_email",
+        lambda *args, **kwargs: captured["emails"].append((args, kwargs)) or {"created": True},
+    )
+    event = {
+        "id": "evt_benefit_disabled",
+        "type": "checkout.session.completed",
+        "data": {"object": {
+            "id": "cs_benefit_disabled",
+            "payment_status": "paid",
+            "customer": "cus_1",
+            "metadata": {"user_id": "11111111-1111-1111-1111-111111111111"},
+        }},
+    }
+
+    result = stripe_service.handle_checkout_session_completed(event)
+
+    assert result["status"] == "access_granted"
+    assert result["future_benefit_enabled"] is False
+    assert len(captured["emails"]) == 1
+    email_payload = captured["emails"][0][0][4]
+    assert "benefit_key" not in email_payload
+    assert "future_leagues" not in email_payload
 
 
 def test_checkout_session_completed_deduplicates_stripe_event(monkeypatch) -> None:

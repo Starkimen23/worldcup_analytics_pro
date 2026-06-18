@@ -9,8 +9,11 @@ from backend.api.main import app
 from backend.api.routes import email as email_routes
 from backend.auth import routes as auth_routes
 from backend.services import email_queue_service
-from backend.services.email_templates import REGISTERED_WELCOME_CAMPAIGN
-from backend.services.email_templates import WORLD_CUP_PASS_THANK_YOU_CAMPAIGN
+from backend.services.email_templates import (
+    REGISTERED_WELCOME_CAMPAIGN,
+    WORLD_CUP_PASS_THANK_YOU_CAMPAIGN,
+    render_email,
+)
 from scripts.backfill_email_campaigns import is_eligible, run_backfill
 
 
@@ -177,6 +180,28 @@ def test_enqueue_email_is_idempotent() -> None:
     assert len(fake.tables["email_queue"]) == 1
 
 
+def test_current_email_templates_do_not_promise_free_benefits() -> None:
+    for campaign in (REGISTERED_WELCOME_CAMPAIGN, WORLD_CUP_PASS_THANK_YOU_CAMPAIGN):
+        rendered = render_email(
+            campaign,
+            {"display_name": "Harold", "unsubscribe_token": "test-token"},
+            "harold@example.com",
+        )
+        content = f"{rendered.subject}\n{rendered.text_body}\n{rendered.html_body}".lower()
+        assert "primer mes gratis" not in content
+        assert "gratis" not in content
+        assert "acceso regalado" not in content
+
+    purchase = render_email(
+        WORLD_CUP_PASS_THANK_YOU_CAMPAIGN,
+        {"display_name": "Harold", "unsubscribe_token": "test-token"},
+        "harold@example.com",
+    ).text_body
+    assert "SportMonks" in purchase
+    assert "construir desde México" in purchase
+    assert "Esto apenas empieza." in purchase
+
+
 def test_process_dry_run_does_not_send_or_mutate() -> None:
     fake = FakeClient(users=[_user()], queue=[_queue_row()])
     called = []
@@ -302,3 +327,46 @@ def test_backfill_campaigns_separate_buyers_and_do_not_duplicate() -> None:
     assert first["enqueued"] == 1
     assert second["already_existing"] == 1
     assert len(fake.tables["email_queue"]) == 1
+
+
+def test_buyer_backfill_does_not_create_benefits_when_flag_is_false(monkeypatch) -> None:
+    monkeypatch.setenv("ENABLE_FUTURE_PLATFORM_BENEFIT", "false")
+    buyer = _user(
+        plan="pro",
+        stripe_session_id="cs_paid",
+        created_at="2026-01-02",
+    )
+    fake = FakeClient(users=[buyer])
+
+    summary = run_backfill(
+        WORLD_CUP_PASS_THANK_YOU_CAMPAIGN,
+        enqueue=True,
+        client=fake,
+    )
+
+    assert summary["enqueued"] == 1
+    assert summary["benefits_created"] == 0
+    assert summary["benefits_would_create"] == 0
+    assert summary["future_benefit_enabled"] is False
+    assert summary["future_benefit_note"] == "future benefit disabled; no benefits created"
+    assert fake.tables["user_benefits"] == []
+
+
+def test_buyer_backfill_can_create_benefit_when_flag_is_true(monkeypatch) -> None:
+    monkeypatch.setenv("ENABLE_FUTURE_PLATFORM_BENEFIT", "true")
+    buyer = _user(
+        plan="pro",
+        stripe_session_id="cs_paid",
+        created_at="2026-01-02",
+    )
+    fake = FakeClient(users=[buyer])
+
+    summary = run_backfill(
+        WORLD_CUP_PASS_THANK_YOU_CAMPAIGN,
+        enqueue=True,
+        client=fake,
+    )
+
+    assert summary["benefits_created"] == 1
+    assert summary["future_benefit_enabled"] is True
+    assert len(fake.tables["user_benefits"]) == 1

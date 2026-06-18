@@ -17,6 +17,7 @@ from dotenv import load_dotenv  # noqa: E402
 from backend.db.supabase_client import get_supabase_admin_client
 from backend.services.benefits_service import (
     NEXT_PLATFORMS_BENEFIT,
+    is_future_platform_benefit_enabled,
     reserve_world_cup_pass_benefit,
 )
 from backend.services.email_queue_service import enqueue_email
@@ -69,7 +70,13 @@ def run_backfill(
     client = client or get_supabase_admin_client()
     users = _fetch_users(client, limit)
     already_emailed = _existing_campaign_emails(client, campaign)
-    existing_benefits = _existing_benefit_user_ids(client)
+    future_benefit_enabled = (
+        campaign == WORLD_CUP_PASS_THANK_YOU_CAMPAIGN
+        and is_future_platform_benefit_enabled()
+    )
+    existing_benefits = (
+        _existing_benefit_user_ids(client) if future_benefit_enabled else set()
+    )
     summary: dict[str, Any] = {
         "campaign": campaign,
         "dry_run": not enqueue,
@@ -80,6 +87,16 @@ def run_backfill(
         "would_enqueue": 0,
         "benefits_created": 0,
         "benefits_would_create": 0,
+        "future_benefit_enabled": future_benefit_enabled,
+        "future_benefit_note": (
+            "not applicable to this campaign"
+            if campaign != WORLD_CUP_PASS_THANK_YOU_CAMPAIGN
+            else (
+                "future benefit enabled"
+                if future_benefit_enabled
+                else "future benefit disabled; no benefits created"
+            )
+        ),
         "skipped": 0,
         "errors": 0,
     }
@@ -92,7 +109,10 @@ def run_backfill(
         user_id = str(user.get("id") or "")
         email = str(user.get("email") or "").strip().lower()
         try:
-            if campaign == WORLD_CUP_PASS_THANK_YOU_CAMPAIGN and user_id not in existing_benefits:
+            if (
+                future_benefit_enabled
+                and user_id not in existing_benefits
+            ):
                 if enqueue:
                     result = reserve_world_cup_pass_benefit(
                         user_id,
@@ -186,7 +206,11 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--campaign", choices=CAMPAIGNS, required=True)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true", help="Preview only (default).")
-    mode.add_argument("--enqueue", action="store_true", help="Create benefits and queue rows.")
+    mode.add_argument(
+        "--enqueue",
+        action="store_true",
+        help="Create queue rows; benefits require ENABLE_FUTURE_PLATFORM_BENEFIT=true.",
+    )
     parser.add_argument("--limit", type=int, default=None)
     return parser
 

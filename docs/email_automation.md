@@ -1,11 +1,11 @@
-# Automatización de emails y beneficios
+# Automatización de emails y capacidad de beneficios
 
 ## Flujo
 
 Draft Analytica maneja dos campañas de producto:
 
 - `registered_welcome_worldcup_2026`: bienvenida para cuentas sin compra. No menciona beneficios futuros.
-- `worldcup_pass_purchase_thank_you_2026`: agradecimiento para compradores del World Cup Pass 2026. Reserva `first_month_free_next_platforms`, equivalente al primer mes de Liga MX, Premier League y LaLiga cuando esas plataformas sean lanzadas.
+- `worldcup_pass_purchase_thank_you_2026`: agradecimiento para compradores del World Cup Pass 2026. No promete descuentos, meses gratuitos ni accesos futuros.
 
 Registro y Stripe solo insertan filas en `email_queue`; nunca abren una conexión SMTP. Un proceso separado reclama filas atómicamente, revisa consentimiento/baja, renderiza HTML y texto, envía por Zoho y registra el resultado en `email_send_logs`. La restricción `unique(email, campaign_key)` impide que un usuario sea encolado dos veces para la misma campaña.
 
@@ -25,9 +25,20 @@ EMAIL_FROM_ADDRESS=comunidad@draftanalytica.com
 EMAIL_PUBLIC_BASE_URL=https://<api-publica>
 SUPABASE_URL=https://<project-ref>.supabase.co
 SUPABASE_SERVICE_ROLE_KEY=<backend-only>
+ENABLE_FUTURE_PLATFORM_BENEFIT=false
 ```
 
 No usar prefijos `NEXT_PUBLIC_` y no guardar valores reales en Git.
+
+## Beneficio futuro desactivado
+
+La infraestructura de `user_benefits` y el servicio idempotente permanecen disponibles, pero la creación automática de `first_month_free_next_platforms` está desactivada. El valor seguro y predeterminado es:
+
+```dotenv
+ENABLE_FUTURE_PLATFORM_BENEFIT=false
+```
+
+Con la variable ausente o en `false`, ni Stripe ni el backfill crean beneficios. Los emails actuales tampoco contienen esa promesa. Cuando el producto alcance una etapa más madura —por ejemplo, alrededor de 20 usuarios y después de una decisión explícita— se podrá activar la flag en backend y lanzar una campaña separada. Cambiar la flag no modifica el contenido de los templates actuales.
 
 ## Migración
 
@@ -59,7 +70,7 @@ python scripts/backfill_email_campaigns.py --campaign registered_welcome_worldcu
 python scripts/backfill_email_campaigns.py --campaign worldcup_pass_purchase_thank_you_2026 --enqueue
 ```
 
-`--limit N` permite una primera corrida controlada. Admins, bajas, opt-outs y direcciones vacías quedan fuera. El backfill de compradores repara beneficios faltantes incluso si el email ya existía.
+`--limit N` permite una primera corrida controlada. Admins, bajas, opt-outs y direcciones vacías quedan fuera. Con la configuración actual, el resumen de compradores muestra `future benefit disabled; no benefits created` y no escribe en `user_benefits`. Solo con `ENABLE_FUTURE_PLATFORM_BENEFIT=true` puede crear reservas idempotentes.
 
 ## Procesar la cola
 
@@ -88,6 +99,6 @@ En Render, crear un Cron Job o worker programado que ejecute, por ejemplo, `pyth
 - Cada claim aumenta `attempts`; después del quinto fallo queda en `error`.
 - `email_send_logs` conserva cada resultado sin almacenar credenciales.
 - `GET /email/unsubscribe?token=...` establece `marketing_opt_in=false` y `unsubscribed_at=now()` sin cambiar acceso ni plan.
-- Stripe se deduplica con `stripe_event_logs`. Zoho nunca se llama desde el webhook. Si falla una tarea secundaria después de conceder acceso, el evento conserva la advertencia y el backfill idempotente permite repararla.
+- Stripe se deduplica con `stripe_event_logs`. Zoho nunca se llama desde el webhook. El plan, acceso y correo de agradecimiento son independientes de la flag del beneficio.
 
 Para reintentar manualmente un error corregido, revisar primero `last_error` y `email_send_logs`; después cambiar la fila a `pending` y conservar `attempts` para mantener el límite de seguridad.
