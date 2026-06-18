@@ -12,6 +12,7 @@ from backend.db.supabase_client import get_supabase_admin_client
 WORLD_CUP_PASS_PLAN = "pro"
 WORLD_CUP_PASS_PRODUCT = "world_cup_pass"
 BILLING_EVENTS_TABLE = "billing_events"
+STRIPE_EVENT_LOGS_TABLE = "stripe_event_logs"
 DEFAULT_PASS_END_DATE = "2026-07-20"
 ACTIVE_PLAN_STATUSES = {"active", "trialing"}
 PRO_ACCESS_PLANS = {"premium", "pro", "pro_world_cup_pass"}
@@ -69,6 +70,22 @@ def get_user_by_email(email: str, client: Any | None = None) -> dict[str, Any] |
     )
     data = list(response.data or [])
     return dict(data[0]) if data else None
+
+
+def get_user_by_stripe_customer_id(
+    stripe_customer_id: str,
+    client: Any | None = None,
+) -> dict[str, Any] | None:
+    """Fetch one app user by Stripe Customer ID."""
+    return _get_user_by_field("stripe_customer_id", stripe_customer_id, client=client)
+
+
+def get_user_by_stripe_session_id(
+    stripe_session_id: str,
+    client: Any | None = None,
+) -> dict[str, Any] | None:
+    """Fetch one app user by Stripe Checkout Session ID."""
+    return _get_user_by_field("stripe_session_id", stripe_session_id, client=client)
 
 
 def get_user_billing_status(user_id: str, client: Any | None = None) -> dict[str, Any]:
@@ -191,6 +208,73 @@ def record_billing_event(
     return True
 
 
+def claim_stripe_event(
+    event_id: str,
+    event_type: str,
+    *,
+    client: Any | None = None,
+) -> bool:
+    """Atomically claim a Stripe event for processing.
+
+    The database function permits retrying failed or stale processing claims while
+    returning ``False`` for an event that is already processed or actively owned.
+    """
+    if not event_id:
+        raise ValueError("Stripe event ID is required.")
+    client = client or get_supabase_admin_client()
+    response = client.rpc(
+        "claim_stripe_event",
+        {"event_id_input": event_id, "event_type_input": event_type},
+    ).execute()
+    data = response.data
+    if isinstance(data, list):
+        return bool(data[0]) if data else False
+    return bool(data)
+
+
+def get_stripe_event_status(
+    event_id: str,
+    *,
+    client: Any | None = None,
+) -> str | None:
+    """Return the current durable processing status for a Stripe event."""
+    if not event_id:
+        return None
+    client = client or get_supabase_admin_client()
+    response = (
+        client.table(STRIPE_EVENT_LOGS_TABLE)
+        .select("status")
+        .eq("stripe_event_id", event_id)
+        .limit(1)
+        .execute()
+    )
+    rows = list(response.data or [])
+    return str(rows[0].get("status") or "") if rows else None
+
+
+def finish_stripe_event(
+    event_id: str,
+    status: str,
+    *,
+    error: str | None = None,
+    client: Any | None = None,
+) -> None:
+    """Finish a previously claimed Stripe event without storing sensitive data."""
+    if status not in {"processed", "error"}:
+        raise ValueError("Stripe event status must be processed or error.")
+    client = client or get_supabase_admin_client()
+    (
+        client.table(STRIPE_EVENT_LOGS_TABLE)
+        .update({
+            "status": status,
+            "error": (error or None),
+            "processed_at": datetime.now(UTC).isoformat(),
+        })
+        .eq("stripe_event_id", event_id)
+        .execute()
+    )
+
+
 def build_world_cup_pass_updates(user: dict[str, Any], stripe_data: dict[str, Any]) -> dict[str, Any]:
     """Return the app_users fields that should change for a pass grant."""
     now = datetime.now(UTC).isoformat()
@@ -209,6 +293,27 @@ def build_world_cup_pass_updates(user: dict[str, Any], stripe_data: dict[str, An
     if stripe_data.get("stripe_session_id"):
         updates["stripe_session_id"] = stripe_data["stripe_session_id"]
     return updates
+
+
+def _get_user_by_field(
+    field: str,
+    value: str,
+    *,
+    client: Any | None = None,
+) -> dict[str, Any] | None:
+    value = str(value or "").strip()
+    if not value:
+        return None
+    client = client or get_supabase_admin_client()
+    response = (
+        client.table(APP_USERS_TABLE)
+        .select(APP_USER_COLUMNS)
+        .eq(field, value)
+        .limit(1)
+        .execute()
+    )
+    rows = list(response.data or [])
+    return dict(rows[0]) if rows else None
 
 
 def is_billing_enabled() -> bool:

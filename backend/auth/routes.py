@@ -1,5 +1,6 @@
 """Private beta authentication routes."""
 
+import logging
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Depends
@@ -30,6 +31,10 @@ from backend.auth.supabase_users import (
     create_app_user,
 )
 from backend.db.supabase_client import SupabaseConfigError
+from backend.services.email_queue_service import enqueue_email
+from backend.services.email_templates import REGISTERED_WELCOME_CAMPAIGN
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -58,6 +63,25 @@ def register(request: RegisterRequest) -> LoginResponse:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except SupabaseConfigError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+    if safe_user.get("email") and str(safe_user.get("role") or "").lower() != "admin":
+        try:
+            enqueue_email(
+                safe_user.get("user_id"),
+                str(safe_user["email"]),
+                REGISTERED_WELCOME_CAMPAIGN,
+                REGISTERED_WELCOME_CAMPAIGN,
+                {
+                    "display_name": safe_user.get("display_name"),
+                    "username": safe_user.get("username"),
+                },
+            )
+        except Exception:
+            logger.warning(
+                "registration_welcome_enqueue_failed user_id=%s",
+                safe_user.get("user_id"),
+                exc_info=True,
+            )
 
     return LoginResponse(access_token=create_access_token(safe_user), user=safe_user)
 

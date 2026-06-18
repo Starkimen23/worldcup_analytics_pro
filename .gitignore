@@ -30,6 +30,7 @@ data/processed/ratings/*
 data/external/
 data/ratings/
 data/reports/
+data/storage/
 *.pyc
 .DS_Store
 

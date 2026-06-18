@@ -15,11 +15,19 @@ from backend.billing.repository import (
     WORLD_CUP_PASS_PLAN,
     WORLD_CUP_PASS_PRODUCT,
     billing_status_from_user,
+    claim_stripe_event,
+    finish_stripe_event,
     get_user_by_id,
+    get_user_by_email,
+    get_user_by_stripe_customer_id,
+    get_user_by_stripe_session_id,
     get_world_cup_pass_end_date,
     grant_world_cup_pass_access,
     record_billing_event,
 )
+from backend.services.benefits_service import reserve_world_cup_pass_benefit
+from backend.services.email_queue_service import enqueue_email
+from backend.services.email_templates import WORLD_CUP_PASS_THANK_YOU_CAMPAIGN
 
 PRODUCTION_APP_BASE_URL = "https://wc2026.draftanalytica.com"
 PRICE_ENV_CANDIDATES = (
@@ -120,8 +128,14 @@ def handle_checkout_session_completed(event: Any) -> dict[str, Any]:
     session_id = _get_attr(session, "id")
     payment_status = str(_get_attr(session, "payment_status") or "").lower()
     metadata = _stripe_object_to_dict(_get_attr(session, "metadata"))
-    email = str(metadata.get("email") or _get_attr(session, "customer_email") or "")
-    user_id = str(metadata.get("user_id") or _get_attr(session, "client_reference_id") or "")
+    customer_details = _get_attr(session, "customer_details") or {}
+    email = str(
+        metadata.get("email")
+        or _get_attr(session, "customer_email")
+        or _get_attr(customer_details, "email")
+        or ""
+    ).strip().lower()
+    user_id = str(metadata.get("user_id") or _get_attr(session, "client_reference_id") or "").strip()
     logger.info(
         "stripe.checkout.session.completed received: event_id=%s session_id=%s "
         "payment_status=%s metadata_keys=%s user_id=%s email_present=%s",
@@ -135,14 +149,37 @@ def handle_checkout_session_completed(event: Any) -> dict[str, Any]:
     if payment_status and payment_status != "paid":
         return {"status": "ignored_unpaid", "payment_status": payment_status}
 
-    if not user_id:
+    if not event_id:
+        raise StripeBillingError("checkout.session.completed is missing a Stripe event ID.")
+
+    event_type = str(_get_attr(event, "type") or "checkout.session.completed")
+    try:
+        claimed = claim_stripe_event(str(event_id), event_type)
+    except Exception as exc:
+        raise StripeBillingProcessingError("Could not claim Stripe event idempotently.") from exc
+    if not claimed:
+        return {"status": "duplicate", "event_type": event_type, "event_id": event_id}
+
+    user = _resolve_checkout_user(
+        user_id=user_id,
+        session_id=str(session_id or ""),
+        customer_id=str(_get_attr(session, "customer") or ""),
+        email=email,
+    )
+    if not user:
+        message = (
+            "Could not identify the app user for checkout.session.completed; "
+            "metadata.user_id and fallback identifiers were unavailable."
+        )
+        _finish_event_safely(str(event_id), "error", message)
         logger.warning(
-            "stripe.checkout.session.completed missing user_id: event_id=%s session_id=%s metadata_keys=%s",
+            "stripe.checkout.session.completed user resolution failed: event_id=%s session_id=%s metadata_keys=%s",
             event_id,
             session_id,
             sorted(metadata.keys()),
         )
-        raise StripeBillingError("checkout.session.completed is missing metadata.user_id.")
+        raise StripeBillingError(message)
+    user_id = str(user.get("id") or user.get("user_id") or "")
 
     try:
         grant = grant_world_cup_pass_access(
@@ -157,6 +194,7 @@ def handle_checkout_session_completed(event: Any) -> dict[str, Any]:
             },
         )
     except Exception as exc:
+        _finish_event_safely(str(event_id), "error", _safe_error(exc))
         logger.exception(
             "stripe.checkout.session.completed Supabase update failed: event_id=%s session_id=%s user_id=%s",
             event_id,
@@ -164,6 +202,42 @@ def handle_checkout_session_completed(event: Any) -> dict[str, Any]:
             user_id,
         )
         raise StripeBillingProcessingError("Could not grant World Cup Pass access.") from exc
+
+    ancillary_errors: list[str] = []
+    try:
+        reserve_world_cup_pass_benefit(
+            user_id,
+            metadata={"stripe_session_id": session_id, "stripe_event_id": event_id},
+        )
+    except Exception as exc:
+        ancillary_errors.append("benefit: " + _safe_error(exc))
+        logger.exception("stripe benefit reservation failed: event_id=%s user_id=%s", event_id, user_id)
+
+    try:
+        recipient = str(user.get("email") or email or "").strip().lower()
+        if recipient and str(user.get("role") or "").lower() != "admin":
+            enqueue_email(
+                user_id,
+                recipient,
+                WORLD_CUP_PASS_THANK_YOU_CAMPAIGN,
+                WORLD_CUP_PASS_THANK_YOU_CAMPAIGN,
+                {
+                    "display_name": user.get("display_name"),
+                    "username": user.get("username"),
+                    "plan": WORLD_CUP_PASS_PLAN,
+                    "benefit_key": "first_month_free_next_platforms",
+                    "future_leagues": ["Liga MX", "Premier League", "LaLiga"],
+                },
+            )
+    except Exception as exc:
+        ancillary_errors.append("email_queue: " + _safe_error(exc))
+        logger.exception("stripe thank-you enqueue failed: event_id=%s user_id=%s", event_id, user_id)
+
+    _finish_event_safely(
+        str(event_id),
+        "processed",
+        "; ".join(ancillary_errors) if ancillary_errors else None,
+    )
     after = grant.get("after") if isinstance(grant, dict) else None
     logger.info(
         "stripe.checkout.session.completed Supabase update result: event_id=%s session_id=%s "
@@ -176,11 +250,16 @@ def handle_checkout_session_completed(event: Any) -> dict[str, Any]:
     )
     record_billing_event(
         event_id,
-        str(_get_attr(event, "type") or "checkout.session.completed"),
+        event_type,
         "access_granted",
         {"session_id": session_id, "user_id": user_id},
     )
-    return {"status": "access_granted", "event_type": _get_attr(event, "type"), "grant": grant}
+    return {
+        "status": "access_granted",
+        "event_type": event_type,
+        "grant": grant,
+        "ancillary_errors": ancillary_errors,
+    }
 
 
 def handle_payment_failed(event: Any) -> dict[str, Any]:
@@ -272,3 +351,37 @@ def _stripe_object_to_dict(value: Any) -> dict[str, Any]:
                 return {}
             return result if isinstance(result, dict) else {}
     return {}
+
+
+def _resolve_checkout_user(
+    *,
+    user_id: str,
+    session_id: str,
+    customer_id: str,
+    email: str,
+) -> dict[str, Any] | None:
+    """Resolve a buyer using stable identifiers from strongest to weakest."""
+    lookups = (
+        (get_user_by_id, user_id),
+        (get_user_by_stripe_session_id, session_id),
+        (get_user_by_stripe_customer_id, customer_id),
+        (get_user_by_email, email),
+    )
+    for lookup, value in lookups:
+        if not value:
+            continue
+        user = lookup(value)
+        if user:
+            return user
+    return None
+
+
+def _finish_event_safely(event_id: str, status: str, error: str | None) -> None:
+    try:
+        finish_stripe_event(event_id, status, error=error)
+    except Exception:
+        logger.exception("stripe event log finalization failed: event_id=%s status=%s", event_id, status)
+
+
+def _safe_error(exc: Exception) -> str:
+    return (str(exc).strip() or exc.__class__.__name__)[:1000]

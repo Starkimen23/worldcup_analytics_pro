@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 import re
+import secrets
 from datetime import UTC, datetime
 from typing import Any
 
@@ -11,7 +12,8 @@ from backend.db.supabase_client import SupabaseConfigError, get_supabase_admin_c
 APP_USERS_TABLE = "app_users"
 APP_USER_COLUMNS = (
     "id,username,email,display_name,role,plan,plan_status,access_expires_at,"
-    "stripe_customer_id,stripe_session_id,password_hash,last_login_at,created_at,updated_at"
+    "stripe_customer_id,stripe_session_id,password_hash,last_login_at,created_at,updated_at,"
+    "marketing_opt_in,unsubscribed_at,email_unsubscribe_token"
 )
 ACTIVE_PLAN_STATUSES = {"active", "trialing"}
 
@@ -112,17 +114,19 @@ def create_app_user(
 
     now = datetime.now(UTC).isoformat()
     payload = {
-    "username": normalized_username,
-    "email": normalized_email,
-    "display_name": clean_display_name,
-    "role": "user",
-    "plan": "free",
-    "plan_status": "active",
-    "access_expires_at": None,
-    "password_hash": hash_password(password),
-    "created_at": now,
-    "updated_at": now,
-}
+        "username": normalized_username,
+        "email": normalized_email,
+        "display_name": clean_display_name,
+        "role": "user",
+        "plan": "free",
+        "plan_status": "active",
+        "access_expires_at": None,
+        "password_hash": hash_password(password),
+        "marketing_opt_in": True,
+        "email_unsubscribe_token": secrets.token_urlsafe(32),
+        "created_at": now,
+        "updated_at": now,
+    }
 
     response = _execute(
         client.table(APP_USERS_TABLE)

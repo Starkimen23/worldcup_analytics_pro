@@ -5,7 +5,7 @@ import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from backend.api.routes import billing, data, health, predictions, rankings, reports, simulations, system, world_cup_2026
+from backend.api.routes import billing, data, email, health, predictions, rankings, reports, simulations, system, world_cup_2026
 from backend.auth import routes as auth_routes
 from backend.feedback import routes as feedback_routes
 from src.config import APP_VERSION, PROJECT_NAME
@@ -51,3 +51,4 @@ app.include_router(system.router)
 app.include_router(auth_routes.router)
 app.include_router(feedback_routes.router)
 app.include_router(billing.router)
+app.include_router(email.router)

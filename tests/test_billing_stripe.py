@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 
+import pytest
 from fastapi.testclient import TestClient
 
 from backend.api.main import app
@@ -13,6 +14,36 @@ from backend.services import stripe_service
 from backend.services.stripe_service import StripeBillingError, StripeBillingProcessingError
 
 client = TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def _isolate_stripe_event_side_effects(monkeypatch):
+    monkeypatch.setattr(stripe_service, "claim_stripe_event", lambda event_id, event_type: True)
+    monkeypatch.setattr(stripe_service, "finish_stripe_event", lambda *args, **kwargs: None)
+    monkeypatch.setattr(
+        stripe_service,
+        "get_user_by_id",
+        lambda user_id: {
+            "id": user_id,
+            "email": "buyer@example.com",
+            "display_name": "Buyer",
+            "username": "buyer",
+            "role": "user",
+        },
+    )
+    monkeypatch.setattr(stripe_service, "get_user_by_stripe_session_id", lambda _value: None)
+    monkeypatch.setattr(stripe_service, "get_user_by_stripe_customer_id", lambda _value: None)
+    monkeypatch.setattr(stripe_service, "get_user_by_email", lambda _value: None)
+    monkeypatch.setattr(
+        stripe_service,
+        "reserve_world_cup_pass_benefit",
+        lambda *args, **kwargs: {"created": True},
+    )
+    monkeypatch.setattr(
+        stripe_service,
+        "enqueue_email",
+        lambda *args, **kwargs: {"created": True},
+    )
 
 
 def _future() -> str:
@@ -148,6 +179,61 @@ def test_checkout_session_completed_grants_pro(monkeypatch) -> None:
     assert result["status"] == "access_granted"
     assert captured["user_id"] == "11111111-1111-1111-1111-111111111111"
     assert captured["stripe_data"]["stripe_session_id"] == "cs_1"
+
+
+def test_checkout_session_completed_reserves_benefit_and_enqueues_thank_you(monkeypatch) -> None:
+    captured = {"benefits": [], "emails": [], "finished": []}
+    monkeypatch.setattr(
+        stripe_service,
+        "grant_world_cup_pass_access",
+        lambda *args, **kwargs: {"after": {"has_pro_access": True}},
+    )
+    monkeypatch.setattr(
+        stripe_service,
+        "reserve_world_cup_pass_benefit",
+        lambda *args, **kwargs: captured["benefits"].append((args, kwargs)) or {"created": True},
+    )
+    monkeypatch.setattr(
+        stripe_service,
+        "enqueue_email",
+        lambda *args, **kwargs: captured["emails"].append((args, kwargs)) or {"created": True},
+    )
+    monkeypatch.setattr(
+        stripe_service,
+        "finish_stripe_event",
+        lambda *args, **kwargs: captured["finished"].append((args, kwargs)),
+    )
+    event = {
+        "id": "evt_benefit",
+        "type": "checkout.session.completed",
+        "data": {"object": {
+            "id": "cs_benefit",
+            "payment_status": "paid",
+            "customer": "cus_1",
+            "metadata": {"user_id": "11111111-1111-1111-1111-111111111111"},
+        }},
+    }
+    result = stripe_service.handle_checkout_session_completed(event)
+    assert result["status"] == "access_granted"
+    assert len(captured["benefits"]) == 1
+    assert captured["emails"][0][0][2] == "worldcup_pass_purchase_thank_you_2026"
+    assert captured["finished"][0][0][1] == "processed"
+
+
+def test_checkout_session_completed_deduplicates_stripe_event(monkeypatch) -> None:
+    monkeypatch.setattr(stripe_service, "claim_stripe_event", lambda *args: False)
+    monkeypatch.setattr(
+        stripe_service,
+        "grant_world_cup_pass_access",
+        lambda *args, **kwargs: (_ for _ in ()).throw(AssertionError("must not reprocess")),
+    )
+    result = stripe_service.handle_checkout_session_completed({
+        "id": "evt_duplicate",
+        "type": "checkout.session.completed",
+        "data": {"object": {"id": "cs_1", "payment_status": "paid", "metadata": {}}},
+    })
+    assert result["status"] == "duplicate"
+    assert not hasattr(stripe_service, "send_email")
 
 
 def test_checkout_session_completed_accepts_stripe_object_metadata(monkeypatch) -> None:
