@@ -1,0 +1,16 @@
+{
+  "sample_size": 64,
+  "max_1x2_abs_diff": 0.0,
+  "max_matrix_sum_abs_error": 2.220446049250313e-16,
+  "goal_rmse": 1.3718631129630938,
+  "goal_mae": 1.021926140152677,
+  "scoreline_top1_accuracy": 0.078125,
+  "scoreline_top3_accuracy": 0.328125,
+  "fallback_count": 0,
+  "one_x_two_model_versions": [
+    "v4_1_weighted_softmax_elo_form"
+  ],
+  "scoreline_model_versions": [
+    "goal_model_p1a_2_reconciled_v1"
+  ]
+}

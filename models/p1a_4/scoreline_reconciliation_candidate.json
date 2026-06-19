@@ -1,0 +1,42 @@
+{
+  "schema_version": "p1a_4_scoreline_reconciliation_v1",
+  "scoreline_model_version": "goal_model_p1a_2_reconciled_v1",
+  "one_x_two_model_version": "v4_1_weighted_softmax_elo_form",
+  "goal_shape_model_version": "poisson_calibrated_v3",
+  "reconciliation": {
+    "method": "outcome_bucket_proportional_rescaling",
+    "zero_bucket_fallback": "uniform_within_outcome_bucket",
+    "bucket_tolerance": 1e-10,
+    "max_goals": 10
+  },
+  "promotion": {
+    "decision": "CANARY_USER_OPTION",
+    "experimental_ready": true,
+    "canary_ready": true,
+    "default_scoreline_ready": false,
+    "manual_review_required_for_default": true,
+    "checks": {
+      "validation_1x2_exact_vs_v4_1": true,
+      "validation_draw_exact_vs_v4_1": true,
+      "validation_matrix_sum_is_one": true,
+      "validation_goal_metric_improves_v31": true,
+      "test_1x2_exact_vs_v4_1": true,
+      "test_draw_exact_vs_v4_1": true,
+      "test_matrix_sum_is_one": true,
+      "test_goal_metric_improves_v31": true,
+      "candidate_lambdas_within_trained_bounds": true,
+      "canary_top_k_improves_validation_and_test": true,
+      "canary_total_goals_calibration_improves_validation_and_test": false
+    }
+  },
+  "is_experimental": true,
+  "default": false,
+  "feature_flag": "ENABLE_RECONCILED_GOAL_MODEL",
+  "feature_flag_default": false,
+  "serving_integration": {
+    "entrypoint": "backend.services.prediction_pipeline.predict_match_distribution_p1a4_reconciled",
+    "requires_explicit_internal_authorization": true,
+    "public_frontend_exposed": false,
+    "fallback": "canonical_v4_1_plus_poisson_v3_1"
+  }
+}

@@ -255,6 +255,128 @@ def predict_match_distribution_p1a2_shadow(
     )
 
 
+def predict_match_distribution_p1a4_reconciled(
+    team_a: str,
+    team_b: str,
+    *,
+    prediction_mode: str = PredictionMode.PRE_MATCH.value,
+    as_of: str | None = None,
+    neutral: bool = True,
+    match_importance: str = "major_tournament",
+    live_overlay_enabled: bool | None = None,
+    internal_authorized: bool = False,
+    allow_fallback: bool = True,
+) -> MatchDistribution:
+    """Build the flag-gated P1A.4 scoreline candidate for explicit internal use."""
+    from backend.services.p1a_4_prediction_service import (
+        SCORELINE_MODEL_VERSION,
+        predict_p1a4_reconciled,
+        reconciled_goal_model_enabled,
+    )
+
+    if not reconciled_goal_model_enabled():
+        raise ValueError("P1A.4 reconciled goal model is disabled by feature flag.")
+    if not internal_authorized:
+        raise ValueError("P1A.4 reconciled goal model requires explicit internal authorization.")
+    try:
+        candidate = predict_p1a4_reconciled(
+            team_a,
+            team_b,
+            prediction_mode=prediction_mode,
+            as_of=as_of,
+            neutral=neutral,
+            match_importance=match_importance,
+            live_overlay_enabled=live_overlay_enabled,
+        )
+    except Exception as error:
+        if not allow_fallback:
+            raise
+        fallback = predict_match_distribution(
+            team_a,
+            team_b,
+            model_version=CANONICAL_MATCH_1X2_MODEL_VERSION,
+            prediction_mode=prediction_mode,
+            as_of=as_of,
+            neutral=neutral,
+            match_importance=match_importance,
+            live_overlay_enabled=live_overlay_enabled,
+        )
+        fallback.warnings.append(
+            {
+                "code": "p1a4_reconciled_fallback",
+                "severity": "medium",
+                "message": f"P1A.4 candidate failed; production fallback used: {type(error).__name__}.",
+            }
+        )
+        fallback.sources.update(
+            {
+                "requested_scoreline_model_version": SCORELINE_MODEL_VERSION,
+                "is_experimental": True,
+                "fallback_used": True,
+            }
+        )
+        return fallback
+
+    v4 = candidate["v4_payload"]
+    return MatchDistribution(
+        home_team=team_a,
+        away_team=team_b,
+        as_of=candidate["as_of"],
+        model_version=CANONICAL_MATCH_1X2_MODEL_VERSION,
+        prediction_mode=candidate["prediction_mode"],
+        p_home_win=float(candidate["prob_home_win"]),
+        p_draw=float(candidate["prob_draw"]),
+        p_away_win=float(candidate["prob_away_win"]),
+        expected_goals_home=float(candidate["expected_goals_home"]),
+        expected_goals_away=float(candidate["expected_goals_away"]),
+        scoreline_matrix=list(candidate["scoreline_matrix"]),
+        scoreline_source=f"p1a4_{SCORELINE_MODEL_VERSION}",
+        features=dict(candidate["goal_raw_features"]),
+        sources={
+            "1x2_model_version": CANONICAL_MATCH_1X2_MODEL_VERSION,
+            "one_x_two_model_version": CANONICAL_MATCH_1X2_MODEL_VERSION,
+            "scoreline_model_version": SCORELINE_MODEL_VERSION,
+            "goal_model_version": candidate["goal_model_version"],
+            "feature_set_version": "p1a_asof_v1",
+            "data_cutoff": v4.get("data_cutoff"),
+            "feature_store_cutoff": v4.get("feature_store_cutoff"),
+            "probability_mode": "v4_1_authoritative_scoreline_bucket_reconciliation",
+            "most_likely_score": candidate["most_likely_score"],
+            "top_scorelines": candidate["top_scorelines"],
+            "raw_goal_lambdas": {
+                "home": candidate["lambda_home"],
+                "away": candidate["lambda_away"],
+            },
+            "reconciliation_bucket_max_abs_error": candidate["bucket_max_abs_error"],
+            "reconciliation_target": candidate["reconciliation_target"],
+            "v4_1_probability_sum_before_reconciliation": candidate[
+                "v4_1_probability_sum_before_reconciliation"
+            ],
+            "is_experimental": True,
+            "default": False,
+            "promotion_status": candidate["promotion_status"],
+            "fallback_used": False,
+        },
+        warnings=[
+            {
+                "code": "p1a4_canary_scoreline",
+                "severity": "low",
+                "message": "P1A.4 is a flag-gated canary scoreline model and is not the public default.",
+            }
+        ],
+        data_quality={
+            "team_a": v4.get("data_quality", {}).get("team_a", {}),
+            "team_b": v4.get("data_quality", {}).get("team_b", {}),
+            "strictly_before_as_of": True,
+            "fallback_used": False,
+        },
+        raw_model_probs=dict(candidate["goal_model_probs"]),
+        postprocessed_probs=dict(candidate["v4_1_probs"]),
+        calibrator_version="scoreline_bucket_reconciliation_v1",
+        overlay_applied=bool(v4.get("wc2026_live_overlay", {}).get("applied")),
+    )
+
+
 def _maybe_log_p1a2_shadow(
     team_a: str,
     team_b: str,

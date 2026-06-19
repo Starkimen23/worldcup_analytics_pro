@@ -1,0 +1,200 @@
+{
+  "schema_version": "p1a_3_draw_calibration_v1",
+  "base_candidate": "draft_analytica_1x2g_v1_candidate",
+  "selected_family": "blend_with_draw_constraint",
+  "selected_params": {
+    "v4_1_weight": 0.95
+  },
+  "family_winners": {
+    "draw_bias_calibration": {
+      "params": {
+        "bias": 0.2
+      },
+      "validation": {
+        "family": "draw_bias_calibration",
+        "params": "{\"bias\": 0.2}",
+        "feasible": true,
+        "evaluated_matches": 7709,
+        "accuracy": 0.567518,
+        "balanced_accuracy": 0.492669,
+        "log_loss": 0.911893,
+        "brier_score": 0.537985,
+        "ranked_probability_score": 0.500009,
+        "ece": 0.045499,
+        "draw_f1": 0.236737,
+        "draw_precision": 0.293586,
+        "draw_recall": 0.198333,
+        "draw_f1_explicit": 0.236737,
+        "predicted_draw_rate": 0.157738,
+        "goal_log_likelihood_per_match": -2.924085,
+        "goal_rmse": 1.348482,
+        "avg_prob_draw": 0.300369,
+        "actual_draw_rate": 0.233493
+      },
+      "feasible": true
+    },
+    "class_temperature_calibration": {
+      "params": {
+        "draw_temperature": 0.6
+      },
+      "validation": {
+        "family": "class_temperature_calibration",
+        "params": "{\"draw_temperature\": 0.6}",
+        "feasible": false,
+        "evaluated_matches": 7709,
+        "accuracy": 0.583993,
+        "balanced_accuracy": 0.487764,
+        "log_loss": 0.900713,
+        "brier_score": 0.530877,
+        "ranked_probability_score": 0.504794,
+        "ece": 0.018826,
+        "draw_f1": 0.055271,
+        "draw_precision": 0.350649,
+        "draw_recall": 0.03,
+        "draw_f1_explicit": 0.055271,
+        "predicted_draw_rate": 0.019977,
+        "goal_log_likelihood_per_match": -2.924085,
+        "goal_rmse": 1.348482,
+        "avg_prob_draw": 0.249869,
+        "actual_draw_rate": 0.233493
+      },
+      "feasible": false
+    },
+    "draw_mass_floor": {
+      "params": {
+        "edge_floor": 0.18,
+        "elo_threshold": 75.0,
+        "max_floor": 0.24
+      },
+      "validation": {
+        "family": "draw_mass_floor",
+        "params": "{\"edge_floor\": 0.18, \"elo_threshold\": 75.0, \"max_floor\": 0.24}",
+        "feasible": false,
+        "evaluated_matches": 7709,
+        "accuracy": 0.584122,
+        "balanced_accuracy": 0.486626,
+        "log_loss": 0.908298,
+        "brier_score": 0.534295,
+        "ranked_probability_score": 0.50424,
+        "ece": 0.032853,
+        "draw_f1": 0.037895,
+        "draw_precision": 0.36,
+        "draw_recall": 0.02,
+        "draw_f1_explicit": 0.037895,
+        "predicted_draw_rate": 0.012972,
+        "goal_log_likelihood_per_match": -2.924085,
+        "goal_rmse": 1.348482,
+        "avg_prob_draw": 0.269464,
+        "actual_draw_rate": 0.233493
+      },
+      "feasible": false
+    },
+    "scoreline_draw_boost": {
+      "params": {
+        "draw_boost": 2.0
+      },
+      "validation": {
+        "family": "scoreline_draw_boost",
+        "params": "{\"draw_boost\": 2.0}",
+        "feasible": false,
+        "evaluated_matches": 7709,
+        "accuracy": 0.545077,
+        "balanced_accuracy": 0.503681,
+        "log_loss": 0.930026,
+        "brier_score": 0.550891,
+        "ranked_probability_score": 0.497081,
+        "ece": 0.060698,
+        "draw_f1": 0.355132,
+        "draw_precision": 0.300307,
+        "draw_recall": 0.434444,
+        "draw_f1_explicit": 0.355132,
+        "predicted_draw_rate": 0.337787,
+        "goal_log_likelihood_per_match": -2.924085,
+        "goal_rmse": 1.348482,
+        "avg_prob_draw": 0.344962,
+        "actual_draw_rate": 0.233493
+      },
+      "feasible": false
+    },
+    "dixon_coles_rho": {
+      "params": {
+        "rho": -0.2
+      },
+      "validation": {
+        "family": "dixon_coles_rho",
+        "params": "{\"rho\": -0.2}",
+        "feasible": false,
+        "evaluated_matches": 7709,
+        "accuracy": 0.573615,
+        "balanced_accuracy": 0.489602,
+        "log_loss": 0.907743,
+        "brier_score": 0.534891,
+        "ranked_probability_score": 0.498931,
+        "ece": 0.028715,
+        "draw_f1": 0.181327,
+        "draw_precision": 0.296717,
+        "draw_recall": 0.130556,
+        "draw_f1_explicit": 0.181327,
+        "predicted_draw_rate": 0.102737,
+        "goal_log_likelihood_per_match": -2.924085,
+        "goal_rmse": 1.348482,
+        "avg_prob_draw": 0.28714,
+        "actual_draw_rate": 0.233493
+      },
+      "feasible": false
+    },
+    "blend_with_draw_constraint": {
+      "params": {
+        "v4_1_weight": 0.95
+      },
+      "validation": {
+        "family": "blend_with_draw_constraint",
+        "params": "{\"v4_1_weight\": 0.95}",
+        "feasible": true,
+        "evaluated_matches": 7709,
+        "accuracy": 0.569464,
+        "balanced_accuracy": 0.506953,
+        "log_loss": 0.915488,
+        "brier_score": 0.538293,
+        "ranked_probability_score": 0.501892,
+        "ece": 0.026117,
+        "draw_f1": 0.253678,
+        "draw_precision": 0.308181,
+        "draw_recall": 0.215556,
+        "draw_f1_explicit": 0.253678,
+        "predicted_draw_rate": 0.163316,
+        "goal_log_likelihood_per_match": -2.924085,
+        "goal_rmse": 1.348482,
+        "avg_prob_draw": 0.300416,
+        "actual_draw_rate": 0.233493
+      },
+      "feasible": true
+    }
+  },
+  "promotion": {
+    "decision": "SHADOW_ONLY",
+    "all_gates_passed": false,
+    "checks": {
+      "test_draw_f1_within_10pct": true,
+      "test_draw_recall_within_15pct": true,
+      "test_log_loss_not_worse": true,
+      "test_brier_not_worse": true,
+      "test_ece_within_10pct": false,
+      "validation_and_test_log_loss_stable": true,
+      "validation_and_test_brier_stable": true
+    }
+  },
+  "recommendation": "v4_1_for_1x2_plus_poisson_calibrated_v3_for_scorelines",
+  "selection_protocol": {
+    "fit_split": "validation_only",
+    "objective": "maximize_validation_draw_f1_within_constraints_then_minimize_log_loss_brier_ece",
+    "constraints": {
+      "draw_f1_min_ratio_vs_v4_1": 0.9,
+      "draw_recall_min_ratio_vs_v4_1": 0.85,
+      "max_absolute_draw_rate_gap": 0.07,
+      "draw_rate_gap_must_not_exceed_v4_1": true
+    },
+    "test_usage": "promotion_gates_only"
+  },
+  "default": false
+}
