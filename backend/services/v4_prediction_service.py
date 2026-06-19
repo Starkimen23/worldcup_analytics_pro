@@ -402,6 +402,16 @@ def get_team_state_asof(
     return {
         "elo": float(latest.get("elo_post", 1500.0)) if latest else 1500.0,
         "last_10_points": sum(float(row["points"]) for row in last_10),
+        "goals_for_last_10": sum(float(row["goals_for"]) for row in last_10),
+        "goals_against_last_10": sum(float(row["goals_against"]) for row in last_10),
+        "attack_form_last_10": _average(
+            [float(row["goals_for"]) for row in last_10],
+            default=0.0,
+        ),
+        "defense_form_last_10": _average(
+            [float(row["goals_against"]) for row in last_10],
+            default=0.0,
+        ),
         "goal_diff_last_10": sum(
             float(row["goals_for"]) - float(row["goals_against"]) for row in last_10
         ),

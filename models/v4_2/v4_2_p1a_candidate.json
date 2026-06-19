@@ -1,0 +1,171 @@
+{
+  "model_version": "v4_2_p1a_weighted_softmax_candidate",
+  "feature_set_version": "p1a_asof_v1",
+  "ablation_name": "plus_decay_form",
+  "labels": [
+    "home_win",
+    "draw",
+    "away_win"
+  ],
+  "feature_names": [
+    "elo_diff",
+    "form_points_diff",
+    "form_goal_diff",
+    "opponent_elo_diff",
+    "rest_diff",
+    "is_neutral",
+    "is_friendly",
+    "is_qualifier",
+    "is_major_tournament",
+    "weighted_points_diff_5",
+    "weighted_points_diff_10",
+    "weighted_goal_diff_5",
+    "weighted_goal_diff_10",
+    "recency_weighted_form_diff"
+  ],
+  "means": [
+    0.10685088694206264,
+    0.008057441149616927,
+    0.018554245563891868,
+    0.00064170623756099,
+    0.01708042596576787,
+    0.24535548410146482,
+    0.396421340955103,
+    0.2917708705490056,
+    0.045224484935095864,
+    0.00823411074732195,
+    0.008640925159486633,
+    0.023310639443804605,
+    0.02304291327415953,
+    0.01252945860408185
+  ],
+  "stds": [
+    0.4524199499133007,
+    0.26659237687970566,
+    0.5569402564423146,
+    0.1951213842027609,
+    0.3549675397019306,
+    0.4302977696000767,
+    0.4891538218091125,
+    0.4545774187617341,
+    0.2077961282061125,
+    0.3409806980800804,
+    0.2908970698158148,
+    0.7112644344673807,
+    0.6368391508910627,
+    0.36692179667377695
+  ],
+  "weights": [
+    [
+      0.1663661591964454,
+      0.11079377664734436,
+      -0.2771599358437902
+    ],
+    [
+      0.4288308277590404,
+      -0.02092530493597908,
+      -0.4079055228230612
+    ],
+    [
+      0.04660723289690865,
+      0.0013244668188915386,
+      -0.04793169971580016
+    ],
+    [
+      0.08267837668773612,
+      0.011433993027028374,
+      -0.09411236971476465
+    ],
+    [
+      0.18164890720197507,
+      -0.013782740356428094,
+      -0.167866166845547
+    ],
+    [
+      -0.016063044050347516,
+      -0.015992133088111357,
+      0.03205517713845883
+    ],
+    [
+      -0.06272910885752898,
+      -0.03402581976141235,
+      0.09675492861894144
+    ],
+    [
+      -0.0629392954423274,
+      0.04540850466330343,
+      0.017530790779023944
+    ],
+    [
+      0.025161404286809203,
+      0.016160029634579437,
+      -0.04132143392138868
+    ],
+    [
+      -0.014151333204665753,
+      0.014275923194037188,
+      -0.00012458998937145256
+    ],
+    [
+      -0.04458318555229175,
+      0.006847223426217845,
+      0.03773596212607392
+    ],
+    [
+      -0.034163264344907115,
+      -0.0033256138811672852,
+      0.03748887822607442
+    ],
+    [
+      0.09249381676702344,
+      -0.004350668092120244,
+      -0.08814314867490329
+    ],
+    [
+      0.1309990647241821,
+      -0.012666755837017502,
+      -0.11833230888716466
+    ],
+    [
+      0.03936984655025736,
+      -0.007748418352754708,
+      -0.03162142819750273
+    ]
+  ],
+  "temperature": 0.9000000000000002,
+  "class_weights": {
+    "home_win": 0.82,
+    "draw": 1.55,
+    "away_win": 1.1
+  },
+  "training": {
+    "epochs": 650,
+    "learning_rate": 0.07,
+    "l2": 0.015
+  },
+  "promotion": {
+    "baseline_model": "baseline_v4_1_features",
+    "selected_model": "plus_decay_form",
+    "promotable": false,
+    "decision": "do_not_promote_keep_v4_1_default",
+    "checks": {
+      "validation_log_loss": true,
+      "validation_brier_score": true,
+      "validation_ece": true,
+      "test_log_loss": true,
+      "test_brier_score": true,
+      "test_ece": false
+    },
+    "rule": "Validation and test must each improve log loss, Brier, and ECE versus the common-row v4.1-equivalent baseline.",
+    "official_v4_1_artifact_checks": {
+      "test_log_loss_vs_official_v4_1": false,
+      "test_brier_score_vs_official_v4_1": false,
+      "test_ece_vs_official_v4_1": false,
+      "validation_log_loss_vs_official_v4_1": true,
+      "validation_brier_score_vs_official_v4_1": true,
+      "validation_ece_vs_official_v4_1": false
+    }
+  },
+  "p1a_candidate": true,
+  "default": false
+}

@@ -1,0 +1,34 @@
+{
+  "mode": "sample",
+  "sample_size": 300,
+  "prediction_mode": "historical_replay_asof",
+  "metrics": [
+    {
+      "served_model": "p1a2_shadow",
+      "evaluated_matches": 300,
+      "accuracy": 0.63,
+      "balanced_accuracy": 0.502069,
+      "log_loss": 0.865163,
+      "brier_score": 0.506285,
+      "ranked_probability_score": 0.505556,
+      "ece": 0.072225,
+      "draw_f1": 0.0,
+      "goal_rmse": 1.329011591525884,
+      "goal_mae": 0.9841365533276909,
+      "scoreline_log_loss": 2.9239554102434515
+    },
+    {
+      "served_model": "production_v4_1",
+      "evaluated_matches": 300,
+      "accuracy": 0.586667,
+      "balanced_accuracy": 0.496121,
+      "log_loss": 0.881945,
+      "brier_score": 0.514714,
+      "ranked_probability_score": 0.501205,
+      "ece": 0.052775,
+      "draw_f1": 0.156863
+    }
+  ],
+  "csv": "data/processed/p1a_2/served_1x2g_backtest_predictions.csv",
+  "production_scoreline_note": "Historical replay correctly omits Poisson v3.1 scorelines because v3.1 has no temporal snapshot."
+}

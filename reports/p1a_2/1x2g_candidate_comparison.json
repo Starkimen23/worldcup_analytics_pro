@@ -1,0 +1,288 @@
+{
+  "candidate": {
+    "schema_version": "draft_analytica_1x2g_v1",
+    "match_model_version": "draft_analytica_1x2g_v1_candidate",
+    "one_x_two_model_version": "draft_analytica_1x2g_v1_candidate",
+    "scoreline_model_version": "goal_model_p1a_2",
+    "base_one_x_two_model": "v4_1_weighted_softmax_elo_form",
+    "base_scoreline_model": "poisson_calibrated_v3",
+    "v4_1_blend_weight": 0.4,
+    "goal_model_blend_weight": 0.6,
+    "promotion_status": "SHADOW_ONLY",
+    "is_experimental": true,
+    "default": false,
+    "feature_flags": {
+      "ENABLE_EXPERIMENTAL_1X2G": false,
+      "ENABLE_GOAL_MODEL_SHADOW": true
+    },
+    "fallback": {
+      "one_x_two": "v4_1_weighted_softmax_elo_form",
+      "scoreline": "ensemble_v3_1"
+    }
+  },
+  "common_counts": {
+    "test": 8124,
+    "validation": 7709
+  },
+  "blend_grid": [
+    {
+      "v4_1_weight": 0.0,
+      "evaluated_matches": 7709,
+      "accuracy": 0.577247,
+      "balanced_accuracy": 0.468619,
+      "log_loss": 0.907236,
+      "brier_score": 0.535094,
+      "ranked_probability_score": 0.50794,
+      "ece": 0.012424,
+      "draw_f1": 0.0
+    },
+    {
+      "v4_1_weight": 0.1,
+      "evaluated_matches": 7709,
+      "accuracy": 0.581139,
+      "balanced_accuracy": 0.474791,
+      "log_loss": 0.904997,
+      "brier_score": 0.533625,
+      "ranked_probability_score": 0.506695,
+      "ece": 0.017804,
+      "draw_f1": 0.00111
+    },
+    {
+      "v4_1_weight": 0.2,
+      "evaluated_matches": 7709,
+      "accuracy": 0.581269,
+      "balanced_accuracy": 0.477142,
+      "log_loss": 0.903482,
+      "brier_score": 0.532581,
+      "ranked_probability_score": 0.505593,
+      "ece": 0.021097,
+      "draw_f1": 0.002217
+    },
+    {
+      "v4_1_weight": 0.3,
+      "evaluated_matches": 7709,
+      "accuracy": 0.582306,
+      "balanced_accuracy": 0.480865,
+      "log_loss": 0.902649,
+      "brier_score": 0.531961,
+      "ranked_probability_score": 0.504634,
+      "ece": 0.021192,
+      "draw_f1": 0.007701
+    },
+    {
+      "v4_1_weight": 0.4,
+      "evaluated_matches": 7709,
+      "accuracy": 0.584122,
+      "balanced_accuracy": 0.486626,
+      "log_loss": 0.902493,
+      "brier_score": 0.531767,
+      "ranked_probability_score": 0.503819,
+      "ece": 0.024766,
+      "draw_f1": 0.037895
+    },
+    {
+      "v4_1_weight": 0.5,
+      "evaluated_matches": 7709,
+      "accuracy": 0.582047,
+      "balanced_accuracy": 0.490023,
+      "log_loss": 0.903029,
+      "brier_score": 0.531998,
+      "ranked_probability_score": 0.503146,
+      "ece": 0.024491,
+      "draw_f1": 0.084343
+    },
+    {
+      "v4_1_weight": 0.6,
+      "evaluated_matches": 7709,
+      "accuracy": 0.580361,
+      "balanced_accuracy": 0.494409,
+      "log_loss": 0.904288,
+      "brier_score": 0.532653,
+      "ranked_probability_score": 0.502617,
+      "ece": 0.023942,
+      "draw_f1": 0.131752
+    },
+    {
+      "v4_1_weight": 0.7,
+      "evaluated_matches": 7709,
+      "accuracy": 0.576339,
+      "balanced_accuracy": 0.497613,
+      "log_loss": 0.906323,
+      "brier_score": 0.533733,
+      "ranked_probability_score": 0.502231,
+      "ece": 0.025142,
+      "draw_f1": 0.177145
+    },
+    {
+      "v4_1_weight": 0.8,
+      "evaluated_matches": 7709,
+      "accuracy": 0.574134,
+      "balanced_accuracy": 0.501663,
+      "log_loss": 0.909215,
+      "brier_score": 0.535238,
+      "ranked_probability_score": 0.501988,
+      "ece": 0.028956,
+      "draw_f1": 0.208303
+    },
+    {
+      "v4_1_weight": 0.9,
+      "evaluated_matches": 7709,
+      "accuracy": 0.570372,
+      "balanced_accuracy": 0.504683,
+      "log_loss": 0.913099,
+      "brier_score": 0.537169,
+      "ranked_probability_score": 0.501888,
+      "ece": 0.029055,
+      "draw_f1": 0.238675
+    },
+    {
+      "v4_1_weight": 1.0,
+      "evaluated_matches": 7709,
+      "accuracy": 0.567129,
+      "balanced_accuracy": 0.50734,
+      "log_loss": 0.918258,
+      "brier_score": 0.539524,
+      "ranked_probability_score": 0.501931,
+      "ece": 0.028276,
+      "draw_f1": 0.262139
+    }
+  ],
+  "metrics": [
+    {
+      "variant": "production_v4_1_poisson_v31",
+      "split": "validation",
+      "evaluated_matches": 7709,
+      "accuracy": 0.567129,
+      "balanced_accuracy": 0.50734,
+      "log_loss": 0.918258,
+      "brier_score": 0.539524,
+      "ranked_probability_score": 0.501931,
+      "ece": 0.028276,
+      "draw_f1": 0.262139
+    },
+    {
+      "variant": "v4_1_best_goal_p1a_2",
+      "split": "validation",
+      "evaluated_matches": 7709,
+      "accuracy": 0.567129,
+      "balanced_accuracy": 0.50734,
+      "log_loss": 0.918258,
+      "brier_score": 0.539524,
+      "ranked_probability_score": 0.501931,
+      "ece": 0.028276,
+      "draw_f1": 0.262139
+    },
+    {
+      "variant": "blended_1x2_best_goal_p1a_2",
+      "split": "validation",
+      "evaluated_matches": 7709,
+      "accuracy": 0.584122,
+      "balanced_accuracy": 0.486626,
+      "log_loss": 0.902493,
+      "brier_score": 0.531767,
+      "ranked_probability_score": 0.503819,
+      "ece": 0.024766,
+      "draw_f1": 0.037895
+    },
+    {
+      "variant": "goal_model_only",
+      "split": "validation",
+      "evaluated_matches": 7709,
+      "accuracy": 0.577247,
+      "balanced_accuracy": 0.468619,
+      "log_loss": 0.907236,
+      "brier_score": 0.535094,
+      "ranked_probability_score": 0.50794,
+      "ece": 0.012424,
+      "draw_f1": 0.0
+    },
+    {
+      "variant": "production_v4_1_poisson_v31",
+      "split": "test",
+      "evaluated_matches": 8124,
+      "accuracy": 0.590473,
+      "balanced_accuracy": 0.520164,
+      "log_loss": 0.88057,
+      "brier_score": 0.516939,
+      "ranked_probability_score": 0.484457,
+      "ece": 0.01956,
+      "draw_f1": 0.227121
+    },
+    {
+      "variant": "v4_1_best_goal_p1a_2",
+      "split": "test",
+      "evaluated_matches": 8124,
+      "accuracy": 0.590473,
+      "balanced_accuracy": 0.520164,
+      "log_loss": 0.88057,
+      "brier_score": 0.516939,
+      "ranked_probability_score": 0.484457,
+      "ece": 0.01956,
+      "draw_f1": 0.227121
+    },
+    {
+      "variant": "blended_1x2_best_goal_p1a_2",
+      "split": "test",
+      "evaluated_matches": 8124,
+      "accuracy": 0.601059,
+      "balanced_accuracy": 0.500376,
+      "log_loss": 0.871506,
+      "brier_score": 0.512442,
+      "ranked_probability_score": 0.488683,
+      "ece": 0.019936,
+      "draw_f1": 0.019598
+    },
+    {
+      "variant": "goal_model_only",
+      "split": "test",
+      "evaluated_matches": 8124,
+      "accuracy": 0.595766,
+      "balanced_accuracy": 0.488204,
+      "log_loss": 0.879716,
+      "brier_score": 0.517265,
+      "ranked_probability_score": 0.494076,
+      "ece": 0.012991,
+      "draw_f1": 0.002128
+    }
+  ],
+  "goal_reference": [
+    {
+      "split": "test",
+      "common_matches": 7304,
+      "candidate_goal_log_likelihood_per_match": -2.833072,
+      "candidate_goal_rmse": 1.239812,
+      "candidate_goal_mae": 0.933681,
+      "v31_goal_log_likelihood_per_match": -3.047068,
+      "v31_goal_rmse": 1.366987,
+      "v31_goal_mae": 1.002808
+    },
+    {
+      "split": "validation",
+      "common_matches": 6848,
+      "candidate_goal_log_likelihood_per_match": -2.828996,
+      "candidate_goal_rmse": 1.218194,
+      "candidate_goal_mae": 0.916919,
+      "v31_goal_log_likelihood_per_match": -3.051089,
+      "v31_goal_rmse": 1.341386,
+      "v31_goal_mae": 0.99755
+    }
+  ],
+  "promotion": {
+    "decision": "SHADOW_ONLY",
+    "checks": {
+      "test_log_loss_not_worse": true,
+      "test_brier_not_worse": true,
+      "test_ece_within_10pct": true,
+      "draw_f1_not_relevantly_lower": false,
+      "lambda_bounds_safe": true,
+      "goal_model_improves_v31_strongly": true
+    },
+    "selected_v4_1_weight": 0.4,
+    "strict_1x2_gate_passed": false,
+    "near_equal_1x2": false,
+    "default_ready": false,
+    "canary_ready": false,
+    "rationale": "Capped at EXPERIMENTAL_ADMIN because the Poisson v3.1 goal benchmark is current-snapshot/leakage-prone and no live shadow evidence exists yet."
+  },
+  "segments_path": "data/processed/p1a_2/1x2g_segment_metrics.csv"
+}

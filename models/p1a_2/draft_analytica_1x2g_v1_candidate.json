@@ -1,0 +1,21 @@
+{
+  "schema_version": "draft_analytica_1x2g_v1",
+  "match_model_version": "draft_analytica_1x2g_v1_candidate",
+  "one_x_two_model_version": "draft_analytica_1x2g_v1_candidate",
+  "scoreline_model_version": "goal_model_p1a_2",
+  "base_one_x_two_model": "v4_1_weighted_softmax_elo_form",
+  "base_scoreline_model": "poisson_calibrated_v3",
+  "v4_1_blend_weight": 0.4,
+  "goal_model_blend_weight": 0.6,
+  "promotion_status": "SHADOW_ONLY",
+  "is_experimental": true,
+  "default": false,
+  "feature_flags": {
+    "ENABLE_EXPERIMENTAL_1X2G": false,
+    "ENABLE_GOAL_MODEL_SHADOW": true
+  },
+  "fallback": {
+    "one_x_two": "v4_1_weighted_softmax_elo_form",
+    "scoreline": "ensemble_v3_1"
+  }
+}

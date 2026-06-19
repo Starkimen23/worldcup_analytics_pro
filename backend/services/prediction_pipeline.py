@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 from backend.services.model_service import get_poisson_model_for_mode
@@ -12,10 +13,13 @@ from backend.services.v4_prediction_service import (
 )
 from src.match_distribution import MatchDistribution
 from src.prediction_modes import (
+    CANONICAL_MATCH_1X2_MODEL_VERSION,
     CANONICAL_SCORELINE_MODEL_VERSION,
     PredictionMode,
     parse_prediction_mode,
 )
+
+logger = logging.getLogger(__name__)
 
 
 def predict_match_distribution(
@@ -96,7 +100,7 @@ def predict_match_distribution(
         "top_scorelines": list(poisson_payload.get("top_scorelines", [])) if poisson_payload else [],
         "rating_column_used": poisson_payload.get("rating_column_used") if poisson_payload else None,
     }
-    return MatchDistribution(
+    distribution = MatchDistribution(
         home_team=team_a,
         away_team=team_b,
         as_of=v4["as_of"],
@@ -118,6 +122,175 @@ def predict_match_distribution(
         calibrator_version=f"temperature_scaling_t={v4.get('temperature')}",
         overlay_applied=bool(v4.get("wc2026_live_overlay", {}).get("applied")),
     )
+    _maybe_log_p1a2_shadow(
+        team_a,
+        team_b,
+        prediction_mode=mode.value,
+        as_of=as_of,
+        neutral=neutral,
+        match_importance=match_importance,
+        live_overlay_enabled=live_overlay_enabled,
+    )
+    return distribution
+
+
+def predict_match_distribution_p1a2_shadow(
+    team_a: str,
+    team_b: str,
+    *,
+    prediction_mode: str = PredictionMode.PRE_MATCH.value,
+    as_of: str | None = None,
+    neutral: bool = True,
+    match_importance: str = "major_tournament",
+    live_overlay_enabled: bool | None = None,
+    internal_authorized: bool = False,
+    allow_fallback: bool = True,
+) -> MatchDistribution:
+    """Build the P1A.2 MatchDistribution for internal shadow/backtest only."""
+    from backend.services.p1a_2_prediction_service import (
+        CANDIDATE_MODEL_VERSION,
+        CANDIDATE_SCORELINE_VERSION,
+        PROMOTION_STATUS,
+        predict_p1a2_shadow,
+        shadow_enabled,
+    )
+
+    if not internal_authorized and not shadow_enabled():
+        raise ValueError("P1A.2 shadow model is disabled.")
+    try:
+        shadow = predict_p1a2_shadow(
+            team_a,
+            team_b,
+            prediction_mode=prediction_mode,
+            as_of=as_of,
+            neutral=neutral,
+            match_importance=match_importance,
+            live_overlay_enabled=live_overlay_enabled,
+        )
+    except Exception as error:
+        if not allow_fallback:
+            raise
+        fallback = predict_match_distribution(
+            team_a,
+            team_b,
+            model_version=CANONICAL_MATCH_1X2_MODEL_VERSION,
+            prediction_mode=prediction_mode,
+            as_of=as_of,
+            neutral=neutral,
+            match_importance=match_importance,
+            live_overlay_enabled=live_overlay_enabled,
+        )
+        fallback.warnings.append(
+            {
+                "code": "p1a2_shadow_fallback",
+                "severity": "medium",
+                "message": f"P1A.2 shadow load failed; production fallback used: {type(error).__name__}.",
+            }
+        )
+        fallback.sources.update(
+            {
+                "requested_match_model_version": CANDIDATE_MODEL_VERSION,
+                "requested_scoreline_model_version": CANDIDATE_SCORELINE_VERSION,
+                "is_experimental": True,
+                "promotion_status": PROMOTION_STATUS,
+                "fallback_used": True,
+            }
+        )
+        return fallback
+
+    goal = shadow["goal"]
+    v4 = shadow["v4_payload"]
+    return MatchDistribution(
+        home_team=team_a,
+        away_team=team_b,
+        as_of=shadow["as_of"],
+        model_version=CANDIDATE_MODEL_VERSION,
+        prediction_mode=shadow["prediction_mode"],
+        p_home_win=float(shadow["prob_home_win"]),
+        p_draw=float(shadow["prob_draw"]),
+        p_away_win=float(shadow["prob_away_win"]),
+        expected_goals_home=float(goal["expected_goals_home"]),
+        expected_goals_away=float(goal["expected_goals_away"]),
+        scoreline_matrix=list(goal["scoreline_matrix"]),
+        scoreline_source=f"p1a2_{shadow['goal_model_version']}",
+        features=dict(shadow["goal_raw_features"]),
+        sources={
+            "1x2_model_version": CANDIDATE_MODEL_VERSION,
+            "one_x_two_model_version": CANDIDATE_MODEL_VERSION,
+            "base_1x2_model_version": CANONICAL_MATCH_1X2_MODEL_VERSION,
+            "scoreline_model_version": CANDIDATE_SCORELINE_VERSION,
+            "goal_model_version": shadow["goal_model_version"],
+            "feature_set_version": "p1a_asof_v1",
+            "data_cutoff": v4.get("data_cutoff"),
+            "feature_store_cutoff": v4.get("feature_store_cutoff"),
+            "probability_mode": "shadow_calibrated_blend",
+            "blend_weight_v4_1": shadow["blend_weight"],
+            "most_likely_score": goal["most_likely_score"],
+            "top_scorelines": goal["top_scorelines"],
+            "is_experimental": True,
+            "promotion_status": shadow["promotion_status"],
+            "fallback_used": False,
+        },
+        warnings=[
+            {
+                "code": "p1a2_shadow_only",
+                "severity": "medium",
+                "message": "P1A.2 is SHADOW_ONLY and is not approved for public/admin selection.",
+            }
+        ],
+        data_quality={
+            "team_a": v4.get("data_quality", {}).get("team_a", {}),
+            "team_b": v4.get("data_quality", {}).get("team_b", {}),
+            "strictly_before_as_of": True,
+            "fallback_used": False,
+        },
+        raw_model_probs=dict(shadow["goal_model_probs"]),
+        postprocessed_probs={
+            "home_win": float(shadow["prob_home_win"]),
+            "draw": float(shadow["prob_draw"]),
+            "away_win": float(shadow["prob_away_win"]),
+        },
+        calibrator_version=f"p1a2_blend_w_v41={shadow['blend_weight']}",
+        overlay_applied=bool(v4.get("wc2026_live_overlay", {}).get("applied")),
+    )
+
+
+def _maybe_log_p1a2_shadow(
+    team_a: str,
+    team_b: str,
+    *,
+    prediction_mode: str,
+    as_of: str | None,
+    neutral: bool,
+    match_importance: str,
+    live_overlay_enabled: bool | None,
+) -> None:
+    """Compute an invisible shadow observation without mutating public output."""
+    from backend.services.p1a_2_prediction_service import predict_p1a2_shadow, shadow_enabled
+
+    if not shadow_enabled() or prediction_mode != PredictionMode.PRE_MATCH.value:
+        return
+    try:
+        shadow = predict_p1a2_shadow(
+            team_a,
+            team_b,
+            prediction_mode=prediction_mode,
+            as_of=as_of,
+            neutral=neutral,
+            match_importance=match_importance,
+            live_overlay_enabled=live_overlay_enabled,
+        )
+        logger.info(
+            "p1a2_shadow team_a=%s team_b=%s as_of=%s p_home=%.6f p_draw=%.6f p_away=%.6f",
+            team_a,
+            team_b,
+            shadow["as_of"],
+            shadow["prob_home_win"],
+            shadow["prob_draw"],
+            shadow["prob_away_win"],
+        )
+    except Exception as error:
+        logger.warning("p1a2_shadow_skipped error=%s", type(error).__name__)
 
 
 def build_match_prediction_payload(*args: Any, **kwargs: Any) -> dict[str, Any]:
