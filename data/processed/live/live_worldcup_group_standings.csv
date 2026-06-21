@@ -16,13 +16,13 @@ Group D,2,Australia,2,1,0,1,2,2,0,3,top_2_current
 Group D,3,Paraguay,2,1,0,1,2,4,-2,3,third_current
 Group D,4,Türkiye,2,0,0,2,0,3,-3,0,bottom_current
 Group E,1,Germany,1,1,0,0,7,1,6,3,top_2_current
-Group E,2,Côte d'Ivoire,0,0,0,0,0,0,0,0,top_2_current
-Group E,3,Ecuador,0,0,0,0,0,0,0,0,third_current
-Group E,4,Curaçao,1,0,0,1,1,7,-6,0,bottom_current
-Group F,1,Sweden,1,1,0,0,5,1,4,3,top_2_current
-Group F,2,Japan,1,0,1,0,2,2,0,1,top_2_current
-Group F,3,Netherlands,1,0,1,0,2,2,0,1,third_current
-Group F,4,Tunisia,1,0,0,1,1,5,-4,0,bottom_current
+Group E,2,Ecuador,1,0,1,0,0,0,0,1,top_2_current
+Group E,3,Curaçao,2,0,1,1,1,7,-6,1,third_current
+Group E,4,Côte d'Ivoire,0,0,0,0,0,0,0,0,bottom_current
+Group F,1,Netherlands,2,1,1,0,7,3,4,4,top_2_current
+Group F,2,Japan,2,1,1,0,6,2,4,4,top_2_current
+Group F,3,Sweden,2,1,0,1,6,6,0,3,third_current
+Group F,4,Tunisia,2,0,0,2,1,9,-8,0,bottom_current
 Group G,1,Iran,1,0,1,0,2,2,0,1,top_2_current
 Group G,2,New Zealand,1,0,1,0,2,2,0,1,top_2_current
 Group G,3,Belgium,1,0,1,0,1,1,0,1,third_current
