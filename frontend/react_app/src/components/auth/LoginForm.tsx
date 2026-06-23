@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowRight, KeyRound, Lock, Mail } from "lucide-react";
+import { ArrowRight, KeyRound, LoaderCircle, Lock, Mail } from "lucide-react";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -33,6 +33,15 @@ export function LoginForm() {
   const [error, setError] = useState<string | null>(null);
   const [sessionMessage, setSessionMessage] = useState<string | null>(null);
   const [validUser, setValidUser] = useState<BetaUser | null>(null);
+  const submitLabel = loading
+    ? resetMode === "login"
+      ? t("auth.loggingIn")
+      : "Procesando..."
+    : resetMode === "request"
+      ? "Enviar instrucciones"
+      : resetMode === "confirm"
+        ? "Cambiar contrasena"
+        : t("auth.loginButton");
 
   useEffect(() => {
     let active = true;
@@ -126,6 +135,14 @@ export function LoginForm() {
             ? "Ingresa tu usuario o correo. Si existe una cuenta, enviaremos instrucciones seguras para restablecerla."
             : "Pega el codigo recibido y define una nueva contrasena de al menos 8 caracteres."}
       </p>
+      <div className="mt-3 flex items-center gap-2 rounded-xl border border-cyan-200/10 bg-cyan-200/[0.04] px-3 py-2 text-xs leading-5 text-slate-400">
+        {loading ? (
+          <LoaderCircle className="h-3.5 w-3.5 shrink-0 animate-spin text-cyan-200" aria-hidden="true" />
+        ) : (
+          <span className="h-2 w-2 shrink-0 rounded-full bg-cyan-300/70 shadow-[0_0_12px_rgba(103,232,249,0.45)]" aria-hidden="true" />
+        )}
+        <span>{loading ? t("auth.serverWaking") : t("auth.serverWakeHint")}</span>
+      </div>
       <div className="mt-4">
         <BrandWatermark variant="badge" />
       </div>
@@ -143,11 +160,11 @@ export function LoginForm() {
         <div className="mt-6 space-y-4">
           <label className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">{t("auth.user")}</span>
-            <Input value={username} onChange={(event) => setUsername(event.target.value)} autoComplete="username" />
+            <Input value={username} onChange={(event) => setUsername(event.target.value)} autoComplete="username" disabled={loading} />
           </label>
           <label className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">{t("auth.password")}</span>
-            <Input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" />
+            <Input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" disabled={loading} />
           </label>
         </div>
       ) : null}
@@ -160,6 +177,7 @@ export function LoginForm() {
               onChange={(event) => setResetIdentifier(event.target.value)}
               autoComplete="email"
               placeholder="tu_usuario o correo@dominio.com"
+              disabled={loading}
             />
           </label>
         </div>
@@ -168,11 +186,11 @@ export function LoginForm() {
         <div className="mt-6 space-y-4">
           <label className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Codigo de recuperacion</span>
-            <Input value={resetToken} onChange={(event) => setResetToken(event.target.value)} autoComplete="one-time-code" />
+            <Input value={resetToken} onChange={(event) => setResetToken(event.target.value)} autoComplete="one-time-code" disabled={loading} />
           </label>
           <label className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Nueva contrasena</span>
-            <Input type="password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} autoComplete="new-password" />
+            <Input type="password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} autoComplete="new-password" disabled={loading} />
           </label>
         </div>
       ) : null}
@@ -182,15 +200,8 @@ export function LoginForm() {
         </div>
       ) : null}
       <Button className="mt-6 w-full" disabled={loading}>
-        {loading
-          ? resetMode === "login"
-            ? t("auth.loggingIn")
-            : "Procesando..."
-          : resetMode === "request"
-            ? "Enviar instrucciones"
-            : resetMode === "confirm"
-              ? "Cambiar contrasena"
-              : t("auth.loginButton")}
+        {loading ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
+        {submitLabel}
       </Button>
       <div className="mt-4 grid gap-2 sm:grid-cols-2">
         <button

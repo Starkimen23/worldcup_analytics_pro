@@ -60,6 +60,10 @@ OUTPUT_COLUMNS = [
 TEAM_ALIASES = {
     "czechia": ["czech republic"],
     "czech republic": ["czechia"],
+    "cote d ivoire": ["ivory coast"],
+    "ivory coast": ["cote d'ivoire", "côte d'ivoire"],
+    "dr congo": ["congo dr", "democratic republic of the congo"],
+    "congo dr": ["dr congo", "democratic republic of the congo"],
     "south korea": ["korea republic"],
     "korea republic": ["south korea"],
     "united states": ["usa", "u s a"],

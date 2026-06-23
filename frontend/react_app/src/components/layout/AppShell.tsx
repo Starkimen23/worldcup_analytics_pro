@@ -15,9 +15,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   if (publicRoutes.includes(pathname)) {
     return (
       <div className="min-h-screen">
-        <div className="fixed right-4 top-4 z-50">
-          <AccessibilityControls compact />
-        </div>
+        {pathname === "/" ? null : (
+          <div className="fixed right-4 top-4 z-50">
+            <AccessibilityControls compact />
+          </div>
+        )}
         {children}
       </div>
     );

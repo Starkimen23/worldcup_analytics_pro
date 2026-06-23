@@ -145,3 +145,33 @@ def test_wikipedia_open_data_parser_matches_footballbox_teams_only() -> None:
     assert row["home_score"] == 2
     assert row["away_score"] == 1
     assert row["away_scorers"] == "Krejci 12'"
+
+
+def test_wikipedia_open_data_parser_matches_ivory_coast_alias() -> None:
+    html = """
+    <html>
+      <body>
+        <div class="footballbox">
+          <table class="fevent">
+            <tbody>
+              <tr>
+                <th class="fhome"><span itemprop="name"><a>Ivory Coast</a></span></th>
+                <th class="fscore"><a>2-1</a></th>
+                <th class="faway"><span itemprop="name"><a>Ecuador</a></span></th>
+              </tr>
+            </tbody>
+          </table>
+          <div itemprop="location"><span itemprop="name address"><a>Arrowhead Stadium</a>, <a>Kansas City</a></span></div>
+        </div>
+      </body>
+    </html>
+    """
+
+    rows = parse_wikipedia_worldcup_html(html, source_url="unit-test")
+
+    assert len(rows) == 1
+    row = rows[0]
+    assert row["home_team"] == "Côte d'Ivoire"
+    assert row["away_team"] == "Ecuador"
+    assert row["home_score"] == 2
+    assert row["away_score"] == 1

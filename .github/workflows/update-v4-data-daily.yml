@@ -6,6 +6,13 @@ on:
     # GitHub cron is UTC. 05:30 UTC == 23:30 America/Mexico_City.
     - cron: "30 5 * * *"
 
+concurrency:
+  group: update-v4-data-daily
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
 jobs:
   update-v4-data:
     runs-on: ubuntu-latest
@@ -25,6 +32,47 @@ jobs:
 
       - name: Refresh v4 datasets
         run: python scripts/update_v4_data_daily.py
+
+      - name: Commit refreshed v4/live data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            data/external/fifa/fifa_mens_ranking_latest.csv \
+            data/processed/live/live_matches.csv \
+            data/processed/live/live_goals.csv \
+            data/processed/live/live_group_standings.csv \
+            data/processed/live/live_provider_status.csv \
+            data/processed/live/live_open_data_status.csv \
+            data/processed/live/live_worldcup_open_results.csv \
+            data/processed/v4/api_football_pre_match_status.csv \
+            data/processed/v4/api_football_pre_match_status.csv.metadata.json \
+            data/processed/v4/fixtures_latest.csv \
+            data/processed/v4/injuries_suspensions_latest.csv \
+            data/processed/v4/lineups_latest.csv \
+            data/processed/v4/odds_latest.csv \
+            data/processed/v4/fifa_rankings_asof.csv \
+            data/processed/v4/fifa_rankings_asof.csv.metadata.json \
+            data/processed/v4/international_matches_clean.csv \
+            data/processed/v4/international_matches_clean.csv.metadata.json \
+            data/processed/v4/team_dynamic_elo_asof.csv \
+            data/processed/v4/team_dynamic_elo_asof.csv.metadata.json \
+            data/processed/v4/team_form_asof_features.csv \
+            data/processed/v4/team_form_asof_features.csv.metadata.json \
+            data/processed/v4/match_feature_store_asof.csv \
+            data/processed/v4/match_feature_store_asof.csv.metadata.json \
+            data/processed/v4/team_squad_market_asof_features.csv \
+            data/processed/v4/team_squad_market_asof_features.csv.metadata.json \
+            data/processed/v4/wc2026_context_features.csv \
+            data/processed/v4/wc2026_context_features.csv.metadata.json \
+            data/processed/v4/wc2026_venue_context.csv \
+            data/processed/v4/wc2026_venue_context.csv.metadata.json
+          if git diff --cached --quiet; then
+            echo "No v4/live data changes to commit."
+          else
+            git commit -m "Update daily v4 and live data"
+            git push
+          fi
 
       - name: Upload v4 update logs
         if: always()

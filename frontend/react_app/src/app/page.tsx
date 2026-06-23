@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { AccessibilityControls } from "@/components/layout/AccessibilityControls";
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
 import { useI18n } from "@/lib/i18n";
 
@@ -35,7 +36,7 @@ export default function HomePage() {
 
   return (
     <main className="min-h-screen overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.26),transparent_34%),radial-gradient(circle_at_bottom_right,rgba(196,168,75,0.14),transparent_32%),#020617] text-white">
-      <header className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-6">
+      <header className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:py-6">
         <Link href="/" className="group min-w-0">
           <p className="text-xs font-black uppercase tracking-[0.28em] text-cyan-200">
             Draft Analytica
@@ -45,7 +46,8 @@ export default function HomePage() {
           </p>
         </Link>
 
-        <nav className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+        <nav className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:justify-end" aria-label="Home actions">
+          <AccessibilityControls compact />
           <LanguageToggle compact />
           <Link
             href="/register?next=/pricing"
