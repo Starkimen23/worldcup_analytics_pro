@@ -20,11 +20,13 @@ from dotenv import load_dotenv
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 PROCESSED_V4_DIR = PROJECT_ROOT / "data" / "processed" / "v4"
+PROCESSED_LIVE_DIR = PROJECT_ROOT / "data" / "processed" / "live"
 DIAGNOSTICS_DIR = PROCESSED_V4_DIR / "diagnostics"
 SNAPSHOT_DIR = PROCESSED_V4_DIR / "snapshots"
 MEXICO_TZ = ZoneInfo("America/Mexico_City")
 
 CRITICAL_OUTPUTS = {
+    "live_worldcup_open_results": (PROCESSED_LIVE_DIR / "live_worldcup_open_results.csv", 1),
     "international_matches_clean": (PROCESSED_V4_DIR / "international_matches_clean.csv", 1000),
     "fifa_rankings_asof": (PROCESSED_V4_DIR / "fifa_rankings_asof.csv", 100),
     "team_dynamic_elo_asof": (PROCESSED_V4_DIR / "team_dynamic_elo_asof.csv", 1000),
@@ -87,7 +89,7 @@ def build_steps(args: argparse.Namespace) -> list[dict[str, object]]:
                 "scripts/update_worldcup_results_from_open_data.py",
                 *dry,
             ],
-            "critical": False,
+            "critical": True,
         }
     )
     if os.getenv("API_FOOTBALL_KEY"):

@@ -3,8 +3,8 @@
   "output_path": "data/processed/v4/team_form_asof_features.csv",
   "source": "international_matches_clean",
   "source_url": "data/processed/v4/international_matches_clean.csv",
-  "rows": 98904,
-  "generated_at": "2026-06-24T09:51:46+00:00",
+  "rows": 98942,
+  "generated_at": "2026-06-24T21:07:36+00:00",
   "dry_run": false,
   "notes": "Rolling form uses only prior matches in the supplied match universe."
 }

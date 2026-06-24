@@ -4,7 +4,7 @@
   "source": "fifa_official_host_cities",
   "source_url": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026",
   "rows": 16,
-  "generated_at": "2026-06-12T04:38:01+00:00",
+  "generated_at": "2026-06-24T21:06:53+00:00",
   "dry_run": false,
   "notes": "Venue/city scaffold only. No unverified altitude/weather values are fabricated."
 }

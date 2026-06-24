@@ -1,4 +1,14 @@
-from scripts.update_worldcup_results_from_open_data import parse_wikipedia_worldcup_html
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import pandas as pd
+import pytest
+
+from scripts.update_worldcup_results_from_open_data import (
+    OUTPUT_COLUMNS,
+    parse_wikipedia_worldcup_html,
+    validate_open_results,
+)
 
 
 def test_wikipedia_open_data_parser_extracts_real_scores() -> None:
@@ -175,3 +185,69 @@ def test_wikipedia_open_data_parser_matches_ivory_coast_alias() -> None:
     assert row["away_team"] == "Ecuador"
     assert row["home_score"] == 2
     assert row["away_score"] == 1
+
+
+def test_wikipedia_open_data_validation_rejects_result_regression() -> None:
+    with TemporaryDirectory() as temp_dir:
+        existing_path = Path(temp_dir) / "live_worldcup_open_results.csv"
+        existing = pd.DataFrame(
+            [
+                _open_result_row("WC2026-GA-001", "Mexico", "South Africa", 2, 0),
+                _open_result_row("WC2026-GA-002", "Mexico", "Korea Republic", 1, 0),
+            ],
+            columns=OUTPUT_COLUMNS,
+        )
+        existing.to_csv(existing_path, index=False)
+        current = pd.DataFrame(
+            [_open_result_row("WC2026-GA-001", "Mexico", "South Africa", 2, 0)],
+            columns=OUTPUT_COLUMNS,
+        )
+
+        with pytest.raises(ValueError, match="parse regression"):
+            validate_open_results(current, existing_path=existing_path)
+
+
+def test_wikipedia_open_data_validation_accepts_non_regression() -> None:
+    with TemporaryDirectory() as temp_dir:
+        existing_path = Path(temp_dir) / "live_worldcup_open_results.csv"
+        existing = pd.DataFrame(
+            [_open_result_row("WC2026-GA-001", "Mexico", "South Africa", 2, 0)],
+            columns=OUTPUT_COLUMNS,
+        )
+        existing.to_csv(existing_path, index=False)
+        current = pd.DataFrame(
+            [
+                _open_result_row("WC2026-GA-001", "Mexico", "South Africa", 2, 0),
+                _open_result_row("WC2026-GA-002", "Mexico", "Korea Republic", 1, 0),
+            ],
+            columns=OUTPUT_COLUMNS,
+        )
+
+        validate_open_results(current, existing_path=existing_path)
+
+
+def _open_result_row(
+    match_id: str,
+    home: str,
+    away: str,
+    home_score: int,
+    away_score: int,
+) -> dict[str, object]:
+    return {
+        "match_id": match_id,
+        "match_date": "2026-06-11",
+        "status": "FT",
+        "home_team": home,
+        "away_team": away,
+        "home_score": home_score,
+        "away_score": away_score,
+        "tournament": "FIFA World Cup",
+        "phase": "Fase de grupos",
+        "group_name": "Group A",
+        "venue": "Estadio Azteca",
+        "home_scorers": None,
+        "away_scorers": None,
+        "source": "wikipedia_open_data",
+        "source_url": "unit-test",
+        "updated_at": "2026-06-24T00:00:00+00:00",
+    }

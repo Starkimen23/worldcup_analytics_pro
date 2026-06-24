@@ -15,6 +15,12 @@ data/processed/
 data/processed/*
 !data/processed/live/
 data/processed/live/*
+!data/processed/live/live_matches.csv
+!data/processed/live/live_goals.csv
+!data/processed/live/live_group_standings.csv
+!data/processed/live/live_provider_status.csv
+!data/processed/live/live_open_data_status.csv
+!data/processed/live/live_worldcup_open_results.csv
 !data/processed/live/live_worldcup_group_standings.csv
 !data/processed/live/live_worldcup_matchdays.csv
 !data/processed/live/wc2026_calibration_state.json

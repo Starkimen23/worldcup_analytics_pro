@@ -1,5 +1,5 @@
 model,coverage_segment,evaluated_matches,accuracy,balanced_accuracy,log_loss,brier_score,ranked_probability_score,ece,draw_f1
-v3_1_static_current_baseline,static_current_snapshot,44680,0.505551,0.442123,1.037209,0.618023,0.623003,0.027232,0.000768
-v4_dynamic_elo_form_logistic,elo_form_available,49421,0.557557,0.477588,0.970933,0.57012,0.564275,0.061612,0.0
-v4_ensemble_research,elo_form_available,49421,0.560571,0.479285,0.942839,0.557977,0.565957,0.024511,0.0
-v4_poisson_dynamic_lambdas,elo_form_available,49421,0.566844,0.482318,0.946363,0.55958,0.575914,0.059806,0.0
+v3_1_static_current_baseline,static_current_snapshot,44725,0.505802,0.442186,1.037043,0.617928,0.622907,0.02705,0.000768
+v4_dynamic_elo_form_logistic,elo_form_available,49471,0.557721,0.477697,0.970742,0.569987,0.564264,0.061505,0.0
+v4_ensemble_research,elo_form_available,49471,0.560733,0.479392,0.942698,0.557874,0.565975,0.024374,0.0
+v4_poisson_dynamic_lambdas,elo_form_available,49471,0.566999,0.48242,0.946275,0.559516,0.575966,0.059894,0.0

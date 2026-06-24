@@ -37,6 +37,7 @@ OFFICIAL_GROUPS_PATH = FIFA_EXTERNAL_DIR / "world_cup_2026_groups_official.csv"
 OUTPUT_PATH = LIVE_DATA_DIR / "live_worldcup_open_results.csv"
 STATUS_PATH = LIVE_DATA_DIR / "live_open_data_status.csv"
 REFRESH_INTERVAL_HOURS = 24
+MAX_GROUP_STAGE_MATCHES = 72
 
 OUTPUT_COLUMNS = [
     "match_id",
@@ -169,6 +170,7 @@ def update_open_results(
                 rows_by_match[match_id] = row
     rows = sorted(rows_by_match.values(), key=lambda item: str(item.get("match_id") or ""))
     df = pd.DataFrame(rows, columns=OUTPUT_COLUMNS)
+    validate_open_results(df, existing_path=OUTPUT_PATH)
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(OUTPUT_PATH, index=False, encoding=DEFAULT_ENCODING)
     source_urls = [source_url for _, source_url in pages]
@@ -243,6 +245,53 @@ def parse_wikipedia_worldcup_html(
                 if row["match_id"] not in rows:
                     rows[row["match_id"]] = row
     return sorted(rows.values(), key=lambda item: str(item.get("match_id") or ""))
+
+
+def validate_open_results(df: pd.DataFrame, existing_path: Path = OUTPUT_PATH) -> None:
+    missing = [column for column in OUTPUT_COLUMNS if column not in df.columns]
+    if missing:
+        raise ValueError(f"Wikipedia open-data output missing columns: {missing}")
+    if df["match_id"].duplicated().any():
+        duplicates = sorted(df.loc[df["match_id"].duplicated(), "match_id"].astype(str).unique())
+        raise ValueError(f"Wikipedia open-data output has duplicate match_id values: {duplicates}")
+    if len(df) > MAX_GROUP_STAGE_MATCHES:
+        raise ValueError(f"Wikipedia open-data output has {len(df)} rows; expected at most {MAX_GROUP_STAGE_MATCHES}.")
+
+    official_ids = {str(match["match_id"]) for match in _official_group_pairs()}
+    unknown_ids = sorted(set(df["match_id"].dropna().astype(str)) - official_ids)
+    if unknown_ids:
+        raise ValueError(f"Wikipedia open-data output has unknown match_id values: {unknown_ids[:10]}")
+
+    completed = df[df["status"].astype(str).eq("FT")].copy()
+    for column in ("home_score", "away_score"):
+        scores = pd.to_numeric(completed[column], errors="coerce")
+        if scores.isna().any():
+            raise ValueError(f"Wikipedia open-data completed rows have invalid {column} values.")
+        if (scores < 0).any():
+            raise ValueError(f"Wikipedia open-data completed rows have negative {column} values.")
+    if pd.to_datetime(df["match_date"], errors="coerce").isna().any():
+        raise ValueError("Wikipedia open-data output has invalid match_date values.")
+
+    existing_completed = _existing_completed_count(existing_path)
+    current_completed = len(completed)
+    if existing_completed > 0 and current_completed < existing_completed:
+        raise ValueError(
+            "Wikipedia parse regression: "
+            f"current completed rows={current_completed} below existing rows={existing_completed}. "
+            "Keeping the previous production artifact."
+        )
+
+
+def _existing_completed_count(path: Path) -> int:
+    if not path.exists() or path.stat().st_size == 0:
+        return 0
+    try:
+        existing = pd.read_csv(path, encoding=DEFAULT_ENCODING, low_memory=False)
+    except Exception:
+        return 0
+    if existing.empty or "status" not in existing.columns:
+        return 0
+    return int(existing["status"].astype(str).eq("FT").sum())
 
 
 def _load_html_pages(source: str, source_path: Path | None) -> list[tuple[str, str]]:
