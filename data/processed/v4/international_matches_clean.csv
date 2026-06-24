@@ -49411,6 +49411,7 @@ match_date,home_team,away_team,home_score,away_score,tournament,neutral,country,
 2026-06-13,Brazil,Morocco,1,1,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,brazil,morocco,2026-06-13|brazil|morocco|1|1
 2026-06-13,Haiti,Scotland,0,1,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,haiti,scotland,2026-06-13|haiti|scotland|0|1
 2026-06-13,Qatar,Switzerland,1,1,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,qatar,switzerland,2026-06-13|qatar|switzerland|1|1
+2026-06-14,Côte d'Ivoire,Ecuador,1,0,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,cote d ivoire,ecuador,2026-06-14|cote d ivoire|ecuador|1|0
 2026-06-14,Germany,Curaçao,7,1,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,germany,curacao,2026-06-14|germany|curacao|7|1
 2026-06-14,Netherlands,Japan,2,2,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,netherlands,japan,2026-06-14|netherlands|japan|2|2
 2026-06-14,Sweden,Tunisia,5,1,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,sweden,tunisia,2026-06-14|sweden|tunisia|5|1
@@ -49418,5 +49419,35 @@ match_date,home_team,away_team,home_score,away_score,tournament,neutral,country,
 2026-06-15,Iran,New Zealand,2,2,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,iran,new zealand,2026-06-15|iran|new zealand|2|2
 2026-06-15,Saudi Arabia,Uruguay,1,1,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,saudi arabia,uruguay,2026-06-15|saudi arabia|uruguay|1|1
 2026-06-15,Spain,Cape Verde,0,0,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,spain,cape verde,2026-06-15|spain|cape verde|0|0
+2026-06-16,Argentina,Algeria,3,0,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,argentina,algeria,2026-06-16|argentina|algeria|3|0
+2026-06-16,Austria,Jordan,3,1,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,austria,jordan,2026-06-16|austria|jordan|3|1
 2026-06-16,France,Senegal,3,1,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,france,senegal,2026-06-16|france|senegal|3|1
 2026-06-16,Iraq,Norway,1,4,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,iraq,norway,2026-06-16|iraq|norway|1|4
+2026-06-17,England,Croatia,4,2,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,england,croatia,2026-06-17|england|croatia|4|2
+2026-06-17,Ghana,Panama,1,0,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,ghana,panama,2026-06-17|ghana|panama|1|0
+2026-06-17,Portugal,DR Congo,1,1,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,portugal,dr congo,2026-06-17|portugal|dr congo|1|1
+2026-06-17,Uzbekistan,Colombia,1,3,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,uzbekistan,colombia,2026-06-17|uzbekistan|colombia|1|3
+2026-06-18,Bosnia and Herzegovina,Switzerland,1,4,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,bosnia and herzegovina,switzerland,2026-06-18|bosnia and herzegovina|switzerland|1|4
+2026-06-18,Canada,Qatar,6,0,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,canada,qatar,2026-06-18|canada|qatar|6|0
+2026-06-18,Mexico,Korea Republic,1,0,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,mexico,korea republic,2026-06-18|mexico|korea republic|1|0
+2026-06-18,South Africa,Czechia,1,1,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,south africa,czechia,2026-06-18|south africa|czechia|1|1
+2026-06-19,Brazil,Haiti,3,0,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,brazil,haiti,2026-06-19|brazil|haiti|3|0
+2026-06-19,Morocco,Scotland,1,0,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,morocco,scotland,2026-06-19|morocco|scotland|1|0
+2026-06-19,Paraguay,Türkiye,1,0,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,paraguay,turkiye,2026-06-19|paraguay|turkiye|1|0
+2026-06-19,United States,Australia,2,0,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,united states,australia,2026-06-19|united states|australia|2|0
+2026-06-20,Curaçao,Ecuador,0,0,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,curacao,ecuador,2026-06-20|curacao|ecuador|0|0
+2026-06-20,Germany,Côte d'Ivoire,2,1,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,germany,cote d ivoire,2026-06-20|germany|cote d ivoire|2|1
+2026-06-20,Japan,Tunisia,4,0,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,japan,tunisia,2026-06-20|japan|tunisia|4|0
+2026-06-20,Netherlands,Sweden,5,1,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,netherlands,sweden,2026-06-20|netherlands|sweden|5|1
+2026-06-21,Belgium,Iran,0,0,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,belgium,iran,2026-06-21|belgium|iran|0|0
+2026-06-21,Cape Verde,Uruguay,2,2,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,cape verde,uruguay,2026-06-21|cape verde|uruguay|2|2
+2026-06-21,Egypt,New Zealand,3,1,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,egypt,new zealand,2026-06-21|egypt|new zealand|3|1
+2026-06-21,Spain,Saudi Arabia,4,0,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,spain,saudi arabia,2026-06-21|spain|saudi arabia|4|0
+2026-06-22,Algeria,Jordan,2,1,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,algeria,jordan,2026-06-22|algeria|jordan|2|1
+2026-06-22,Argentina,Austria,2,0,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,argentina,austria,2026-06-22|argentina|austria|2|0
+2026-06-22,France,Iraq,3,0,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,france,iraq,2026-06-22|france|iraq|3|0
+2026-06-22,Senegal,Norway,2,3,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,senegal,norway,2026-06-22|senegal|norway|2|3
+2026-06-23,Croatia,Panama,1,0,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,croatia,panama,2026-06-23|croatia|panama|1|0
+2026-06-23,DR Congo,Colombia,0,1,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,dr congo,colombia,2026-06-23|dr congo|colombia|0|1
+2026-06-23,England,Ghana,0,0,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,england,ghana,2026-06-23|england|ghana|0|0
+2026-06-23,Portugal,Uzbekistan,5,0,FIFA World Cup,True,,,wikipedia_wc2026_open_results,major_tournament,False,False,True,portugal,uzbekistan,2026-06-23|portugal|uzbekistan|5|0

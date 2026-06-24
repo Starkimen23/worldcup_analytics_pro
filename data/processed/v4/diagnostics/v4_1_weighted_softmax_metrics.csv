@@ -1,4 +1,4 @@
 model,split,temperature,evaluated_matches,accuracy,balanced_accuracy,log_loss,brier_score,ranked_probability_score,ece,draw_f1,class_weight_home_win,class_weight_draw,class_weight_away_win,leakage_safe_backtest,production_candidate,decision
 v4_1_weighted_softmax_elo_form,train,1.0,33588,0.550732,0.49228,0.946238,0.56008,0.539342,0.070907,0.267261,0.82,1.55,1.1,True,False,research_only_pending_acceptance
 v4_1_weighted_softmax_elo_form,validation,0.8,7709,0.567129,0.50734,0.918258,0.539524,0.501931,0.028276,0.262139,0.82,1.55,1.1,True,True,promotable
-v4_1_weighted_softmax_elo_form,test,0.8,8124,0.590473,0.520164,0.88057,0.516939,0.484457,0.01956,0.227121,0.82,1.55,1.1,True,False,research_only_pending_acceptance
+v4_1_weighted_softmax_elo_form,test,0.8,8155,0.591048,0.520411,0.88095,0.516862,0.485007,0.019664,0.226667,0.82,1.55,1.1,True,False,research_only_pending_acceptance
