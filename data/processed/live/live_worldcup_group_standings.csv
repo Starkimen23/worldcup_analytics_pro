@@ -11,18 +11,18 @@ Group C,1,Brazil,3,2,1,0,7,1,6,7,top_2_current
 Group C,2,Morocco,3,2,1,0,6,3,3,7,top_2_current
 Group C,3,Scotland,3,1,0,2,1,4,-3,3,third_current
 Group C,4,Haiti,3,0,0,3,2,8,-6,0,bottom_current
-Group D,1,United States,2,2,0,0,6,1,5,6,top_2_current
-Group D,2,Australia,2,1,0,1,2,2,0,3,top_2_current
-Group D,3,Paraguay,2,1,0,1,2,4,-2,3,third_current
-Group D,4,Türkiye,2,0,0,2,0,3,-3,0,bottom_current
-Group E,1,Germany,2,2,0,0,9,2,7,6,top_2_current
-Group E,2,Côte d'Ivoire,2,1,0,1,2,2,0,3,top_2_current
-Group E,3,Ecuador,2,0,1,1,0,1,-1,1,third_current
-Group E,4,Curaçao,2,0,1,1,1,7,-6,1,bottom_current
-Group F,1,Netherlands,2,1,1,0,7,3,4,4,top_2_current
-Group F,2,Japan,2,1,1,0,6,2,4,4,top_2_current
-Group F,3,Sweden,2,1,0,1,6,6,0,3,third_current
-Group F,4,Tunisia,2,0,0,2,1,9,-8,0,bottom_current
+Group D,1,United States,3,2,0,1,8,4,4,6,top_2_current
+Group D,2,Australia,3,1,1,1,2,2,0,4,top_2_current
+Group D,3,Paraguay,3,1,1,1,2,4,-2,4,third_current
+Group D,4,Türkiye,3,1,0,2,3,5,-2,3,bottom_current
+Group E,1,Germany,3,2,0,1,10,4,6,6,top_2_current
+Group E,2,Côte d'Ivoire,3,2,0,1,4,2,2,6,top_2_current
+Group E,3,Ecuador,3,1,1,1,2,2,0,4,third_current
+Group E,4,Curaçao,3,0,1,2,1,9,-8,1,bottom_current
+Group F,1,Netherlands,3,2,1,0,10,4,6,7,top_2_current
+Group F,2,Japan,3,1,2,0,7,3,4,5,top_2_current
+Group F,3,Sweden,3,1,1,1,7,7,0,4,third_current
+Group F,4,Tunisia,3,0,0,3,2,12,-10,0,bottom_current
 Group G,1,Egypt,2,1,1,0,4,2,2,4,top_2_current
 Group G,2,Iran,2,0,2,0,2,2,0,2,top_2_current
 Group G,3,Belgium,2,0,2,0,1,1,0,2,third_current
