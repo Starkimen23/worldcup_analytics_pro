@@ -57,11 +57,17 @@ WC2026-GJ-055,Group J,1,2026-06-16,Argentina,Algeria,3,0,3,0,"Arrowhead Stadium,
 WC2026-GJ-060,Group J,1,2026-06-16,Austria,Jordan,3,1,3,0,"Levi's Stadium, Santa Clara",Schmid 20'; Al-Arab 76' (o.g.); Arnautović 90+12' (pen.),Olwan 50'
 WC2026-GJ-056,Group J,2,2026-06-22,Argentina,Austria,2,0,3,0,"AT&T Stadium, Arlington","Messi 38', 90+5'",
 WC2026-GJ-059,Group J,2,2026-06-22,Algeria,Jordan,2,1,3,0,"Levi's Stadium, Santa Clara",Benbouali 69'; Gouiri 82',Al-Rashdan 36'
+WC2026-GJ-057,Group J,3,2026-06-27,Argentina,Jordan,3,1,3,0,"AT&T Stadium, Arlington",Lo Celso 19'; La. Martínez 31' (pen.); Messi 80',Al-Taamari 55'
+WC2026-GJ-058,Group J,3,2026-06-27,Algeria,Austria,3,3,1,1,"Arrowhead Stadium, Kansas City","Belghali 45'; Mahrez 60', 90+3'",Arnautović 28'; Sabitzer 55'; Kalajdžić 90+6'
 WC2026-GK-061,Group K,1,2026-06-17,Portugal,DR Congo,1,1,1,1,"NRG Stadium, Houston",J. Neves 6',Wissa 45+5'
 WC2026-GK-066,Group K,1,2026-06-17,Uzbekistan,Colombia,1,3,0,3,"Estadio Azteca, Mexico City",Fayzullaev 60',Muñoz 40'; Díaz 65'; Campaz 90+9'
 WC2026-GK-062,Group K,2,2026-06-23,Portugal,Uzbekistan,5,0,3,0,"NRG Stadium, Houston","Ronaldo 6', 39'; Mendes 17'; Nematov 60' (o.g.); Leão 87'",
 WC2026-GK-065,Group K,2,2026-06-23,DR Congo,Colombia,0,1,0,3,"Estadio Akron, Zapopan",,Muñoz 76'
+WC2026-GK-063,Group K,3,2026-06-27,Portugal,Colombia,0,0,1,1,"Hard Rock Stadium, Miami Gardens",,
+WC2026-GK-064,Group K,3,2026-06-27,DR Congo,Uzbekistan,3,1,3,0,"Mercedes-Benz Stadium, Atlanta","Wissa 68' (pen.), 90+1'; Mayele 78'",Shomurodov 10'
 WC2026-GL-067,Group L,1,2026-06-17,England,Croatia,4,2,3,0,"AT&T Stadium, Arlington","Kane 12' (pen.), 42'; Bellingham 47'; Rashford 85'",Baturina 36'; Musa 45+5'
 WC2026-GL-072,Group L,1,2026-06-17,Ghana,Panama,1,0,3,0,"BMO Field, Toronto",Yirenkyi 90+5',
 WC2026-GL-068,Group L,2,2026-06-23,England,Ghana,0,0,1,1,"Gillette Stadium, Foxborough",,
 WC2026-GL-071,Group L,2,2026-06-23,Croatia,Panama,1,0,3,0,"BMO Field, Toronto",Budimir 54',
+WC2026-GL-069,Group L,3,2026-06-27,England,Panama,2,0,3,0,"MetLife Stadium, East Rutherford",Bellingham 62'; Kane 67',
+WC2026-GL-070,Group L,3,2026-06-27,Croatia,Ghana,2,1,3,0,"Lincoln Financial Field, Philadelphia",P. Sučić 31'; Vlašić 83',Luckassen 73'
