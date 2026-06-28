@@ -4,7 +4,7 @@
   "source": "match_feature_store_asof",
   "source_url": "data/processed/v4/match_feature_store_asof.csv",
   "rows": 3,
-  "generated_at": "2026-06-24T09:54:08+00:00",
+  "generated_at": "2026-06-28T09:36:19+00:00",
   "dry_run": false,
   "notes": "Class-weighted multinomial logistic candidate trained on the v4 temporal split and recalibrated with validation temperature scaling.",
   "epochs": 700,

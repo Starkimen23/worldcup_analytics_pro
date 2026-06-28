@@ -5,6 +5,6 @@ v4_1_weighted_softmax_elo_form,train,away_win,9379,9214,0.529737,0.520418,0.5250
 v4_1_weighted_softmax_elo_form,validation,home_win,3693,4176,0.655412,0.741132,0.695641
 v4_1_weighted_softmax_elo_form,validation,draw,1800,1351,0.305699,0.229444,0.262139
 v4_1_weighted_softmax_elo_form,validation,away_win,2216,2182,0.560037,0.551444,0.555707
-v4_1_weighted_softmax_elo_form,test,home_win,3901,4652,0.661221,0.788516,0.71928
-v4_1_weighted_softmax_elo_form,test,draw,1883,1117,0.304387,0.180563,0.226667
-v4_1_weighted_softmax_elo_form,test,away_win,2371,2386,0.588433,0.592155,0.590288
+v4_1_weighted_softmax_elo_form,test,home_win,3923,4677,0.661535,0.788682,0.719535
+v4_1_weighted_softmax_elo_form,test,draw,1892,1123,0.306322,0.181818,0.228192
+v4_1_weighted_softmax_elo_form,test,away_win,2381,2396,0.588898,0.592608,0.590747
