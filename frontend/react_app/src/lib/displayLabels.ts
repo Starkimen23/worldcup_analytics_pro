@@ -1,6 +1,7 @@
 export const MODEL_LABELS: Record<string, string> = {
   ensemble_v3: "Modelo legacy v3",
-  ensemble_v3_1: "Motor auxiliar Poisson v3.1",
+  ensemble_v3_1: "Ancla Poisson v3.1",
+  p3h_2026_06_29: "P3H marcadores",
   fifa_weighted_v2: "Benchmark FIFA/Forma",
   baseline_v1: "Benchmark historico",
   v4_1_weighted_softmax_elo_form: "Draft Analytica v4.1",
@@ -9,7 +10,8 @@ export const MODEL_LABELS: Record<string, string> = {
 
 export const MODEL_DESCRIPTIONS: Record<string, string> = {
   ensemble_v3: "Motor legacy de referencia para comparativas historicas del producto.",
-  ensemble_v3_1: "Motor Poisson auxiliar para marcadores probables, goles esperados, heatmap y simulacion de torneo.",
+  ensemble_v3_1: "Ancla Poisson v3.1 usada como baseline de lambdas y comparativas legacy.",
+  p3h_2026_06_29: "Modelo estabilizado de lambdas para marcadores probables, goles esperados, Over/Under y simulacion de torneo.",
   fifa_weighted_v2: "Benchmark tecnico que combina ranking de referencia y forma historica reciente.",
   baseline_v1: "Referencia historica basada en desempeno mundialista previo.",
   v4_1_weighted_softmax_elo_form: "Modelo 1X2 ponderado para reducir sesgo home/draw, calibrado con temperatura en validation y simetrizado en partidos neutrales.",
@@ -18,7 +20,7 @@ export const MODEL_DESCRIPTIONS: Record<string, string> = {
 
 export const FIELD_LABELS: Record<string, string> = {
   model_score_v3: "Indice de referencia",
-  model_score_v31: "Indice auxiliar Poisson v3.1",
+  model_score_v31: "Indice base v3.1",
   model_score_v31_rank: "Ranking auxiliar",
   model_score_v31_status: "Cobertura auxiliar",
   advanced_signal_component: "Senal avanzada",
@@ -98,10 +100,10 @@ export const FIELD_LABELS: Record<string, string> = {
   group_winner_probabilities: "Probabilidad de ganar grupo",
   group_runner_up_probabilities: "Probabilidad de quedar segundo",
   group_elimination_probabilities: "Riesgo de eliminacion en grupos",
-  expected_goals_team_a: "Goles esperados equipo A",
-  expected_goals_team_b: "Goles esperados equipo B",
-  expected_goals_team_a_model: "Goles esperados equipo A",
-  expected_goals_team_b_model: "Goles esperados equipo B",
+  expected_goals_team_a: "Goles esperados P3H equipo A",
+  expected_goals_team_b: "Goles esperados P3H equipo B",
+  expected_goals_team_a_model: "Goles esperados P3H equipo A",
+  expected_goals_team_b_model: "Goles esperados P3H equipo B",
   prob_team_a_win: "Probabilidad equipo A",
   prob_draw: "Probabilidad de empate",
   prob_team_b_win: "Probabilidad equipo B",

@@ -24,6 +24,11 @@ def test_simulate_match_returns_probabilities() -> None:
     assert "prob_team_a_win" in payload
     assert "prob_draw" in payload
     assert "prob_team_b_win" in payload
+    assert payload["model_version"] == "p3h_2026_06_29"
+    assert payload["scoreline_model_version"] == "p3h_2026_06_29"
+    assert payload["goal_derived_1x2_usage"] == "diagnostic_only_not_principal"
+    assert payload["prob_over_2_5"] == payload["over_under"]["over_2_5"]
+    assert "simulated_prob_over_2_5" in payload
 
 
 def test_simulate_world_cup_2026_sample_returns_summary() -> None:

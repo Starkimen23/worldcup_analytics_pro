@@ -122,6 +122,8 @@ def test_official_world_cup_simulation_accepts_v4_1_model_version() -> None:
     assert response.status_code == 200
     payload = response.json()
     assert payload["model_version"] == "v4_1_weighted_softmax_elo_form"
+    assert payload["scoreline_model_version"] == "p3h_2026_06_29"
+    assert payload["goal_model_version"] == "p3h_2026_06_29"
     assert payload["poisson_scoreline_fallback_model"] == "ensemble_v3_1"
     assert "champion_probabilities" in payload
 

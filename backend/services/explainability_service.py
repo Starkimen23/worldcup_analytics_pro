@@ -72,19 +72,24 @@ def _summary(prediction: dict[str, Any], probabilities: dict[str, float | None])
     if not ranked:
         return f"{team_a} vs {team_b}: no hay probabilidad disponible."
 
-    _, probability, label = max(ranked, key=lambda item: float(item[1] or 0.0))
+    predicted_result = str(prediction.get("predicted_result") or "")
+    if predicted_result in {"home_win", "draw", "away_win"}:
+        label = str(prediction.get("prediction_label") or _label_for_result(predicted_result, team_a, team_b))
+        probability = _probability_for_result(predicted_result, probabilities)
+    else:
+        _, probability, label = max(ranked, key=lambda item: float(item[1] or 0.0))
     uncertainty = prediction.get("uncertainty_label")
     draw_risk = prediction.get("draw_risk")
 
     if uncertainty == "alta":
         return (
-            f"{team_a} vs {team_b}: {label} tiene la mayor probabilidad del modelo "
+            f"{team_a} vs {team_b}: {label} es la decision del modelo "
             f"con {float(probability):.1%}, pero el cruce se clasifica como parejo "
             f"y de alta incertidumbre. Riesgo de empate: {draw_risk or 'posible'}."
         )
 
     return (
-        f"{team_a} vs {team_b}: {label} es favorito del modelo "
+        f"{team_a} vs {team_b}: {label} es la decision del modelo "
         f"con {float(probability):.1%}. Riesgo de empate: {draw_risk or 'posible'}."
     )
 
@@ -166,7 +171,7 @@ def _main_drivers(prediction: dict[str, Any]) -> list[dict[str, Any]]:
                 "driver": "rating_edge",
                 "leader": leader,
                 "value": round(abs(rating_a - rating_b), 4),
-                "detail": "Diferencia en rating del modelo Poisson.",
+                "detail": "Diferencia en rating base de fortaleza.",
             }
         )
 
@@ -249,7 +254,7 @@ def _risk_factors(prediction: dict[str, Any]) -> list[dict[str, str]]:
             risks.append(
                 {
                     "risk": "low_confidence_favorite",
-                    "detail": f"La probabilidad máxima del modelo es de {confidence:.1%}; es una ventaja ligera.",
+                    "detail": f"La probabilidad de la clase decidida es de {confidence:.1%}; es una ventaja ligera.",
                 }
             )
 
@@ -265,7 +270,7 @@ def _risk_factors(prediction: dict[str, Any]) -> list[dict[str, str]]:
             risks.append(
                 {
                     "risk": "scoreline_fallback",
-                    "detail": "Las probabilidades 1X2 vienen de v4; el heatmap y marcadores probables usan Poisson v3.1 como referencia secundaria.",
+                    "detail": "Las probabilidades 1X2 vienen de v4.1/P2F; el heatmap, marcadores probables y Over/Under usan P3H como capa de goles.",
                 }
             )
 
@@ -312,6 +317,24 @@ def _float(value: Any) -> float | None:
     if math.isnan(parsed):
         return None
     return parsed
+
+
+def _label_for_result(result: str, team_a: str, team_b: str) -> str:
+    if result == "home_win":
+        return team_a
+    if result == "away_win":
+        return team_b
+    return "Empate"
+
+
+def _probability_for_result(result: str, probabilities: dict[str, float | None]) -> float:
+    key = {
+        "home_win": "team_a_win",
+        "draw": "draw",
+        "away_win": "team_b_win",
+    }.get(result)
+    value = probabilities.get(key or "")
+    return float(value or 0.0)
 
 
 def _int(value: Any) -> int | None:

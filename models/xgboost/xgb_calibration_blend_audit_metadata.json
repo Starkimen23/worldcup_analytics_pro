@@ -1,0 +1,31 @@
+{
+  "model_name": "p1b_1_xgboost_calibration_blend_audit",
+  "generated_at": "2026-06-29T00:48:29+00:00",
+  "calibration_fit_split": "validation",
+  "blend_selection_split": "validation",
+  "selected_calibrator": "xgb_isotonic_ovr",
+  "selected_alpha_v4_1_weight": 0.1,
+  "approval_targets": {
+    "test_log_loss_max": 0.88095,
+    "test_ece_max": 0.02,
+    "test_abs_draw_gap_max": 0.058,
+    "test_draw_f1_min": 0.226667
+  },
+  "diagnostic_only": true,
+  "promote_to_production": false,
+  "xgb_calibrated_approved": false,
+  "blend_approved": true,
+  "promote_to_shadow": true,
+  "blend_draw_f1_regression": true,
+  "reason": "Blend improves validation log loss/ECE, does not worsen test log loss/draw gap, and preserves current candidates, but draw F1 regresses; use as probabilistic shadow only.",
+  "xgb_test_log_loss_ok": true,
+  "xgb_test_ece_ok": true,
+  "xgb_test_draw_gap_ok": true,
+  "xgb_test_draw_f1_ok": false,
+  "blend_validation_log_loss_improves": true,
+  "blend_validation_ece_improves": true,
+  "blend_test_log_loss_not_worse": true,
+  "blend_test_draw_gap_not_worse": true,
+  "blend_keeps_nonzero_xgb_weight": true,
+  "blend_candidate_preservation": true
+}

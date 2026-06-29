@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import os
 import time
+from typing import Any
 
+import numpy as np
 import pandas as pd
 
 from backend.services.model_service import (
@@ -24,7 +26,10 @@ from src.wc2026_official_data import load_official_groups
 from src.scenario_builder import normalize_scenario_df, validate_scenario_format
 from backend.services.v4_prediction_service import SUPPORTED_V4_MODEL_VERSIONS, V4_MODEL_VERSION
 from backend.services.prediction_pipeline import build_match_prediction_payload
+from backend.services.p3h_goal_service import P3H_MODEL_VERSION, predict_p3h_goal_distribution
 from src.prediction_modes import (
+    CANONICAL_GOAL_MODEL_VERSION,
+    CANONICAL_POISSON_BASELINE_MODEL_VERSION,
     CANONICAL_SCORELINE_MODEL_VERSION,
     CANONICAL_TOURNAMENT_MODEL_VERSION,
     CANONICAL_TOURNAMENT_SIMULATION_MODE,
@@ -55,7 +60,7 @@ def predict_match(
     """Return single-match prediction.
 
     v4 supplies calibrated 1X2 probabilities.
-    Poisson v3.1 remains as fallback for score matrix, expected goals and heatmap.
+    P3H supplies score matrix, expected goals and heatmap.
     """
     if model_version in SUPPORTED_V4_MODEL_VERSIONS:
         payload = build_match_prediction_payload(
@@ -89,14 +94,22 @@ def simulate_match(
     _validate_performance_backend(performance_backend)
 
     start = time.perf_counter()
-    simulator = get_match_simulator(
-        n_simulations=n_simulations,
-        random_seed=random_seed,
-        model_version=model_version,
-    )
-    summary = simulator.run(team_a, team_b)["summary"]
-    summary["expected_goals_team_a"] = summary.get("expected_goals_team_a_model")
-    summary["expected_goals_team_b"] = summary.get("expected_goals_team_b_model")
+    if model_version == P3H_MODEL_VERSION:
+        summary = _simulate_match_p3h(
+            team_a,
+            team_b,
+            n_simulations=n_simulations,
+            random_seed=random_seed,
+        )
+    else:
+        simulator = get_match_simulator(
+            n_simulations=n_simulations,
+            random_seed=random_seed,
+            model_version=model_version,
+        )
+        summary = simulator.run(team_a, team_b)["summary"]
+        summary["expected_goals_team_a"] = summary.get("expected_goals_team_a_model")
+        summary["expected_goals_team_b"] = summary.get("expected_goals_team_b_model")
     if summary.get("expected_goals_team_a") is not None and summary.get("expected_goals_team_b") is not None:
         summary["total_expected_goals"] = round(
             float(summary["expected_goals_team_a"]) + float(summary["expected_goals_team_b"]),
@@ -119,7 +132,7 @@ def simulate_world_cup_2026_sample(
     n_tournaments: int = 100,
     n_match_simulations: int = 500,
     random_seed: int = 42,
-    model_version: str = CANONICAL_SCORELINE_MODEL_VERSION,
+    model_version: str = CANONICAL_POISSON_BASELINE_MODEL_VERSION,
 ) -> dict:
     """Run the synthetic sample World Cup 2026 format simulation."""
     _validate_world_cup_simulation_limits(n_tournaments, n_match_simulations)
@@ -139,7 +152,7 @@ def simulate_world_cup_2026_custom(
     n_tournaments: int = 100,
     n_match_simulations: int = 500,
     random_seed: int = 42,
-    model_version: str = CANONICAL_SCORELINE_MODEL_VERSION,
+    model_version: str = CANONICAL_POISSON_BASELINE_MODEL_VERSION,
 ) -> dict:
     """Run the World Cup 2026 format simulation for caller-provided teams."""
     _validate_world_cup_simulation_limits(n_tournaments, n_match_simulations)
@@ -192,11 +205,16 @@ def simulate_world_cup_2026_official(
     if engine == "fast":
         requested_model_version = model_version
         poisson_model_version = (
-            "ensemble_v3_1"
+            CANONICAL_POISSON_BASELINE_MODEL_VERSION
             if requested_model_version in SUPPORTED_V4_MODEL_VERSIONS
             else requested_model_version
         )
         model = get_poisson_model(poisson_model_version)
+        scoreline_model_version = (
+            CANONICAL_GOAL_MODEL_VERSION
+            if requested_model_version in SUPPORTED_V4_MODEL_VERSIONS
+            else model.model_version
+        )
         summary = simulate_official_world_cup_monte_carlo_fast(
             n_tournaments=n_tournaments,
             model_version=requested_model_version,
@@ -210,15 +228,26 @@ def simulate_world_cup_2026_official(
         )
         summary["model_version"] = requested_model_version
         summary["1x2_model_version"] = requested_model_version if requested_model_version in SUPPORTED_V4_MODEL_VERSIONS else None
-        summary["scoreline_model_version"] = model.model_version
+        summary["scoreline_model_version"] = scoreline_model_version
+        summary["goal_model_version"] = scoreline_model_version if requested_model_version in SUPPORTED_V4_MODEL_VERSIONS else None
         summary["tournament_engine_version"] = TOURNAMENT_ENGINE_VERSION
         summary["simulation_mode"] = resolved_simulation_mode.value
         summary["poisson_scoreline_fallback_model"] = model.model_version
+        summary["base_poisson_model_version"] = model.model_version
+        summary["scoreline_matrix_source"] = (
+            "p3h_stabilized_lambda_model_reweighted_to_v4_1x2"
+            if requested_model_version in SUPPORTED_V4_MODEL_VERSIONS
+            else f"poisson_{model.model_version}"
+        )
         summary["rating_column_used"] = model.rating_column or "ranking_score"
         summary["engine"] = "fast"
         summary["calibration_mode"] = calibration_mode
         summary["n_match_simulations"] = n_match_simulations
-        summary["runtime_stats"]["engine"] = "fast_vectorized_probability_cache"
+        summary["runtime_stats"]["engine"] = (
+            "fast_vectorized_p3h_probability_cache"
+            if requested_model_version in SUPPORTED_V4_MODEL_VERSIONS
+            else "fast_vectorized_probability_cache"
+        )
         summary["runtime_stats"]["performance_backend_requested"] = performance_backend
         summary["runtime_stats"]["performance_backend_used"] = "analytical_probability_cache"
         summary["runtime_stats"]["n_match_simulations_requested"] = n_match_simulations
@@ -292,6 +321,8 @@ def simulate_world_cup_2026_official_once(
         "model_version": result["model_version"],
         "1x2_model_version": result.get("1x2_model_version"),
         "scoreline_model_version": result.get("scoreline_model_version"),
+        "goal_model_version": result.get("goal_model_version"),
+        "base_poisson_model_version": result.get("base_poisson_model_version"),
         "tournament_engine_version": TOURNAMENT_ENGINE_VERSION,
         "simulation_mode": resolved_simulation_mode.value,
         "as_of": result.get("as_of"),
@@ -387,6 +418,108 @@ def _resolve_match_backend(
     return "cpu_numpy"
 
 
+def _simulate_match_p3h(
+    team_a: str,
+    team_b: str,
+    *,
+    n_simulations: int,
+    random_seed: int,
+) -> dict[str, Any]:
+    goal = predict_p3h_goal_distribution(
+        team_a,
+        team_b,
+        prediction_mode=PredictionMode.PRE_MATCH.value,
+        neutral=True,
+        match_importance="major_tournament",
+    )
+    score_rows = list(goal.get("score_matrix") or [])
+    if not score_rows:
+        raise ValueError("P3H score matrix is unavailable.")
+    probabilities = np.asarray([float(row.get("probability", 0.0) or 0.0) for row in score_rows], dtype=float)
+    total_probability = float(probabilities.sum())
+    if total_probability <= 0.0:
+        raise ValueError("P3H score matrix has no positive probabilities.")
+    probabilities = probabilities / total_probability
+    scores = np.asarray(
+        [
+            [int(row.get("team_a_goals", 0)), int(row.get("team_b_goals", 0))]
+            for row in score_rows
+        ],
+        dtype=int,
+    )
+    rng = np.random.default_rng(random_seed)
+    sampled = scores[rng.choice(len(score_rows), size=n_simulations, replace=True, p=probabilities)]
+    goals_a = sampled[:, 0]
+    goals_b = sampled[:, 1]
+    total_goals = goals_a + goals_b
+    scoreline_labels = pd.Series([f"{int(a)}-{int(b)}" for a, b in sampled])
+    scoreline_counts = scoreline_labels.value_counts().head(10)
+    top_scorelines = [
+        {
+            "scoreline": scoreline,
+            "team_a_goals": int(str(scoreline).split("-", maxsplit=1)[0]),
+            "team_b_goals": int(str(scoreline).split("-", maxsplit=1)[1]),
+            "count": int(count),
+            "probability": round(float(count / n_simulations), 4),
+        }
+        for scoreline, count in scoreline_counts.items()
+    ]
+    over_under = dict(goal.get("over_under") or {})
+    analytical_top_scorelines = list(goal.get("top_scorelines") or [])
+    return {
+        "team_a": goal["team_a"],
+        "team_b": goal["team_b"],
+        "n_simulations": n_simulations,
+        "expected_goals_team_a_model": goal["expected_goals_team_a"],
+        "expected_goals_team_b_model": goal["expected_goals_team_b"],
+        "expected_goals_team_a": goal["expected_goals_team_a"],
+        "expected_goals_team_b": goal["expected_goals_team_b"],
+        "total_expected_goals": goal["total_expected_goals"],
+        "avg_goals_team_a_simulated": round(float(goals_a.mean()), 4),
+        "avg_goals_team_b_simulated": round(float(goals_b.mean()), 4),
+        "avg_total_goals_simulated": round(float(total_goals.mean()), 4),
+        "prob_team_a_win": round(float((goals_a > goals_b).mean()), 4),
+        "prob_draw": round(float((goals_a == goals_b).mean()), 4),
+        "prob_team_b_win": round(float((goals_a < goals_b).mean()), 4),
+        "prob_both_teams_score": round(float(((goals_a > 0) & (goals_b > 0)).mean()), 4),
+        "simulated_prob_over_1_5": round(float((total_goals > 1.5).mean()), 4),
+        "simulated_prob_over_2_5": round(float((total_goals > 2.5).mean()), 4),
+        "simulated_prob_over_3_5": round(float((total_goals > 3.5).mean()), 4),
+        "simulated_prob_under_2_5": round(float((total_goals < 2.5).mean()), 4),
+        "prob_over_1_5": goal.get("prob_over_1_5"),
+        "prob_over_2_5": goal.get("prob_over_2_5"),
+        "prob_over_3_5": goal.get("prob_over_3_5"),
+        "prob_under_2_5": goal.get("prob_under_2_5"),
+        "most_common_scoreline": top_scorelines[0]["scoreline"] if top_scorelines else None,
+        "most_likely_score": goal.get("most_likely_score"),
+        "top_scorelines": analytical_top_scorelines or top_scorelines,
+        "simulated_top_scorelines": top_scorelines,
+        "score_matrix": score_rows,
+        "goal_derived_1x2": goal.get("goal_derived_1x2"),
+        "goal_derived_1x2_usage": goal.get("goal_derived_1x2_usage"),
+        "over_under": over_under,
+        "over_under_model_version": goal.get("over_under_model_version"),
+        "model_name": goal.get("model_name"),
+        "model_version": P3H_MODEL_VERSION,
+        "scoreline_model_version": goal.get("scoreline_model_version"),
+        "goal_model_version": goal.get("goal_model_version"),
+        "base_poisson_model_version": goal.get("base_poisson_model_version"),
+        "p3g_source_model_version": goal.get("p3g_source_model_version"),
+        "rating_column_used": goal.get("rating_column_used"),
+        "rating_column_used_team_a": goal.get("rating_column_used_team_a"),
+        "rating_column_used_team_b": goal.get("rating_column_used_team_b"),
+        "rating_value_team_a": goal.get("rating_value_team_a"),
+        "rating_value_team_b": goal.get("rating_value_team_b"),
+        "simulation_note": (
+            "Monte Carlo match simulation sampled from the P3H stabilized scoreline matrix."
+        ),
+        "disclaimer": (
+            "Simulation outputs are probabilistic estimates, not certainties. "
+            "This simulates an individual match only, not a tournament."
+        ),
+    }
+
+
 def _simulate_world_cup_2026_teams(
     teams: pd.DataFrame,
     n_tournaments: int,
@@ -475,9 +608,9 @@ def _match_explanations(payload: dict, team_a: dict, team_b: dict) -> list[str]:
     )
     draw = _float(payload.get("prob_draw"))
     if draw is not None and draw >= 0.25:
-        bullets.append("El partido tiene probabilidad relevante de empate segun el motor Poisson auxiliar.")
+        bullets.append("El partido tiene probabilidad relevante de empate segun la capa principal v4.1/P2F.")
     if not bullets:
-        bullets.append("La prediccion auxiliar combina indice de referencia, goles esperados y motor Poisson.")
+        bullets.append("La prediccion auxiliar combina indice de referencia, goles esperados P3H y contexto disponible.")
     return bullets
 
 

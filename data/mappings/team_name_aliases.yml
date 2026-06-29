@@ -1,0 +1,23 @@
+# Manual team aliases for offline odds matching.
+# Keep this file conservative: aliases are applied deterministically, fuzzy
+# candidates are written to audit files but never auto-joined.
+aliases:
+  "Man United": "manchester united"
+  "Manchester Utd": "manchester united"
+  "Man City": "manchester city"
+  "Spurs": "tottenham"
+  "Tottenham Hotspur": "tottenham"
+  "Bayern Munich": "bayern munich"
+  "Inter Milan": "inter"
+  "AC Milan": "milan"
+  "Ath Madrid": "atletico madrid"
+  "Atl Madrid": "atletico madrid"
+  "Betis": "real betis"
+  "Sociedad": "real sociedad"
+  "Paris SG": "paris saint germain"
+  "PSG": "paris saint germain"
+  "Wolves": "wolverhampton"
+  "Newcastle Utd": "newcastle"
+  "Nott'm Forest": "nottingham forest"
+  "West Brom": "west bromwich albion"
+  "QPR": "queens park rangers"

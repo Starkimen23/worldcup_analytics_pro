@@ -69,6 +69,10 @@ export type UiPrediction = {
   methodologyDisclaimer?: string;
   modelVersion: string;
   modelLabel: string;
+  scorelineModelVersion: string;
+  scorelineModelLabel: string;
+  goalDerived1x2Usage?: string;
+  overUnder?: Record<string, number>;
   ratingSignalLabel: string;
   ratingValueA: number | null;
   ratingValueB: number | null;
@@ -288,6 +292,10 @@ export function adaptPrediction(raw?: MatchPrediction | SimulationSummary | null
     methodologyDisclaimer: raw.methodology_disclaimer,
     modelVersion: raw.model_version || "",
     modelLabel: formatModelName(raw.model_version),
+    scorelineModelVersion: raw.scoreline_model_version || raw.goal_model_version || "",
+    scorelineModelLabel: formatModelName(raw.scoreline_model_version || raw.goal_model_version),
+    goalDerived1x2Usage: raw.goal_derived_1x2_usage,
+    overUnder: raw.over_under,
     ratingSignalLabel: ratingColumnLabel(raw.rating_column_used),
     ratingValueA: toNumberOrNull(raw.rating_value_team_a),
     ratingValueB: toNumberOrNull(raw.rating_value_team_b)
@@ -485,7 +493,7 @@ export function attachGroupsToRankings(rankings: UiRankingRow[], groups: UiOffic
 
 function ratingColumnLabel(column?: string | null): string {
   if (!column) return "Senal de rating no disponible";
-  if (column === "model_score_v31") return "Indice auxiliar Poisson v3.1";
+  if (column === "model_score_v31") return "Indice base v3.1";
   if (column === "model_score_v3") return "Indice de referencia";
   if (column === "model_score_v2") return "Score de referencia";
   if (column === "ranking_score") return "Indice historico auxiliar";

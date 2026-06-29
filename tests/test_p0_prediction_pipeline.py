@@ -26,6 +26,7 @@ def test_served_payload_contract_is_structured_and_asof_safe() -> None:
         "raw_model_probs",
         "postprocessed_probs",
         "poisson_lambdas",
+        "goal_lambdas",
         "scoreline_source",
         "scoreline_matrix_source",
         "live_overlay_enabled",
@@ -35,12 +36,19 @@ def test_served_payload_contract_is_structured_and_asof_safe() -> None:
         "data_quality",
         "1x2_model_version",
         "scoreline_model_version",
+        "decision_policy",
+        "decision_policy_version",
+        "argmax_result",
     }
     assert required.issubset(payload)
     assert pd.Timestamp(payload["data_cutoff"]) < pd.Timestamp(payload["as_of"])
     assert payload["overlay_applied"] is False
     assert payload["scoreline_model_version"] is None
     assert payload["poisson_lambdas"] == {"home": None, "away": None}
+    assert payload["goal_lambdas"] == {"home": None, "away": None}
+    assert payload["decision_policy"] == "p2f_elo_conditional_draw_threshold"
+    assert payload["decision_policy_version"] == "p2f_2026_06_29"
+    assert payload["p2f_promoted_to_production"] is True
 
 
 def test_prediction_endpoint_uses_same_contract() -> None:

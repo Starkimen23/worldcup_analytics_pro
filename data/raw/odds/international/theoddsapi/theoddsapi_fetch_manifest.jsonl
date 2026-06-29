@@ -1,0 +1,1 @@
+{"endpoint": "/sports/soccer_fifa_world_cup/odds", "event_count": 16, "fetched_at_utc": "2026-06-28T18:20:12+00:00", "params": {"dateFormat": "iso", "markets": "h2h", "oddsFormat": "decimal", "regions": "us,uk,eu,au"}, "requests_remaining": "496", "requests_used": "4", "status_code": 200, "warnings": []}

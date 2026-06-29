@@ -21,5 +21,6 @@ def test_match_distribution_has_versioned_legacy_adapter() -> None:
     assert payload["contract_version"] == "match_distribution_v1"
     assert payload["prob_team_a_win"] == payload["p_home_win"]
     assert payload["poisson_lambdas"] == {"home": None, "away": None}
+    assert payload["goal_lambdas"] == {"home": None, "away": None}
     assert payload["scoreline_matrix_source"] == "unavailable"
     assert payload["data_cutoff"] < payload["as_of"]

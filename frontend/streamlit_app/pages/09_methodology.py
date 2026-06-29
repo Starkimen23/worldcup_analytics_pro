@@ -24,7 +24,7 @@ plan_badge(normalize_plan(st.session_state.get("current_plan")))
 section_header("Qué hace WC2026 Analytics Pro")
 st.write(
     "WC2026 Analytics Pro combina datos históricos de Mundiales, campos oficiales FIFA/Coca-Cola "
-    "cuando están disponibles, ratings internos, un modelo Poisson calibrado y simulación Monte Carlo "
+    "cuando están disponibles, ratings internos, v4.1/P2F, P3H y simulación Monte Carlo "
     "para explorar probabilidades de partidos y torneos."
 )
 
@@ -46,16 +46,15 @@ info_callout(
     kind="info",
 )
 
-section_header("Modelo Poisson")
+section_header("Capas de modelo")
 st.write(
-    "El modelo Poisson estima goles esperados para dos selecciones desde tasas de ataque, perfiles defensivos "
-    "y un ajuste por rating. En fifa_weighted_v2 el ajuste de rating tiene más impacto y los componentes "
-    "históricos son más suaves, por lo que la fuerza actual FIFA-heavy pesa más."
+    "v4.1/P2F sirve las probabilidades 1X2 principales. P3H estima goles esperados, marcadores probables "
+    "y Over/Under auxiliar estabilizando la senal P3G contra Poisson v3.1."
 )
 
 section_header("Simulación Monte Carlo")
 st.write(
-    "La simulación Monte Carlo muestrea miles de marcadores desde los goles esperados Poisson. "
+    "La simulación Monte Carlo muestrea miles de marcadores desde la matriz P3H. "
     "El motor de torneo usa esos marcadores para construir tablas de grupo, resolver eliminatorias "
     "y estimar probabilidades de avance por fase."
 )

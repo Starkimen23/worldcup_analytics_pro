@@ -14,7 +14,7 @@ from src.simulation.match_simulator import MonteCarloMatchSimulator
 from src.simulation.world_cup_2026 import WorldCup2026Simulator
 from src.simulation.world_cup_2026_official import OfficialWorldCup2026Simulator
 from src.prediction_modes import (
-    CANONICAL_SCORELINE_MODEL_VERSION,
+    CANONICAL_POISSON_BASELINE_MODEL_VERSION,
     PredictionMode,
     parse_prediction_mode,
 )
@@ -23,7 +23,7 @@ BASELINE_MODEL_VERSION = "baseline_v1"
 FIFA_WEIGHTED_MODEL_VERSION = "fifa_weighted_v2"
 ENSEMBLE_MODEL_VERSION = "ensemble_v3"
 ENSEMBLE_V31_MODEL_VERSION = "ensemble_v3_1"
-DEFAULT_MODEL_VERSION = CANONICAL_SCORELINE_MODEL_VERSION
+DEFAULT_MODEL_VERSION = CANONICAL_POISSON_BASELINE_MODEL_VERSION
 SUPPORTED_MODEL_VERSIONS = {BASELINE_MODEL_VERSION, FIFA_WEIGHTED_MODEL_VERSION, ENSEMBLE_MODEL_VERSION, ENSEMBLE_V31_MODEL_VERSION}
 
 BASELINE_POISSON_PARAMETERS = {

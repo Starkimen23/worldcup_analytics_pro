@@ -29,7 +29,8 @@ export const MODEL_OPTIONS = [
 
 export const DEFAULT_MODEL_VERSION = "ensemble_v3_1";
 export const MATCH_PREDICTOR_MODEL_VERSION = "v4_1_weighted_softmax_elo_form";
-export const SCORELINE_FALLBACK_MODEL_VERSION = "ensemble_v3_1";
+export const SCORELINE_MODEL_VERSION = "p3h_2026_06_29";
+export const SCORELINE_FALLBACK_MODEL_VERSION = SCORELINE_MODEL_VERSION;
 export const TOURNAMENT_MODEL_VERSION = MATCH_PREDICTOR_MODEL_VERSION;
 export const TOURNAMENT_SIMULATION_MODE = "remaining_conditional";
 

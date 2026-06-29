@@ -35,7 +35,7 @@ def test_canonical_defaults_are_explicit_by_layer() -> None:
     tournament = WorldCup2026OfficialSimulationRequest()
     assert prediction.model_version == "v4_1_weighted_softmax_elo_form"
     assert prediction.prediction_mode == PredictionMode.PRE_MATCH
-    assert match_simulation.model_version == "ensemble_v3_1"
+    assert match_simulation.model_version == "p3h_2026_06_29"
     assert tournament.model_version == "v4_1_weighted_softmax_elo_form"
     assert tournament.simulation_mode.value == "remaining_conditional"
 

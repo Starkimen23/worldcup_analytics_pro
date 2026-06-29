@@ -68,7 +68,7 @@ def _model_selector(key: str) -> str:
         index=0,
         format_func=lambda value: MODEL_LABELS[value],
         key=key,
-        help="Comparativa legacy de motores Poisson/rating; el simulador React canonico reporta v4.1 y Poisson v3.1 por separado.",
+        help="Comparativa legacy de motores Poisson/rating; el simulador React canonico reporta v4.1/P2F y P3H por separado.",
     )
 
 
@@ -251,7 +251,7 @@ render_page_header(
     "Simulador Mundial 2026",
     "Grupos oficiales, simulacion grupo por grupo, llaves y constructor de escenarios.",
 )
-pro_badge("Official groups + ensemble_v3")
+pro_badge("Official groups + v4.1/P2F + P3H")
 current_plan = normalize_plan(st.session_state.get("current_plan"))
 plan_badge(current_plan)
 

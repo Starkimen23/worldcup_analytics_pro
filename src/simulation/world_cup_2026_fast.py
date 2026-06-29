@@ -100,10 +100,13 @@ def simulate_official_world_cup_once_fast(
         bracket_slots,
         completed_results=fixed_results,
     )
+    scoreline_model_version = cache.get("scoreline_model_version") or cache["model"].model_version
     return {
         "model_version": model_version,
         "1x2_model_version": model_version if model_version in {"v4_trained_softmax_elo_form", "v4_1_weighted_softmax_elo_form"} else None,
-        "scoreline_model_version": cache["model"].model_version,
+        "scoreline_model_version": scoreline_model_version,
+        "goal_model_version": scoreline_model_version if scoreline_model_version != cache["model"].model_version else None,
+        "base_poisson_model_version": cache["model"].model_version,
         "tournament_engine_version": TOURNAMENT_ENGINE_VERSION,
         "simulation_mode": resolved_simulation_mode.value,
         "as_of": effective_as_of,
@@ -138,6 +141,7 @@ def simulate_official_world_cup_once_fast(
             "champion": bracket_result["champion"],
             "runner_up": bracket_result["runner_up"],
             "model_version": model_version,
+            "scoreline_model_version": scoreline_model_version,
             "tournament_engine_version": TOURNAMENT_ENGINE_VERSION,
             "sampling_mode": sampling_mode,
             "effective_sampling_mode": effective_sampling_mode,
@@ -210,13 +214,16 @@ def simulate_official_world_cup_monte_carlo_fast(
 
     elapsed = time.perf_counter() - start
     summary = finalize_tournament_aggregators(aggregators, n_tournaments)
+    scoreline_model_version = cache.get("scoreline_model_version") or cache["model"].model_version
     summary.update(
         {
             "n_tournaments": n_tournaments,
             "n_match_simulations": None,
             "model_version": model_version,
             "1x2_model_version": model_version if model_version in {"v4_trained_softmax_elo_form", "v4_1_weighted_softmax_elo_form"} else None,
-            "scoreline_model_version": cache["model"].model_version,
+            "scoreline_model_version": scoreline_model_version,
+            "goal_model_version": scoreline_model_version if scoreline_model_version != cache["model"].model_version else None,
+            "base_poisson_model_version": cache["model"].model_version,
             "tournament_engine_version": TOURNAMENT_ENGINE_VERSION,
             "simulation_mode": resolved_simulation_mode.value,
             "as_of": effective_as_of,
@@ -237,6 +244,7 @@ def simulate_official_world_cup_monte_carlo_fast(
                 "effective_sampling_mode": effective_sampling_mode,
                 "calibration_mode": calibration_mode,
                 "model_version": model_version,
+                "scoreline_model_version": scoreline_model_version,
                 "cache_size": len(cache["packages"]),
                 "max_goals": max_goals,
                 "n_match_simulations_note": "n_match_simulations not used by fast analytical engine",

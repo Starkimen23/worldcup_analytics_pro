@@ -1,0 +1,79 @@
+{
+  "model_name": "p2b_v4_1_dirichlet_calibration",
+  "generated_at": "2026-06-29T01:18:17+00:00",
+  "fit_split": "validation",
+  "selection_metric": "validation_log_loss_then_ece_then_abs_draw_gap",
+  "selected_l2": 0.0,
+  "approval_targets": {
+    "test_abs_draw_gap_max": 0.02,
+    "test_draw_f1_min": 0.28,
+    "test_ece_max": 0.019,
+    "test_log_loss_not_worse_than_v4_1": true
+  },
+  "p2b_dirichlet_approved": false,
+  "promote_to_production": false,
+  "diagnostic_only": true,
+  "reason": "Dirichlet calibration is not approved; failed checks: test_draw_f1_ok.",
+  "selected_calibrator": {
+    "l2": 0.0,
+    "matrix": [
+      [
+        0.7074152934209316,
+        0.39507730446399575,
+        -0.10248855885594856
+      ],
+      [
+        0.3145201070365712,
+        0.6343496846858199,
+        0.05112532869155045
+      ],
+      [
+        -0.0961573759260575,
+        0.3598960574659035,
+        0.7362541107766604
+      ]
+    ],
+    "bias": [
+      0.06701134039170042,
+      0.3025258270753461,
+      -0.36953587006166627
+    ],
+    "optimizer_success": true
+  },
+  "baseline_test": {
+    "split": "test",
+    "l2": null,
+    "accuracy": 0.591048,
+    "balanced_accuracy": 0.520411,
+    "macro_f1": 0.512078,
+    "draw_f1": 0.226667,
+    "draw_precision": 0.304387,
+    "draw_recall": 0.180563,
+    "predicted_draw_rate": 0.136971,
+    "actual_draw_rate": 0.230901,
+    "log_loss": 0.88095,
+    "ece": 0.019664,
+    "draw_calibration_gap": 0.057899,
+    "abs_draw_calibration_gap": 0.057899
+  },
+  "dirichlet_test": {
+    "split": "test",
+    "l2": 0.0,
+    "accuracy": 0.601349,
+    "balanced_accuracy": 0.500258,
+    "macro_f1": 0.440022,
+    "draw_f1": 0.0,
+    "draw_precision": 0.0,
+    "draw_recall": 0.0,
+    "predicted_draw_rate": 0.0,
+    "actual_draw_rate": 0.230901,
+    "log_loss": 0.869694,
+    "ece": 0.008479,
+    "draw_calibration_gap": -0.007691,
+    "abs_draw_calibration_gap": 0.007691
+  },
+  "test_abs_draw_gap_ok": true,
+  "test_draw_f1_ok": false,
+  "test_ece_ok": true,
+  "test_log_loss_not_worse": true
+}

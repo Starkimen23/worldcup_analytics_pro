@@ -68,7 +68,7 @@ model_version = st.selectbox(
 )
 info_callout(
     "Versión de modelo",
-    "Pantalla legacy de motores Poisson/rating; no representa por si sola el pipeline hibrido v4.1 + Poisson v3.1 del producto React.",
+    "Pantalla legacy de motores Poisson/rating; no representa por si sola el pipeline hibrido v4.1/P2F + P3H del producto React.",
     kind="info",
 )
 

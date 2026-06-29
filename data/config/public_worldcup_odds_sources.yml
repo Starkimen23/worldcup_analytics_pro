@@ -1,0 +1,50 @@
+sources:
+  - name: footiqo_world_cup
+    base_url: "https://www.footiqo.com/"
+    allowed_modes:
+      - direct_download
+      - html_table
+      - manual_export
+      - playwright_render
+    requires_login: false
+    requires_api_key: false
+    robots_required: true
+    enabled: true
+    notes: "Prefer CSV/XLSX exports; use HTML tables only if public and allowed."
+  - name: football_data_world_cup_xlsx
+    base_url: "https://www.football-data.co.uk/"
+    allowed_modes:
+      - direct_download
+      - manual_export
+    requires_login: false
+    requires_api_key: false
+    robots_required: true
+    enabled: true
+    notes: "Only accept World Cup or international files/sheets; domestic leagues remain sandbox-only."
+  - name: kaggle_manual
+    base_url: "https://www.kaggle.com/datasets"
+    allowed_modes:
+      - manual_export
+    requires_login: true
+    requires_api_key: false
+    robots_required: false
+    enabled: true
+    notes: "Manual browser download/import only; do not require Kaggle CLI or private credentials."
+  - name: betexplorer_public_manual
+    base_url: "https://www.betexplorer.com/"
+    allowed_modes:
+      - manual_export
+    requires_login: false
+    requires_api_key: false
+    robots_required: true
+    enabled: true
+    notes: "Use only public pages without login, captcha, or anti-bot blocks; manual export preferred."
+  - name: oddsportal_public_manual
+    base_url: "https://www.oddsportal.com/"
+    allowed_modes:
+      - manual_export
+    requires_login: false
+    requires_api_key: false
+    robots_required: true
+    enabled: true
+    notes: "Use only public pages without login, captcha, or anti-bot blocks; no bypass."

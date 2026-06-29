@@ -53,6 +53,10 @@ class MatchDistribution:
                     "home": self.expected_goals_home,
                     "away": self.expected_goals_away,
                 },
+                "goal_lambdas": {
+                    "home": self.expected_goals_home,
+                    "away": self.expected_goals_away,
+                },
                 "score_matrix": self.scoreline_matrix,
                 "scoreline_matrix_source": self.scoreline_source,
                 "data_cutoff": self.sources.get("data_cutoff"),

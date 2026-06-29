@@ -27,8 +27,8 @@ app = FastAPI(
     title="Copa del Mundo 2026 API",
     version=APP_VERSION,
     description=(
-        "API for Draft Analytica v4 match probabilities, auxiliary Poisson v3.1 "
-        "scorelines and World Cup 2026 tournament simulations."
+        "API for Draft Analytica v4.1/P2F match probabilities, P3H scorelines "
+        "and World Cup 2026 tournament simulations."
     ),
 )
 

@@ -1,0 +1,197 @@
+{
+  "model_name": "xgboost_1x2_challenger",
+  "generated_at": "2026-06-29T00:27:15+00:00",
+  "xgboost_version": "3.3.0",
+  "feature_store": "data/processed/v4/match_feature_store_asof.csv",
+  "feature_names": [
+    "elo_diff",
+    "form_points_diff",
+    "form_goal_diff",
+    "opponent_elo_diff",
+    "rest_diff",
+    "is_neutral",
+    "is_friendly",
+    "is_qualifier",
+    "is_major_tournament"
+  ],
+  "forbidden_feature_tokens": [
+    "odds",
+    "bookmaker",
+    "market_prob",
+    "market_price",
+    "price",
+    "opening",
+    "closing",
+    "result",
+    "score",
+    "y_true"
+  ],
+  "split_policy": {
+    "train": "year < 2010",
+    "validation": "2010 <= year < 2018",
+    "test": "year >= 2018"
+  },
+  "split_summary": [
+    {
+      "split": "train",
+      "rows": 33588,
+      "min_year": 1872,
+      "max_year": 2009,
+      "class_counts": {
+        "home_win": 16645,
+        "draw": 7564,
+        "away_win": 9379
+      }
+    },
+    {
+      "split": "validation",
+      "rows": 7709,
+      "min_year": 2010,
+      "max_year": 2017,
+      "class_counts": {
+        "home_win": 3693,
+        "draw": 1800,
+        "away_win": 2216
+      }
+    },
+    {
+      "split": "test",
+      "rows": 8174,
+      "min_year": 2018,
+      "max_year": 2026,
+      "class_counts": {
+        "home_win": 3910,
+        "draw": 1886,
+        "away_win": 2378
+      }
+    }
+  ],
+  "class_weights": {
+    "home_win": 0.672634,
+    "draw": 1.480169,
+    "away_win": 1.193731
+  },
+  "temperature_scaling": {
+    "method": "temperature_scaling_grid_search_on_validation_log_loss",
+    "temperature": 1.0,
+    "grid": [
+      {
+        "temperature": 0.6,
+        "log_loss": 0.960573,
+        "ece": 0.055999,
+        "abs_draw_calibration_gap": 0.064811
+      },
+      {
+        "temperature": 0.7,
+        "log_loss": 0.942079,
+        "ece": 0.029978,
+        "abs_draw_calibration_gap": 0.071867
+      },
+      {
+        "temperature": 0.8,
+        "log_loss": 0.933129,
+        "ece": 0.023095,
+        "abs_draw_calibration_gap": 0.0775
+      },
+      {
+        "temperature": 0.9,
+        "log_loss": 0.929708,
+        "ece": 0.026516,
+        "abs_draw_calibration_gap": 0.08203
+      },
+      {
+        "temperature": 1.0,
+        "log_loss": 0.929579,
+        "ece": 0.033961,
+        "abs_draw_calibration_gap": 0.0857
+      },
+      {
+        "temperature": 1.1,
+        "log_loss": 0.931434,
+        "ece": 0.050583,
+        "abs_draw_calibration_gap": 0.088692
+      },
+      {
+        "temperature": 1.2,
+        "log_loss": 0.934479,
+        "ece": 0.06886,
+        "abs_draw_calibration_gap": 0.091148
+      },
+      {
+        "temperature": 1.35,
+        "log_loss": 0.940245,
+        "ece": 0.08557,
+        "abs_draw_calibration_gap": 0.094053
+      },
+      {
+        "temperature": 1.5,
+        "log_loss": 0.946634,
+        "ece": 0.094268,
+        "abs_draw_calibration_gap": 0.096253
+      },
+      {
+        "temperature": 1.75,
+        "log_loss": 0.95741,
+        "ece": 0.101252,
+        "abs_draw_calibration_gap": 0.098837
+      },
+      {
+        "temperature": 2.0,
+        "log_loss": 0.967554,
+        "ece": 0.115413,
+        "abs_draw_calibration_gap": 0.100521
+      },
+      {
+        "temperature": 2.25,
+        "log_loss": 0.976762,
+        "ece": 0.126749,
+        "abs_draw_calibration_gap": 0.101634
+      },
+      {
+        "temperature": 2.5,
+        "log_loss": 0.985004,
+        "ece": 0.135999,
+        "abs_draw_calibration_gap": 0.102375
+      },
+      {
+        "temperature": 2.75,
+        "log_loss": 0.99235,
+        "ece": 0.143674,
+        "abs_draw_calibration_gap": 0.102868
+      },
+      {
+        "temperature": 3.0,
+        "log_loss": 0.998899,
+        "ece": 0.150133,
+        "abs_draw_calibration_gap": 0.103192
+      }
+    ]
+  },
+  "params": {
+    "objective": "multi:softprob",
+    "num_class": 3,
+    "eval_metric": "mlogloss",
+    "eta": 0.045,
+    "max_depth": 3,
+    "min_child_weight": 8,
+    "subsample": 0.82,
+    "colsample_bytree": 0.9,
+    "lambda": 2.0,
+    "alpha": 0.12,
+    "tree_method": "hist",
+    "seed": 20260628,
+    "verbosity": 0
+  },
+  "best_iteration": 181,
+  "best_score": 0.9293448710663106,
+  "diagnostic_only": true,
+  "promote_to_production": false,
+  "xgb_better_than_v4_1": false,
+  "xgb_shadow_approved": false,
+  "promote_to_shadow": false,
+  "reason": "XGBoost is not clearly better than v4.1; failed checks: better_log_loss_test, better_or_similar_ece_test, lower_draw_calibration_gap_test.",
+  "better_log_loss_test": false,
+  "better_or_similar_ece_test": false,
+  "lower_draw_calibration_gap_test": false,
+  "draw_f1_not_strongly_worse_test": true
+}

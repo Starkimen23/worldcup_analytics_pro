@@ -1,8 +1,8 @@
 """V4 softmax match prediction service.
 
 This service powers the v4_trained_softmax_elo_form candidate model.
-It does not generate score matrices. For scorelines/heatmaps, the app can
-reuse the Poisson v3.1 payload as a fallback while v4 supplies 1X2 probabilities.
+It does not generate score matrices. P3H attaches scorelines, heatmaps and
+totals downstream while v4.1/P2F supplies served 1X2 probabilities.
 """
 
 from __future__ import annotations
@@ -28,6 +28,12 @@ V4_MODEL_NAME = "WeightedSoftmaxEloFormModel"
 V4_LEGACY_MODEL_NAME = "SoftmaxEloFormModel"
 SUPPORTED_V4_MODEL_VERSIONS = {V4_MODEL_VERSION, V4_LEGACY_MODEL_VERSION}
 LABELS = ["home_win", "draw", "away_win"]
+P2F_DECISION_POLICY = "p2f_elo_conditional_draw_threshold"
+P2F_DECISION_POLICY_VERSION = "p2f_2026_06_29"
+P2F_CLOSE_ELO_CUTOFF = 50.0
+P2F_MEDIUM_ELO_CUTOFF = 150.0
+P2F_CLOSE_DRAW_THRESHOLD = 0.325
+P2F_MEDIUM_DRAW_THRESHOLD = 0.375
 
 FEATURE_ORDER = [
     "elo_diff",
@@ -125,9 +131,13 @@ def predict_match_v4(
     if live_overlay["applied"]:
         probability_mode = f"{probability_mode}_wc2026_live_overlay"
 
-    pred_idx = int(np.argmax(probs))
+    decision = _decision_from_probs(probs, features_ab["elo_gap"], resolved_model_version)
+    pred_idx = int(decision["pred_idx"])
+    argmax_idx = int(decision["argmax_idx"])
+    selected_confidence = float(probs[pred_idx])
+    argmax_confidence = float(probs[argmax_idx])
     draw_risk = _draw_risk(float(probs[1]))
-    uncertainty = _uncertainty_label(float(probs.max()), abs(float(features_ab["elo_gap"])))
+    uncertainty = _uncertainty_label(selected_confidence, abs(float(features_ab["elo_gap"])))
     feature_summary = _feature_summary(features_ab, team_a, team_b)
     if live_overlay["applied"]:
         feature_summary.insert(0, _live_overlay_summary(live_overlay, team_a, team_b))
@@ -140,7 +150,16 @@ def predict_match_v4(
         "prob_team_b_win": round(float(probs[2]), 4),
         "predicted_result": LABELS[pred_idx],
         "prediction_label": _prediction_label(LABELS[pred_idx], team_a, team_b),
-        "confidence": round(float(probs.max()), 4),
+        "confidence": round(selected_confidence, 4),
+        "argmax_result": LABELS[argmax_idx],
+        "argmax_label": _prediction_label(LABELS[argmax_idx], team_a, team_b),
+        "argmax_confidence": round(argmax_confidence, 4),
+        "decision_policy": decision["decision_policy"],
+        "decision_policy_version": decision["decision_policy_version"],
+        "decision_rule": decision["decision_rule"],
+        "decision_elo_segment": decision["decision_elo_segment"],
+        "decision_draw_threshold": decision["decision_draw_threshold"],
+        "p2f_promoted_to_production": bool(decision["p2f_promoted_to_production"]),
         "draw_risk": draw_risk,
         "uncertainty_label": uncertainty,
         "model_name": state["model_name"],
@@ -640,6 +659,58 @@ def _prediction_label(predicted_result: str, team_a: str, team_b: str) -> str:
     return "Empate"
 
 
+def _decision_from_probs(probs: np.ndarray, elo_gap: float, model_version: str) -> dict[str, Any]:
+    """Apply the production decision layer without mutating probabilities."""
+    values = np.asarray(probs, dtype=float)
+    if values.shape != (3,):
+        raise ValueError("v4 decision layer expects exactly three 1X2 probabilities.")
+
+    argmax_idx = int(np.argmax(values))
+    if model_version != V4_MODEL_VERSION:
+        return {
+            "pred_idx": argmax_idx,
+            "argmax_idx": argmax_idx,
+            "decision_policy": "argmax",
+            "decision_policy_version": None,
+            "decision_rule": "argmax",
+            "decision_elo_segment": None,
+            "decision_draw_threshold": None,
+            "p2f_promoted_to_production": False,
+        }
+
+    abs_elo_gap = abs(float(elo_gap))
+    if abs_elo_gap < P2F_CLOSE_ELO_CUTOFF:
+        segment = "close"
+        draw_threshold = P2F_CLOSE_DRAW_THRESHOLD
+    elif abs_elo_gap < P2F_MEDIUM_ELO_CUTOFF:
+        segment = "medium"
+        draw_threshold = P2F_MEDIUM_DRAW_THRESHOLD
+    else:
+        segment = "lopsided"
+        draw_threshold = None
+
+    if draw_threshold is None:
+        pred_idx = argmax_idx
+        rule = "argmax_lopsided"
+    elif float(values[1]) >= draw_threshold:
+        pred_idx = 1
+        rule = "draw_threshold_met"
+    else:
+        pred_idx = 0 if float(values[0]) >= float(values[2]) else 2
+        rule = "home_away_argmax_after_draw_gate"
+
+    return {
+        "pred_idx": pred_idx,
+        "argmax_idx": argmax_idx,
+        "decision_policy": P2F_DECISION_POLICY,
+        "decision_policy_version": P2F_DECISION_POLICY_VERSION,
+        "decision_rule": rule,
+        "decision_elo_segment": segment,
+        "decision_draw_threshold": draw_threshold,
+        "p2f_promoted_to_production": True,
+    }
+
+
 def _methodology_note(model_version: str) -> str:
     if model_version == V4_MODEL_VERSION:
         return (
@@ -647,7 +718,8 @@ def _methodology_note(model_version: str) -> str:
             "con Elo dinamico, forma reciente, fuerza de rivales, descanso y tipo de partido. "
             "V4.1 usa perdida ponderada para reducir sesgo home/draw y temperatura de validacion "
             "para mantener calibracion. Para partidos neutrales usa simetrizacion para evitar "
-            "sesgo por orden de equipos."
+            "sesgo por orden de equipos. La clase servida usa la politica P2F de threshold de "
+            "empate condicional por brecha Elo; las probabilidades no se modifican."
         )
     return (
         "Modelo Draft Analytica v4 entrenado sobre partidos internacionales historicos con Elo "

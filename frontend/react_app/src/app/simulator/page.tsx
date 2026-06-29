@@ -18,8 +18,8 @@ import { BarChartCard } from "@/components/charts/BarChartCard";
 import { BracketView } from "@/components/tournament/BracketView";
 import { BrandWatermark } from "@/components/brand/BrandWatermark";
 import {
+  DEFAULT_MODEL_VERSION,
   MATCH_PREDICTOR_MODEL_VERSION,
-  SCORELINE_FALLBACK_MODEL_VERSION,
   TOURNAMENT_SIMULATION_MODE
 } from "@/lib/constants";
 import {
@@ -190,7 +190,7 @@ export default function SimulatorPage() {
           n_tournaments: config.nTournaments,
           n_match_simulations: config.nMatchSimulations,
           random_seed: config.randomSeed,
-          model_version: SCORELINE_FALLBACK_MODEL_VERSION
+          model_version: DEFAULT_MODEL_VERSION
         }, controller.signal);
         setSummaryRaw(fallbackPayload);
         setUsedFallbackEndpoint(true);
@@ -268,7 +268,7 @@ export default function SimulatorPage() {
       <BrandWatermark variant="badge" />
 
       <Alert title="Modelo activo" kind="info">
-  El simulador combina v4.1 para probabilidades 1X2 con Poisson v3.1 para lambdas y marcadores auxiliares. Los resultados completados se fijan en modo condicional.
+  El simulador combina v4.1 draw-recalibrated/P2F para probabilidades 1X2 con P3H para lambdas, marcadores y Over/Under auxiliares. Los resultados completados se fijan en modo condicional.
 </Alert>
 
       <Alert title="Como leer esta simulacion" kind="info">
@@ -285,7 +285,7 @@ export default function SimulatorPage() {
 <div className="grid gap-4 md:grid-cols-3">
   <MetricCard title="Grupos oficiales" value={groups.length || "No disponible"} subtitle="A-L, 4 selecciones por grupo" />
   <MetricCard title="Partidos de grupo" value={fixtures.length || "No disponible"} subtitle="72 cruces generados desde los grupos oficiales" />
-  <MetricCard title="Modelo de torneo" value="v4.1 + Poisson v3.1" subtitle="Sistema híbrido con capas identificadas" />
+  <MetricCard title="Modelo de torneo" value="v4.1/P2F + P3H" subtitle="Sistema híbrido con capas identificadas" />
 </div>
 
       <Tabs tabs={tabs} active={active} onChange={setActive} className="sticky top-20 z-20" />

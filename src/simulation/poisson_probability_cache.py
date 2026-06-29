@@ -11,6 +11,7 @@ import pandas as pd
 
 from src.fifa_ranking import normalize_team_name_for_fifa_merge
 from src.match_distribution import MatchDistribution
+from src.prediction_modes import CANONICAL_GOAL_MODEL_VERSION, CANONICAL_POISSON_BASELINE_MODEL_VERSION
 from src.simulation.fifa_dominance_calibration import (
     adjust_lambdas_for_competitive_gap,
     build_competitive_gap_lookup,
@@ -20,6 +21,8 @@ from src.simulation.fifa_dominance_calibration import (
 from src.simulation.knockout_probabilities import compute_knockout_advance_probabilities
 
 V4_PROBABILITY_MODEL_VERSIONS = {"v4_trained_softmax_elo_form", "v4_1_weighted_softmax_elo_form"}
+P3H_SCORELINE_MODEL_VERSIONS = {CANONICAL_GOAL_MODEL_VERSION}
+GOAL_DERIVED_1X2_USAGE = "diagnostic_only_not_principal"
 
 
 def poisson_score_matrix(
@@ -115,8 +118,8 @@ def build_match_probability_cache(
     from backend.services.model_service import get_poisson_model_for_mode, load_team_model_ratings
 
     poisson_model_version = (
-        "ensemble_v3_1"
-        if model_version in V4_PROBABILITY_MODEL_VERSIONS
+        CANONICAL_POISSON_BASELINE_MODEL_VERSION
+        if model_version in V4_PROBABILITY_MODEL_VERSIONS or _uses_p3h_goal_model(model_version)
         else model_version
     )
     model = get_poisson_model_for_mode(poisson_model_version, prediction_mode=prediction_mode)
@@ -138,6 +141,11 @@ def build_match_probability_cache(
         "prediction_mode": prediction_mode,
         "as_of": as_of,
         "model": model,
+        "scoreline_model_version": (
+            CANONICAL_GOAL_MODEL_VERSION
+            if model_version in V4_PROBABILITY_MODEL_VERSIONS or _uses_p3h_goal_model(model_version)
+            else model.model_version
+        ),
         "team_strengths": {},
         "ratings_df": ratings_df,
         "ratings_lookup": build_competitive_gap_lookup(ratings_df),
@@ -178,20 +186,77 @@ def _compute_and_store(cache: dict[str, Any], team_a: str, team_b: str) -> None:
         expected["team_b"],
         cache.get("ratings_lookup", {}),
     )
+    lambda_a = expected["expected_goals_team_a"]
+    lambda_b = expected["expected_goals_team_b"]
+    scoreline_model_version = model.model_version
+    goal_model_version = None
+    scoreline_source = f"poisson_{model.model_version}"
+    goal_payload: dict[str, Any] | None = None
+    if _uses_p3h_goal_model(str(cache.get("requested_model_version") or "")):
+        try:
+            from backend.services.p3h_goal_service import predict_p3h_goal_distribution
+
+            goal_payload = predict_p3h_goal_distribution(
+                expected["team_a"],
+                expected["team_b"],
+                prediction_mode=str(cache.get("prediction_mode") or "pre_match"),
+                as_of=cache.get("as_of"),
+                neutral=True,
+                match_importance="major_tournament",
+                max_goals=int(cache.get("max_goals", 10)),
+            )
+            lambda_a = float(goal_payload["expected_goals_team_a"])
+            lambda_b = float(goal_payload["expected_goals_team_b"])
+            scoreline_model_version = str(goal_payload.get("scoreline_model_version") or CANONICAL_GOAL_MODEL_VERSION)
+            goal_model_version = goal_payload.get("goal_model_version")
+            scoreline_source = str(goal_payload.get("scoreline_matrix_source") or "p3h_stabilized_lambda_model")
+        except Exception as error:
+            goal_payload = {
+                "warnings": [
+                    {
+                        "code": "p3h_tournament_cache_fallback",
+                        "severity": "medium",
+                        "message": f"P3H cache build failed; Poisson v3.1 used: {type(error).__name__}.",
+                    }
+                ]
+            }
     package = compute_match_probability_package(
         expected["team_a"],
         expected["team_b"],
-        expected["expected_goals_team_a"],
-        expected["expected_goals_team_b"],
+        lambda_a,
+        lambda_b,
         max_goals=int(cache.get("max_goals", 10)),
         competitive_gap=competitive_gap,
         calibration_mode=str(cache.get("calibration_mode", "fifa_strict")),
     )
+    if goal_payload and goal_payload.get("score_matrix"):
+        package = _replace_score_matrix(
+            package,
+            _matrix_from_score_rows(goal_payload["score_matrix"], max_goals=int(cache.get("max_goals", 10))),
+            competitive_gap=competitive_gap,
+            calibration_mode=str(cache.get("calibration_mode", "fifa_strict")),
+        )
+    package["scoreline_model_version"] = scoreline_model_version
+    package["goal_model_version"] = goal_model_version
+    package["base_poisson_model_version"] = model.model_version
+    package["scoreline_matrix_source"] = scoreline_source
+    package["goal_derived_1x2"] = {
+        "home_win": round(float(package["team_a_win_probability"]), 6),
+        "draw": round(float(package["draw_probability"]), 6),
+        "away_win": round(float(package["team_b_win_probability"]), 6),
+    }
+    package["goal_derived_1x2_usage"] = GOAL_DERIVED_1X2_USAGE
+    if goal_payload:
+        package["goal_warnings"] = list(goal_payload.get("warnings") or [])
+        package["over_under"] = goal_payload.get("over_under")
+        package["p3h_parameters"] = goal_payload.get("p3h_parameters")
     package["requested_model_version"] = cache.get("requested_model_version")
     package["prediction_mode"] = cache.get("prediction_mode")
     package["as_of"] = cache.get("as_of")
     if cache.get("requested_model_version") in V4_PROBABILITY_MODEL_VERSIONS:
         package = _apply_v4_probabilities_to_score_matrix(package)
+        if scoreline_source.startswith("p3h"):
+            package["scoreline_matrix_source"] = f"{scoreline_source}_reweighted_to_v4_1x2"
     package["rating_value_team_a"] = expected.get("rating_value_team_a")
     package["rating_value_team_b"] = expected.get("rating_value_team_b")
     package["rating_column_used"] = expected.get("rating_column_used")
@@ -229,12 +294,19 @@ def _compute_and_store(cache: dict[str, Any], team_a: str, team_b: str) -> None:
                 package["flattened_probabilities"],
             )
         ],
-        scoreline_source=f"poisson_{model.model_version}_reweighted_1x2",
+        scoreline_source=str(package.get("scoreline_matrix_source") or f"poisson_{model.model_version}"),
         knockout_advance_probs=package["advance_probabilities"],
         features={"competitive_gap": competitive_gap},
         sources={
             "1x2_model_version": cache.get("requested_model_version"),
-            "scoreline_model_version": model.model_version,
+            "scoreline_model_version": package.get("scoreline_model_version"),
+            "goal_model_version": package.get("goal_model_version"),
+            "base_poisson_model_version": package.get("base_poisson_model_version"),
+            "scoreline_matrix_source": package.get("scoreline_matrix_source"),
+            "goal_derived_1x2": package.get("goal_derived_1x2"),
+            "goal_derived_1x2_usage": package.get("goal_derived_1x2_usage"),
+            "over_under": package.get("over_under"),
+            "p3h_parameters": package.get("p3h_parameters"),
             "data_cutoff": cache.get("as_of"),
         },
         postprocessed_probs={
@@ -244,6 +316,66 @@ def _compute_and_store(cache: dict[str, Any], team_a: str, team_b: str) -> None:
         },
     ).to_dict()
     cache["packages"][_cache_key(team_a, team_b)] = package
+
+
+def _uses_p3h_goal_model(model_version: str) -> bool:
+    return str(model_version) in P3H_SCORELINE_MODEL_VERSIONS or str(model_version) in V4_PROBABILITY_MODEL_VERSIONS
+
+
+def _matrix_from_score_rows(rows: list[dict[str, Any]], *, max_goals: int) -> np.ndarray:
+    matrix = np.zeros((max_goals + 1, max_goals + 1), dtype=float)
+    for row in rows:
+        goals_a = int(row.get("team_a_goals", 0))
+        goals_b = int(row.get("team_b_goals", 0))
+        if 0 <= goals_a <= max_goals and 0 <= goals_b <= max_goals:
+            matrix[goals_a, goals_b] += float(row.get("probability", 0.0) or 0.0)
+    total = float(matrix.sum())
+    if total <= 0.0:
+        return np.full((max_goals + 1, max_goals + 1), 1 / ((max_goals + 1) ** 2))
+    return matrix / total
+
+
+def _replace_score_matrix(
+    package: dict[str, Any],
+    matrix: np.ndarray,
+    *,
+    competitive_gap: dict[str, Any] | None,
+    calibration_mode: str,
+) -> dict[str, Any]:
+    adjusted = np.asarray(matrix, dtype=float)
+    total = float(adjusted.sum())
+    adjusted = adjusted / total if total > 0.0 else adjusted
+    if competitive_gap:
+        adjusted = calibrate_scoreline_distribution(
+            adjusted,
+            competitive_gap,
+            favorite_side=str(competitive_gap.get("favorite_side") or "team_a"),
+            calibration_mode=calibration_mode,
+        )
+    total = float(adjusted.sum())
+    if total <= 0.0:
+        adjusted = np.full_like(adjusted, 1 / adjusted.size, dtype=float)
+    else:
+        adjusted = adjusted / total
+    max_goals = int(adjusted.shape[0] - 1)
+    pairs = np.asarray(list(product(range(max_goals + 1), repeat=2)), dtype=np.int16)
+    probabilities = adjusted.reshape(-1)
+    probabilities = probabilities / probabilities.sum()
+    team_a_goals = pairs[:, 0]
+    team_b_goals = pairs[:, 1]
+    top_index = int(np.argmax(probabilities))
+    most_likely = pairs[top_index]
+    package["score_matrix"] = adjusted
+    package["flattened_scores"] = pairs
+    package["flattened_probabilities"] = probabilities
+    package["cumulative_probabilities"] = probabilities.cumsum()
+    package["team_a_win_probability"] = round(float(probabilities[team_a_goals > team_b_goals].sum()), 6)
+    package["draw_probability"] = round(float(probabilities[team_a_goals == team_b_goals].sum()), 6)
+    package["team_b_win_probability"] = round(float(probabilities[team_a_goals < team_b_goals].sum()), 6)
+    package["most_likely_scoreline"] = f"{int(most_likely[0])}-{int(most_likely[1])}"
+    package["max_goals"] = max_goals
+    package.setdefault("lambda_adjustment", {})["score_matrix_base"] = "p3h_stabilized_lambda_model"
+    return package
 
 
 def _cache_key(team_a: str, team_b: str) -> tuple[str, str]:
@@ -300,7 +432,7 @@ def _poisson_pmf(goals: int, expected_goals: float) -> float:
 
 
 def _apply_v4_probabilities_to_score_matrix(package: dict[str, Any]) -> dict[str, Any]:
-    """Use Draft Analytica v4 1X2 probabilities while preserving Poisson scorelines."""
+    """Use Draft Analytica v4 1X2 probabilities while preserving scoreline shape."""
     from backend.services.v4_prediction_service import predict_match_v4
 
     try:
@@ -343,13 +475,21 @@ def _apply_v4_probabilities_to_score_matrix(package: dict[str, Any]) -> dict[str
 
     package["flattened_probabilities"] = probs
     package["cumulative_probabilities"] = probs.cumsum()
+    max_goals = int(package.get("max_goals", 10))
+    matrix = np.zeros((max_goals + 1, max_goals + 1), dtype=float)
+    for score, probability in zip(scores, probs):
+        matrix[int(score[0]), int(score[1])] = float(probability)
+    package["score_matrix"] = matrix
+    top_index = int(np.argmax(probs))
+    most_likely = scores[top_index]
+    package["most_likely_scoreline"] = f"{int(most_likely[0])}-{int(most_likely[1])}"
     package["team_a_win_probability"] = round(target["team_a_win"], 6)
     package["draw_probability"] = round(target["draw"], 6)
     package["team_b_win_probability"] = round(target["team_b_win"], 6)
     package["model_version"] = v4.get("model_version", "v4_1_weighted_softmax_elo_form")
     package["probability_source"] = "draft_analytica_v4_1x2"
     package["v4_temperature"] = v4.get("temperature")
-    package["v4_confidence"] = v4.get("confidence")
+    package["v4_argmax_confidence"] = v4.get("argmax_confidence")
     package["v4_uncertainty_label"] = v4.get("uncertainty_label")
 
     return package

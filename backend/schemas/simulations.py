@@ -3,6 +3,7 @@
 from pydantic import BaseModel
 
 from src.prediction_modes import (
+    CANONICAL_POISSON_BASELINE_MODEL_VERSION,
     CANONICAL_SCORELINE_MODEL_VERSION,
     CANONICAL_TOURNAMENT_MODEL_VERSION,
     CANONICAL_TOURNAMENT_SIMULATION_MODE,
@@ -23,7 +24,7 @@ class WorldCup2026SimulationRequest(BaseModel):
     n_tournaments: int = 100
     n_match_simulations: int = 500
     random_seed: int = 42
-    model_version: str = CANONICAL_SCORELINE_MODEL_VERSION
+    model_version: str = CANONICAL_POISSON_BASELINE_MODEL_VERSION
 
 
 class WorldCup2026OfficialSimulationRequest(BaseModel):
@@ -64,4 +65,4 @@ class WorldCup2026CustomSimulationRequest(BaseModel):
     n_tournaments: int = 100
     n_match_simulations: int = 500
     random_seed: int = 42
-    model_version: str = CANONICAL_SCORELINE_MODEL_VERSION
+    model_version: str = CANONICAL_POISSON_BASELINE_MODEL_VERSION

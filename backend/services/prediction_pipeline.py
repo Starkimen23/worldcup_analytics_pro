@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from backend.services.model_service import get_poisson_model_for_mode
+from backend.services.p3h_goal_service import GOAL_DERIVED_1X2_USAGE, predict_p3h_goal_distribution
 from backend.services.v4_prediction_service import (
     SUPPORTED_V4_MODEL_VERSIONS,
     V4_MODEL_VERSION,
@@ -52,38 +52,44 @@ def predict_match_distribution(
         live_overlay_enabled=live_overlay_enabled,
     )
     warnings = list(v4.get("warnings") or [])
-    poisson_payload: dict[str, Any] | None = None
+    goal_payload: dict[str, Any] | None = None
 
     if mode == PredictionMode.HISTORICAL_REPLAY_ASOF:
         warnings.append(
             {
-                "code": "temporal_poisson_unavailable",
+                "code": "temporal_goal_model_unavailable",
                 "severity": "medium",
                 "message": (
-                    "Scorelines are omitted in historical replay because v3.1 has no "
-                    "point-in-time historical ratings snapshot."
+                    "Scorelines are omitted in historical replay because the production "
+                    "P3H goal layer has no point-in-time goal-model artifact snapshot."
                 ),
             }
         )
     else:
-        poisson_model = get_poisson_model_for_mode(
-            CANONICAL_SCORELINE_MODEL_VERSION,
+        goal_payload = predict_p3h_goal_distribution(
+            team_a,
+            team_b,
             prediction_mode=mode.value,
+            as_of=as_of,
+            neutral=neutral,
+            match_importance=match_importance,
         )
-        poisson_payload = poisson_model.predict(team_a, team_b)
+        warnings.extend(goal_payload.get("warnings") or [])
 
-    score_matrix = list(poisson_payload.get("score_matrix", [])) if poisson_payload else []
-    expected_a = poisson_payload.get("expected_goals_team_a") if poisson_payload else None
-    expected_b = poisson_payload.get("expected_goals_team_b") if poisson_payload else None
-    scoreline_model = poisson_payload.get("model_version") if poisson_payload else None
+    score_matrix = list(goal_payload.get("score_matrix", [])) if goal_payload else []
+    expected_a = goal_payload.get("expected_goals_team_a") if goal_payload else None
+    expected_b = goal_payload.get("expected_goals_team_b") if goal_payload else None
+    scoreline_model = goal_payload.get("scoreline_model_version") if goal_payload else None
+    goal_model = goal_payload.get("goal_model_version") if goal_payload else None
     scoreline_source = (
-        f"poisson_{scoreline_model}"
+        goal_payload.get("scoreline_matrix_source") or f"p3h_{scoreline_model}"
         if scoreline_model
-        else "unavailable_asof_no_temporal_poisson_snapshot"
+        else "unavailable_asof_no_temporal_goal_model_snapshot"
     )
     sources = {
         "1x2_model_version": v4["model_version"],
         "scoreline_model_version": scoreline_model,
+        "goal_model_version": goal_model,
         "tournament_engine_version": None,
         "data_cutoff": v4.get("data_cutoff"),
         "feature_store_cutoff": v4.get("feature_store_cutoff"),
@@ -96,9 +102,35 @@ def predict_match_distribution(
         "feature_summary": v4.get("v4_feature_summary") or {},
         "draw_risk": v4.get("draw_risk"),
         "uncertainty_label": v4.get("uncertainty_label"),
-        "most_likely_score": poisson_payload.get("most_likely_score") if poisson_payload else None,
-        "top_scorelines": list(poisson_payload.get("top_scorelines", [])) if poisson_payload else [],
-        "rating_column_used": poisson_payload.get("rating_column_used") if poisson_payload else None,
+        "predicted_result": v4.get("predicted_result"),
+        "prediction_label": v4.get("prediction_label"),
+        "confidence": v4.get("confidence"),
+        "argmax_result": v4.get("argmax_result"),
+        "argmax_label": v4.get("argmax_label"),
+        "argmax_confidence": v4.get("argmax_confidence"),
+        "decision_policy": v4.get("decision_policy"),
+        "decision_policy_version": v4.get("decision_policy_version"),
+        "decision_rule": v4.get("decision_rule"),
+        "decision_elo_segment": v4.get("decision_elo_segment"),
+        "decision_draw_threshold": v4.get("decision_draw_threshold"),
+        "p2f_promoted_to_production": v4.get("p2f_promoted_to_production"),
+        "most_likely_score": goal_payload.get("most_likely_score") if goal_payload else None,
+        "top_scorelines": list(goal_payload.get("top_scorelines", [])) if goal_payload else [],
+        "rating_column_used": goal_payload.get("rating_column_used") if goal_payload else None,
+        "base_poisson_model_version": goal_payload.get("base_poisson_model_version") if goal_payload else None,
+        "p3g_source_model_version": goal_payload.get("p3g_source_model_version") if goal_payload else None,
+        "goal_derived_1x2": goal_payload.get("goal_derived_1x2") if goal_payload else None,
+        "goal_derived_1x2_usage": (
+            goal_payload.get("goal_derived_1x2_usage")
+            if goal_payload
+            else GOAL_DERIVED_1X2_USAGE
+        ),
+        "over_under": goal_payload.get("over_under") if goal_payload else None,
+        "over_under_model_version": goal_payload.get("over_under_model_version") if goal_payload else None,
+        "prob_over_2_5": goal_payload.get("prob_over_2_5") if goal_payload else None,
+        "prob_under_2_5": goal_payload.get("prob_under_2_5") if goal_payload else None,
+        "p3h_parameters": goal_payload.get("p3h_parameters") if goal_payload else None,
+        "goal_data_quality": goal_payload.get("data_quality") if goal_payload else None,
     }
     distribution = MatchDistribution(
         home_team=team_a,
@@ -418,14 +450,23 @@ def _maybe_log_p1a2_shadow(
 def build_match_prediction_payload(*args: Any, **kwargs: Any) -> dict[str, Any]:
     """Return MatchDistribution plus backwards-compatible API fields."""
     distribution = predict_match_distribution(*args, **kwargs)
+    predicted_result = str(distribution.sources.get("predicted_result") or _predicted_result(distribution))
+    prediction_label = distribution.sources.get("prediction_label") or _prediction_label_for_result(
+        distribution,
+        predicted_result,
+    )
+    confidence = _nullable_float(distribution.sources.get("confidence"))
+    if confidence is None:
+        confidence = max(distribution.p_home_win, distribution.p_draw, distribution.p_away_win)
     payload = distribution.to_dict()
     payload.update(
         {
             "model_name": "WeightedSoftmaxEloFormModel",
-            "model_family": "multinomial_softmax_plus_poisson_auxiliary",
+            "model_family": "v4_1_draw_recalibrated_p2f_plus_p3h_goals",
             "model_version": distribution.model_version,
             "1x2_model_version": distribution.sources.get("1x2_model_version"),
             "scoreline_model_version": distribution.sources.get("scoreline_model_version"),
+            "goal_model_version": distribution.sources.get("goal_model_version"),
             "tournament_engine_version": distribution.sources.get("tournament_engine_version"),
             "most_likely_score": distribution.sources.get("most_likely_score"),
             "top_scorelines": distribution.sources.get("top_scorelines", []),
@@ -436,11 +477,27 @@ def build_match_prediction_payload(*args: Any, **kwargs: Any) -> dict[str, Any]:
                 else None
             ),
             "rating_column_used": distribution.sources.get("rating_column_used"),
-            "predicted_result": _predicted_result(distribution),
-            "prediction_label": _prediction_label(distribution),
-            "confidence": round(
-                max(distribution.p_home_win, distribution.p_draw, distribution.p_away_win), 4
-            ),
+            "predicted_result": predicted_result,
+            "prediction_label": prediction_label,
+            "confidence": round(confidence, 4),
+            "argmax_result": distribution.sources.get("argmax_result"),
+            "argmax_label": distribution.sources.get("argmax_label"),
+            "argmax_confidence": distribution.sources.get("argmax_confidence"),
+            "decision_policy": distribution.sources.get("decision_policy"),
+            "decision_policy_version": distribution.sources.get("decision_policy_version"),
+            "decision_rule": distribution.sources.get("decision_rule"),
+            "decision_elo_segment": distribution.sources.get("decision_elo_segment"),
+            "decision_draw_threshold": distribution.sources.get("decision_draw_threshold"),
+            "p2f_promoted_to_production": distribution.sources.get("p2f_promoted_to_production"),
+            "base_poisson_model_version": distribution.sources.get("base_poisson_model_version"),
+            "p3g_source_model_version": distribution.sources.get("p3g_source_model_version"),
+            "goal_derived_1x2": distribution.sources.get("goal_derived_1x2"),
+            "goal_derived_1x2_usage": distribution.sources.get("goal_derived_1x2_usage"),
+            "over_under": distribution.sources.get("over_under"),
+            "over_under_model_version": distribution.sources.get("over_under_model_version"),
+            "prob_over_2_5": distribution.sources.get("prob_over_2_5"),
+            "prob_under_2_5": distribution.sources.get("prob_under_2_5"),
+            "p3h_parameters": distribution.sources.get("p3h_parameters"),
             "forecast_date": distribution.as_of,
             "probability_mode": distribution.sources.get("probability_mode"),
             "temperature": distribution.sources.get("temperature"),
@@ -454,12 +511,13 @@ def build_match_prediction_payload(*args: Any, **kwargs: Any) -> dict[str, Any]:
                 "source_cutoff": distribution.sources.get("live_overlay_source_cutoff"),
             },
             "calibration_note": (
-                "Temperature scaling is applied to the v4 1X2 distribution; "
-                "scorelines remain a separate Poisson auxiliary output."
+                "Temperature scaling and P2F are applied to the v4.1 1X2 distribution; "
+                "P3H supplies scorelines, xG and Over/Under only."
             ),
             "methodology_note": (
-                "v4.1 estimates 1X2 probabilities; Poisson v3.1 supplies auxiliary "
-                "lambdas and scorelines only when a temporally valid snapshot is available."
+                "v4.1 draw-recalibrated probabilities plus the P2F heuristic serve 1X2; "
+                "P3H supplies stabilized goal lambdas, likely scorelines, tournament "
+                "score matrices and Over/Under. 1X2 derived from goals is diagnostic only."
             ),
             "disclaimer": "Probabilistic estimate; it does not guarantee sporting results.",
         }
@@ -481,6 +539,10 @@ def _predicted_result(distribution: MatchDistribution) -> str:
 
 def _prediction_label(distribution: MatchDistribution) -> str:
     result = _predicted_result(distribution)
+    return _prediction_label_for_result(distribution, result)
+
+
+def _prediction_label_for_result(distribution: MatchDistribution, result: str) -> str:
     if result == "home_win":
         return distribution.home_team
     if result == "away_win":

@@ -1,0 +1,6 @@
+source,source_file,warning
+football_data_worldcup,data\raw\odds\international\football_data_worldcup\raw\www.football-data.co.uk__WorldCup2026.xlsx::WorldCup2026,missing_1x2_odds_in_some_rows
+football_data_worldcup,data\raw\odds\international\football_data_worldcup\raw\www.football-data.co.uk__WorldCup2026.xlsx::WorldCup2026Qualifiers,missing_1x2_odds_in_some_rows
+football_data_worldcup,data\raw\odds\international\football_data_worldcup\raw\www.football-data.co.uk__WorldCup2026.xlsx::WorldCup2022,missing_1x2_odds_in_some_rows
+football_data_worldcup,data\raw\odds\international\football_data_worldcup\raw\www.football-data.co.uk__WorldCup2026.xlsx::WorldCup2018,missing_1x2_odds_in_some_rows
+football_data_worldcup,data\raw\odds\international\football_data_worldcup\raw\www.football-data.co.uk__WorldCup2026.xlsx::WorldCup2014,missing_1x2_odds_in_some_rows

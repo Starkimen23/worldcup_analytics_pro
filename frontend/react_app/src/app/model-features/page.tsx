@@ -74,7 +74,7 @@ export default function ModelFeaturesPage() {
         <Info label="Con contexto auxiliar" value={formatNumber(Number(teamEnrichment.v31_enriched ?? 0), 0)} />
       </div>
       <Alert title="Uso de señales" kind="info">
-        xG y valor de plantilla son diagnosticos y enriquecimiento contextual cuando hay cobertura. Las probabilidades 1X2 publicas se atribuyen a Draft Analytica v4; marcadores, xG estimado y heatmap usan Poisson v3.1 auxiliar.
+        xG y valor de plantilla son diagnosticos y enriquecimiento contextual cuando hay cobertura. Las probabilidades 1X2 publicas se atribuyen a Draft Analytica v4.1/P2F; marcadores, xG estimado, Over/Under y heatmap usan P3H.
       </Alert>
       <Card>
         <CardHeader title="Cobertura de enriquecimiento" subtitle="Estado real de xG, valor de mercado y API-Football. No se muestran datos inventados." />

@@ -1,4 +1,4 @@
-"""Single-match Poisson predictor page."""
+"""Single-match legacy predictor page."""
 
 from __future__ import annotations
 
@@ -34,8 +34,8 @@ from ui.layout import configure_page, render_page_header, render_sidebar
 
 configure_page()
 render_sidebar()
-render_page_header("Predictor de Partido", "Modelo Poisson calibrado para un partido individual.")
-pro_badge("Poisson + ensemble_v3")
+render_page_header("Predictor de Partido", "Pantalla legacy; el canonico combina v4.1/P2F con P3H.")
+pro_badge("v4.1/P2F + P3H")
 current_plan = normalize_plan(st.session_state.get("current_plan"))
 plan_badge(current_plan)
 info_callout(
@@ -67,7 +67,7 @@ model_version = st.selectbox(
 )
 info_callout(
     "Versión de modelo",
-    "Esta pantalla Streamlit es legacy y compara motores Poisson/rating. El predictor canonico React usa v4.1 para 1X2 y Poisson v3.1 para marcadores.",
+    "Esta pantalla Streamlit es legacy y compara motores Poisson/rating. El predictor canonico React usa v4.1/P2F para 1X2 y P3H para marcadores, xG y Over/Under.",
     kind="info",
 )
 

@@ -2,6 +2,7 @@ import {
   API_BASE_URL,
   DEFAULT_MODEL_VERSION,
   MATCH_PREDICTOR_MODEL_VERSION,
+  SCORELINE_MODEL_VERSION,
   TOURNAMENT_MODEL_VERSION,
   TOURNAMENT_SIMULATION_MODE
 } from "@/lib/constants";
@@ -120,6 +121,18 @@ export type MatchPrediction = {
   explanation_bullets?: string[];
   methodology_disclaimer?: string;
   model_version?: string;
+  "1x2_model_version"?: string;
+  scoreline_model_version?: string;
+  goal_model_version?: string;
+  base_poisson_model_version?: string;
+  p3g_source_model_version?: string;
+  over_under_model_version?: string;
+  goal_derived_1x2?: Record<string, number>;
+  goal_derived_1x2_usage?: string;
+  over_under?: Record<string, number>;
+  prob_over_2_5?: number;
+  prob_under_2_5?: number;
+  scoreline_matrix_source?: string;
   model_name?: string;
   model_family?: string;
   probability_mode?: string;
@@ -179,6 +192,8 @@ export type WorldCupSummary = {
   model_version?: string;
   "1x2_model_version"?: string;
   scoreline_model_version?: string;
+  goal_model_version?: string;
+  base_poisson_model_version?: string;
   tournament_engine_version?: string;
   simulation_mode?: string;
   as_of?: string;
@@ -296,6 +311,10 @@ export type PlayerDetailResponse = {
 
 export type TournamentOnceSummary = {
   model_version?: string;
+  "1x2_model_version"?: string;
+  scoreline_model_version?: string;
+  goal_model_version?: string;
+  base_poisson_model_version?: string;
   rating_column_used?: string;
   sampling_mode?: string;
   effective_sampling_mode?: string;
@@ -408,7 +427,7 @@ export async function simulateMatch(payload: {
     body: JSON.stringify({
       n_simulations: 1000,
       random_seed: 42,
-      model_version: DEFAULT_MODEL_VERSION,
+      model_version: SCORELINE_MODEL_VERSION,
       ...payload
     })
   });

@@ -111,13 +111,18 @@ export default function MatchCenterPage() {
       prob_draw: prediction.prob_draw,
       prob_team_b_win: prediction.prob_team_b_win,
 
-      // Marcadores, heatmap y goles esperados: fallback Poisson / simulateMatch.
+      // Marcadores, heatmap, goles esperados y Over/Under: P3H / simulateMatch.
       expected_goals_team_a: simulation.expected_goals_team_a ?? prediction.expected_goals_team_a,
       expected_goals_team_b: simulation.expected_goals_team_b ?? prediction.expected_goals_team_b,
       total_expected_goals: simulation.total_expected_goals ?? prediction.total_expected_goals,
       most_likely_score: simulation.most_likely_score ?? prediction.most_likely_score,
       top_scorelines: simulation.top_scorelines ?? prediction.top_scorelines,
-      score_matrix: simulation.score_matrix ?? prediction.score_matrix
+      score_matrix: simulation.score_matrix ?? prediction.score_matrix,
+      prob_over_2_5: simulation.prob_over_2_5 ?? prediction.prob_over_2_5,
+      prob_under_2_5: simulation.prob_under_2_5 ?? prediction.prob_under_2_5,
+      over_under: simulation.over_under ?? prediction.over_under,
+      scoreline_model_version: simulation.scoreline_model_version ?? prediction.scoreline_model_version,
+      goal_model_version: simulation.goal_model_version ?? prediction.goal_model_version
     } as MatchCenterPayload;
   }, [prediction, simulation]);
 
@@ -151,11 +156,11 @@ export default function MatchCenterPage() {
       <PageHeader
         badge="Simulador de Partido"
         title="Simulador de Partido"
-        subtitle="Simula enfrentamientos, compara señales de ambas selecciones y revisa como Draft Analytica v4 distribuye sus probabilidades."
+        subtitle="Simula enfrentamientos, compara señales de ambas selecciones y revisa como v4.1/P2F decide el 1X2 y P3H proyecta marcadores."
       />
 
       <Card>
-        <CardHeader title="Simulacion" subtitle="Selecciona selecciones del Mundial 2026. El motor corre 10,000 simulaciones para scorelines y heatmap." />
+        <CardHeader title="Simulacion" subtitle="Selecciona selecciones del Mundial 2026. P3H corre 10,000 simulaciones para marcadores, Over/Under y heatmap." />
         <div className="grid gap-3 lg:grid-cols-[1fr_1fr_1.4fr_auto]">
           <TeamCombobox label="Seleccion A" teams={selectableTeams} value={teamA} onChange={setTeamA} />
           <TeamCombobox label="Seleccion B" teams={selectableTeams} value={teamB} onChange={setTeamB} />
@@ -164,10 +169,10 @@ export default function MatchCenterPage() {
               Modelo de predicción
             </div>
             <div className="mt-1 font-semibold text-white">
-              Draft Analytica v4 · Elo dinámico + forma reciente
+              Draft Analytica v4.1 · P2F + P3H
             </div>
             <div className="mt-1 text-xs text-slate-300">
-              Probabilidades 1X2 generadas con Draft Analytica v4. Marcadores, xG y heatmap con 10,000 simulaciones del motor Poisson auxiliar v3.1.
+              1X2 servido con v4.1 draw-recalibrated y decision P2F. Marcadores, xG, Over/Under y heatmap con P3H.
             </div>
           </div>
           <div className="flex self-end gap-2">
@@ -207,17 +212,19 @@ export default function MatchCenterPage() {
             <ProbabilityCard team={active.teamA} label="Probabilidad local" probability={active.probTeamAWin || 0} variant="blue" />
             <ProbabilityCard team="Empate" label="Empate" probability={active.probDraw || 0} variant="green" />
             <ProbabilityCard team={active.teamB} label="Probabilidad visitante" probability={active.probTeamBWin || 0} variant="gold" />
-            <MetricCard title={`xG estimado ${active.teamA}`} value={num(active.expectedGoalsA)} subtitle="Poisson v3.1 auxiliar" />
-            <MetricCard title={`xG estimado ${active.teamB}`} value={num(active.expectedGoalsB)} subtitle="Poisson v3.1 auxiliar" />
+            <MetricCard title={`xG estimado ${active.teamA}`} value={num(active.expectedGoalsA)} subtitle={active.scorelineModelLabel || "P3H"} />
+            <MetricCard title={`xG estimado ${active.teamB}`} value={num(active.expectedGoalsB)} subtitle={active.scorelineModelLabel || "P3H"} />
           </div>
 
           <div className="grid gap-6 xl:grid-cols-[0.85fr_1.15fr]">
             <Card>
-              <CardHeader title="Goles esperados" subtitle="Motor Poisson auxiliar v3.1 para scorelines y heatmap" />
-              <div className="grid gap-3 md:grid-cols-3">
+              <CardHeader title="Goles esperados" subtitle="P3H para marcadores, heatmap y Over/Under auxiliar" />
+              <div className="grid gap-3 md:grid-cols-5">
                 <MetricCard title={active.teamA} value={num(active.expectedGoalsA)} subtitle="Goles esperados" />
                 <MetricCard title={active.teamB} value={num(active.expectedGoalsB)} subtitle="Goles esperados" />
                 <MetricCard title="Total esperado" value={num(active.totalExpectedGoals)} subtitle="Suma de ambos equipos" />
+                <MetricCard title="Over 2.5" value={pct(activeRaw?.prob_over_2_5)} subtitle="P3H auxiliar" />
+                <MetricCard title="Under 2.5" value={pct(activeRaw?.prob_under_2_5)} subtitle="P3H auxiliar" />
               </div>
             </Card>
             <ProbabilityBarChart
@@ -240,7 +247,7 @@ export default function MatchCenterPage() {
 
           <div id="match-scorelines" className="grid scroll-mt-32 gap-6 xl:grid-cols-2">
             <Card>
-              <CardHeader title="Marcadores mas probables" subtitle="Distribucion de marcadores del motor Poisson auxiliar v3.1" />
+              <CardHeader title="Marcadores mas probables" subtitle="Distribucion de marcadores P3H" />
               <DataTable
                 rows={active.topScorelines}
                 columns={[
@@ -666,7 +673,7 @@ function modelSummary(active: UiPrediction, teamAProfile: TeamSignalProfile, tea
     return `El partido se proyecta parejo porque las probabilidades principales estan separadas por solo ${pct(gap, 1)}. El empate mantiene probabilidad relevante aunque no sea necesariamente el resultado principal.`;
   }
   if (leader.team === "draw") {
-    return `El empate aparece como el resultado individual mas probable por la distribucion de goles esperados y la cercania entre ambas selecciones.`;
+    return `El empate aparece como el resultado servido por la decision P2F sobre la distribucion 1X2 v4.1; los marcadores siguen como lectura P3H auxiliar.`;
   }
   const favoredProfile = leader.team === "a" ? teamAProfile : teamBProfile;
   const otherProfile = leader.team === "a" ? teamBProfile : teamAProfile;
@@ -696,7 +703,7 @@ function directDrivers(active: UiPrediction, a: TeamSignalProfile, b: TeamSignal
     compareDriver(active.teamA, active.teamB, "valor de plantilla agregado", a.marketValue, b.marketValue, eurCompact, true),
     compareDriver(active.teamA, active.teamB, "jugadores con valor disponible", a.playersWithMarketValue, b.playersWithMarketValue, (value) => num(value, 0), true)
   ].filter(Boolean) as string[];
-  rows.push("Draft Analytica v4 prioriza Elo dinamico, forma reciente, fuerza de rivales, descanso y tipo de partido para el 1X2.");
+  rows.push("Draft Analytica v4.1/P2F prioriza Elo dinamico, forma reciente, fuerza de rivales, descanso y tipo de partido para el 1X2.");
   if (active.probDraw !== null && active.probDraw >= 0.22) rows.push("El empate mantiene probabilidad relevante aunque no sea el resultado principal.");
   return rows.length ? rows : ["No hay suficientes señales comunes para una comparacion directa amplia."];
 }

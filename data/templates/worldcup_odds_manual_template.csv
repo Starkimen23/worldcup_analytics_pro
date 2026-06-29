@@ -1,0 +1,2 @@
+match_date,competition,season,home_team,away_team,bookmaker,market,odds_home,odds_draw,odds_away,odds_home_open,odds_draw_open,odds_away_open,odds_home_close,odds_draw_close,odds_away_close,collected_at,source,result_home_goals,result_away_goals,result_1x2
+2026-06-11,FIFA World Cup 2026,2026,Example Home,Example Away,pinnacle,1x2,2.10,3.25,3.60,,,,,,,2026-06-01T12:00:00Z,manual_exports,,,
