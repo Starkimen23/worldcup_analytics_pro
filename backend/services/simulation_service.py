@@ -39,9 +39,10 @@ from src.prediction_modes import (
     validate_tournament_mode,
 )
 
-MAX_MATCH_SIMULATIONS = int(os.getenv("MAX_API_MATCH_SIMULATIONS", "100000"))
-MAX_TOURNAMENTS = int(os.getenv("MAX_API_TOURNAMENTS", "1000"))
-MAX_OFFICIAL_TOURNAMENTS = int(os.getenv("MAX_API_OFFICIAL_TOURNAMENTS", "50000"))
+HARD_MONTE_CARLO_LIMIT = 10000
+MAX_MATCH_SIMULATIONS = min(int(os.getenv("MAX_API_MATCH_SIMULATIONS", str(HARD_MONTE_CARLO_LIMIT))), HARD_MONTE_CARLO_LIMIT)
+MAX_TOURNAMENTS = min(int(os.getenv("MAX_API_TOURNAMENTS", "1000")), HARD_MONTE_CARLO_LIMIT)
+MAX_OFFICIAL_TOURNAMENTS = min(int(os.getenv("MAX_API_OFFICIAL_TOURNAMENTS", str(HARD_MONTE_CARLO_LIMIT))), HARD_MONTE_CARLO_LIMIT)
 DEFAULT_OFFICIAL_BATCH_SIZE = int(os.getenv("DEFAULT_OFFICIAL_BATCH_SIZE", "500"))
 VALID_PERFORMANCE_BACKENDS = {"auto", "cpu", "gpu"}
 VALID_SIMULATION_ENGINES = {"fast", "legacy"}
@@ -358,7 +359,7 @@ def _validate_world_cup_simulation_limits(
     if n_tournaments > max_tournaments:
         if max_tournaments == MAX_OFFICIAL_TOURNAMENTS:
             raise ValueError(
-                "El limite local actual es 50,000 torneos. Reduce el valor o ejecuta un benchmark dedicado."
+                f"El limite local actual es {HARD_MONTE_CARLO_LIMIT:,} torneos Monte Carlo. Reduce el valor o ejecuta un benchmark dedicado."
             )
         raise ValueError(f"n_tournaments cannot exceed {max_tournaments}.")
     if n_match_simulations < 1:

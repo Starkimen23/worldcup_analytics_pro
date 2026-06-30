@@ -1,80 +1,210 @@
-import { ArrowRight, BrainCircuit, Database, LineChart, Shuffle, Trophy } from "lucide-react";
+import { readFileSync } from "fs";
+import { join } from "path";
+import { BookOpen, FileText } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Alert } from "@/components/ui/Alert";
 
-const pipeline = [
-  { title: "Datos", icon: Database, text: "Historial internacional, grupos oficiales 2026, aliases controlados y señales contextuales con cobertura verificable." },
-  { title: "Draft Analytica v4.1/P2F", icon: BrainCircuit, text: "Probabilidades 1X2 draw-recalibrated con decision servida por el heuristico P2F." },
-  { title: "P3H", icon: LineChart, text: "Modelo estabilizado para marcadores probables, goles esperados, Over/Under y heatmap de scorelines." },
-  { title: "Simulacion", icon: Shuffle, text: "Monte Carlo de 48 selecciones: v4.1/P2F aporta 1X2 y P3H aporta matrices de marcador." },
-  { title: "Exportaciones", icon: Trophy, text: "Lecturas por partido, fase, campeon, grupos y outputs descargables ligeros." }
-];
+type MarkdownBlock =
+  | { type: "heading"; level: number; text: string; id: string }
+  | { type: "paragraph"; text: string }
+  | { type: "list"; ordered: boolean; items: string[] }
+  | { type: "code"; text: string }
+  | { type: "table"; rows: string[][] };
+
+const REPORT_PATH = join(process.cwd(), "..", "..", "reports", "modelos_end_to_end_detallado.md");
 
 export default function MethodologyPage() {
+  const markdown = readReport();
+  const blocks = parseMarkdown(markdown);
+  const headings = blocks
+    .filter((block): block is Extract<MarkdownBlock, { type: "heading" }> => block.type === "heading" && block.level <= 2)
+    .slice(0, 18);
+
   return (
     <div className="space-y-8">
       <PageHeader
         badge="Metodologia"
-        title="Como funciona Copa del Mundo 2026"
-        subtitle="Explicacion profesional del pipeline: probabilidades 1X2 con v4.1/P2F, scorelines con P3H y limitaciones del producto."
+        title="Modelos end to end"
+        subtitle="Documento completo renderizado desde reports/modelos_end_to_end_detallado.md."
       />
 
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-5">
-        {pipeline.map((step, index) => {
-          const Icon = step.icon;
-          return (
-            <Card key={step.title}>
-              <div className="mb-4 flex items-center justify-between">
-                <div className="rounded-xl bg-cyan-400/10 p-2 text-cyan-200">
-                  <Icon className="h-5 w-5" />
-                </div>
-                {index < pipeline.length - 1 ? <ArrowRight className="h-4 w-4 text-slate-600" /> : <Badge variant="gold">Final</Badge>}
+      <div className="grid gap-6 xl:grid-cols-[0.32fr_0.68fr]">
+        <aside className="space-y-4 xl:sticky xl:top-24 xl:self-start">
+          <Card>
+            <CardHeader title="Indice" subtitle="Secciones principales del reporte." />
+            <nav className="space-y-2">
+              {headings.map((heading) => (
+                <a
+                  key={heading.id}
+                  href={`#${heading.id}`}
+                  className="block rounded-lg border border-line bg-white/[0.03] px-3 py-2 text-sm font-semibold text-slate-300 transition hover:border-cyan-300/40 hover:text-white"
+                >
+                  {heading.text}
+                </a>
+              ))}
+            </nav>
+          </Card>
+          <Alert title="Fuente unica" kind="info">
+            Esta pagina carga el archivo del repo en build/render. Si el reporte cambia, la pagina refleja el contenido actualizado.
+          </Alert>
+        </aside>
+
+        <Card className="overflow-hidden">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+            <div className="flex items-center gap-3">
+              <div className="grid h-11 w-11 place-items-center rounded-lg border border-cyan-300/30 bg-cyan-400/10 text-cyan-200">
+                <BookOpen className="h-5 w-5" />
               </div>
-              <h3 className="font-black text-white">{step.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-400">{step.text}</p>
-            </Card>
-          );
-        })}
-      </div>
-
-      <div className="grid gap-6 xl:grid-cols-2">
-        <Card>
-          <CardHeader title="Modelo principal 1X2" subtitle="Draft Analytica v4.1 / v4_1_weighted_softmax_elo_form" />
-          <div className="space-y-4 text-sm leading-7 text-slate-300">
-            <p>
-              <strong className="text-white">Draft Analytica v4.1:</strong> modelo entrenado con partidos internacionales historicos,
-              Elo dinamico prepartido, forma reciente, fuerza de rivales, sede neutral, descanso y tipo de partido.
-            </p>
-            <p>
-              V4.1 incorpora pesos de clase para reducir el sesgo home/draw y recalibracion por temperatura en validation.
-              En partidos neutrales aplica simetrizacion para evitar sesgo por orden.
-            </p>
-            <p>
-              xG y valor de plantilla se muestran como contexto/enriquecimiento cuando hay cobertura; no se presentan como señales
-              centrales de Draft Analytica v4.
-            </p>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Reporte tecnico</p>
+                <h2 className="text-xl font-black text-white">Pipeline productivo y capas de modelo</h2>
+              </div>
+            </div>
+            <Badge variant="gold">
+              <FileText className="h-3 w-3" />
+              Completo
+            </Badge>
           </div>
-        </Card>
-        <Card>
-          <CardHeader title="Motor auxiliar y torneo" subtitle="P3H para scorelines, Over/Under y simulacion" />
-          <ul className="space-y-3 text-sm text-slate-300">
-            <li>Marcadores probables, goles esperados, Over/Under y heatmap se calculan con P3H.</li>
-            <li>El simulador combina 1X2 v4.1/P2F con matrices de marcador P3H y reporta ambas versiones.</li>
-            <li>12 grupos de 4 selecciones.</li>
-            <li>Clasifican top 2 de cada grupo.</li>
-            <li>Clasifican los 8 mejores terceros.</li>
-            <li>Ronda de 32 hasta final.</li>
-            <li>Si no hay llave oficial completa, se usa una aproximacion documentada.</li>
-          </ul>
+          <article className="methodology-doc">
+            {blocks.map((block, index) => (
+              <MarkdownBlockView key={index} block={block} />
+            ))}
+          </article>
         </Card>
       </div>
-
-      <Alert title="Disclaimer responsable" kind="warning">
-        Las probabilidades son estimaciones analiticas, no certezas. No garantizan resultados deportivos y no constituyen asesoria
-        financiera ni recomendacion de apuestas.
-      </Alert>
     </div>
   );
+}
+
+function readReport() {
+  try {
+    return readFileSync(REPORT_PATH, "utf8");
+  } catch {
+    return "# Metodologia\n\nNo se pudo leer reports/modelos_end_to_end_detallado.md.";
+  }
+}
+
+function parseMarkdown(markdown: string): MarkdownBlock[] {
+  const lines = markdown.split(/\r?\n/);
+  const blocks: MarkdownBlock[] = [];
+  let index = 0;
+
+  while (index < lines.length) {
+    const line = lines[index];
+    if (!line.trim()) {
+      index += 1;
+      continue;
+    }
+
+    if (line.startsWith("```")) {
+      const code: string[] = [];
+      index += 1;
+      while (index < lines.length && !lines[index].startsWith("```")) {
+        code.push(lines[index]);
+        index += 1;
+      }
+      blocks.push({ type: "code", text: code.join("\n") });
+      index += 1;
+      continue;
+    }
+
+    const heading = /^(#{1,6})\s+(.*)$/.exec(line);
+    if (heading) {
+      const text = heading[2].trim();
+      blocks.push({ type: "heading", level: heading[1].length, text, id: slugify(text) });
+      index += 1;
+      continue;
+    }
+
+    if (line.trim().startsWith("|")) {
+      const rows: string[][] = [];
+      while (index < lines.length && lines[index].trim().startsWith("|")) {
+        const cells = lines[index]
+          .trim()
+          .replace(/^\|/, "")
+          .replace(/\|$/, "")
+          .split("|")
+          .map((cell) => cell.trim());
+        if (!cells.every((cell) => /^:?-{3,}:?$/.test(cell))) rows.push(cells);
+        index += 1;
+      }
+      blocks.push({ type: "table", rows });
+      continue;
+    }
+
+    if (/^\s*(-|\*)\s+/.test(line) || /^\s*\d+\.\s+/.test(line)) {
+      const ordered = /^\s*\d+\.\s+/.test(line);
+      const items: string[] = [];
+      while (index < lines.length && (/^\s*(-|\*)\s+/.test(lines[index]) || /^\s*\d+\.\s+/.test(lines[index]))) {
+        items.push(lines[index].replace(/^\s*(-|\*)\s+/, "").replace(/^\s*\d+\.\s+/, "").trim());
+        index += 1;
+      }
+      blocks.push({ type: "list", ordered, items });
+      continue;
+    }
+
+    const paragraph: string[] = [line.trim()];
+    index += 1;
+    while (
+      index < lines.length &&
+      lines[index].trim() &&
+      !lines[index].startsWith("```") &&
+      !lines[index].startsWith("#") &&
+      !lines[index].trim().startsWith("|") &&
+      !/^\s*(-|\*)\s+/.test(lines[index]) &&
+      !/^\s*\d+\.\s+/.test(lines[index])
+    ) {
+      paragraph.push(lines[index].trim());
+      index += 1;
+    }
+    blocks.push({ type: "paragraph", text: paragraph.join(" ") });
+  }
+
+  return blocks;
+}
+
+function MarkdownBlockView({ block }: { block: MarkdownBlock }) {
+  if (block.type === "heading") {
+    const Tag = `h${Math.min(block.level, 4)}` as keyof JSX.IntrinsicElements;
+    return <Tag id={block.id}>{block.text}</Tag>;
+  }
+  if (block.type === "paragraph") return <p>{block.text}</p>;
+  if (block.type === "code") return <pre><code>{block.text}</code></pre>;
+  if (block.type === "list") {
+    const List = block.ordered ? "ol" : "ul";
+    return (
+      <List>
+        {block.items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </List>
+    );
+  }
+  if (!block.rows.length) return null;
+  const [head, ...body] = block.rows;
+  return (
+    <div className="overflow-x-auto">
+      <table>
+        <thead>
+          <tr>{head.map((cell) => <th key={cell}>{cell}</th>)}</tr>
+        </thead>
+        <tbody>
+          {body.map((row, rowIndex) => (
+            <tr key={rowIndex}>
+              {row.map((cell, cellIndex) => <td key={`${rowIndex}-${cellIndex}`}>{cell}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function slugify(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }

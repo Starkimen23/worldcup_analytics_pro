@@ -60,10 +60,10 @@ body::before {
   z-index: -2;
   content: "";
   background:
-    linear-gradient(rgba(var(--line), 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(var(--line), 0.035) 1px, transparent 1px),
+    linear-gradient(rgba(var(--line), 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--line), 0.025) 1px, transparent 1px),
     linear-gradient(135deg, rgb(var(--command-950)), rgb(var(--command-900)));
-  background-size: 40px 40px, 40px 40px, auto;
+  background-size: 56px 56px, 56px 56px, auto;
 }
 
 body::after {
@@ -167,9 +167,9 @@ html[data-contrast="high"] .border-line {
 
 .glass-card {
   border: 1px solid rgba(var(--line), 0.28);
-  background: linear-gradient(145deg, rgba(var(--command-850), 0.9), rgba(var(--command-900), 0.78));
-  box-shadow: 0 24px 80px rgba(2, 8, 23, 0.3);
-  backdrop-filter: blur(18px);
+  background: linear-gradient(145deg, rgba(var(--command-850), 0.82), rgba(var(--command-900), 0.74));
+  box-shadow: 0 18px 54px rgba(2, 8, 23, 0.24);
+  backdrop-filter: blur(14px);
 }
 
 .premium-ring {
@@ -178,4 +178,93 @@ html[data-contrast="high"] .border-line {
 
 .data-mono {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.methodology-doc {
+  color: rgb(203 213 225);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.methodology-doc h1,
+.methodology-doc h2,
+.methodology-doc h3,
+.methodology-doc h4 {
+  scroll-margin-top: 7rem;
+  color: #ffffff;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.methodology-doc h1 {
+  font-size: 2rem;
+  margin: 0 0 1.25rem;
+}
+
+.methodology-doc h2 {
+  border-top: 1px solid rgba(var(--line), 0.28);
+  font-size: 1.35rem;
+  margin: 2rem 0 0.85rem;
+  padding-top: 1.25rem;
+}
+
+.methodology-doc h3 {
+  font-size: 1.08rem;
+  margin: 1.4rem 0 0.65rem;
+}
+
+.methodology-doc h4 {
+  font-size: 1rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.methodology-doc p,
+.methodology-doc ul,
+.methodology-doc ol,
+.methodology-doc pre,
+.methodology-doc table {
+  margin: 0.85rem 0;
+}
+
+.methodology-doc ul,
+.methodology-doc ol {
+  padding-left: 1.25rem;
+}
+
+.methodology-doc li {
+  margin: 0.35rem 0;
+}
+
+.methodology-doc code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.methodology-doc pre {
+  overflow-x: auto;
+  border: 1px solid rgba(var(--line), 0.28);
+  border-radius: 0.5rem;
+  background: rgba(var(--command-950), 0.76);
+  padding: 1rem;
+  color: rgb(226 232 240);
+}
+
+.methodology-doc table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.methodology-doc th,
+.methodology-doc td {
+  border-bottom: 1px solid rgba(var(--line), 0.22);
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.methodology-doc th {
+  color: #ffffff;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.04);
 }

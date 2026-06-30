@@ -14,6 +14,7 @@ from backend.services.simulation_service import (
 )
 from backend.services.wc2026_results_service import get_wc2026_results
 from src.fifa_ranking import normalize_team_name_for_fifa_merge
+from src.paths import LIVE_DATA_DIR
 from src.wc2026_official_data import (
     OFFICIAL_GROUPS_PATH,
     apply_team_aliases,
@@ -22,6 +23,8 @@ from src.wc2026_official_data import (
 )
 
 router = APIRouter(tags=["world-cup-2026"])
+
+LIVE_WC2026_GROUP_STANDINGS_PATH = LIVE_DATA_DIR / "live_worldcup_group_standings.csv"
 
 DISPLAY_NAME_FIXES = {
     "TÃ¼rkiye": "Türkiye",
@@ -110,6 +113,46 @@ def official_world_cup_2026_bracket_slots() -> dict[str, Any]:
     return get_world_cup_2026_bracket_slots()
 
 
+@router.get("/world-cup-2026/round-of-32")
+def official_world_cup_2026_round_of_32() -> dict[str, Any]:
+    """Return the current Round of 32 bracket from live group standings."""
+    standings = _live_group_standings()
+    qualified_teams, slot_lookup = _qualified_round_of_32_teams(standings)
+    bracket_slots = get_world_cup_2026_bracket_slots().get("bracket_slots", [])
+    round_matches = []
+    for row in bracket_slots:
+        if str(row.get("round_name") or row.get("round") or "") != "Round of 32":
+            continue
+        slot_a = str(row.get("slot_a") or "")
+        slot_b = str(row.get("slot_b") or "")
+        team_a = slot_lookup.get(slot_a)
+        team_b = slot_lookup.get(slot_b)
+        round_matches.append(
+            {
+                **row,
+                "round_name": "Round of 32",
+                "team_a": team_a.get("team_name") if team_a else None,
+                "team_b": team_b.get("team_name") if team_b else None,
+                "slot_a_label": _slot_label(slot_a),
+                "slot_b_label": _slot_label(slot_b),
+                "team_a_advance_probability": None,
+                "team_b_advance_probability": None,
+                "team_a_regular_win_probability": None,
+                "team_b_regular_win_probability": None,
+            }
+        )
+    return {
+        "qualified_teams": qualified_teams,
+        "round_of_32": round_matches,
+        "count": len(qualified_teams),
+        "source_file": str(LIVE_WC2026_GROUP_STANDINGS_PATH.as_posix()),
+        "disclaimer": (
+            "Round of 32 uses current live group standings: top two from each group "
+            "plus the eight best third-place teams by points, goal difference and goals for."
+        ),
+    }
+
+
 def _build_ratings_lookup(ratings_df: pd.DataFrame) -> dict[str, dict[str, Any]]:
     lookup: dict[str, dict[str, Any]] = {}
     if ratings_df.empty:
@@ -144,6 +187,78 @@ def _group_label(group_name: object) -> str:
     if text.startswith("Group "):
         return "Grupo " + text.replace("Group ", "")
     return text
+
+
+def _live_group_standings() -> list[dict[str, Any]]:
+    if not LIVE_WC2026_GROUP_STANDINGS_PATH.exists():
+        return []
+    df = pd.read_csv(LIVE_WC2026_GROUP_STANDINGS_PATH)
+    if df.empty:
+        return []
+    numeric_columns = (
+        "group_rank",
+        "played",
+        "wins",
+        "draws",
+        "losses",
+        "goals_for",
+        "goals_against",
+        "goal_difference",
+        "points",
+    )
+    for column in numeric_columns:
+        if column in df.columns:
+            df[column] = pd.to_numeric(df[column], errors="coerce").fillna(0).astype(int)
+    if "team_name" in df.columns:
+        df["team_name"] = df["team_name"].map(_display_name)
+    return df.sort_values(["group_name", "group_rank"]).where(pd.notna(df), None).to_dict("records")
+
+
+def _qualified_round_of_32_teams(standings: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
+    top_two = [
+        {
+            **row,
+            "qualification_route": "top_2",
+            "slot": f"{int(row.get('group_rank') or 0)}{_group_letter(row.get('group_name'))}",
+        }
+        for row in standings
+        if int(row.get("group_rank") or 0) in {1, 2}
+    ]
+    thirds = [
+        {**row, "qualification_route": "best_third"}
+        for row in standings
+        if int(row.get("group_rank") or 0) == 3
+    ]
+    thirds.sort(
+        key=lambda row: (
+            -int(row.get("points") or 0),
+            -int(row.get("goal_difference") or 0),
+            -int(row.get("goals_for") or 0),
+            str(row.get("team_name") or ""),
+        )
+    )
+    best_thirds = []
+    for index, row in enumerate(thirds[:8], start=1):
+        best_thirds.append({**row, "third_place_rank": index, "slot": f"3BEST{index}"})
+    qualified = top_two + best_thirds
+    slot_lookup = {str(row.get("slot")): row for row in qualified}
+    return qualified, slot_lookup
+
+
+def _group_letter(group_name: object) -> str:
+    text = str(group_name or "").strip()
+    if text.startswith("Group "):
+        return text.replace("Group ", "")
+    return text[-1:] if text else ""
+
+
+def _slot_label(slot: str) -> str:
+    if slot.startswith("3BEST"):
+        return f"Mejor tercero #{slot.replace('3BEST', '')}"
+    if len(slot) >= 2 and slot[0] in {"1", "2"}:
+        place = "Ganador" if slot[0] == "1" else "Segundo"
+        return f"{place} Grupo {slot[1:]}"
+    return slot
 
 
 def _as_bool(value: object) -> bool:

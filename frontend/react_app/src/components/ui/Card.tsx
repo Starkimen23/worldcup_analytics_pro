@@ -3,7 +3,7 @@ import type { HTMLAttributes } from "react";
 
 export function Card({ className, children, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={clsx("glass-card rounded-2xl p-5 premium-ring", className)} {...props}>
+    <div className={clsx("glass-card rounded-lg p-5 premium-ring", className)} {...props}>
       {children}
     </div>
   );

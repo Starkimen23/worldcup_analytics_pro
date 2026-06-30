@@ -45,25 +45,17 @@ export const BRAND = {
 export const NAV_SECTIONS = {
   platform: "Experiencia",
   tournament: "Mundial 2026",
-  data: "Archivo y datos",
   product: "Acceso"
 } as const;
 
 export const NAV_ITEMS = [
   { href: "/dashboard", label: "Inicio", labelKey: "nav.home", icon: "Home", section: "platform", feature: "home" },
   { href: "/rankings", label: "Rankings", labelKey: "nav.rankings", icon: "ListOrdered", section: "platform", feature: "rankings_limited" },
-  { href: "/teams", label: "Selecciones", labelKey: "nav.teams", icon: "Shield", section: "platform", feature: "teams_explorer" },
   { href: "/match-center", label: "Simulador de Partido", labelKey: "nav.matchCenter", icon: "Swords", section: "platform", feature: "match_center" },
   { href: "/simulator", label: "Simulador Mundial 2026", labelKey: "nav.simulator", icon: "Trophy", section: "tournament", feature: "simulator_full" },
   { href: "/results", label: "Resultados", labelKey: "nav.results", icon: "CalendarCheck", section: "tournament", feature: "rankings_limited" },
   { href: "/groups", label: "Grupos Oficiales", labelKey: "nav.groups", icon: "Network", section: "tournament", feature: "rankings_limited" },
-  { href: "/data-explorer", label: "Explorador de Datos", labelKey: "nav.dataExplorer", icon: "Database", section: "data", feature: "data_explorer" },
-  { href: "/players", label: "Jugadores", labelKey: "nav.players", icon: "Users", section: "data", feature: "players_explorer" },
-  { href: "/matches", label: "Historial de Partidos", labelKey: "nav.matches", icon: "History", section: "data", feature: "data_explorer" },
-  { href: "/goals", label: "Goles", labelKey: "nav.goals", icon: "Target", section: "data", feature: "data_explorer" },
-  { href: "/model-features", label: "Señales y Contexto", labelKey: "nav.signals", icon: "SlidersHorizontal", section: "data", feature: "data_explorer" },
-  { href: "/methodology", label: "Metodología", labelKey: "nav.methodology", icon: "BookOpen", section: "product", feature: "methodology" },
-  { href: "/developers", label: "API para desarrolladores", labelKey: "nav.developers", icon: "Database", section: "product", feature: "api_access" },
+  { href: "/methodology", label: "Metodologia", labelKey: "nav.methodology", icon: "BookOpen", section: "product", feature: "methodology" },
   { href: "/pricing", label: "World Cup Pass", labelKey: "nav.pricing", icon: "CreditCard", section: "product", feature: "home" },
   { href: "/account", label: "Cuenta", labelKey: "nav.account", icon: "UserCircle", section: "product", feature: "home" },
   { href: "/admin/feedback", label: "Sugerencias", labelKey: "nav.feedback", icon: "MessageSquare", section: "product", feature: "home" }

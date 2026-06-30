@@ -93,8 +93,8 @@ export default function PricingPage() {
               "Simulador completo",
               "Simulador de Partido completo",
               "xG y heatmap de marcadores",
-              "Data Explorer",
-              "Jugadores y selecciones",
+              "Bracket de 16avos",
+              "Rankings y grupos oficiales",
               "Escenarios y exportaciones ligeras"
             ]}
           />

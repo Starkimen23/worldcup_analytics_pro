@@ -64,14 +64,14 @@ export async function getBetaStatus(): Promise<BetaStatus> {
   }
 }
 
-export async function loginBeta(username: string, password: string): Promise<BetaUser> {
+export async function loginBeta(identifier: string, password: string): Promise<BetaUser> {
   const url = `${API_BASE_URL}/auth/login`;
   let response: Response;
   try {
     response = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, password })
+      body: JSON.stringify({ username: identifier, password })
     });
   } catch (error) {
     logApiDiagnostic("login_fetch_error", { path: "/auth/login", url, error });

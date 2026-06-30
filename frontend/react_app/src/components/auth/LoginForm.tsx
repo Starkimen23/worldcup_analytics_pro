@@ -23,7 +23,7 @@ export function LoginForm() {
   const router = useRouter();
   const search = useSearchParams();
   const { t } = useI18n();
-  const [username, setUsername] = useState("");
+  const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [resetMode, setResetMode] = useState<"login" | "request" | "confirm">("login");
   const [resetIdentifier, setResetIdentifier] = useState("");
@@ -71,7 +71,7 @@ export function LoginForm() {
     setError(null);
     setSessionMessage(null);
     try {
-      await loginBeta(username, password);
+      await loginBeta(identifier, password);
       router.replace(search.get("next") || search.get("redirect") || "/dashboard");
     } catch (err) {
       setError(err instanceof Error ? err.message : "No se pudo iniciar sesion.");
@@ -86,7 +86,7 @@ export function LoginForm() {
     setError(null);
     setSessionMessage(null);
     try {
-      const payload = await requestPasswordReset(resetIdentifier || username);
+      const payload = await requestPasswordReset(resetIdentifier || identifier);
       setSessionMessage(`${payload.message} El codigo expira en ${payload.expires_minutes} minutos.`);
       setResetMode("confirm");
     } catch (err) {
@@ -160,7 +160,13 @@ export function LoginForm() {
         <div className="mt-6 space-y-4">
           <label className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">{t("auth.user")}</span>
-            <Input value={username} onChange={(event) => setUsername(event.target.value)} autoComplete="username" disabled={loading} />
+            <Input
+              value={identifier}
+              onChange={(event) => setIdentifier(event.target.value)}
+              autoComplete="username email"
+              placeholder="tu_usuario o correo@dominio.com"
+              disabled={loading}
+            />
           </label>
           <label className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">{t("auth.password")}</span>

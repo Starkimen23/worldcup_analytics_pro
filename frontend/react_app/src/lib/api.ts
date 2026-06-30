@@ -90,6 +90,14 @@ export type Wc2026ResultsResponse = {
   disclaimer?: string;
 };
 
+export type RoundOf32Response = {
+  qualified_teams: Record<string, unknown>[];
+  round_of_32: Record<string, unknown>[];
+  count: number;
+  source_file?: string;
+  disclaimer?: string;
+};
+
 export type ApiHealth = {
   status?: string;
   project?: string;
@@ -660,6 +668,10 @@ export async function getBracketSlots() {
     validation?: Record<string, unknown>;
     disclaimer?: string;
   }>("/world-cup-2026/bracket-slots");
+}
+
+export async function getRoundOf32Bracket() {
+  return request<RoundOf32Response>("/world-cup-2026/round-of-32");
 }
 
 export async function getSystemRuntime() {

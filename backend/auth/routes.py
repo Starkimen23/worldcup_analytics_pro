@@ -88,7 +88,7 @@ def register(request: RegisterRequest) -> LoginResponse:
 
 @router.post("/login", response_model=LoginResponse)
 def login(request: LoginRequest) -> LoginResponse:
-    """Authenticate a private beta user against Supabase app_users."""
+    """Authenticate a private beta user by username or email."""
     try:
         safe_user = authenticate_app_user(request.username, request.password)
     except AppUserAuthError:

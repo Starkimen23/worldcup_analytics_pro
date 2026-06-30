@@ -45,7 +45,7 @@ export default function AccountPage() {
             <p className="font-bold text-white">{active ? "World Cup Pass activo" : "World Cup Pass no activo"}</p>
             <p className="mt-1 text-sm leading-6 text-slate-300">
               {active
-                ? "Tienes acceso a simulador completo, Match Center, Data Explorer, jugadores, selecciones y exportaciones ligeras."
+                ? "Tienes acceso a simulador completo, Match Center, bracket de 16avos, rankings y exportaciones ligeras."
                 : "Compra el pass para desbloquear la experiencia completa del Mundial 2026."}
             </p>
             <p className="mt-2 text-sm leading-6 text-slate-400">

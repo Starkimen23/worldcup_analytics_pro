@@ -92,6 +92,17 @@ def get_app_user_by_email(email: str, client: Any | None = None) -> dict[str, An
     return dict(data[0]) if data else None
 
 
+def get_app_user_by_identifier(identifier: str, client: Any | None = None) -> dict[str, Any] | None:
+    """Fetch an app user by username or email."""
+    value = str(identifier or "").strip()
+    if not value:
+        return None
+    client = client or get_supabase_admin_client()
+    if "@" in value:
+        return get_app_user_by_email(value, client=client) or get_app_user_by_username(value, client=client)
+    return get_app_user_by_username(value, client=client) or get_app_user_by_email(value, client=client)
+
+
 def create_app_user(
     username: str,
     email: str,
@@ -140,10 +151,10 @@ def create_app_user(
     return public_app_user(dict(data[0]))
 
 
-def authenticate_app_user(username: str, password: str) -> dict[str, Any]:
+def authenticate_app_user(identifier: str, password: str) -> dict[str, Any]:
     """Authenticate a Supabase app user and return the public user payload."""
     client = get_supabase_admin_client()
-    user = get_app_user_by_username(username, client=client)
+    user = get_app_user_by_identifier(identifier, client=client)
     if not user or not verify_password(password, str(user.get("password_hash") or "")):
         raise AppUserAuthError("Usuario o contrasena incorrectos.")
 
