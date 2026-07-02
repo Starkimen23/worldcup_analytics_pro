@@ -1,2 +1,2 @@
 checked_at,source,api_key_configured,planned_endpoints,safe_update_frequency,message
-2026-06-24T21:06:48+00:00,API-Football / API-Sports,True,/fixtures;/fixtures/lineups;/injuries;/odds,3-4 times per day during tournament; shorter only for live fixtures if plan allows,Requests completed within configured budget.
+2026-07-02T22:32:25+00:00,API-Football / API-Sports,True,/fixtures;/fixtures/lineups;/injuries;/odds,3-4 times per day during tournament; shorter only for live fixtures if plan allows,Requests completed within configured budget.

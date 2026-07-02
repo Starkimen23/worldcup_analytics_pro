@@ -30,6 +30,7 @@ CRITICAL_OUTPUTS = {
     "international_matches_clean": (PROCESSED_V4_DIR / "international_matches_clean.csv", 1000),
     "fifa_rankings_asof": (PROCESSED_V4_DIR / "fifa_rankings_asof.csv", 100),
     "team_dynamic_elo_asof": (PROCESSED_V4_DIR / "team_dynamic_elo_asof.csv", 1000),
+    "team_current_elo": (PROCESSED_V4_DIR / "team_current_elo.csv", 100),
     "team_form_asof_features": (PROCESSED_V4_DIR / "team_form_asof_features.csv", 1000),
     "match_feature_store_asof": (PROCESSED_V4_DIR / "match_feature_store_asof.csv", 1000),
 }
@@ -76,7 +77,8 @@ def main() -> None:
 
 
 def build_steps(args: argparse.Namespace) -> list[dict[str, object]]:
-    dry = ["--dry-run"] if args.dry_run else ["--force"]
+    force_or_dry = ["--dry-run"] if args.dry_run else ["--force"]
+    dry_only = ["--dry-run"] if args.dry_run else []
     run_date = datetime.now(MEXICO_TZ).date().isoformat()
     world_cup_league = os.getenv("API_FOOTBALL_WORLD_CUP_LEAGUE_ID", "1")
     world_cup_season = os.getenv("API_FOOTBALL_WORLD_CUP_SEASON", "2026")
@@ -87,7 +89,7 @@ def build_steps(args: argparse.Namespace) -> list[dict[str, object]]:
             "cmd": [
                 sys.executable,
                 "scripts/update_worldcup_results_from_open_data.py",
-                *dry,
+                *force_or_dry,
             ],
             "critical": True,
         }
@@ -107,7 +109,7 @@ def build_steps(args: argparse.Namespace) -> list[dict[str, object]]:
                     world_cup_season,
                     "--max-requests",
                     str(args.max_live_requests),
-                    *dry,
+                    *force_or_dry,
                 ],
                 "critical": False,
             }
@@ -119,7 +121,7 @@ def build_steps(args: argparse.Namespace) -> list[dict[str, object]]:
         [
             {
                 "label": "fifa_current_ranking",
-                "cmd": [sys.executable, "scripts/update_fifa_ranking.py", "--prefer-fetch", *dry],
+                "cmd": [sys.executable, "scripts/update_fifa_ranking.py", "--prefer-fetch", *force_or_dry],
                 "critical": False,
             },
             {
@@ -135,30 +137,87 @@ def build_steps(args: argparse.Namespace) -> list[dict[str, object]]:
                     world_cup_season,
                     "--max-requests",
                     "4",
-                    *dry,
+                    *force_or_dry,
                 ],
                 "critical": False,
             },
             {
                 "label": "international_results",
-                "cmd": [sys.executable, "scripts/v4/ingest_international_results.py", "--source", "martj42_github", *dry],
+                "cmd": [
+                    sys.executable,
+                    "scripts/v4/ingest_international_results.py",
+                    "--source",
+                    "martj42_github",
+                    *force_or_dry,
+                ],
                 "critical": False,
             },
             {
                 "label": "fifa_rankings",
-                "cmd": [sys.executable, "scripts/v4/ingest_fifa_rankings_history.py", "--source", "dato_futbol_github", *dry],
+                "cmd": [
+                    sys.executable,
+                    "scripts/v4/ingest_fifa_rankings_history.py",
+                    "--source",
+                    "dato_futbol_github",
+                    *force_or_dry,
+                ],
                 "critical": False,
             },
             {
                 "label": "squad_market",
-                "cmd": [sys.executable, "scripts/v4/build_squad_market_asof_features.py", *dry],
+                "cmd": [sys.executable, "scripts/v4/build_squad_market_asof_features.py", *force_or_dry],
                 "critical": False,
             },
-            {"label": "venue_context", "cmd": [sys.executable, "scripts/v4/build_venue_context.py", *dry], "critical": False},
-            {"label": "rest_travel_context", "cmd": [sys.executable, "scripts/v4/build_rest_travel_context.py", *dry], "critical": False},
-            {"label": "dynamic_elo", "cmd": [sys.executable, "scripts/v4/build_dynamic_elo_asof.py", *dry], "critical": True},
-            {"label": "team_form", "cmd": [sys.executable, "scripts/v4/build_team_form_asof_features.py", *dry], "critical": True},
-            {"label": "feature_store", "cmd": [sys.executable, "scripts/v4/build_v4_feature_store.py", *dry], "critical": True},
+            {
+                "label": "venue_context",
+                "cmd": [sys.executable, "scripts/v4/build_venue_context.py", *force_or_dry],
+                "critical": False,
+            },
+            {
+                "label": "rest_travel_context",
+                "cmd": [sys.executable, "scripts/v4/build_rest_travel_context.py", *force_or_dry],
+                "critical": False,
+            },
+            {
+                "label": "dynamic_elo",
+                "cmd": [
+                    sys.executable,
+                    "scripts/update_dynamic_elo.py",
+                    "--mode",
+                    "incremental",
+                    "--rebuild-on-backfill",
+                    *dry_only,
+                ],
+                "critical": True,
+            },
+            {
+                "label": "match_features",
+                "cmd": [sys.executable, "scripts/build_match_features.py", "--mode", "incremental", *dry_only],
+                "critical": True,
+            },
+            {
+                "label": "temporal_leakage_tests",
+                "cmd": [
+                    sys.executable,
+                    "-m",
+                    "pytest",
+                    "tests/test_international_results_ingest.py",
+                    "tests/test_dynamic_elo.py",
+                    "tests/test_no_temporal_leakage.py",
+                    "--basetemp=.tmp/pytest-dynamic-elo",
+                ],
+                "critical": True,
+            },
+            {
+                "label": "daily_model_calibration",
+                "cmd": [sys.executable, "scripts/run_daily_model_calibration.py", *dry_only],
+                "critical": True,
+            },
+            {
+                "label": "daily_pipeline_report",
+                "cmd": [sys.executable, "scripts/generate_daily_pipeline_report.py", *dry_only],
+                "critical": True,
+            },
         ]
     )
     return steps

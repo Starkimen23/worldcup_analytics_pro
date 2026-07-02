@@ -26,8 +26,17 @@ data/processed/live/*
 !data/processed/live/wc2026_calibration_state.json
 !data/processed/v4/
 data/processed/v4/*
+data/processed/v4/snapshots/
+!data/processed/v4/team_current_elo.csv
+!data/processed/v4/team_current_elo.csv.metadata.json
 !data/processed/v4/diagnostics/
 data/processed/v4/diagnostics/*
+!data/processed/v4/diagnostics/dynamic_elo_update_summary.json
+!data/processed/v4/diagnostics/match_features_update_summary.json
+!data/processed/v4/diagnostics/daily_pipeline_report.json
+!data/processed/v4/diagnostics/daily_pipeline_report.md
+!data/processed/v4/diagnostics/daily_model_calibration_summary.json
+!data/processed/v4/diagnostics/international_results_change_audit.csv
 !data/processed/v4/diagnostics/v4_1_weighted_softmax_*.csv
 !data/processed/v4/diagnostics/v4_1_weighted_softmax_*.json
 !data/processed/ratings/

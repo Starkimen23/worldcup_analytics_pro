@@ -1,0 +1,11 @@
+{
+  "dataset": "team_current_elo",
+  "output_path": "data/processed/v4/team_current_elo.csv",
+  "source": "team_dynamic_elo_asof",
+  "source_url": "data/processed/v4/team_dynamic_elo_asof.csv",
+  "rows": 340,
+  "generated_at": "2026-07-02T22:32:50+00:00",
+  "dry_run": false,
+  "notes": "Current team Elo state derived from the latest post-match dynamic Elo row for each team.",
+  "mode": "full-rebuild"
+}

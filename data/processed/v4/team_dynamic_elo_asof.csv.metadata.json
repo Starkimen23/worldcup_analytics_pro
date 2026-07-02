@@ -3,8 +3,11 @@
   "output_path": "data/processed/v4/team_dynamic_elo_asof.csv",
   "source": "international_matches_clean",
   "source_url": "data/processed/v4/international_matches_clean.csv",
-  "rows": 49493,
-  "generated_at": "2026-06-28T09:32:54+00:00",
+  "rows": 49516,
+  "generated_at": "2026-07-02T22:32:50+00:00",
   "dry_run": false,
-  "notes": "Dynamic Elo is leakage-aware for the supplied match universe because pre-match ratings are recorded before each update."
+  "notes": "Dynamic Elo is append-updated with pre-match ratings recorded before each result update.",
+  "mode": "full-rebuild",
+  "new_matches_processed": 49516,
+  "current_elo_output_path": "data/processed/v4/team_current_elo.csv"
 }

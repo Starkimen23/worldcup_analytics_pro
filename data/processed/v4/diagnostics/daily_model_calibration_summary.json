@@ -1,0 +1,12 @@
+{
+  "auto_promotion_enabled": false,
+  "calibration_ran": true,
+  "evidence_files": [
+    "data/processed/v4/diagnostics/v4_1_weighted_softmax_metrics.csv",
+    "data/processed/v4/diagnostics/v4_1_weighted_softmax_acceptance.csv"
+  ],
+  "features_changed": true,
+  "missing_metrics": false,
+  "promotion_decision": "no_auto_promotion_from_daily_calibration",
+  "reason": "feature_store_changed"
+}

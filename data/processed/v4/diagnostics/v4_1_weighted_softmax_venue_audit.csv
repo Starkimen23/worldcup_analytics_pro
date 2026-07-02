@@ -1,7 +1,7 @@
 model,split,venue_group,evaluated_matches,actual_home_win_rate,actual_draw_rate,actual_away_win_rate,predicted_home_win_argmax_rate,predicted_draw_argmax_rate,predicted_away_win_argmax_rate,avg_prob_home_win,avg_prob_draw,avg_prob_away_win
-v4_1_weighted_softmax_elo_form,train,neutral,8241,0.458925,0.211018,0.330057,0.510496,0.06043,0.429074,0.365885,0.305352,0.328762
+v4_1_weighted_softmax_elo_form,train,neutral,8241,0.458925,0.211018,0.330057,0.510496,0.06043,0.429074,0.365885,0.305353,0.328762
 v4_1_weighted_softmax_elo_form,train,non_neutral,25347,0.507476,0.22981,0.262714,0.527794,0.248195,0.224011,0.406939,0.331454,0.261606
-v4_1_weighted_softmax_elo_form,validation,neutral,2212,0.417269,0.245931,0.336799,0.482821,0.076854,0.440325,0.366169,0.294475,0.339356
-v4_1_weighted_softmax_elo_form,validation,non_neutral,5497,0.503911,0.228488,0.267601,0.565399,0.214844,0.219756,0.44914,0.307813,0.243048
-v4_1_weighted_softmax_elo_form,test,neutral,2693,0.413294,0.246937,0.33977,0.492016,0.073153,0.434831,0.366495,0.286786,0.346719
-v4_1_weighted_softmax_elo_form,test,non_neutral,5503,0.510631,0.222969,0.2664,0.609122,0.168272,0.222606,0.475443,0.289853,0.234703
+v4_1_weighted_softmax_elo_form,validation,neutral,2212,0.417269,0.245931,0.336799,0.482821,0.076854,0.440325,0.36617,0.294475,0.339354
+v4_1_weighted_softmax_elo_form,validation,non_neutral,5497,0.503911,0.228488,0.267601,0.565399,0.214844,0.219756,0.44914,0.307812,0.243048
+v4_1_weighted_softmax_elo_form,test,neutral,2712,0.412611,0.246313,0.341077,0.490413,0.073378,0.436209,0.365544,0.286779,0.347678
+v4_1_weighted_softmax_elo_form,test,non_neutral,5507,0.510804,0.222807,0.266388,0.609406,0.16815,0.222444,0.475549,0.289853,0.234598

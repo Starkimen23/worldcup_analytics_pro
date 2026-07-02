@@ -1,0 +1,14 @@
+{
+  "mode": "incremental",
+  "changed": true,
+  "elo_rows": 49516,
+  "form_current": true,
+  "feature_store_current": true,
+  "rebuilt_form_features": true,
+  "rebuilt_match_feature_store": true,
+  "updated_files": [
+    "data/processed/v4/team_form_asof_features.csv",
+    "data/processed/v4/match_feature_store_asof.csv",
+    "data/processed/v4/diagnostics/match_features_update_summary.json"
+  ]
+}

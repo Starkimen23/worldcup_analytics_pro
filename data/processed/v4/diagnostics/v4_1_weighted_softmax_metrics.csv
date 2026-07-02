@@ -1,4 +1,4 @@
 model,split,temperature,evaluated_matches,accuracy,balanced_accuracy,log_loss,brier_score,ranked_probability_score,ece,draw_f1,class_weight_home_win,class_weight_draw,class_weight_away_win,leakage_safe_backtest,production_candidate,decision
-v4_1_weighted_softmax_elo_form,train,1.0,33588,0.550732,0.49228,0.946238,0.56008,0.539342,0.070907,0.267261,0.82,1.55,1.1,True,False,research_only_pending_acceptance
-v4_1_weighted_softmax_elo_form,validation,0.8,7709,0.567129,0.50734,0.918258,0.539524,0.501931,0.028276,0.262139,0.82,1.55,1.1,True,True,promotable
-v4_1_weighted_softmax_elo_form,test,0.8,8196,0.59163,0.521036,0.88089,0.516768,0.485189,0.019907,0.228192,0.82,1.55,1.1,True,False,research_only_pending_acceptance
+v4_1_weighted_softmax_elo_form,train,1.0,33588,0.550732,0.49228,0.946237,0.560079,0.539341,0.070906,0.267261,0.82,1.55,1.1,True,False,research_only_pending_acceptance
+v4_1_weighted_softmax_elo_form,validation,0.8,7709,0.567129,0.50734,0.918258,0.539523,0.50193,0.028275,0.262139,0.82,1.55,1.1,True,True,promotable
+v4_1_weighted_softmax_elo_form,test,0.8,8219,0.592286,0.521769,0.880462,0.516431,0.484988,0.020187,0.229139,0.82,1.55,1.1,True,False,research_only_pending_acceptance

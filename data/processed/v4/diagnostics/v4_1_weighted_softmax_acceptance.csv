@@ -1,4 +1,4 @@
 model,check,value,operator,target,passed
 v4_1_weighted_softmax_elo_form,validation_non_neutral_hw_argmax,0.565399,<=,0.58,True
 v4_1_weighted_softmax_elo_form,validation_draw_f1,0.262139,>=,0.22,True
-v4_1_weighted_softmax_elo_form,validation_ece,0.028276,<=,0.03,True
+v4_1_weighted_softmax_elo_form,validation_ece,0.028275,<=,0.03,True

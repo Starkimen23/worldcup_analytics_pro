@@ -1,0 +1,325 @@
+{
+  "calibration_backtest": {
+    "daily_model_calibration": {
+      "auto_promotion_enabled": false,
+      "calibration_ran": true,
+      "evidence_files": [
+        "data/processed/v4/diagnostics/v4_1_weighted_softmax_metrics.csv",
+        "data/processed/v4/diagnostics/v4_1_weighted_softmax_acceptance.csv"
+      ],
+      "features_changed": true,
+      "missing_metrics": false,
+      "promotion_decision": "no_auto_promotion_from_daily_calibration",
+      "reason": "feature_store_changed"
+    },
+    "evidence_files": [
+      "data/processed/v4/diagnostics/v4_model_comparison.csv",
+      "data/processed/v4/diagnostics/v4_temporal_backtest.csv",
+      "data/processed/v4/diagnostics/v4_1_weighted_softmax_metrics.csv",
+      "data/processed/v4/diagnostics/v4_1_weighted_softmax_acceptance.csv",
+      "data/processed/v4/diagnostics/daily_model_calibration_summary.json"
+    ],
+    "v4_1_acceptance": {
+      "available": true,
+      "checks": [
+        {
+          "check": "validation_non_neutral_hw_argmax",
+          "model": "v4_1_weighted_softmax_elo_form",
+          "operator": "<=",
+          "passed": true,
+          "target": 0.58,
+          "value": 0.565399
+        },
+        {
+          "check": "validation_draw_f1",
+          "model": "v4_1_weighted_softmax_elo_form",
+          "operator": ">=",
+          "passed": true,
+          "target": 0.22,
+          "value": 0.262139
+        },
+        {
+          "check": "validation_ece",
+          "model": "v4_1_weighted_softmax_elo_form",
+          "operator": "<=",
+          "passed": true,
+          "target": 0.03,
+          "value": 0.028275
+        }
+      ],
+      "passed": true
+    },
+    "v4_1_weighted_softmax_metrics": [
+      {
+        "accuracy": 0.550732,
+        "decision": "research_only_pending_acceptance",
+        "draw_f1": 0.267261,
+        "ece": 0.070906,
+        "evaluated_matches": 33588,
+        "log_loss": 0.946237,
+        "model": "v4_1_weighted_softmax_elo_form",
+        "production_candidate": false,
+        "split": "train"
+      },
+      {
+        "accuracy": 0.567129,
+        "decision": "promotable",
+        "draw_f1": 0.262139,
+        "ece": 0.028275,
+        "evaluated_matches": 7709,
+        "log_loss": 0.918258,
+        "model": "v4_1_weighted_softmax_elo_form",
+        "production_candidate": true,
+        "split": "validation"
+      },
+      {
+        "accuracy": 0.592286,
+        "decision": "research_only_pending_acceptance",
+        "draw_f1": 0.229139,
+        "ece": 0.020187,
+        "evaluated_matches": 8219,
+        "log_loss": 0.880462,
+        "model": "v4_1_weighted_softmax_elo_form",
+        "production_candidate": false,
+        "split": "test"
+      }
+    ],
+    "v4_model_comparison": [
+      {
+        "accuracy": 0.560809,
+        "brier_score": 0.557777,
+        "decision": "research_only_not_promoted",
+        "draw_f1": 0.0,
+        "evaluated_matches": 49516,
+        "leakage_safe_backtest": true,
+        "log_loss": 0.942578,
+        "model": "v4_ensemble_research",
+        "production_candidate": false
+      },
+      {
+        "accuracy": 0.567069,
+        "brier_score": 0.559439,
+        "decision": "research_only_not_promoted",
+        "draw_f1": 0.0,
+        "evaluated_matches": 49516,
+        "leakage_safe_backtest": true,
+        "log_loss": 0.946177,
+        "model": "v4_poisson_dynamic_lambdas",
+        "production_candidate": false
+      },
+      {
+        "accuracy": 0.55782,
+        "brier_score": 0.569872,
+        "decision": "research_only_not_promoted",
+        "draw_f1": 0.0,
+        "evaluated_matches": 49516,
+        "leakage_safe_backtest": true,
+        "log_loss": 0.970605,
+        "model": "v4_dynamic_elo_form_logistic",
+        "production_candidate": false
+      },
+      {
+        "accuracy": 0.505518,
+        "brier_score": 0.618147,
+        "decision": "research_only_not_promoted",
+        "draw_f1": 0.000767,
+        "evaluated_matches": 44766,
+        "leakage_safe_backtest": false,
+        "log_loss": 1.037325,
+        "model": "v3_1_static_current_baseline",
+        "production_candidate": false
+      }
+    ],
+    "v4_temporal_backtest": [
+      {
+        "accuracy": 0.505518,
+        "draw_f1": 0.000767,
+        "evaluated_matches": 44766,
+        "log_loss": 1.037325,
+        "model": "v3_1_static_current_baseline",
+        "segment": "all"
+      },
+      {
+        "accuracy": 0.545091,
+        "draw_f1": 0.000589,
+        "evaluated_matches": 14238,
+        "log_loss": 0.991798,
+        "model": "v3_1_static_current_baseline",
+        "segment": "2010_plus"
+      },
+      {
+        "accuracy": 0.562382,
+        "draw_f1": 0.0,
+        "evaluated_matches": 7390,
+        "log_loss": 0.973416,
+        "model": "v3_1_static_current_baseline",
+        "segment": "2018_plus"
+      },
+      {
+        "accuracy": 0.55782,
+        "draw_f1": 0.0,
+        "evaluated_matches": 49516,
+        "log_loss": 0.970605,
+        "model": "v4_dynamic_elo_form_logistic",
+        "segment": "all"
+      },
+      {
+        "accuracy": 0.570693,
+        "draw_f1": 0.0,
+        "evaluated_matches": 15928,
+        "log_loss": 0.940392,
+        "model": "v4_dynamic_elo_form_logistic",
+        "segment": "2010_plus"
+      },
+      {
+        "accuracy": 0.582918,
+        "draw_f1": 0.0,
+        "evaluated_matches": 8219,
+        "log_loss": 0.920703,
+        "model": "v4_dynamic_elo_form_logistic",
+        "segment": "2018_plus"
+      },
+      {
+        "accuracy": 0.560809,
+        "draw_f1": 0.0,
+        "evaluated_matches": 49516,
+        "log_loss": 0.942578,
+        "model": "v4_ensemble_research",
+        "segment": "all"
+      },
+      {
+        "accuracy": 0.574083,
+        "draw_f1": 0.0,
+        "evaluated_matches": 15928,
+        "log_loss": 0.918619,
+        "model": "v4_ensemble_research",
+        "segment": "2010_plus"
+      },
+      {
+        "accuracy": 0.585838,
+        "draw_f1": 0.0,
+        "evaluated_matches": 8219,
+        "log_loss": 0.901755,
+        "model": "v4_ensemble_research",
+        "segment": "2018_plus"
+      },
+      {
+        "accuracy": 0.567069,
+        "draw_f1": 0.0,
+        "evaluated_matches": 49516,
+        "log_loss": 0.946177,
+        "model": "v4_poisson_dynamic_lambdas",
+        "segment": "all"
+      },
+      {
+        "accuracy": 0.581241,
+        "draw_f1": 0.0,
+        "evaluated_matches": 15928,
+        "log_loss": 0.923822,
+        "model": "v4_poisson_dynamic_lambdas",
+        "segment": "2010_plus"
+      },
+      {
+        "accuracy": 0.592895,
+        "draw_f1": 0.0,
+        "evaluated_matches": 8219,
+        "log_loss": 0.909177,
+        "model": "v4_poisson_dynamic_lambdas",
+        "segment": "2018_plus"
+      }
+    ]
+  },
+  "data_feature_refresh": {
+    "current_elo_rows": 340,
+    "dynamic_elo_rows": 49516,
+    "elo_changed": true,
+    "feature_store_rows": 49516,
+    "features_changed": true,
+    "latest_feature_store_match_date": "2026-07-01",
+    "latest_match_date": "2026-07-01",
+    "latest_result_correction_detected_at": null,
+    "matches_rows": 49516,
+    "new_matches_processed": 49516,
+    "result_corrections_logged": 0
+  },
+  "governance": {
+    "backfill_match_count": 0,
+    "backfill_max_date": null,
+    "backfill_min_date": null,
+    "context_feature_changed_rows": 0,
+    "dynamic_elo_reason": "incremental_backfill_detected",
+    "expected_rebuild_change": true,
+    "feature_numeric_tolerance": 0.001,
+    "feature_store_added_backfill_rows": 13,
+    "feature_store_added_max_date": "2026-07-01",
+    "feature_store_added_min_date": "2026-06-24",
+    "feature_store_added_rows": 23,
+    "feature_store_changed_rows": 1244,
+    "feature_store_common_rows": 49493,
+    "feature_store_comparison_mode": "identity_aligned",
+    "feature_store_order_changed": true,
+    "feature_store_rebuilt": true,
+    "feature_store_removed_rows": 0,
+    "feature_store_row_delta": 23,
+    "feature_store_total_aligned_changed_rows": 36326,
+    "form_features_rebuilt": true,
+    "match_row_delta": 0,
+    "metadata_changed_columns": {
+      "match_id": 23
+    },
+    "metadata_changed_rows": 23,
+    "new_match_count": 0,
+    "new_match_max_date": null,
+    "new_match_min_date": null,
+    "predictive_feature_changed_columns": {
+      "average_opponent_elo_last_10_away": 662,
+      "average_opponent_elo_last_10_home": 655,
+      "days_since_last_match_away": 2,
+      "days_since_last_match_home": 6,
+      "elo_diff_pre": 949,
+      "elo_pre_away": 665,
+      "elo_pre_home": 670,
+      "goal_diff_last_10_away": 1,
+      "goal_diff_last_10_home": 6,
+      "last_10_points_away": 1,
+      "last_10_points_home": 5
+    },
+    "predictive_feature_changed_rows": 1244,
+    "predictive_feature_precision_changed_rows": 35082,
+    "predictive_feature_precision_columns": {
+      "average_opponent_elo_last_10_away": 33246,
+      "average_opponent_elo_last_10_home": 33190,
+      "elo_diff_pre": 11065,
+      "elo_pre_away": 17493,
+      "elo_pre_home": 17786
+    },
+    "previous_elo_latest_match_date": "2026-06-27",
+    "result_correction_count": 0,
+    "review_reasons": [],
+    "review_required": false,
+    "snapshot_dir": "R:/worldcup_analytics_pro/data/processed/v4/snapshots/20260702_163208",
+    "structural_added_columns": [],
+    "structural_removed_columns": [],
+    "target_changed_rows": 0,
+    "thresholds": {
+      "feature_numeric_tolerance": 0.001,
+      "max_backfill_matches_review": 25,
+      "max_feature_changed_rows_warning": 5000,
+      "max_feature_row_delta_warning": 1000,
+      "max_match_row_delta_warning": 100,
+      "max_new_matches_review": 50,
+      "max_result_corrections_review": 0
+    },
+    "warnings": []
+  },
+  "pipeline": "update-v4-data-daily",
+  "promotion": {
+    "active_model_change_requires_explicit_flag": true,
+    "auto_promotion_enabled": false,
+    "candidate_generated": true,
+    "decision": "no_auto_promotion_from_daily_data_refresh",
+    "notes": "Daily refresh updates data/features and records calibration/backtest evidence. Model promotion remains a separate gated decision.",
+    "production_model_changed": false,
+    "promotion_recommendation": "promotable"
+  }
+}
