@@ -42,6 +42,11 @@ ROUND_KEYS = {
     "Semi-finals": "semifinals",
     "Final": "final",
 }
+LIVE_RESULTS_CANDIDATES = (
+    LIVE_DATA_DIR / "live_worldcup_open_results.csv",
+    LIVE_DATA_DIR / "live_matches.csv",
+    LIVE_DATA_DIR / "live_worldcup_matchdays.csv",
+)
 
 
 def simulate_official_world_cup_once_fast(
@@ -556,10 +561,18 @@ def _public_match_fields(outcome: dict[str, Any]) -> dict[str, Any]:
 
 
 def _load_completed_results(as_of: str) -> dict[tuple[str, str], Any]:
-    path = LIVE_DATA_DIR / "live_worldcup_open_results.csv"
-    if not path.exists() or path.stat().st_size == 0:
+    frames = [_read_completed_results_frame(path) for path in LIVE_RESULTS_CANDIDATES]
+    frames = [frame for frame in frames if not frame.empty]
+    if not frames:
         return {}
-    frame = pd.read_csv(path, low_memory=False)
+    frame = pd.concat(frames, ignore_index=True, sort=False)
+    if "match_id" in frame.columns and frame["match_id"].notna().all():
+        frame = frame.drop_duplicates(subset=["match_id"], keep="last")
+    else:
+        frame = frame.drop_duplicates(
+            subset=["match_date", "home_team", "away_team", "home_score", "away_score"],
+            keep="last",
+        )
     required = {"match_date", "home_team", "away_team", "home_score", "away_score"}
     if frame.empty or not required.issubset(frame.columns):
         return {}
@@ -579,6 +592,41 @@ def _load_completed_results(as_of: str) -> dict[tuple[str, str], Any]:
         away_key = normalize_team_name_for_fifa_merge(row["away_team"]) or str(row["away_team"])
         output.setdefault(tuple(sorted((home_key, away_key))), []).append(row)
     return output
+
+
+def _read_completed_results_frame(path) -> pd.DataFrame:
+    if not path.exists() or path.stat().st_size == 0:
+        return pd.DataFrame()
+    try:
+        frame = pd.read_csv(path, low_memory=False)
+    except Exception:
+        return pd.DataFrame()
+    rename_map = {
+        "team_a": "home_team",
+        "team_b": "away_team",
+        "team_a_goals": "home_score",
+        "team_b_goals": "away_score",
+    }
+    frame = frame.rename(columns={key: value for key, value in rename_map.items() if key in frame.columns})
+    required = ["match_date", "home_team", "away_team", "home_score", "away_score"]
+    if not set(required).issubset(frame.columns):
+        return pd.DataFrame()
+    keep = [
+        column
+        for column in [
+            "match_id",
+            "match_date",
+            "home_team",
+            "away_team",
+            "home_score",
+            "away_score",
+            "phase",
+            "group_name",
+            "source",
+        ]
+        if column in frame.columns
+    ]
+    return frame[keep].copy()
 
 
 def _completed_result_for_pair(

@@ -18,8 +18,8 @@ from src.runtime_artifacts import (
 
 
 DEFAULT_R2_ARTIFACT_PREFIX = "wc2026/artifacts"
-STATE_FILENAME = "v4_runtime_state.json.gz"
-MANIFEST_FILENAME = "runtime_manifest.json"
+STATE_FILENAME = RUNTIME_STATE_PATH.name
+MANIFEST_FILENAME = RUNTIME_MANIFEST_PATH.name
 
 
 def runtime_state_path() -> Path:

@@ -86,8 +86,8 @@ def main() -> None:
 
 def upload_plan(*, prefix: str, content_version: str) -> list[tuple[Path, str]]:
     runtime_pairs = [
-        (RUNTIME_STATE_PATH, "v4_runtime_state.json.gz"),
-        (RUNTIME_MANIFEST_PATH, "runtime_manifest.json"),
+        (RUNTIME_STATE_PATH, RUNTIME_STATE_PATH.name),
+        (RUNTIME_MANIFEST_PATH, RUNTIME_MANIFEST_PATH.name),
     ]
     plans: list[tuple[Path, str]] = []
     for path, filename in runtime_pairs:

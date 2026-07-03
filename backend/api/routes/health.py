@@ -10,7 +10,13 @@ from typing import Any
 import pandas as pd
 from fastapi import APIRouter
 
-from backend.services.runtime_artifact_loader import load_runtime_manifest_if_available
+from backend.services.runtime_artifact_loader import (
+    display_runtime_path,
+    load_runtime_manifest_if_available,
+    runtime_manifest_path,
+    runtime_state_path,
+    should_download_from_r2,
+)
 from src.config import APP_VERSION, PROJECT_NAME
 from src.paths import PROCESSED_DATA_DIR
 from src.prediction_modes import (
@@ -33,6 +39,11 @@ TEAM_FORM_PATH = V4_DATA_DIR / "team_form_asof_features.csv"
 FEATURE_STORE_PATH = V4_DATA_DIR / "match_feature_store_asof.csv"
 DAILY_REPORT_PATH = V4_DIAGNOSTICS_DIR / "daily_pipeline_report.json"
 LIVE_RESULTS_PATH = LIVE_DATA_DIR / "live_worldcup_open_results.csv"
+LIVE_RESULTS_CANDIDATE_PATHS = (
+    LIVE_RESULTS_PATH,
+    LIVE_DATA_DIR / "live_matches.csv",
+    LIVE_DATA_DIR / "live_worldcup_matchdays.csv",
+)
 
 
 @router.get("/health")
@@ -69,8 +80,15 @@ def data_version() -> dict[str, Any]:
     feature_store = artifacts["match_feature_store_asof"]
     matches = artifacts["international_matches"]
     dynamic_elo = artifacts["team_dynamic_elo_asof"]
+    missing_required = _missing_required_artifacts(artifacts)
+    model_ready = not missing_required
     return {
-        "status": "ok" if _required_artifacts_available(artifacts) else "degraded",
+        "status": "ok" if model_ready else "degraded",
+        "backend_alive": True,
+        "model_ready": model_ready,
+        "simulation_ready": model_ready,
+        "missing_required_artifacts": missing_required,
+        "data_source": "local",
         "project": PROJECT_NAME,
         "version": APP_VERSION,
         "environment": os.getenv("APP_ENV", "development"),
@@ -78,6 +96,7 @@ def data_version() -> dict[str, Any]:
         "latest_processed_match_date": matches.get("latest_date"),
         "processed_match_count": matches.get("rows"),
         "latest_elo_date": dynamic_elo.get("latest_date"),
+        "latest_live_results_date": _latest_live_results_date(artifacts["live_worldcup_open_results"].get("latest_date")),
         "feature_store_hash": feature_store.get("sha256"),
         "daily_report_timestamp": artifacts["daily_pipeline_report"].get("modified_at"),
         "active_model": CANONICAL_MATCH_1X2_MODEL_VERSION,
@@ -97,10 +116,16 @@ def data_version() -> dict[str, Any]:
 def _data_version_from_runtime_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
     report = _read_json(DAILY_REPORT_PATH)
     promotion = report.get("promotion", {}) if isinstance(report, dict) else {}
-    artifacts = dict(manifest.get("sources") or {})
-    artifacts["runtime_state"] = dict(manifest.get("runtime_state") or {})
+    artifacts = _runtime_artifacts_with_local_presence(manifest)
+    missing_required = _missing_required_runtime_artifacts(manifest)
+    model_ready = not missing_required
     return {
-        "status": "ok" if manifest.get("runtime_state", {}).get("sha256") else "degraded",
+        "status": "ok" if model_ready else "degraded",
+        "backend_alive": True,
+        "model_ready": model_ready,
+        "simulation_ready": model_ready,
+        "missing_required_artifacts": missing_required,
+        "data_source": _runtime_data_source(),
         "project": PROJECT_NAME,
         "version": APP_VERSION,
         "environment": os.getenv("APP_ENV", "development"),
@@ -108,6 +133,9 @@ def _data_version_from_runtime_manifest(manifest: dict[str, Any]) -> dict[str, A
         "latest_processed_match_date": manifest.get("latest_processed_match_date"),
         "processed_match_count": manifest.get("processed_match_count"),
         "latest_elo_date": manifest.get("latest_elo_date"),
+        "latest_live_results_date": _latest_live_results_date(
+            (artifacts.get("live_worldcup_open_results") or {}).get("latest_date")
+        ),
         "feature_store_hash": manifest.get("feature_store_hash"),
         "daily_report_timestamp": _modified_at(DAILY_REPORT_PATH),
         "active_model": CANONICAL_MATCH_1X2_MODEL_VERSION,
@@ -127,13 +155,55 @@ def _data_version_from_runtime_manifest(manifest: dict[str, Any]) -> dict[str, A
 
 
 def _required_artifacts_available(artifacts: dict[str, dict[str, Any]]) -> bool:
+    return not _missing_required_artifacts(artifacts)
+
+
+def _missing_required_artifacts(artifacts: dict[str, dict[str, Any]]) -> list[str]:
     required = (
         "international_matches",
         "team_dynamic_elo_asof",
         "match_feature_store_asof",
         "daily_pipeline_report",
     )
-    return all(bool(artifacts[name].get("exists")) for name in required)
+    return [name for name in required if not bool(artifacts[name].get("exists"))]
+
+
+def _missing_required_runtime_artifacts(manifest: dict[str, Any]) -> list[str]:
+    missing: list[str] = []
+    state_path = runtime_state_path()
+    manifest_path = runtime_manifest_path()
+    if not state_path.exists() or state_path.stat().st_size == 0:
+        missing.append(display_runtime_path(state_path))
+    if not manifest_path.exists() or manifest_path.stat().st_size == 0:
+        missing.append(display_runtime_path(manifest_path))
+    runtime_state = manifest.get("runtime_state") or {}
+    if not runtime_state.get("sha256"):
+        missing.append("runtime_state.sha256")
+    if not manifest.get("models", {}).get(CANONICAL_MATCH_1X2_MODEL_VERSION):
+        missing.append(f"model:{CANONICAL_MATCH_1X2_MODEL_VERSION}")
+    return sorted(set(missing))
+
+
+def _runtime_data_source() -> str:
+    state_path = runtime_state_path()
+    try:
+        relative = state_path.resolve().relative_to(PROCESSED_DATA_DIR.parent)
+    except ValueError:
+        relative = state_path
+    if str(relative).replace("\\", "/").startswith("runtime/"):
+        return "r2" if should_download_from_r2() else "local"
+    return "local"
+
+
+def _runtime_artifacts_with_local_presence(manifest: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    artifacts = {name: dict(value) for name, value in (manifest.get("sources") or {}).items()}
+    artifacts["runtime_state"] = dict(manifest.get("runtime_state") or {})
+    for artifact in artifacts.values():
+        path_value = artifact.get("path")
+        if path_value:
+            artifact["local_exists"] = Path(path_value).exists()
+    artifacts["runtime_state"]["local_exists"] = runtime_state_path().exists()
+    return artifacts
 
 
 def _csv_artifact(path: Path, *, date_column: str | None, include_hash: bool) -> dict[str, Any]:
@@ -188,6 +258,26 @@ def _latest_date(values: pd.Series) -> str | None:
     if dates.dropna().empty:
         return None
     return dates.max().date().isoformat()
+
+
+def _latest_live_results_date(fallback: str | None = None) -> str | None:
+    dates = [pd.Timestamp(fallback)] if fallback else []
+    for path in LIVE_RESULTS_CANDIDATE_PATHS:
+        if not path.exists() or path.stat().st_size == 0:
+            continue
+        try:
+            frame = pd.read_csv(path, low_memory=False)
+        except Exception:
+            continue
+        column = next((name for name in ("match_date", "date", "fixture_date") if name in frame.columns), None)
+        if not column:
+            continue
+        parsed = pd.to_datetime(frame[column], errors="coerce").dropna()
+        if not parsed.empty:
+            dates.append(parsed.max())
+    if not dates:
+        return None
+    return max(dates).date().isoformat()
 
 
 def _modified_at(path: Path) -> str | None:

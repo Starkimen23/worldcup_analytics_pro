@@ -24,15 +24,16 @@ from src.paths import PROJECT_ROOT
 
 
 SCHEMA_VERSION = "wc2026_v4_runtime_state_v1"
-RUNTIME_DIR = PROJECT_ROOT / "data" / "runtime" / "v4"
-RUNTIME_STATE_PATH = RUNTIME_DIR / "v4_runtime_state.json.gz"
-RUNTIME_MANIFEST_PATH = RUNTIME_DIR / "runtime_manifest.json"
-
 V4_DATA_DIR = PROJECT_ROOT / "data" / "processed" / "v4"
 V4_DIAGNOSTICS_DIR = V4_DATA_DIR / "diagnostics"
 LIVE_DATA_DIR = PROJECT_ROOT / "data" / "processed" / "live"
 RATINGS_DIR = PROJECT_ROOT / "data" / "processed" / "ratings"
 MODELS_DIR = PROJECT_ROOT / "models" / "goal_model"
+RUNTIME_DIR = PROJECT_ROOT / "data" / "runtime" / "v4"
+INFERENCE_STATE_PATH = V4_DATA_DIR / "inference_state_v4.json.gz"
+INFERENCE_MANIFEST_PATH = V4_DATA_DIR / "inference_state_v4.manifest.json"
+RUNTIME_STATE_PATH = INFERENCE_STATE_PATH
+RUNTIME_MANIFEST_PATH = INFERENCE_MANIFEST_PATH
 
 MATCHES_PATH = V4_DATA_DIR / "international_matches_clean.csv"
 DYNAMIC_ELO_PATH = V4_DATA_DIR / "team_dynamic_elo_asof.csv"

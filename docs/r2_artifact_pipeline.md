@@ -19,21 +19,29 @@ R2_PUBLIC_BASE_URL=
 R2_ARTIFACT_PREFIX=wc2026/artifacts
 ```
 
-If these R2 variables are present, FastAPI auto-downloads runtime artifacts on
-first use. To force local-only development, set:
+FastAPI first uses the committed compact inference artifact:
+
+```text
+data/processed/v4/inference_state_v4.json.gz
+data/processed/v4/inference_state_v4.manifest.json
+```
+
+If those files are missing and the R2 variables are present, FastAPI
+auto-downloads runtime artifacts on first use. To force local-only development,
+set:
 
 ```bash
 ARTIFACT_STORAGE_MODE=local
 ```
 
-FastAPI downloads:
+The R2 fallback downloads:
 
 ```text
-wc2026/artifacts/latest/runtime/v4_runtime_state.json.gz
-wc2026/artifacts/latest/runtime/runtime_manifest.json
+wc2026/artifacts/latest/runtime/inference_state_v4.json.gz
+wc2026/artifacts/latest/runtime/inference_state_v4.manifest.json
 ```
 
-into `data/runtime/v4/` on first use.
+into the configured runtime paths.
 
 ## Manual Commands
 

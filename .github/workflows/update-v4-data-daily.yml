@@ -83,4 +83,4 @@ jobs:
             data/processed/v4/diagnostics/daily_pipeline_report.*
             data/processed/v4/diagnostics/r2_artifact_upload_summary.json
             data/processed/v4/diagnostics/international_results_change_audit.csv
-            data/runtime/v4/runtime_manifest.json
+            data/processed/v4/inference_state_v4.manifest.json

@@ -26,6 +26,8 @@ ALLOWED_STAGE_PATHS = [
     "data/processed/live/live_worldcup_group_standings.csv",
     "data/processed/live/live_worldcup_matchdays.csv",
     "data/processed/live/wc2026_calibration_state.json",
+    "data/processed/v4/inference_state_v4.json.gz",
+    "data/processed/v4/inference_state_v4.manifest.json",
     "data/processed/v4/team_current_elo.csv",
     "data/processed/v4/team_current_elo.csv.metadata.json",
     "data/processed/v4/diagnostics/dynamic_elo_update_summary.json",

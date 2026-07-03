@@ -47,22 +47,33 @@ def test_data_version_reports_artifact_versions(tmp_path, monkeypatch) -> None:
     monkeypatch.setattr(health_routes, "TEAM_FORM_PATH", form)
     monkeypatch.setattr(health_routes, "FEATURE_STORE_PATH", feature_store)
     monkeypatch.setattr(health_routes, "LIVE_RESULTS_PATH", live_results)
+    monkeypatch.setattr(health_routes, "LIVE_RESULTS_CANDIDATE_PATHS", (live_results,))
     monkeypatch.setattr(health_routes, "DAILY_REPORT_PATH", report)
     monkeypatch.setattr(health_routes, "load_runtime_manifest_if_available", lambda: {})
 
     payload = health_routes.data_version()
 
     assert payload["status"] == "ok"
+    assert payload["backend_alive"] is True
+    assert payload["model_ready"] is True
+    assert payload["simulation_ready"] is True
+    assert payload["missing_required_artifacts"] == []
+    assert payload["data_source"] == "local"
     assert payload["latest_processed_match_date"] == "2026-07-01"
     assert payload["processed_match_count"] == 2
     assert payload["latest_elo_date"] == "2026-06-30"
+    assert payload["latest_live_results_date"] == "2026-06-24"
     assert payload["feature_store_hash"] == hashlib.sha256(feature_store.read_bytes()).hexdigest()
     assert payload["candidate_generated"] is True
     assert payload["production_model_changed"] is False
     assert payload["promotion_recommendation"] == "promotable"
 
 
-def test_data_version_prefers_runtime_manifest(monkeypatch) -> None:
+def test_data_version_prefers_runtime_manifest(tmp_path, monkeypatch) -> None:
+    state = tmp_path / "inference_state_v4.json.gz"
+    runtime_manifest = tmp_path / "inference_state_v4.manifest.json"
+    state.write_bytes(b"state")
+    runtime_manifest.write_text("{}", encoding="utf-8")
     manifest = {
         "content_version": "abc123",
         "latest_processed_match_date": "2026-07-01",
@@ -72,14 +83,51 @@ def test_data_version_prefers_runtime_manifest(monkeypatch) -> None:
         "runtime_state": {"sha256": "statehash", "bytes": 42},
         "sources": {
             "international_matches": {"rows": 1234, "latest_date": "2026-07-01"},
+            "live_worldcup_open_results": {"latest_date": "2026-06-27"},
             "match_feature_store_asof": {"sha256": "hash"},
+        },
+        "models": {
+            "v4_1_weighted_softmax_elo_form": {
+                "model_name": "WeightedSoftmaxEloFormModel",
+            }
         },
     }
     monkeypatch.setattr(health_routes, "load_runtime_manifest_if_available", lambda: manifest)
+    monkeypatch.setattr(health_routes, "runtime_state_path", lambda: state)
+    monkeypatch.setattr(health_routes, "runtime_manifest_path", lambda: runtime_manifest)
 
     payload = health_routes.data_version()
 
     assert payload["status"] == "ok"
+    assert payload["backend_alive"] is True
+    assert payload["model_ready"] is True
+    assert payload["simulation_ready"] is True
+    assert payload["missing_required_artifacts"] == []
+    assert payload["data_source"] == "local"
     assert payload["processed_match_count"] == 1234
+    assert payload["latest_live_results_date"] == "2026-06-27"
     assert payload["runtime_artifact_content_version"] == "abc123"
     assert payload["artifact_storage"] == "runtime_manifest"
+
+
+def test_data_version_reports_missing_runtime_requirements(tmp_path, monkeypatch) -> None:
+    missing_state = tmp_path / "missing_state.json.gz"
+    missing_manifest = tmp_path / "missing_manifest.json"
+    manifest = {
+        "content_version": "abc123",
+        "runtime_state": {},
+        "sources": {},
+        "models": {},
+    }
+    monkeypatch.setattr(health_routes, "load_runtime_manifest_if_available", lambda: manifest)
+    monkeypatch.setattr(health_routes, "runtime_state_path", lambda: missing_state)
+    monkeypatch.setattr(health_routes, "runtime_manifest_path", lambda: missing_manifest)
+
+    payload = health_routes.data_version()
+
+    assert payload["status"] == "degraded"
+    assert payload["backend_alive"] is True
+    assert payload["model_ready"] is False
+    assert payload["simulation_ready"] is False
+    assert "runtime_state.sha256" in payload["missing_required_artifacts"]
+    assert "model:v4_1_weighted_softmax_elo_form" in payload["missing_required_artifacts"]
