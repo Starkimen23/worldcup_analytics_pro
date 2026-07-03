@@ -10,6 +10,7 @@ from typing import Any
 import pandas as pd
 from fastapi import APIRouter
 
+from backend.services.runtime_artifact_loader import load_runtime_manifest_if_available
 from src.config import APP_VERSION, PROJECT_NAME
 from src.paths import PROCESSED_DATA_DIR
 from src.prediction_modes import (
@@ -50,6 +51,10 @@ def health_check() -> dict:
 @router.get("/health/data-version")
 def data_version() -> dict[str, Any]:
     """Return data artifact versions currently visible to FastAPI."""
+    manifest = load_runtime_manifest_if_available()
+    if manifest:
+        return _data_version_from_runtime_manifest(manifest)
+
     report = _read_json(DAILY_REPORT_PATH)
     promotion = report.get("promotion", {}) if isinstance(report, dict) else {}
     artifacts = {
@@ -85,6 +90,38 @@ def data_version() -> dict[str, Any]:
         "candidate_generated": bool(promotion.get("candidate_generated")),
         "production_model_changed": bool(promotion.get("production_model_changed")),
         "promotion_recommendation": promotion.get("promotion_recommendation"),
+        "artifacts": artifacts,
+    }
+
+
+def _data_version_from_runtime_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
+    report = _read_json(DAILY_REPORT_PATH)
+    promotion = report.get("promotion", {}) if isinstance(report, dict) else {}
+    artifacts = dict(manifest.get("sources") or {})
+    artifacts["runtime_state"] = dict(manifest.get("runtime_state") or {})
+    return {
+        "status": "ok" if manifest.get("runtime_state", {}).get("sha256") else "degraded",
+        "project": PROJECT_NAME,
+        "version": APP_VERSION,
+        "environment": os.getenv("APP_ENV", "development"),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "latest_processed_match_date": manifest.get("latest_processed_match_date"),
+        "processed_match_count": manifest.get("processed_match_count"),
+        "latest_elo_date": manifest.get("latest_elo_date"),
+        "feature_store_hash": manifest.get("feature_store_hash"),
+        "daily_report_timestamp": _modified_at(DAILY_REPORT_PATH),
+        "active_model": CANONICAL_MATCH_1X2_MODEL_VERSION,
+        "active_models": {
+            "match_1x2": CANONICAL_MATCH_1X2_MODEL_VERSION,
+            "scoreline": CANONICAL_SCORELINE_MODEL_VERSION,
+            "tournament": CANONICAL_TOURNAMENT_MODEL_VERSION,
+            "tournament_engine": TOURNAMENT_ENGINE_VERSION,
+        },
+        "candidate_generated": bool(promotion.get("candidate_generated")),
+        "production_model_changed": bool(promotion.get("production_model_changed")),
+        "promotion_recommendation": promotion.get("promotion_recommendation"),
+        "runtime_artifact_content_version": manifest.get("content_version"),
+        "artifact_storage": "runtime_manifest",
         "artifacts": artifacts,
     }
 

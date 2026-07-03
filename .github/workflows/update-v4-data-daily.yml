@@ -20,6 +20,13 @@ jobs:
       TZ: America/Mexico_City
       API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
       API_FOOTBALL_BASE_URL: ${{ secrets.API_FOOTBALL_BASE_URL }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+      R2_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT_URL }}
+      R2_PUBLIC_BASE_URL: ${{ secrets.R2_PUBLIC_BASE_URL }}
+      R2_ARTIFACT_PREFIX: ${{ vars.R2_ARTIFACT_PREFIX || 'wc2026/artifacts' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -33,7 +40,10 @@ jobs:
       - name: Refresh v4 datasets, dynamic Elo, features, and tests
         run: python scripts/update_v4_data_daily.py
 
-      - name: Commit refreshed v4/live data
+      - name: Upload data/model artifacts to Cloudflare R2
+        run: python scripts/upload_pipeline_artifacts_to_r2.py --required
+
+      - name: Commit compact v4/live data markers
         id: commit_changes
         run: |
           git config user.name "github-actions[bot]"
@@ -71,4 +81,6 @@ jobs:
             data/processed/v4/diagnostics/match_features_update_summary.json
             data/processed/v4/diagnostics/daily_model_calibration_summary.json
             data/processed/v4/diagnostics/daily_pipeline_report.*
+            data/processed/v4/diagnostics/r2_artifact_upload_summary.json
             data/processed/v4/diagnostics/international_results_change_audit.csv
+            data/runtime/v4/runtime_manifest.json

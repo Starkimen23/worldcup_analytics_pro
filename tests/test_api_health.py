@@ -48,6 +48,7 @@ def test_data_version_reports_artifact_versions(tmp_path, monkeypatch) -> None:
     monkeypatch.setattr(health_routes, "FEATURE_STORE_PATH", feature_store)
     monkeypatch.setattr(health_routes, "LIVE_RESULTS_PATH", live_results)
     monkeypatch.setattr(health_routes, "DAILY_REPORT_PATH", report)
+    monkeypatch.setattr(health_routes, "load_runtime_manifest_if_available", lambda: {})
 
     payload = health_routes.data_version()
 
@@ -59,3 +60,26 @@ def test_data_version_reports_artifact_versions(tmp_path, monkeypatch) -> None:
     assert payload["candidate_generated"] is True
     assert payload["production_model_changed"] is False
     assert payload["promotion_recommendation"] == "promotable"
+
+
+def test_data_version_prefers_runtime_manifest(monkeypatch) -> None:
+    manifest = {
+        "content_version": "abc123",
+        "latest_processed_match_date": "2026-07-01",
+        "processed_match_count": 1234,
+        "latest_elo_date": "2026-07-01",
+        "feature_store_hash": "hash",
+        "runtime_state": {"sha256": "statehash", "bytes": 42},
+        "sources": {
+            "international_matches": {"rows": 1234, "latest_date": "2026-07-01"},
+            "match_feature_store_asof": {"sha256": "hash"},
+        },
+    }
+    monkeypatch.setattr(health_routes, "load_runtime_manifest_if_available", lambda: manifest)
+
+    payload = health_routes.data_version()
+
+    assert payload["status"] == "ok"
+    assert payload["processed_match_count"] == 1234
+    assert payload["runtime_artifact_content_version"] == "abc123"
+    assert payload["artifact_storage"] == "runtime_manifest"

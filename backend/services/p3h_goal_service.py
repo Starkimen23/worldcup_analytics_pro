@@ -12,12 +12,15 @@ import numpy as np
 import pandas as pd
 
 from backend.services.model_service import get_poisson_model_for_mode
+from backend.services.runtime_artifact_loader import load_runtime_payload_if_available
 from scripts.models.train_p3g_learned_lambda_residual import (
     build_current_xg_lookup,
     build_feature_row_from_fixture,
     build_history_lookup,
+    team_key,
 )
 from src.config import DEFAULT_ENCODING
+from src.runtime_artifacts import build_p3h_history_lookup_from_payload
 from src.models.p3g_lambda_residual import (
     MODEL_VERSION as P3G_MODEL_VERSION,
     P3G_FEATURE_NAMES,
@@ -311,6 +314,9 @@ def _load_metadata() -> dict[str, Any]:
 
 @lru_cache(maxsize=1)
 def _history_lookup() -> dict[str, pd.DataFrame]:
+    runtime_payload = load_runtime_payload_if_available()
+    if runtime_payload:
+        return build_p3h_history_lookup_from_payload(runtime_payload, team_key_func=team_key)
     matches = pd.read_csv(INTERNATIONAL_MATCHES_PATH, encoding=DEFAULT_ENCODING, low_memory=False)
     return build_history_lookup(matches)
 

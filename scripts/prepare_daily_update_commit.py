@@ -17,9 +17,23 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 ALLOWED_STAGE_PATHS = [
     "data/external/fifa/fifa_mens_ranking_latest.csv",
-    "data/processed/live",
-    "data/processed/v4",
-    "data/raw/v4/martj42_results.csv",
+    "data/processed/live/live_matches.csv",
+    "data/processed/live/live_goals.csv",
+    "data/processed/live/live_group_standings.csv",
+    "data/processed/live/live_provider_status.csv",
+    "data/processed/live/live_open_data_status.csv",
+    "data/processed/live/live_worldcup_open_results.csv",
+    "data/processed/live/live_worldcup_group_standings.csv",
+    "data/processed/live/live_worldcup_matchdays.csv",
+    "data/processed/live/wc2026_calibration_state.json",
+    "data/processed/v4/team_current_elo.csv",
+    "data/processed/v4/team_current_elo.csv.metadata.json",
+    "data/processed/v4/diagnostics/dynamic_elo_update_summary.json",
+    "data/processed/v4/diagnostics/match_features_update_summary.json",
+    "data/processed/v4/diagnostics/daily_pipeline_report.json",
+    "data/processed/v4/diagnostics/daily_pipeline_report.md",
+    "data/processed/v4/diagnostics/daily_model_calibration_summary.json",
+    "data/processed/v4/diagnostics/international_results_change_audit.csv",
 ]
 
 FORBIDDEN_COMMIT_PATTERNS = [
@@ -28,7 +42,12 @@ FORBIDDEN_COMMIT_PATTERNS = [
     re.compile(r"(^|/)\.tmp/"),
     re.compile(r"(^|/)tmp/"),
     re.compile(r"(^|/)data/processed/v4/snapshots/"),
+    re.compile(r"(^|/)data/processed/v4/(international_matches_clean|fifa_rankings_asof|team_dynamic_elo_asof|team_form_asof_features|match_feature_store_asof)\.csv(\.metadata\.json)?$"),
+    re.compile(r"(^|/)data/processed/v4/(team_squad_market_asof_features|wc2026_context_features|wc2026_venue_context)\.csv(\.metadata\.json)?$"),
+    re.compile(r"(^|/)data/processed/v4/diagnostics/.*predictions\.csv$"),
+    re.compile(r"(^|/)data/runtime/"),
     re.compile(r"(^|/)data/processed/v4/diagnostics/daily_update_.*\.log$"),
+    re.compile(r"(^|/)data/processed/v4/diagnostics/r2_artifact_upload_summary\.json$"),
     re.compile(r"\.pyc$"),
 ]
 
@@ -41,7 +60,7 @@ def main() -> None:
     if not args.check_only:
         run_git(["add", "-A", *ALLOWED_STAGE_PATHS])
     staged = staged_changes()
-    forbidden = forbidden_staged_paths([path for _, path in staged])
+    forbidden = forbidden_staged_paths(staged)
     print_summary(staged)
     if forbidden:
         print("Forbidden paths staged for commit:", file=sys.stderr)
@@ -70,8 +89,12 @@ def parse_name_status_line(line: str) -> tuple[str, str]:
     return "?", line.replace("\\", "/")
 
 
-def forbidden_staged_paths(paths: list[str]) -> list[str]:
-    return [path for path in paths if is_forbidden_commit_path(path)]
+def forbidden_staged_paths(staged: list[tuple[str, str]]) -> list[str]:
+    return [
+        path
+        for status, path in staged
+        if not status.startswith("D") and is_forbidden_commit_path(path)
+    ]
 
 
 def is_forbidden_commit_path(path: str) -> bool:

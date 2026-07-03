@@ -19,6 +19,7 @@ import unicodedata
 import numpy as np
 import pandas as pd
 
+from backend.services.runtime_artifact_loader import load_runtime_payload_if_available
 from src.prediction_modes import PredictionMode, parse_prediction_mode, resolve_as_of
 
 
@@ -267,6 +268,13 @@ def _predict_ordered(
 @lru_cache(maxsize=2)
 def _load_v4_state(model_version: str = V4_MODEL_VERSION) -> dict[str, Any]:
     model_version = _resolve_v4_model_version(model_version)
+    runtime_payload = load_runtime_payload_if_available()
+    if runtime_payload and model_version in runtime_payload.get("models", {}):
+        return _load_v4_state_from_runtime(runtime_payload, model_version)
+    return _load_v4_state_from_csv(model_version)
+
+
+def _load_v4_state_from_csv(model_version: str) -> dict[str, Any]:
     weights_path = WEIGHTS_PATH_BY_VERSION[model_version]
     metadata_path = METADATA_PATH_BY_VERSION[model_version]
 
@@ -396,6 +404,65 @@ def _load_v4_state(model_version: str = V4_MODEL_VERSION) -> dict[str, Any]:
         "feature_store_cutoff": _timestamp_iso(feature_store_cutoff),
         "live_feature_cutoff": _timestamp_iso(live_feature_cutoff),
         "live_feature_count": int(len(live_rows)),
+    }
+
+
+def _load_v4_state_from_runtime(payload: dict[str, Any], model_version: str) -> dict[str, Any]:
+    model_payload = payload["models"][model_version]
+    weights = pd.DataFrame(model_payload["weights"])
+    metadata = model_payload.get("metadata") or {}
+    history: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    history_dates: dict[str, list[pd.Timestamp]] = defaultdict(list)
+    latest_date: dict[str, pd.Timestamp] = {}
+    latest_elo: dict[str, float] = defaultdict(lambda: 1500.0)
+
+    for team_key, team_payload in payload.get("teams", {}).items():
+        events = []
+        for event in team_payload.get("events", []):
+            parsed = dict(event)
+            parsed["date"] = pd.Timestamp(parsed["date"])
+            events.append(parsed)
+        events.sort(key=lambda item: item["date"])
+        history[team_key] = events
+        history_dates[team_key] = [event["date"] for event in events]
+        if events:
+            latest_date[team_key] = events[-1]["date"]
+            latest_elo[team_key] = float(events[-1].get("elo_post", 1500.0))
+
+    weight_table = weights.set_index("feature")
+    means = np.array([float(weight_table.loc[f, "train_mean"]) for f in FEATURE_ORDER])
+    stds = np.array(
+        [
+            float(weight_table.loc[f, "train_std"])
+            if float(weight_table.loc[f, "train_std"]) != 0
+            else 1.0
+            for f in FEATURE_ORDER
+        ]
+    )
+    weights_matrix = np.vstack(
+        [
+            [float(weight_table.loc["intercept", label]) for label in LABELS],
+            *[
+                [float(weight_table.loc[f, label]) for label in LABELS]
+                for f in FEATURE_ORDER
+            ],
+        ]
+    )
+
+    return {
+        "history": history,
+        "history_dates": history_dates,
+        "latest_date": latest_date,
+        "latest_elo": latest_elo,
+        "means": means,
+        "stds": stds,
+        "weights_matrix": weights_matrix,
+        "temperature": float(metadata.get("best_temperature") or 1.0),
+        "model_name": str(model_payload.get("model_name") or (V4_MODEL_NAME if model_version == V4_MODEL_VERSION else V4_LEGACY_MODEL_NAME)),
+        "feature_store_cutoff": payload.get("feature_store_cutoff"),
+        "live_feature_cutoff": payload.get("live_feature_cutoff"),
+        "live_feature_count": int(payload.get("live_feature_count") or 0),
+        "runtime_artifact_content_version": payload.get("content_version"),
     }
 
 

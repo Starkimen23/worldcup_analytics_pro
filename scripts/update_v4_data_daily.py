@@ -218,6 +218,11 @@ def build_steps(args: argparse.Namespace) -> list[dict[str, object]]:
                 "cmd": [sys.executable, "scripts/generate_daily_pipeline_report.py", *dry_only],
                 "critical": True,
             },
+            {
+                "label": "runtime_artifacts",
+                "cmd": [sys.executable, "scripts/build_runtime_artifacts.py", *dry_only],
+                "critical": True,
+            },
         ]
     )
     return steps

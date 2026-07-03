@@ -23,10 +23,13 @@ class R2Config:
     secret_access_key: str
     bucket_data: str
     bucket_assets: str
+    endpoint_url_override: str | None = None
     public_base_url: str | None = None
 
     @property
     def endpoint_url(self) -> str:
+        if self.endpoint_url_override:
+            return self.endpoint_url_override
         return f"https://{self.account_id}.r2.cloudflarestorage.com"
 
     def bucket_name(self, logical_bucket: str) -> str:
@@ -40,18 +43,20 @@ class R2Config:
 
 def load_r2_config(*, required: bool = True) -> R2Config | None:
     """Load backend-only R2 credentials without exposing their values."""
+    bucket_name = os.getenv("R2_BUCKET_NAME", "").strip()
     values = {
         "R2_ACCOUNT_ID": os.getenv("R2_ACCOUNT_ID", "").strip(),
         "R2_ACCESS_KEY_ID": os.getenv("R2_ACCESS_KEY_ID", "").strip(),
         "R2_SECRET_ACCESS_KEY": os.getenv("R2_SECRET_ACCESS_KEY", "").strip(),
-        "R2_BUCKET_DATA": os.getenv("R2_BUCKET_DATA", "").strip(),
-        "R2_BUCKET_ASSETS": os.getenv("R2_BUCKET_ASSETS", "").strip(),
+        "R2_BUCKET_DATA": os.getenv("R2_BUCKET_DATA", "").strip() or bucket_name,
+        "R2_BUCKET_ASSETS": os.getenv("R2_BUCKET_ASSETS", "").strip() or bucket_name,
     }
     missing = [name for name, value in values.items() if not value]
     if missing:
         if not required:
             return None
         raise R2ConfigError("Missing R2 environment variables: " + ", ".join(missing))
+    endpoint_url = os.getenv("R2_ENDPOINT_URL", "").strip().rstrip("/") or None
     public_base_url = os.getenv("R2_PUBLIC_BASE_URL", "").strip().rstrip("/") or None
     return R2Config(
         account_id=values["R2_ACCOUNT_ID"],
@@ -59,6 +64,7 @@ def load_r2_config(*, required: bool = True) -> R2Config | None:
         secret_access_key=values["R2_SECRET_ACCESS_KEY"],
         bucket_data=values["R2_BUCKET_DATA"],
         bucket_assets=values["R2_BUCKET_ASSETS"],
+        endpoint_url_override=endpoint_url,
         public_base_url=public_base_url,
     )
 

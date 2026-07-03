@@ -6,6 +6,7 @@ from types import SimpleNamespace
 import pytest
 
 from backend.storage.r2_client import R2Config, load_r2_config
+from backend.services import runtime_artifact_loader
 from backend.storage.storage_service import (
     StorageError,
     StorageService,
@@ -24,6 +25,37 @@ def test_r2_config_builds_cloudflare_endpoint(monkeypatch) -> None:
     assert config is not None
     assert config.endpoint_url == "https://abc123.r2.cloudflarestorage.com"
     assert config.bucket_name("data") == "draft-data"
+
+
+def test_r2_config_accepts_single_bucket_and_endpoint_override(monkeypatch) -> None:
+    monkeypatch.setenv("R2_ACCOUNT_ID", "abc123")
+    monkeypatch.setenv("R2_ACCESS_KEY_ID", "access")
+    monkeypatch.setenv("R2_SECRET_ACCESS_KEY", "secret")
+    monkeypatch.setenv("R2_BUCKET_NAME", "draft-artifacts")
+    monkeypatch.setenv("R2_ENDPOINT_URL", "https://custom.example.com")
+    monkeypatch.delenv("R2_BUCKET_DATA", raising=False)
+    monkeypatch.delenv("R2_BUCKET_ASSETS", raising=False)
+
+    config = load_r2_config()
+
+    assert config is not None
+    assert config.endpoint_url == "https://custom.example.com"
+    assert config.bucket_name("data") == "draft-artifacts"
+    assert config.bucket_name("assets") == "draft-artifacts"
+
+
+def test_runtime_artifact_loader_auto_downloads_when_r2_is_configured(monkeypatch) -> None:
+    monkeypatch.setenv("R2_ACCOUNT_ID", "abc123")
+    monkeypatch.setenv("R2_ACCESS_KEY_ID", "access")
+    monkeypatch.setenv("R2_SECRET_ACCESS_KEY", "secret")
+    monkeypatch.setenv("R2_BUCKET_NAME", "draft-artifacts")
+    monkeypatch.delenv("ARTIFACT_STORAGE_MODE", raising=False)
+    monkeypatch.delenv("R2_ARTIFACT_AUTO_DOWNLOAD", raising=False)
+
+    assert runtime_artifact_loader.should_download_from_r2() is True
+
+    monkeypatch.setenv("ARTIFACT_STORAGE_MODE", "local")
+    assert runtime_artifact_loader.should_download_from_r2() is False
 
 
 def test_storage_service_uses_local_fallback_and_checksum(tmp_path, monkeypatch) -> None:

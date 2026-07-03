@@ -37,11 +37,15 @@ data/processed/v4/diagnostics/*
 !data/processed/v4/diagnostics/daily_pipeline_report.md
 !data/processed/v4/diagnostics/daily_model_calibration_summary.json
 !data/processed/v4/diagnostics/international_results_change_audit.csv
-!data/processed/v4/diagnostics/v4_1_weighted_softmax_*.csv
+!data/processed/v4/diagnostics/v4_1_weighted_softmax_acceptance.csv
+!data/processed/v4/diagnostics/v4_1_weighted_softmax_class_metrics.csv
+!data/processed/v4/diagnostics/v4_1_weighted_softmax_metrics.csv
+!data/processed/v4/diagnostics/v4_1_weighted_softmax_weights.csv
 !data/processed/v4/diagnostics/v4_1_weighted_softmax_*.json
 !data/processed/ratings/
 data/processed/ratings/*
 !data/processed/ratings/wc2026_live_rating_adjustments.csv
+data/runtime/
 data/external/
 data/ratings/
 data/reports/
