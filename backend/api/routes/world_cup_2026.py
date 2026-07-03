@@ -141,10 +141,12 @@ def official_world_cup_2026_round_of_32() -> dict[str, Any]:
                 "team_b_regular_win_probability": None,
             }
         )
+    validation = _validate_round_of_32_payload(qualified_teams, round_matches)
     return {
         "qualified_teams": qualified_teams,
         "round_of_32": round_matches,
         "count": len(qualified_teams),
+        "validation": validation,
         "source_file": str(LIVE_WC2026_GROUP_STANDINGS_PATH.as_posix()),
         "disclaimer": (
             "Round of 32 uses current live group standings: top two from each group "
@@ -243,6 +245,58 @@ def _qualified_round_of_32_teams(standings: list[dict[str, Any]]) -> tuple[list[
     qualified = top_two + best_thirds
     slot_lookup = {str(row.get("slot")): row for row in qualified}
     return qualified, slot_lookup
+
+
+def _validate_round_of_32_payload(
+    qualified_teams: list[dict[str, Any]],
+    round_matches: list[dict[str, Any]],
+) -> dict[str, Any]:
+    slots = [str(row.get("slot") or "") for row in qualified_teams if row.get("slot")]
+    team_names = [str(row.get("team_name") or "") for row in qualified_teams if row.get("team_name")]
+    duplicate_slots = sorted(_duplicates(slots))
+    duplicate_teams = sorted(_duplicates(team_names))
+    slots_in_matches = {
+        str(value)
+        for match in round_matches
+        for value in (match.get("slot_a"), match.get("slot_b"))
+        if value
+    }
+    missing_slots = sorted(slot for slot in slots if slot not in slots_in_matches)
+    unresolved_match_ids = sorted(
+        str(match.get("match_id") or "")
+        for match in round_matches
+        if not match.get("team_a") or not match.get("team_b")
+    )
+    expected_qualified_count = 32
+    expected_match_count = 16
+    return {
+        "is_valid": (
+            len(qualified_teams) == expected_qualified_count
+            and len(round_matches) == expected_match_count
+            and not duplicate_slots
+            and not duplicate_teams
+            and not missing_slots
+            and not unresolved_match_ids
+        ),
+        "qualified_count": len(qualified_teams),
+        "round_of_32_match_count": len(round_matches),
+        "expected_qualified_count": expected_qualified_count,
+        "expected_match_count": expected_match_count,
+        "unresolved_match_ids": unresolved_match_ids,
+        "duplicate_teams": duplicate_teams,
+        "duplicate_slots": duplicate_slots,
+        "missing_slots": missing_slots,
+    }
+
+
+def _duplicates(values: list[str]) -> set[str]:
+    seen: set[str] = set()
+    duplicates: set[str] = set()
+    for value in values:
+        if value in seen:
+            duplicates.add(value)
+        seen.add(value)
+    return duplicates
 
 
 def _group_letter(group_name: object) -> str:

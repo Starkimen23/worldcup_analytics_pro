@@ -1,7 +1,8 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { CircleStop } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Activity, ArrowRightLeft, CircleStop, Gauge, Play, Radar, ShieldCheck, Trophy, Zap, type LucideIcon } from "lucide-react";
 import { FeatureGate } from "@/components/auth/FeatureGate";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardHeader } from "@/components/ui/Card";
@@ -26,7 +27,7 @@ import { SUPPORT_EMAIL, SUPPORT_MAILTO } from "@/lib/brand";
 type MatchCenterPayload = (MatchPrediction & Partial<SimulationSummary>) | (SimulationSummary & Partial<MatchPrediction>);
 type MatchTeam = { displayName: string; apiTeamName: string; groupLabel: string; aliases: string[] };
 
-const MATCH_SIMULATIONS = 10000;
+const MATCH_SIMULATIONS = 1000;
 
 export default function MatchCenterPage() {
   const [teams, setTeams] = useState<UiRankingRow[]>([]);
@@ -156,44 +157,21 @@ export default function MatchCenterPage() {
       <PageHeader
         badge="Simulador de Partido"
         title="Simulador de Partido"
-        subtitle="Simula enfrentamientos, compara señales de ambas selecciones y revisa como v4.1/P2F decide el 1X2 y P3H proyecta marcadores."
+        subtitle="Centro visual para enfrentar selecciones, leer el 1X2 de v4.1 y abrir la distribucion P3H de marcadores."
       />
 
-      <Card>
-        <CardHeader title="Simulacion" subtitle="Selecciona selecciones del Mundial 2026. P3H corre 10,000 simulaciones para marcadores, Over/Under y heatmap." />
-        <div className="grid gap-3 lg:grid-cols-[1fr_1fr_1.4fr_auto]">
-          <TeamCombobox label="Seleccion A" teams={selectableTeams} value={teamA} onChange={setTeamA} />
-          <TeamCombobox label="Seleccion B" teams={selectableTeams} value={teamB} onChange={setTeamB} />
-          <div className="rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-4 py-3 text-sm text-cyan-100">
-            <div className="text-[11px] uppercase tracking-[0.22em] text-cyan-300">
-              Modelo de predicción
-            </div>
-            <div className="mt-1 font-semibold text-white">
-              Draft Analytica v4.1 · P2F + P3H
-            </div>
-            <div className="mt-1 text-xs text-slate-300">
-              1X2 servido con v4.1 draw-recalibrated y decision P2F. Marcadores, xG, Over/Under y heatmap con P3H.
-            </div>
-          </div>
-          <div className="flex self-end gap-2">
-            <Button onClick={run} disabled={loading}>{loading ? "Simulando..." : "Simular partido"}</Button>
-            {loading ? (
-              <Button variant="secondary" onClick={cancel}>
-                <CircleStop className="h-4 w-4" />
-                Cancelar
-              </Button>
-            ) : null}
-          </div>
-        </div>
-        {loading ? (
-          <div className="mt-4 rounded-lg border border-cyan-300/30 bg-cyan-400/10 p-4" role="status" aria-live="polite">
-            <div className="h-2 overflow-hidden rounded-full bg-command-950">
-              <div className="h-full w-2/3 animate-pulse rounded-full bg-cyan-400" />
-            </div>
-            <p className="mt-2 text-xs text-slate-300">Calculando probabilidades y distribución de marcadores. Puedes cancelar la solicitud.</p>
-          </div>
-        ) : null}
-      </Card>
+      <MatchSimulatorStage
+        teams={selectableTeams}
+        teamA={teamA}
+        teamB={teamB}
+        onTeamAChange={setTeamA}
+        onTeamBChange={setTeamB}
+        onRun={run}
+        onCancel={cancel}
+        loading={loading}
+        active={active}
+      />
+
 
       <ModelContextPanel compact />
 
@@ -202,7 +180,7 @@ export default function MatchCenterPage() {
 
       {active ? (
         <>
-          <nav className="sticky top-20 z-20 flex flex-wrap gap-2 rounded-lg border border-line bg-command-950/95 p-2 backdrop-blur-xl" aria-label="Navegación de resultados">
+          <nav className="sticky top-20 z-20 flex flex-wrap gap-2 rounded-lg border border-line bg-command-950/95 p-2 backdrop-blur-xl" aria-label="NavegaciÃ³n de resultados">
             <a className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white" href="#match-probabilities">Probabilidades</a>
             <a className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white" href="#match-scorelines">Marcadores</a>
             <a className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white" href="#match-reading">Lectura del modelo</a>
@@ -238,11 +216,11 @@ export default function MatchCenterPage() {
 
           <ComparisonRadarChart
             title="Radar comparativo"
-            subtitle="Poder relativo de ambas selecciones en señales disponibles"
+            subtitle="Poder relativo de ambas selecciones en seÃ±ales disponibles"
             data={radarData}
             teamA={active.teamA}
             teamB={active.teamB}
-            note="Radar normalizado 0-100 con señales disponibles. No todas las selecciones tienen la misma cobertura."
+            note="Radar normalizado 0-100 con seÃ±ales disponibles. No todas las selecciones tienen la misma cobertura."
           />
 
           <div id="match-scorelines" className="grid scroll-mt-32 gap-6 xl:grid-cols-2">
@@ -260,7 +238,7 @@ export default function MatchCenterPage() {
           </div>
 
           <Card id="match-reading" className="scroll-mt-32">
-            <CardHeader title="Comparativo de señales" subtitle="Datos cruzados por seleccion; xG y mercado son contexto, no señales centrales de v4" />
+            <CardHeader title="Comparativo de seÃ±ales" subtitle="Datos cruzados por seleccion; xG y mercado son contexto, no seÃ±ales centrales de v4" />
             <SignalComparison teamA={active.teamA} teamB={active.teamB} a={active.teamAEnrichment} b={active.teamBEnrichment} ratingA={active.ratingValueA} ratingB={active.ratingValueB} />
           </Card>
 
@@ -281,6 +259,266 @@ export default function MatchCenterPage() {
 
 function isAbortError(error: unknown) {
   return error instanceof DOMException && error.name === "AbortError";
+}
+
+function MatchSimulatorStage({
+  teams,
+  teamA,
+  teamB,
+  onTeamAChange,
+  onTeamBChange,
+  onRun,
+  onCancel,
+  loading,
+  active
+}: {
+  teams: MatchTeam[];
+  teamA: string;
+  teamB: string;
+  onTeamAChange: (value: string) => void;
+  onTeamBChange: (value: string) => void;
+  onRun: () => void;
+  onCancel: () => void;
+  loading: boolean;
+  active: UiPrediction | null;
+}) {
+  const selectedA = displayMatchTeam(teams, teamA);
+  const selectedB = displayMatchTeam(teams, teamB);
+  const outcomes = [
+    { label: selectedA.displayName, short: "A", value: active?.probTeamAWin ?? null, tone: "cyan" },
+    { label: "Empate", short: "X", value: active?.probDraw ?? null, tone: "green" },
+    { label: selectedB.displayName, short: "B", value: active?.probTeamBWin ?? null, tone: "gold" }
+  ];
+  const leader = active ? outcomes.reduce((best, row) => ((row.value ?? 0) > (best.value ?? 0) ? row : best), outcomes[0]) : null;
+
+  return (
+    <section className="simulator-stage-surface relative overflow-hidden rounded-lg border border-cyan-300/24 bg-command-900/72 shadow-glass">
+      <div className="relative z-10 grid gap-5 p-4 lg:grid-cols-[1.15fr_0.85fr] lg:p-5 xl:p-6">
+        <div className="relative min-h-[390px] overflow-hidden rounded-lg border border-white/10 bg-command-950/36 p-4">
+          <PitchMotionLayer loading={loading} />
+          <div className="relative z-10 flex min-h-[350px] flex-col justify-between gap-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-200">Match Lab</p>
+                <h2 className="mt-1 text-2xl font-black text-white sm:text-3xl">{selectedA.displayName} vs {selectedB.displayName}</h2>
+              </div>
+              <div className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.05] px-3 py-2 text-xs font-bold uppercase tracking-[0.14em] text-slate-300">
+                <Activity className="h-4 w-4 text-pitch-500" />
+                {loading ? "Corriendo" : active ? "Listo" : "Preparado"}
+              </div>
+            </div>
+
+            <div className="grid items-center gap-4 md:grid-cols-[1fr_auto_1fr]">
+              <TeamSpotlight team={selectedA} sideLabel="Seleccion A" align="left" active={active?.teamA === selectedA.displayName} />
+              <motion.div
+                className="mx-auto flex h-24 w-24 items-center justify-center rounded-lg border border-white/10 bg-white/[0.05] text-center"
+                animate={{ scale: loading ? [1, 1.04, 1] : 1 }}
+                transition={{ duration: 1.4, repeat: loading ? Infinity : 0, ease: "easeInOut" }}
+              >
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">Score</p>
+                  <p className="mt-1 data-mono text-2xl font-black text-white">{active?.mostLikelyScore || "vs"}</p>
+                </div>
+              </motion.div>
+              <TeamSpotlight team={selectedB} sideLabel="Seleccion B" align="right" active={active?.teamB === selectedB.displayName} />
+            </div>
+
+            <div className="grid gap-3 md:grid-cols-3">
+              {outcomes.map((row, index) => (
+                <OutcomePulse key={row.short} label={row.label} short={row.short} value={row.value} tone={row.tone} delay={index * 0.08} />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-white/10 bg-command-950/72 p-4 shadow-glow">
+          <div className="mb-4 flex items-start justify-between gap-3">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">Panel</p>
+              <h3 className="mt-1 text-lg font-black text-white">Simulacion</h3>
+            </div>
+            <div className="rounded-lg border border-cyan-300/24 bg-cyan-400/10 p-2 text-cyan-100">
+              <Radar className="h-5 w-5" />
+            </div>
+          </div>
+
+          <div className="grid gap-3">
+            <TeamCombobox label="Seleccion A" teams={teams} value={teamA} onChange={onTeamAChange} />
+            <TeamCombobox label="Seleccion B" teams={teams} value={teamB} onChange={onTeamBChange} />
+          </div>
+
+          <div className="mt-4 grid gap-2 sm:grid-cols-2">
+            <SignalChip icon={Gauge} label="1X2" value="v4.1 / P2F" />
+            <SignalChip icon={Zap} label="Marcadores" value={`${MATCH_SIMULATIONS.toLocaleString("es-MX")} P3H`} />
+            <SignalChip icon={ShieldCheck} label="Contexto" value="Elo + forma" />
+            <SignalChip icon={Trophy} label="Lider" value={leader ? leader.label : "Pendiente"} />
+          </div>
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Button onClick={onRun} disabled={loading} className="min-h-11">
+              <Play className="h-4 w-4" />
+              {loading ? "Simulando..." : "Simular partido"}
+            </Button>
+            {loading ? (
+              <Button variant="secondary" onClick={onCancel} className="min-h-11">
+                <CircleStop className="h-4 w-4" />
+                Cancelar
+              </Button>
+            ) : (
+              <Button
+                type="button"
+                variant="secondary"
+                className="min-h-11"
+                onClick={() => {
+                  onTeamAChange(teamB);
+                  onTeamBChange(teamA);
+                }}
+              >
+                <ArrowRightLeft className="h-4 w-4" />
+                Cambiar
+              </Button>
+            )}
+          </div>
+
+          <AnimatePresence>
+            {loading ? (
+              <motion.div
+                className="mt-4 rounded-lg border border-cyan-300/30 bg-cyan-400/10 p-4"
+                role="status"
+                aria-live="polite"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+              >
+                <div className="h-2 overflow-hidden rounded-full bg-command-950">
+                  <motion.div
+                    className="h-full rounded-full bg-cyan-400"
+                    animate={{ x: ["-35%", "105%"] }}
+                    transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }}
+                    style={{ width: "48%" }}
+                  />
+                </div>
+                <p className="mt-2 text-xs text-slate-300">Calculando 1X2, xG, Over/Under y distribucion de marcadores.</p>
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function PitchMotionLayer({ loading }: { loading: boolean }) {
+  return (
+    <div className="pointer-events-none absolute inset-0">
+      <div className="absolute inset-0 opacity-80" />
+      <motion.div
+        className="absolute left-[8%] top-[22%] h-2 w-2 rounded-full bg-white shadow-[0_0_20px_rgba(255,255,255,0.78)]"
+        animate={{
+          x: loading ? [0, 180, 420, 220, 0] : [0, 90, 180, 90, 0],
+          y: loading ? [0, 72, 12, 154, 0] : [0, 22, 0, -12, 0]
+        }}
+        transition={{ duration: loading ? 3.2 : 6.4, repeat: Infinity, ease: "easeInOut" }}
+      />
+      {[12, 32, 52, 72].map((left, index) => (
+        <motion.span
+          key={left}
+          className="absolute top-[48%] h-2 w-2 rounded-full border border-cyan-200/70 bg-cyan-300/35"
+          style={{ left: `${left}%` }}
+          animate={{ opacity: [0.28, 0.9, 0.28], scale: [0.86, 1.16, 0.86] }}
+          transition={{ duration: 2.4, repeat: Infinity, delay: index * 0.28, ease: "easeInOut" }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function TeamSpotlight({
+  team,
+  sideLabel,
+  align,
+  active
+}: {
+  team: MatchTeam;
+  sideLabel: string;
+  align: "left" | "right";
+  active: boolean;
+}) {
+  return (
+    <motion.div
+      className={`rounded-lg border border-white/10 bg-white/[0.055] p-4 ${align === "right" ? "text-right" : "text-left"}`}
+      initial={{ opacity: 0, x: align === "right" ? 18 : -18 }}
+      animate={{ opacity: 1, x: 0, borderColor: active ? "rgba(34,211,238,0.42)" : "rgba(255,255,255,0.10)" }}
+      transition={{ duration: 0.35 }}
+    >
+      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">{sideLabel}</p>
+      <h3 className="mt-2 text-xl font-black text-white">{team.displayName}</h3>
+      <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-cyan-200">{team.groupLabel}</p>
+    </motion.div>
+  );
+}
+
+function OutcomePulse({
+  label,
+  short,
+  value,
+  tone,
+  delay
+}: {
+  label: string;
+  short: string;
+  value: number | null;
+  tone: string;
+  delay: number;
+}) {
+  const width = `${Math.max(8, Math.round((value ?? 0.33) * 100))}%`;
+  const color = tone === "gold" ? "bg-gold" : tone === "green" ? "bg-pitch-500" : "bg-cyan-400";
+  return (
+    <motion.div
+      className="rounded-lg border border-white/10 bg-command-950/72 p-3"
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, delay }}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className="truncate text-sm font-bold text-white">{label}</span>
+        <span className="data-mono text-xs font-black text-slate-400">{short}</span>
+      </div>
+      <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/10">
+        <motion.div className={`h-full rounded-full ${color}`} initial={{ width: "8%" }} animate={{ width }} transition={{ duration: 0.7, ease: "easeOut" }} />
+      </div>
+      <p className="mt-2 data-mono text-lg font-black text-white">{value === null ? "--" : pct(value)}</p>
+    </motion.div>
+  );
+}
+
+function SignalChip({
+  icon: Icon,
+  label,
+  value
+}: {
+  icon: LucideIcon;
+  label: string;
+  value: string;
+}) {
+  return (
+    <div className="rounded-lg border border-line/70 bg-white/[0.035] p-3">
+      <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
+        <Icon className="h-3.5 w-3.5 text-cyan-200" />
+        {label}
+      </div>
+      <p className="mt-1 truncate text-sm font-bold text-white">{value}</p>
+    </div>
+  );
+}
+
+function displayMatchTeam(teams: MatchTeam[], value: string): MatchTeam {
+  return teams.find((team) => team.apiTeamName === value) || {
+    displayName: value,
+    apiTeamName: value,
+    groupLabel: "Seleccion",
+    aliases: [value]
+  };
 }
 
 function TeamCombobox({
@@ -705,7 +943,7 @@ function directDrivers(active: UiPrediction, a: TeamSignalProfile, b: TeamSignal
   ].filter(Boolean) as string[];
   rows.push("Draft Analytica v4.1/P2F prioriza Elo dinamico, forma reciente, fuerza de rivales, descanso y tipo de partido para el 1X2.");
   if (active.probDraw !== null && active.probDraw >= 0.22) rows.push("El empate mantiene probabilidad relevante aunque no sea el resultado principal.");
-  return rows.length ? rows : ["No hay suficientes señales comunes para una comparacion directa amplia."];
+  return rows.length ? rows : ["No hay suficientes seÃ±ales comunes para una comparacion directa amplia."];
 }
 
 function riskNotes(active: UiPrediction, a: TeamSignalProfile, b: TeamSignalProfile) {
@@ -714,7 +952,7 @@ function riskNotes(active: UiPrediction, a: TeamSignalProfile, b: TeamSignalProf
   if (outcomes[0] - outcomes[1] <= 0.06) risks.push("Partido cerrado: las probabilidades principales estan muy cercanas.");
   if (!a.hasXg || !b.hasXg) risks.push("La cobertura xG proviene de StatsBomb Open Data y no esta disponible para todas las selecciones.");
   if (!a.hasMarketValue || !b.hasMarketValue) risks.push("Al menos una seleccion tiene cobertura incompleta de valor de plantilla.");
-  if (coverageBadges(a).includes("fallback") || coverageBadges(b).includes("fallback")) risks.push("Una seleccion depende de fallback en parte de las señales disponibles.");
+  if (coverageBadges(a).includes("fallback") || coverageBadges(b).includes("fallback")) risks.push("Una seleccion depende de fallback en parte de las seÃ±ales disponibles.");
   risks.push("Las probabilidades son estimaciones, no certezas, y no garantizan resultados.");
   return risks;
 }

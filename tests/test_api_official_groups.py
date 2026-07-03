@@ -36,3 +36,19 @@ def test_cors_allows_local_react_origin() -> None:
 
     assert response.status_code == 200
     assert response.headers["access-control-allow-origin"] == "http://localhost:3000"
+
+
+def test_round_of_32_endpoint_returns_validated_bracket() -> None:
+    response = client.get("/world-cup-2026/round-of-32")
+
+    assert response.status_code == 200
+    payload = response.json()
+    validation = payload["validation"]
+    assert payload["count"] == 32
+    assert len(payload["round_of_32"]) == 16
+    assert validation["is_valid"] is True
+    assert validation["qualified_count"] == 32
+    assert validation["round_of_32_match_count"] == 16
+    assert validation["unresolved_match_ids"] == []
+    assert validation["duplicate_teams"] == []
+    assert validation["duplicate_slots"] == []

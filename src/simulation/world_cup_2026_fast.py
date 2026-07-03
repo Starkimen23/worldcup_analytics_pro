@@ -157,7 +157,7 @@ def simulate_official_world_cup_once_fast(
 
 
 def simulate_official_world_cup_monte_carlo_fast(
-    n_tournaments: int = 10000,
+    n_tournaments: int = 1000,
     model_version: str = CANONICAL_TOURNAMENT_MODEL_VERSION,
     random_seed: int | None = 42,
     sampling_mode: str = "monte_carlo",

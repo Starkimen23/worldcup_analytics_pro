@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CircleStop, Download, Mail, Play, Shuffle, Trophy, Users } from "lucide-react";
+import { CheckCircle2, CircleAlert, CircleStop, Download, Mail, Network, Play, Shuffle, Trophy, Users } from "lucide-react";
 import { FeatureGate } from "@/components/auth/FeatureGate";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardHeader } from "@/components/ui/Card";
@@ -39,7 +39,7 @@ import { SUPPORT_EMAIL, SUPPORT_MAILTO } from "@/lib/brand";
 
 const tabs = ["16avos", "Probabilidades", "Final", "Detalle"];
 const PUBLIC_FAST_TOURNAMENTS = 1000;
-const PUBLIC_FAST_MATCH_SIMULATIONS = 500;
+const PUBLIC_FAST_MATCH_SIMULATIONS = 1000;
 
 type SimpleSimulationType = "realistic" | "conservative" | "upsets";
 
@@ -81,6 +81,7 @@ export default function SimulatorPage() {
   const roundOf32Matches = once?.roundOf32.length ? once.roundOf32 : liveRoundOf32;
   const qualifiedRows = useMemo(() => qualifiedRowsForTable(roundOf32Raw?.qualified_teams || []), [roundOf32Raw]);
   const thirdPlaceCount = qualifiedRows.filter((row) => row.via === "Mejor tercero").length;
+  const bracketValidation = roundOf32Raw?.validation;
   const isSimulating = loadingMonteCarlo || loadingOnce;
   const estimatedProgress = isSimulating
     ? Math.min(92, Math.max(8, Math.round((1 - Math.exp(-(elapsedLoadingSeconds + 1) / 8)) * 100)))
@@ -169,7 +170,7 @@ export default function SimulatorPage() {
           <MetricCard title="Clasificados" value={roundOf32Raw?.count || qualifiedRows.length || "No disponible"} subtitle="top 2 de grupo + mejores terceros" />
           <MetricCard title="Cruces de 16avos" value={roundOf32Matches.length || "No disponible"} subtitle="bracket conectado a slots locales" />
           <MetricCard title="Mejores terceros" value={thirdPlaceCount || "No disponible"} subtitle="ordenados por puntos, diferencia y goles" />
-          <MetricCard title="Limite publico" value="10,000" subtitle="tope duro Monte Carlo en backend" />
+          <MetricCard title="Limite publico" value={PUBLIC_FAST_TOURNAMENTS.toLocaleString("es-MX")} subtitle="corridas Monte Carlo por ejecucion" />
         </div>
 
         <ModelContextPanel compact />
@@ -240,6 +241,12 @@ export default function SimulatorPage() {
                 title="Llave de 16avos"
                 subtitle={once ? "Camino generado por la ultima simulacion unica." : "Cruces actuales a partir de tablas live y slots locales."}
                 action={<Shuffle className="h-5 w-5 text-cyan-200" />}
+              />
+              <BracketIntegrityStrip
+                validation={bracketValidation}
+                matches={roundOf32Matches}
+                qualifiedCount={qualifiedRows.length}
+                simulated={Boolean(once)}
               />
               <BracketView rounds={[{ title: "16avos", matches: roundOf32Matches }]} champion={once?.champion} />
             </Card>
@@ -423,6 +430,78 @@ function scrollToSimulationResults() {
 
 function isAbortError(error: unknown) {
   return error instanceof DOMException && error.name === "AbortError";
+}
+
+function BracketIntegrityStrip({
+  validation,
+  matches,
+  qualifiedCount,
+  simulated
+}: {
+  validation?: RoundOf32Response["validation"];
+  matches: UiBracketMatch[];
+  qualifiedCount: number;
+  simulated: boolean;
+}) {
+  const unresolved = validation?.unresolved_match_ids?.length ?? matches.filter((match) => !match.teamA || !match.teamB).length;
+  const duplicateTeams = validation?.duplicate_teams?.length ?? 0;
+  const isValid = simulated || validation?.is_valid || (matches.length === 16 && qualifiedCount === 32 && unresolved === 0 && duplicateTeams === 0);
+  const statusLabel = simulated ? "Camino simulado" : isValid ? "16avos validados" : "Revisar bracket";
+
+  const items = [
+    {
+      label: "Cruces",
+      value: `${matches.length}/16`,
+      ok: matches.length === 16,
+      icon: Network
+    },
+    {
+      label: "Clasificados",
+      value: `${validation?.qualified_count ?? qualifiedCount}/32`,
+      ok: (validation?.qualified_count ?? qualifiedCount) === 32,
+      icon: Users
+    },
+    {
+      label: "Pendientes",
+      value: String(unresolved),
+      ok: unresolved === 0,
+      icon: CircleAlert
+    },
+    {
+      label: "Duplicados",
+      value: String(duplicateTeams),
+      ok: duplicateTeams === 0,
+      icon: CheckCircle2
+    }
+  ];
+
+  return (
+    <div className="mb-5 rounded-lg border border-line bg-white/[0.035] p-3">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex items-center gap-2 text-sm font-bold text-white">
+          {isValid ? <CheckCircle2 className="h-4 w-4 text-pitch-500" /> : <CircleAlert className="h-4 w-4 text-gold" />}
+          {statusLabel}
+        </div>
+        {validation?.missing_slots?.length ? (
+          <span className="text-xs font-semibold text-gold">{validation.missing_slots.length} slots faltantes</span>
+        ) : null}
+      </div>
+      <div className="grid gap-2 sm:grid-cols-4">
+        {items.map((item) => {
+          const Icon = item.icon;
+          return (
+            <div key={item.label} className="rounded-lg border border-white/10 bg-command-950/50 p-3">
+              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
+                <Icon className={item.ok ? "h-3.5 w-3.5 text-pitch-500" : "h-3.5 w-3.5 text-gold"} />
+                {item.label}
+              </div>
+              <p className="mt-1 data-mono text-lg font-black text-white">{item.value}</p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
 }
 
 function ModeButton({

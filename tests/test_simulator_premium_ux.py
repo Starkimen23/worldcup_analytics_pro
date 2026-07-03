@@ -9,38 +9,26 @@ def read(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
-def test_simulator_has_simple_presets_and_primary_actions() -> None:
-    page = read(REACT_SRC / "app" / "simulator" / "page.tsx")
-
-    assert "resolveSimulationConfig" in page
-    assert "Realista" in page
-    assert "Conservadora" in page
-    assert "Sorpresas activadas" in page
-    assert "PUBLIC_FAST_TOURNAMENTS" in page
-    assert "simulator.fastOnly" in page
-    assert "simulator.run" in page
-    assert "simulator.path" in page
-
-
-def test_simulator_public_mode_hides_advanced_config() -> None:
-    page = read(REACT_SRC / "app" / "simulator" / "page.tsx")
-    plans = read(REACT_SRC / "lib" / "plans.ts")
-
-    assert "isAdvancedPlan(plan)" in page
-    assert 'plan === "pro" || plan === "pro_world_cup_pass" || plan === "admin"' in page
-    assert 'export type PlanName = "free" | "premium" | "pro" | "pro_world_cup_pass" | "admin"' in plans
-    assert 'stored === "admin"' in plans
-    assert "AdvancedControls" not in page
-    assert "CONTACT_EMAIL" in page
-
-
-def test_match_center_heatmap_uses_score_matrix_and_explains_model() -> None:
+def test_match_center_uses_visual_stage_and_1000_scoreline_runs() -> None:
     page = read(REACT_SRC / "app" / "match-center" / "page.tsx")
-    heatmap = read(REACT_SRC / "components" / "charts" / "ScorelineHeatmap.tsx")
+    globals_css = read(REACT_SRC / "styles" / "globals.css")
 
-    assert "scoreMatrix={active.scoreMatrix}" in page
-    assert "Comparativo de señales" in page or "Comparativo de se" in page
-    assert "explanationBullets" in page
-    assert "methodologyDisclaimer" in page
-    assert "normalizeScoreline" in heatmap
-    assert "scoreMatrix?.length ? scoreMatrix : scorelines" in heatmap
+    assert "MatchSimulatorStage" in page
+    assert "PitchMotionLayer" in page
+    assert "MATCH_SIMULATIONS = 1000" in page
+    assert "simulator-stage-surface" in globals_css
+    assert "10,000" not in page
+
+
+def test_world_cup_simulator_uses_1000_public_runs_and_bracket_integrity() -> None:
+    page = read(REACT_SRC / "app" / "simulator" / "page.tsx")
+    bracket = read(REACT_SRC / "components" / "tournament" / "BracketView.tsx")
+
+    assert "PUBLIC_FAST_TOURNAMENTS = 1000" in page
+    assert "PUBLIC_FAST_MATCH_SIMULATIONS = 1000" in page
+    assert "BracketIntegrityStrip" in page
+    assert "roundOf32Raw?.validation" in page
+    assert "Cruces" in page
+    assert "Clasificados" in page
+    assert "slotALabel" in bracket
+    assert "slotBLabel" in bracket

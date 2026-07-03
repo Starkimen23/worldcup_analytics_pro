@@ -1,9 +1,13 @@
 from fastapi.testclient import TestClient
 
 from backend.api.main import app
-from backend.api.routes.simulations import PUBLIC_SIMULATION_LIMIT_MESSAGE
+from backend.api.routes.simulations import HARD_MONTE_CARLO_LIMIT, PUBLIC_SIMULATION_LIMIT_MESSAGE
 
 client = TestClient(app)
+
+
+def test_public_official_simulation_hard_limit_is_1000() -> None:
+    assert HARD_MONTE_CARLO_LIMIT == 1000
 
 
 def test_public_official_simulation_rejects_large_tournament_count() -> None:

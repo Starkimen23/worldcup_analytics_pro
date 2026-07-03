@@ -96,6 +96,19 @@ export type RoundOf32Response = {
   count: number;
   source_file?: string;
   disclaimer?: string;
+  validation?: RoundOf32Validation;
+};
+
+export type RoundOf32Validation = {
+  is_valid: boolean;
+  qualified_count: number;
+  round_of_32_match_count: number;
+  expected_qualified_count: number;
+  expected_match_count: number;
+  unresolved_match_ids: string[];
+  duplicate_teams: string[];
+  duplicate_slots: string[];
+  missing_slots: string[];
 };
 
 export type ApiHealth = {

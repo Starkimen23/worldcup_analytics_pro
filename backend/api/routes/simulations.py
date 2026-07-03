@@ -26,7 +26,7 @@ router = APIRouter(tags=["simulations"])
 PUBLIC_SIMULATION_LIMIT_MESSAGE = (
     "La simulación pública está optimizada en modo rápido para proteger el rendimiento del servidor."
 )
-HARD_MONTE_CARLO_LIMIT = 10000
+HARD_MONTE_CARLO_LIMIT = 1000
 PUBLIC_MAX_OFFICIAL_TOURNAMENTS = min(int(os.getenv("PUBLIC_MAX_OFFICIAL_TOURNAMENTS", "1000")), HARD_MONTE_CARLO_LIMIT)
 PUBLIC_MAX_OFFICIAL_MATCH_SIMULATIONS = min(
     int(os.getenv("PUBLIC_MAX_OFFICIAL_MATCH_SIMULATIONS", "1000")),
