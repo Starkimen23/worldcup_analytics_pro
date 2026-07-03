@@ -285,39 +285,39 @@ function MatchSimulatorStage({
   const selectedA = displayMatchTeam(teams, teamA);
   const selectedB = displayMatchTeam(teams, teamB);
   const outcomes = [
-    { label: selectedA.displayName, short: "A", value: active?.probTeamAWin ?? null, tone: "cyan" },
+    { label: selectedA.displayName, short: "A", value: active?.probTeamAWin ?? null, tone: "blue" },
     { label: "Empate", short: "X", value: active?.probDraw ?? null, tone: "green" },
     { label: selectedB.displayName, short: "B", value: active?.probTeamBWin ?? null, tone: "gold" }
   ];
   const leader = active ? outcomes.reduce((best, row) => ((row.value ?? 0) > (best.value ?? 0) ? row : best), outcomes[0]) : null;
 
   return (
-    <section className="simulator-stage-surface relative overflow-hidden rounded-lg border border-cyan-300/24 bg-command-900/72 shadow-glass">
+    <section className="simulator-stage-surface relative overflow-hidden rounded-lg border border-blue-500/20 bg-command-850 shadow-glass">
       <div className="relative z-10 grid gap-5 p-4 lg:grid-cols-[1.15fr_0.85fr] lg:p-5 xl:p-6">
-        <div className="relative min-h-[390px] overflow-hidden rounded-lg border border-white/10 bg-command-950/36 p-4">
+        <div className="relative min-h-[390px] overflow-hidden rounded-lg border border-line bg-command-900/80 p-4">
           <PitchMotionLayer loading={loading} />
           <div className="relative z-10 flex min-h-[350px] flex-col justify-between gap-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-200">Match Lab</p>
-                <h2 className="mt-1 text-2xl font-black text-white sm:text-3xl">{selectedA.displayName} vs {selectedB.displayName}</h2>
+                <p className="text-xs font-bold uppercase text-blue-700">Lectura probabilistica</p>
+                <h2 className="mt-1 text-2xl font-black text-[rgb(var(--ink))] sm:text-3xl">{selectedA.displayName} vs {selectedB.displayName}</h2>
               </div>
-              <div className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.05] px-3 py-2 text-xs font-bold uppercase tracking-[0.14em] text-slate-300">
+              <div className="inline-flex items-center gap-2 rounded-lg border border-line bg-command-850 px-3 py-2 text-xs font-bold uppercase text-[rgb(var(--muted))]">
                 <Activity className="h-4 w-4 text-pitch-500" />
-                {loading ? "Corriendo" : active ? "Listo" : "Preparado"}
+                {loading ? "Calculando" : active ? "Listo" : "Preparado"}
               </div>
             </div>
 
             <div className="grid items-center gap-4 md:grid-cols-[1fr_auto_1fr]">
               <TeamSpotlight team={selectedA} sideLabel="Seleccion A" align="left" active={active?.teamA === selectedA.displayName} />
               <motion.div
-                className="mx-auto flex h-24 w-24 items-center justify-center rounded-lg border border-white/10 bg-white/[0.05] text-center"
+                className="mx-auto flex h-24 w-24 items-center justify-center rounded-lg border border-line bg-command-850 text-center shadow-sm"
                 animate={{ scale: loading ? [1, 1.04, 1] : 1 }}
                 transition={{ duration: 1.4, repeat: loading ? Infinity : 0, ease: "easeInOut" }}
               >
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">Score</p>
-                  <p className="mt-1 data-mono text-2xl font-black text-white">{active?.mostLikelyScore || "vs"}</p>
+                  <p className="text-[10px] font-bold uppercase text-[rgb(var(--muted))]">Marcador</p>
+                  <p className="mt-1 text-2xl font-black text-[rgb(var(--ink))]">{active?.mostLikelyScore || "vs"}</p>
                 </div>
               </motion.div>
               <TeamSpotlight team={selectedB} sideLabel="Seleccion B" align="right" active={active?.teamB === selectedB.displayName} />
@@ -331,13 +331,13 @@ function MatchSimulatorStage({
           </div>
         </div>
 
-        <div className="rounded-lg border border-white/10 bg-command-950/72 p-4 shadow-glow">
+        <div className="rounded-lg border border-line bg-command-850 p-4 shadow-sm">
           <div className="mb-4 flex items-start justify-between gap-3">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">Panel</p>
-              <h3 className="mt-1 text-lg font-black text-white">Simulacion</h3>
+              <p className="text-xs font-bold uppercase text-[rgb(var(--muted))]">Panel</p>
+              <h3 className="mt-1 text-lg font-black text-[rgb(var(--ink))]">Simular escenario</h3>
             </div>
-            <div className="rounded-lg border border-cyan-300/24 bg-cyan-400/10 p-2 text-cyan-100">
+            <div className="rounded-lg border border-blue-500/20 bg-blue-50 p-2 text-blue-700">
               <Radar className="h-5 w-5" />
             </div>
           </div>
@@ -383,22 +383,22 @@ function MatchSimulatorStage({
           <AnimatePresence>
             {loading ? (
               <motion.div
-                className="mt-4 rounded-lg border border-cyan-300/30 bg-cyan-400/10 p-4"
+                className="mt-4 rounded-lg border border-blue-500/20 bg-blue-50 p-4"
                 role="status"
                 aria-live="polite"
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
               >
-                <div className="h-2 overflow-hidden rounded-full bg-command-950">
+                <div className="h-2 overflow-hidden rounded-full bg-white">
                   <motion.div
-                    className="h-full rounded-full bg-cyan-400"
+                    className="h-full rounded-full bg-blue-600"
                     animate={{ x: ["-35%", "105%"] }}
                     transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }}
                     style={{ width: "48%" }}
                   />
                 </div>
-                <p className="mt-2 text-xs text-slate-300">Calculando 1X2, xG, Over/Under y distribucion de marcadores.</p>
+                <p className="mt-2 text-xs text-blue-700">Leyendo senales del partido y distribucion de marcadores.</p>
               </motion.div>
             ) : null}
           </AnimatePresence>
@@ -413,7 +413,7 @@ function PitchMotionLayer({ loading }: { loading: boolean }) {
     <div className="pointer-events-none absolute inset-0">
       <div className="absolute inset-0 opacity-80" />
       <motion.div
-        className="absolute left-[8%] top-[22%] h-2 w-2 rounded-full bg-white shadow-[0_0_20px_rgba(255,255,255,0.78)]"
+        className="absolute left-[8%] top-[22%] h-2 w-2 rounded-full bg-blue-600 shadow-[0_0_20px_rgba(37,99,235,0.42)]"
         animate={{
           x: loading ? [0, 180, 420, 220, 0] : [0, 90, 180, 90, 0],
           y: loading ? [0, 72, 12, 154, 0] : [0, 22, 0, -12, 0]
@@ -423,7 +423,7 @@ function PitchMotionLayer({ loading }: { loading: boolean }) {
       {[12, 32, 52, 72].map((left, index) => (
         <motion.span
           key={left}
-          className="absolute top-[48%] h-2 w-2 rounded-full border border-cyan-200/70 bg-cyan-300/35"
+          className="absolute top-[48%] h-2 w-2 rounded-full border border-blue-500/30 bg-blue-600/20"
           style={{ left: `${left}%` }}
           animate={{ opacity: [0.28, 0.9, 0.28], scale: [0.86, 1.16, 0.86] }}
           transition={{ duration: 2.4, repeat: Infinity, delay: index * 0.28, ease: "easeInOut" }}
@@ -446,14 +446,14 @@ function TeamSpotlight({
 }) {
   return (
     <motion.div
-      className={`rounded-lg border border-white/10 bg-white/[0.055] p-4 ${align === "right" ? "text-right" : "text-left"}`}
+      className={`rounded-lg border border-line bg-command-850/80 p-4 shadow-sm ${align === "right" ? "text-right" : "text-left"}`}
       initial={{ opacity: 0, x: align === "right" ? 18 : -18 }}
-      animate={{ opacity: 1, x: 0, borderColor: active ? "rgba(34,211,238,0.42)" : "rgba(255,255,255,0.10)" }}
+      animate={{ opacity: 1, x: 0, borderColor: active ? "rgba(37,99,235,0.35)" : "rgb(var(--line))" }}
       transition={{ duration: 0.35 }}
     >
-      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">{sideLabel}</p>
-      <h3 className="mt-2 text-xl font-black text-white">{team.displayName}</h3>
-      <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-cyan-200">{team.groupLabel}</p>
+      <p className="text-[10px] font-bold uppercase text-[rgb(var(--muted))]">{sideLabel}</p>
+      <h3 className="mt-2 text-xl font-black text-[rgb(var(--ink))]">{team.displayName}</h3>
+      <p className="mt-1 text-xs font-semibold uppercase text-blue-700">{team.groupLabel}</p>
     </motion.div>
   );
 }
@@ -472,22 +472,22 @@ function OutcomePulse({
   delay: number;
 }) {
   const width = `${Math.max(8, Math.round((value ?? 0.33) * 100))}%`;
-  const color = tone === "gold" ? "bg-gold" : tone === "green" ? "bg-pitch-500" : "bg-cyan-400";
+  const color = tone === "gold" ? "bg-gold" : tone === "green" ? "bg-pitch-500" : "bg-blue-600";
   return (
     <motion.div
-      className="rounded-lg border border-white/10 bg-command-950/72 p-3"
+      className="rounded-lg border border-line bg-command-850/85 p-3 shadow-sm"
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay }}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="truncate text-sm font-bold text-white">{label}</span>
-        <span className="data-mono text-xs font-black text-slate-400">{short}</span>
+        <span className="truncate text-sm font-bold text-[rgb(var(--ink))]">{label}</span>
+        <span className="text-xs font-black text-[rgb(var(--muted))]">{short}</span>
       </div>
-      <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/10">
+      <div className="mt-3 h-2 overflow-hidden rounded-full bg-command-900">
         <motion.div className={`h-full rounded-full ${color}`} initial={{ width: "8%" }} animate={{ width }} transition={{ duration: 0.7, ease: "easeOut" }} />
       </div>
-      <p className="mt-2 data-mono text-lg font-black text-white">{value === null ? "--" : pct(value)}</p>
+      <p className="mt-2 text-lg font-black text-[rgb(var(--ink))]">{value === null ? "--" : pct(value)}</p>
     </motion.div>
   );
 }
@@ -502,12 +502,12 @@ function SignalChip({
   value: string;
 }) {
   return (
-    <div className="rounded-lg border border-line/70 bg-white/[0.035] p-3">
-      <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
-        <Icon className="h-3.5 w-3.5 text-cyan-200" />
+    <div className="rounded-lg border border-line bg-command-900 p-3">
+      <div className="flex items-center gap-2 text-[10px] font-bold uppercase text-[rgb(var(--muted))]">
+        <Icon className="h-3.5 w-3.5 text-blue-700" />
         {label}
       </div>
-      <p className="mt-1 truncate text-sm font-bold text-white">{value}</p>
+      <p className="mt-1 truncate text-sm font-bold text-[rgb(var(--ink))]">{value}</p>
     </div>
   );
 }
@@ -564,7 +564,7 @@ function TeamCombobox({
 
   return (
     <div className="relative">
-      <label className="mb-1 block text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">
+      <label className="mb-1 block text-[11px] font-bold uppercase text-[rgb(var(--muted))]">
         {label}
       </label>
       <Input
@@ -587,26 +587,26 @@ function TeamCombobox({
         onKeyDown={handleKeyDown}
       />
       {open ? (
-        <div className="absolute z-30 mt-2 max-h-72 w-full overflow-y-auto rounded-xl border border-line bg-command-950 shadow-xl shadow-black/30">
+        <div className="absolute z-30 mt-2 max-h-72 w-full overflow-y-auto rounded-lg border border-line bg-command-850 shadow-xl shadow-slate-950/10">
           {filteredTeams.length ? (
             filteredTeams.map((team) => (
               <button
                 key={team.apiTeamName}
                 type="button"
-                className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm text-slate-200 transition hover:bg-white/10 hover:text-white"
+                className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm text-[rgb(var(--ink))] transition hover:bg-blue-50"
                 onMouseDown={(event) => {
                   event.preventDefault();
                   selectTeam(team);
                 }}
               >
                 <span className="font-semibold">{team.displayName}</span>
-                <span className="shrink-0 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">
+                <span className="shrink-0 text-[10px] font-bold uppercase text-[rgb(var(--muted))]">
                   {team.groupLabel}
                 </span>
               </button>
             ))
           ) : (
-            <div className="px-3 py-3 text-sm text-slate-500">Sin coincidencias</div>
+            <div className="px-3 py-3 text-sm text-[rgb(var(--muted))]">Sin coincidencias</div>
           )}
         </div>
       ) : null}

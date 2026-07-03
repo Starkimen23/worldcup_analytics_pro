@@ -177,20 +177,20 @@ export default function SimulatorPage() {
 
         <Card>
           <CardHeader
-            title="Control de simulacion"
-            subtitle="Ejecuta probabilidades agregadas o genera un camino probable sin salir del bracket de 16avos."
+            title="Panel de simulacion"
+            subtitle="Genera una lectura probabilistica del torneo o un camino probable desde la llave de 16avos."
           />
           <div className="grid gap-5 xl:grid-cols-[1fr_1.2fr]">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Modo Monte Carlo</p>
+              <p className="text-xs font-bold uppercase text-[rgb(var(--muted))]">Modo Monte Carlo</p>
               <div className="mt-2 grid gap-2 sm:grid-cols-3">
                 <ModeButton active={simpleType === "realistic"} onClick={() => setSimpleType("realistic")}>Realista</ModeButton>
                 <ModeButton active={simpleType === "conservative"} onClick={() => setSimpleType("conservative")}>Conservador</ModeButton>
                 <ModeButton active={simpleType === "upsets"} onClick={() => setSimpleType("upsets")}>Sorpresas</ModeButton>
               </div>
-              <div className="mt-4 rounded-lg border border-line bg-white/[0.03] p-3 text-sm text-slate-300">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Semilla</p>
-                <p className="mt-1 font-semibold text-white">{lastSeed ? lastSeed.toLocaleString("es-MX") : "Se genera al simular"}</p>
+              <div className="mt-4 rounded-lg border border-line bg-command-900 p-3 text-sm text-[rgb(var(--muted))]">
+                <p className="text-xs font-bold uppercase text-[rgb(var(--muted))]">Semilla</p>
+                <p className="mt-1 font-semibold text-[rgb(var(--ink))]">{lastSeed ? lastSeed.toLocaleString("es-MX") : "Se genera al simular"}</p>
               </div>
             </div>
             <div className="flex flex-col gap-3">
@@ -211,13 +211,13 @@ export default function SimulatorPage() {
                 ) : null}
               </div>
               {isSimulating ? (
-                <div className="rounded-lg border border-cyan-300/30 bg-cyan-400/10 p-4" role="status" aria-live="polite">
+                <div className="rounded-lg border border-blue-500/20 bg-blue-50 p-4" role="status" aria-live="polite">
                   <div className="flex items-center justify-between gap-3 text-sm">
-                    <span className="font-semibold text-cyan-100">Procesando escenarios</span>
-                    <span className="data-mono text-slate-200">{estimatedProgress}% / {elapsedLoadingSeconds}s</span>
+                    <span className="font-semibold text-blue-700">Simulando caminos del torneo</span>
+                    <span className="font-semibold text-[rgb(var(--ink))]">{estimatedProgress}% / {elapsedLoadingSeconds}s</span>
                   </div>
-                  <div className="mt-3 h-2 overflow-hidden rounded-full bg-command-950" role="progressbar" aria-label="Progreso estimado de simulacion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={estimatedProgress}>
-                    <div className="h-full rounded-full bg-cyan-400 transition-[width] duration-500" style={{ width: `${estimatedProgress}%` }} />
+                  <div className="mt-3 h-2 overflow-hidden rounded-full bg-white" role="progressbar" aria-label="Progreso estimado de simulacion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={estimatedProgress}>
+                    <div className="h-full rounded-full bg-blue-600 transition-[width] duration-500" style={{ width: `${estimatedProgress}%` }} />
                   </div>
                 </div>
               ) : null}
@@ -286,7 +286,7 @@ export default function SimulatorPage() {
                   xKey="probability"
                   yKey="team"
                   layout="vertical"
-                  color="#C4A84B"
+                    color="#D4AF37"
                 />
                 <div className="grid gap-6 xl:grid-cols-2">
                   <BarChartCard
@@ -295,7 +295,7 @@ export default function SimulatorPage() {
                     xKey="probability"
                     yKey="team"
                     layout="vertical"
-                    color="#22d3ee"
+                    color="#06B6D4"
                   />
                   <BarChartCard
                     title="Probabilidad de sobrevivir 16avos"
@@ -303,7 +303,7 @@ export default function SimulatorPage() {
                     xKey="probability"
                     yKey="team"
                     layout="vertical"
-                    color="#2dd46f"
+                    color="#16A34A"
                   />
                 </div>
               </>
@@ -366,7 +366,7 @@ export default function SimulatorPage() {
             </Card>
             <Card>
               <CardHeader title="Estado de datos" subtitle="Fuente actual del bracket de 16avos." />
-              <div className="grid gap-3 text-sm text-slate-300 md:grid-cols-2">
+              <div className="grid gap-3 text-sm text-[rgb(var(--muted))] md:grid-cols-2">
                 <InfoRow label="Fuente" value={safeValue(roundOf32Raw?.source_file)} />
                 <InfoRow label="Clasificados" value={`${qualifiedRows.length || 0} selecciones cargadas.`} />
                 <InfoRow label="Cruces" value={`${roundOf32Matches.length || 0} partidos de 16avos.`} />
@@ -376,7 +376,7 @@ export default function SimulatorPage() {
             <Alert title="Analisis personalizado" kind="info">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <span>Para reportes con mas corridas o cortes editoriales, contactanos.</span>
-                <a className="inline-flex items-center gap-2 font-bold text-cyan-100 hover:text-white" href={SUPPORT_MAILTO}>
+                <a className="inline-flex items-center gap-2 font-bold text-blue-700 hover:text-blue-900" href={SUPPORT_MAILTO}>
                   <Mail className="h-4 w-4" />
                   {SUPPORT_EMAIL}
                 </a>
@@ -476,9 +476,9 @@ function BracketIntegrityStrip({
   ];
 
   return (
-    <div className="mb-5 rounded-lg border border-line bg-white/[0.035] p-3">
+    <div className="mb-5 rounded-lg border border-line bg-command-900 p-3">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-2 text-sm font-bold text-white">
+        <div className="inline-flex items-center gap-2 text-sm font-bold text-[rgb(var(--ink))]">
           {isValid ? <CheckCircle2 className="h-4 w-4 text-pitch-500" /> : <CircleAlert className="h-4 w-4 text-gold" />}
           {statusLabel}
         </div>
@@ -490,12 +490,12 @@ function BracketIntegrityStrip({
         {items.map((item) => {
           const Icon = item.icon;
           return (
-            <div key={item.label} className="rounded-lg border border-white/10 bg-command-950/50 p-3">
-              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
+            <div key={item.label} className="rounded-lg border border-line bg-command-850 p-3">
+              <div className="flex items-center gap-2 text-[10px] font-bold uppercase text-[rgb(var(--muted))]">
                 <Icon className={item.ok ? "h-3.5 w-3.5 text-pitch-500" : "h-3.5 w-3.5 text-gold"} />
                 {item.label}
               </div>
-              <p className="mt-1 data-mono text-lg font-black text-white">{item.value}</p>
+              <p className="mt-1 text-lg font-black text-[rgb(var(--ink))]">{item.value}</p>
             </div>
           );
         })}
@@ -519,8 +519,8 @@ function ModeButton({
       onClick={onClick}
       className={
         active
-          ? "min-h-10 rounded-lg border border-cyan-300/45 bg-cyan-400/12 px-3 py-2 text-sm font-bold text-cyan-100"
-          : "min-h-10 rounded-lg border border-line bg-white/[0.03] px-3 py-2 text-sm font-bold text-slate-300 transition hover:bg-white/[0.07] hover:text-white"
+          ? "min-h-10 rounded-lg border border-blue-600 bg-blue-600 px-3 py-2 text-sm font-bold text-white"
+          : "min-h-10 rounded-lg border border-line bg-command-850 px-3 py-2 text-sm font-bold text-[rgb(var(--muted))] transition hover:border-blue-500/30 hover:text-[rgb(var(--ink))]"
       }
     >
       {children}
@@ -530,9 +530,9 @@ function ModeButton({
 
 function InfoRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-line bg-white/[0.03] p-3">
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">{label}</p>
-      <p className="mt-1 text-slate-200">{value}</p>
+    <div className="rounded-lg border border-line bg-command-900 p-3">
+      <p className="text-xs font-bold uppercase text-[rgb(var(--muted))]">{label}</p>
+      <p className="mt-1 text-[rgb(var(--ink))]">{value}</p>
     </div>
   );
 }

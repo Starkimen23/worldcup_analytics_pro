@@ -13,22 +13,22 @@ export function ScorelineHeatmap({ scorelines = [], scoreMatrix }: { scorelines?
   const max = Math.max(...cells.map((cell) => cell.probability), 0.01);
 
   return (
-    <div className="rounded-2xl border border-line bg-white/[0.03] p-4">
+    <div className="rounded-lg border border-line bg-command-850/80 p-4 shadow-sm">
       <div className="mb-3 flex items-center justify-between">
-        <p className="font-semibold text-white">Heatmap marcador 0-0 a 5-5</p>
-        <p className="text-xs text-slate-500">A horizontal / B vertical</p>
+        <p className="font-semibold text-[rgb(var(--ink))]">Heatmap marcador 0-0 a 5-5</p>
+        <p className="text-xs text-[rgb(var(--muted))]">A horizontal / B vertical</p>
       </div>
       <div className="grid grid-cols-6 gap-2">
         {cells.map((cell) => (
           <div
             key={`${cell.a}-${cell.b}`}
             className="rounded-lg border border-line p-2 text-center"
-            style={{ background: `rgba(34, 211, 238, ${0.05 + (cell.probability / max) * 0.34})` }}
+            style={{ background: `rgb(37 99 235 / ${0.05 + (cell.probability / max) * 0.22})` }}
           >
-            <p className="data-mono text-xs font-bold text-white">
+            <p className="text-xs font-bold text-[rgb(var(--ink))]">
               {cell.a}-{cell.b}
             </p>
-            <p className="mt-1 text-[10px] text-slate-300">{pct(cell.probability)}</p>
+            <p className="mt-1 text-[10px] text-[rgb(var(--muted))]">{pct(cell.probability)}</p>
           </div>
         ))}
       </div>

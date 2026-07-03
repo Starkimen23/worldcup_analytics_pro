@@ -14,12 +14,12 @@ const FONT_SIZE_KEY = "draft_analytica_font_size";
 
 export function AccessibilityControls({ compact = false }: { compact?: boolean }) {
   const { t } = useI18n();
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
   const [highContrast, setHighContrast] = useState(false);
   const [fontSize, setFontSize] = useState<FontSize>("normal");
 
   useEffect(() => {
-    const storedTheme = window.localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark";
+    const storedTheme = window.localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
     const storedContrast = window.localStorage.getItem(CONTRAST_KEY) === "true";
     const storedFontSize = window.localStorage.getItem(FONT_SIZE_KEY) === "large" ? "large" : "normal";
     setTheme(storedTheme);
@@ -47,12 +47,12 @@ export function AccessibilityControls({ compact = false }: { compact?: boolean }
   }
 
   const buttonClass = clsx(
-    "inline-flex shrink-0 items-center justify-center border border-line bg-command-950/75 text-slate-200 transition hover:border-cyan-300/70 hover:text-white",
+    "inline-flex shrink-0 items-center justify-center border border-line bg-command-850/90 text-slate-600 shadow-sm transition hover:border-blue-500/30 hover:text-blue-700",
     compact ? "h-8 w-8 rounded-lg" : "h-9 w-9 rounded-xl"
   );
 
   return (
-    <div className="inline-flex items-center gap-1 rounded-xl border border-line bg-command-900/80 p-1" role="group" aria-label={t("accessibility.group")}>
+    <div className="inline-flex items-center gap-1 rounded-xl border border-line bg-command-850/90 p-1 shadow-sm backdrop-blur-xl" role="group" aria-label={t("accessibility.group")}>
       <button
         type="button"
         className={buttonClass}
@@ -64,7 +64,7 @@ export function AccessibilityControls({ compact = false }: { compact?: boolean }
       </button>
       <button
         type="button"
-        className={clsx(buttonClass, highContrast && "border-cyan-300 bg-cyan-400/15 text-cyan-100")}
+        className={clsx(buttonClass, highContrast && "border-blue-500 bg-blue-50 text-blue-700")}
         onClick={() => updateContrast(!highContrast)}
         aria-pressed={highContrast}
         aria-label={t("accessibility.contrast")}
@@ -74,7 +74,7 @@ export function AccessibilityControls({ compact = false }: { compact?: boolean }
       </button>
       <button
         type="button"
-        className={clsx(buttonClass, fontSize === "large" && "border-cyan-300 bg-cyan-400/15 text-cyan-100")}
+        className={clsx(buttonClass, fontSize === "large" && "border-blue-500 bg-blue-50 text-blue-700")}
         onClick={() => updateFontSize(fontSize === "large" ? "normal" : "large")}
         aria-pressed={fontSize === "large"}
         aria-label={t("accessibility.fontSize")}

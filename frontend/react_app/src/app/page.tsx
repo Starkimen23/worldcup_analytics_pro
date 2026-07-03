@@ -1,239 +1,211 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import {
+  ArrowRight,
+  BarChart3,
+  CheckCircle2,
+  Gauge,
+  LineChart,
+  Play,
+  ShieldCheck,
+  Sparkles,
+  Trophy,
+  Users,
+  type LucideIcon
+} from "lucide-react";
 import { AccessibilityControls } from "@/components/layout/AccessibilityControls";
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
+import { Badge } from "@/components/ui/Badge";
 import { useI18n } from "@/lib/i18n";
 
-const analysisItems = [
-  "Probabilidades por partido",
-  "Rendimiento de selecciones",
-  "Comparativos entre equipos",
-  "Rankings y métricas",
-  "Escenarios de torneo",
-  "Datos históricos",
-  "Jugadores y perfiles relevantes",
-  "Visualizaciones interactivas"
+const productPillars = [
+  {
+    title: "Simula partidos",
+    description: "Compara selecciones con lectura 1X2, goles esperados, marcadores probables e incertidumbre.",
+    href: "/match-center",
+    icon: Play
+  },
+  {
+    title: "Explora selecciones",
+    description: "Ordena favoritos, contexto FIFA, Elo, fuerza del modelo y senales disponibles por pais.",
+    href: "/rankings",
+    icon: Users
+  },
+  {
+    title: "Lee el torneo",
+    description: "Abre escenarios de Mundial, rutas a la final y probabilidad de levantar el titulo.",
+    href: "/simulator",
+    icon: Trophy
+  }
 ];
 
-const audiences = [
-  "Aficionados que quieren entender mejor el Mundial",
-  "Creadores de contenido que buscan argumentos con datos",
-  "Periodistas y analistas que necesitan contexto antes de opinar",
-  "Scouts y perfiles técnicos que comparan equipos y jugadores",
-  "Personas que quieren discutir fútbol moderno con más evidencia"
+const trustSignals = [
+  "Probabilidades explicadas en lenguaje humano",
+  "Simulaciones separadas de apuestas y promesas",
+  "Visualizaciones pensadas para lectura rapida",
+  "Contexto de modelo, fuentes y limites visible"
 ];
 
-const visionParagraphs = [
-  "Draft Analytica nace de una obsesión: el fútbol y los datos.",
-  "No queremos construir solo una app para ver probabilidades del Mundial. Queremos construir una empresa de datos futbolísticos con visión global. Una plataforma que pueda evolucionar hacia modelos predictivos, scouting, APIs deportivas, visualizaciones, inteligencia de jugadores, análisis de selecciones, productos para medios, clubes, creadores y aficionados.",
-  "Hoy empezamos con WC2026 porque el Mundial es el escenario perfecto para demostrarlo. Pero la meta es mucho más grande: que desde Latinoamérica también se pueda construir tecnología seria para entender el juego.",
-  "El fútbol no solo debe sentirse, también debe entenderse."
+const workflow = [
+  ["1", "Elige selecciones", "Selecciona equipos, bracket o ranking sin configurar parametros tecnicos."],
+  ["2", "Simula escenario", "El modelo estima probabilidades, marcadores y ventajas con una capa visual clara."],
+  ["3", "Convierte datos en lectura", "Obtienes una narrativa accionable para explicar el partido o el torneo."]
 ];
 
 export default function HomePage() {
   const { t } = useI18n();
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.26),transparent_34%),radial-gradient(circle_at_bottom_right,rgba(196,168,75,0.14),transparent_32%),#020617] text-white">
-      <header className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:py-6">
-        <Link href="/" className="group min-w-0">
-          <p className="text-xs font-black uppercase tracking-[0.28em] text-cyan-200">
-            Draft Analytica
-          </p>
-          <p className="mt-1 hidden text-xs text-slate-400 sm:block">
-            {t("home.brandSubline")}
-          </p>
-        </Link>
-
-        <nav className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:justify-end" aria-label="Home actions">
-          <AccessibilityControls compact />
-          <LanguageToggle compact />
-          <Link
-            href="/register?next=/pricing"
-            className="rounded-full border border-cyan-200/30 px-3 py-2 text-xs font-black text-cyan-100 transition hover:border-cyan-200/60 hover:bg-cyan-200/10 sm:px-4 sm:text-sm"
-          >
-            {t("home.register")}
+    <main className="min-h-screen overflow-hidden bg-command-950 text-[rgb(var(--ink))]">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/20 bg-white/75 px-5 py-4 backdrop-blur-2xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
+          <Link href="/" className="min-w-0">
+            <p className="text-sm font-black uppercase text-slate-950">Draft Analytica</p>
+            <p className="text-xs font-semibold text-slate-600">{t("home.brandSubline")}</p>
           </Link>
 
-          <Link
-            href="/login"
-            className="rounded-full bg-white px-3 py-2 text-xs font-black text-slate-950 transition hover:bg-cyan-100 sm:px-4 sm:text-sm"
-          >
-            {t("home.signIn")}
-          </Link>
-        </nav>
+          <nav className="flex items-center justify-end gap-2" aria-label="Home actions">
+            <div className="hidden sm:block">
+              <AccessibilityControls compact />
+            </div>
+            <LanguageToggle compact />
+            <Link
+              href="/login"
+              className="hidden min-h-9 items-center rounded-lg px-3 py-2 text-sm font-bold text-slate-700 transition hover:bg-white/80 hover:text-slate-950 sm:inline-flex"
+            >
+              {t("home.signIn")}
+            </Link>
+            <Link
+              href="/register?next=/pricing"
+              className="inline-flex min-h-9 items-center rounded-lg bg-slate-950 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-slate-950/20 transition hover:-translate-y-0.5 hover:bg-blue-700"
+            >
+              {t("home.register")}
+            </Link>
+          </nav>
+        </div>
       </header>
 
-      <section className="mx-auto grid max-w-7xl gap-10 px-5 pb-16 pt-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:pb-24 lg:pt-16">
-        <div>
-          <div className="inline-flex rounded-full border border-cyan-200/20 bg-cyan-200/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-cyan-100">
-            {t("home.kicker")}
-          </div>
+      <section className="relative min-h-[88svh] overflow-hidden">
+        <Image
+          src="/images/world-cup-heritage-02.svg"
+          alt="Escena futbolistica de torneo internacional"
+          fill
+          priority
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(245,245,247,0.96)_0%,rgba(245,245,247,0.78)_46%,rgba(245,245,247,0.30)_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-command-950 to-transparent" />
 
-          <h1 className="mt-7 max-w-4xl text-5xl font-black leading-[0.98] tracking-tight text-white md:text-7xl">
-            {t("home.title")}
+        <div className="relative z-10 mx-auto flex min-h-[88svh] max-w-7xl flex-col justify-center px-5 pb-20 pt-28">
+          <Badge variant="blue" className="w-fit">World Cup 2026 Analytics</Badge>
+          <h1 className="mt-6 max-w-4xl text-5xl font-black leading-none text-slate-950 sm:text-6xl lg:text-7xl">
+            Draft Analytica
           </h1>
-
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-            {t("home.subtitle")}
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-700 sm:text-xl">
+            Probabilidades, simulaciones y lectura estadistica del futbol internacional en una experiencia clara, elegante y accionable.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/register?next=/pricing"
-              className="rounded-full bg-gold px-6 py-3 text-center text-sm font-black text-slate-950 shadow-lg shadow-gold/20 transition hover:scale-[1.01]"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-black text-white shadow-glow transition hover:-translate-y-0.5 hover:bg-blue-700"
             >
+              <Sparkles className="h-4 w-4" />
               {t("home.buy")}
             </Link>
-
             <Link
               href="/wc2026-pass"
-              className="rounded-full border border-white/15 px-6 py-3 text-center text-sm font-black text-white transition hover:border-cyan-200/50 hover:bg-white/5"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white/75 px-6 py-3 text-sm font-black text-slate-950 backdrop-blur transition hover:-translate-y-0.5 hover:border-blue-500/40"
             >
               {t("home.includes")}
-            </Link>
-
-            <Link
-              href="/login"
-              className="rounded-full border border-white/15 px-6 py-3 text-center text-sm font-black text-white transition hover:border-cyan-200/50 hover:bg-white/5"
-            >
-              {t("home.login")}
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <p className="mt-4 max-w-2xl text-xs leading-6 text-slate-500">
+          <p className="mt-5 max-w-2xl text-xs leading-6 text-slate-600">
             {t("home.disclaimer")}
           </p>
         </div>
-
-        <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-5 shadow-2xl shadow-black/30 backdrop-blur">
-          <div className="rounded-[1.5rem] border border-cyan-200/10 bg-slate-950/70 p-5">
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-gold">
-              WC2026 Intelligence Board
-            </p>
-
-            <div className="mt-5 grid gap-3">
-              {[
-                ["Modelo predictivo", "Probabilidades por partido y escenarios"],
-                ["Simulador de torneo", "Rutas posibles hasta la final"],
-                ["Rankings", "Selecciones ordenadas por señales de rendimiento"],
-                ["Exploradores", "Datos históricos, jugadores y comparativos"]
-              ].map(([title, description]) => (
-                <div
-                  key={title}
-                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-4"
-                >
-                  <p className="font-black text-white">{title}</p>
-                  <p className="mt-1 text-sm leading-6 text-slate-400">
-                    {description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pb-16">
-        <div className="grid gap-8 rounded-[2rem] border border-cyan-200/20 bg-cyan-200/[0.06] p-6 shadow-2xl shadow-black/20 md:p-10 lg:grid-cols-[0.85fr_1.15fr]">
+      <section className="mx-auto -mt-10 grid max-w-7xl gap-4 px-5 pb-16 md:grid-cols-3">
+        {productPillars.map(({ title, description, href, icon: Icon }) => (
+          <Link
+            key={title}
+            href={href}
+            className="group rounded-lg border border-line bg-command-850/90 p-5 shadow-glass backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-blue-500/25"
+          >
+            <div className="flex items-center justify-between gap-4">
+              <div className="grid h-11 w-11 place-items-center rounded-lg bg-blue-50 text-blue-700">
+                <Icon className="h-5 w-5" />
+              </div>
+              <ArrowRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-1 group-hover:text-blue-700" />
+            </div>
+            <h2 className="mt-5 text-xl font-black text-[rgb(var(--ink))]">{title}</h2>
+            <p className="mt-2 text-sm leading-6 text-[rgb(var(--muted))]">{description}</p>
+          </Link>
+        ))}
+      </section>
+
+      <section className="border-y border-line bg-command-850">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.24em] text-cyan-200">
-              Nuestra visión
-            </p>
-            <h2 className="mt-3 text-3xl font-black leading-tight text-white md:text-5xl">
-              De Latinoamérica para entender el juego con datos.
+            <Badge variant="gold">Inteligencia futbolistica</Badge>
+            <h2 className="mt-5 text-3xl font-black leading-tight text-[rgb(var(--ink))] md:text-5xl">
+              Una plataforma para leer ventaja, riesgo e incertidumbre sin ruido tecnico.
             </h2>
+            <p className="mt-5 text-base leading-8 text-[rgb(var(--muted))]">
+              Draft Analytica convierte modelos, rankings y simulaciones en una interfaz pensada para aficionados exigentes, creadores, periodistas, scouts y analistas.
+            </p>
           </div>
-          <div className="space-y-4 text-base leading-8 text-slate-300">
-            {visionParagraphs.map((paragraph) => (
-              <p key={paragraph} className={paragraph === visionParagraphs[3] ? "font-black text-white" : ""}>
-                {paragraph}
-              </p>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {trustSignals.map((item) => (
+              <div key={item} className="flex items-start gap-3 rounded-lg border border-line bg-command-950/60 p-4">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-pitch-600" />
+                <p className="text-sm font-semibold leading-6 text-[rgb(var(--ink))]">{item}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="border-y border-white/10 bg-white/[0.025]">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-14 lg:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <p className="text-xs font-black uppercase tracking-[0.24em] text-cyan-200">
-              {t("home.problemKicker")}
-            </p>
-            <h2 className="mt-3 text-3xl font-black text-white md:text-4xl">
-              {t("home.problemTitle")}
-            </h2>
+      <section className="mx-auto max-w-7xl px-5 py-16">
+        <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+          <div className="rounded-lg border border-line bg-command-850 p-6 shadow-glass">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p className="text-xs font-bold uppercase text-blue-700">Lectura probabilistica</p>
+                <h2 className="mt-2 text-2xl font-black text-[rgb(var(--ink))]">Mexico vs Francia</h2>
+              </div>
+              <Badge variant="slate">Demo visual</Badge>
+            </div>
+
+            <div className="mt-6 space-y-4">
+              <ProbabilityPreview label="Mexico" value={0.24} tone="blue" />
+              <ProbabilityPreview label="Empate" value={0.27} tone="gold" />
+              <ProbabilityPreview label="Francia" value={0.49} tone="green" />
+            </div>
+
+            <div className="mt-6 grid gap-3 sm:grid-cols-3">
+              <MiniStat icon={Gauge} label="Ventaja" value="Moderada" />
+              <MiniStat icon={LineChart} label="Marcador" value="1-2" />
+              <MiniStat icon={ShieldCheck} label="Riesgo" value="Abierto" />
+            </div>
           </div>
 
-          <p className="text-base leading-8 text-slate-300">
-            Durante años, muchos aficionados han esperado análisis y han recibido
-            narrativas repetidas: frases hechas, juicios sin contexto, opiniones
-            lanzadas sin revisar el partido completo y debates donde se habla más para
-            defender una postura que para explicar lo que realmente ocurrió en la
-            cancha.
-            <br />
-            <br />
-            Draft Analytica nace para ir más allá de la opinión disfrazada de análisis.
-            La plataforma busca darle al aficionado, al creador de contenido, al
-            periodista y al analista una base más sólida para entender el fútbol
-            moderno: datos, modelos, comparativos, rankings, escenarios y
-            visualizaciones que ayuden a discutir el juego con más claridad, evidencia
-            y contexto.
-          </p>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-5 py-16">
-        <div className="max-w-3xl">
-          <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">
-            {t("home.productKicker")}
-          </p>
-
-          <h2 className="mt-3 text-3xl font-black text-white md:text-5xl">
-            {t("home.productTitle")}
-          </h2>
-
-          <p className="mt-4 text-base leading-8 text-slate-300">
-            Draft Analytica combina datos históricos, modelos predictivos, rankings,
-            visualizaciones y simuladores para convertir el fútbol en una experiencia
-            más clara, estratégica y profesional.
-          </p>
-        </div>
-
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {analysisItems.map((item) => (
-            <div
-              key={item}
-              className="rounded-2xl border border-white/10 bg-white/[0.04] p-5"
-            >
-              <div className="mb-4 h-1.5 w-10 rounded-full bg-cyan-200" />
-              <p className="text-sm font-bold leading-6 text-slate-100">{item}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-5 pb-16">
-        <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6 md:p-10">
-          <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
-            <div>
-              <p className="text-xs font-black uppercase tracking-[0.24em] text-cyan-200">
-                {t("home.audienceKicker")}
-              </p>
-
-              <h2 className="mt-3 text-3xl font-black text-white md:text-4xl">
-                {t("home.audienceTitle")}
-              </h2>
-            </div>
-
-            <div className="grid gap-3">
-              {audiences.map((item) => (
-                <div
-                  key={item}
-                  className="rounded-2xl border border-white/10 bg-slate-950/40 px-4 py-3 text-sm font-bold text-slate-200"
-                >
-                  {item}
+          <div>
+            <Badge variant="blue">Como se usa</Badge>
+            <div className="mt-5 space-y-4">
+              {workflow.map(([step, title, description]) => (
+                <div key={step} className="grid grid-cols-[44px_1fr] gap-4 rounded-lg border border-line bg-command-850/80 p-4">
+                  <div className="grid h-11 w-11 place-items-center rounded-lg bg-slate-950 text-sm font-black text-white">{step}</div>
+                  <div>
+                    <h3 className="font-black text-[rgb(var(--ink))]">{title}</h3>
+                    <p className="mt-1 text-sm leading-6 text-[rgb(var(--muted))]">{description}</p>
+                  </div>
                 </div>
               ))}
             </div>
@@ -241,66 +213,93 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pb-20">
-        <div className="rounded-[2rem] border border-gold/30 bg-gold/10 p-8 text-center md:p-12">
-          <p className="text-xs font-black uppercase tracking-[0.24em] text-gold">
-            {t("home.startKicker")}
-          </p>
+      <section className="mx-auto grid max-w-7xl gap-4 px-5 pb-16 md:grid-cols-3">
+        <FeatureBand icon={BarChart3} title="Modelo y metodologia" text="Glosario, fuentes y limites visibles para leer probabilidades con confianza." href="/methodology" />
+        <FeatureBand icon={Trophy} title="Planes claros" text="Explora gratis o desbloquea el World Cup Pass con acceso completo al producto." href="/pricing" />
+        <FeatureBand icon={ShieldCheck} title="Sin lenguaje de apuestas" text="El producto esta orientado a analisis, educacion y comprension del juego." href="/wc2026-pass" />
+      </section>
 
-          <h2 className="mx-auto mt-3 max-w-3xl text-3xl font-black text-white md:text-5xl">
-            {t("home.startTitle")}
-          </h2>
-
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-slate-300">
-            Una perspectiva más profunda, visual y basada en datos para seguir
-            selecciones, partidos, escenarios y jugadores.
-          </p>
-
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link
-              href="/wc2026-pass"
-              className="rounded-full border border-white/15 px-6 py-3 text-center text-sm font-black text-white transition hover:border-white/40"
-            >
-              {t("home.includes")}
-            </Link>
-
+      <section className="px-5 pb-20">
+        <div className="mx-auto max-w-7xl rounded-lg bg-slate-950 p-8 text-white shadow-2xl shadow-slate-950/20 md:p-12">
+          <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div>
+              <p className="text-xs font-bold uppercase text-cyan-200">Empieza con WC2026</p>
+              <h2 className="mt-3 max-w-3xl text-3xl font-black leading-tight md:text-5xl">
+                Sigue el Mundial con una capa de inteligencia visual y probabilistica.
+              </h2>
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-300">
+                Simula partidos, explora selecciones, entiende el bracket y convierte datos en historias futboleras con base estadistica.
+              </p>
+            </div>
             <Link
               href="/register?next=/pricing"
-              className="rounded-full bg-gold px-6 py-3 text-center text-sm font-black text-slate-950 transition hover:scale-[1.01]"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-black text-slate-950 transition hover:-translate-y-0.5 hover:bg-cyan-100"
             >
-              {t("home.register")}
-            </Link>
-
-            <Link
-              href="/login"
-              className="rounded-full border border-white/15 px-6 py-3 text-center text-sm font-black text-white transition hover:border-white/40"
-            >
-              {t("home.signIn")}
+              Crear cuenta
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
       </section>
 
-      <footer className="border-t border-white/10 px-5 py-8">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 text-sm text-slate-400 md:flex-row md:items-center md:justify-between">
+      <footer className="border-t border-line px-5 py-8">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 text-sm text-[rgb(var(--muted))] md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="font-black text-white">Draft Analytica</p>
-            <p>El fútbol no solo debe sentirse, también debe entenderse.</p>
+            <p className="font-black text-[rgb(var(--ink))]">Draft Analytica</p>
+            <p>El futbol no solo debe sentirse, tambien debe entenderse.</p>
           </div>
 
           <div className="flex flex-wrap gap-4">
-            <Link href="/wc2026-pass" className="hover:text-white">
+            <Link href="/wc2026-pass" className="hover:text-blue-700">
               Pase WC2026
             </Link>
-            <Link href="/register?next=/pricing" className="hover:text-white">
-              Registrarse
+            <Link href="/pricing" className="hover:text-blue-700">
+              Planes
             </Link>
-            <Link href="/login" className="hover:text-white">
+            <Link href="/login" className="hover:text-blue-700">
               Login
             </Link>
           </div>
         </div>
       </footer>
     </main>
+  );
+}
+
+function ProbabilityPreview({ label, value, tone }: { label: string; value: number; tone: "blue" | "gold" | "green" }) {
+  const color = tone === "blue" ? "bg-blue-600" : tone === "green" ? "bg-pitch-500" : "bg-gold";
+  const pctValue = Math.round(value * 100);
+  return (
+    <div>
+      <div className="mb-2 flex items-center justify-between gap-3 text-sm">
+        <span className="font-bold text-[rgb(var(--ink))]">{label}</span>
+        <span className="font-black text-[rgb(var(--ink))]">{pctValue}%</span>
+      </div>
+      <div className="h-2 overflow-hidden rounded-full bg-command-900">
+        <div className={`${color} h-full rounded-full transition-[width] duration-700`} style={{ width: `${pctValue}%` }} />
+      </div>
+    </div>
+  );
+}
+
+function MiniStat({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: string }) {
+  return (
+    <div className="rounded-lg border border-line bg-command-900 p-3">
+      <div className="flex items-center gap-2 text-xs font-bold uppercase text-[rgb(var(--muted))]">
+        <Icon className="h-4 w-4 text-blue-700" />
+        {label}
+      </div>
+      <p className="mt-2 font-black text-[rgb(var(--ink))]">{value}</p>
+    </div>
+  );
+}
+
+function FeatureBand({ icon: Icon, title, text, href }: { icon: LucideIcon; title: string; text: string; href: string }) {
+  return (
+    <Link href={href} className="group rounded-lg border border-line bg-command-850 p-5 transition hover:-translate-y-1 hover:border-blue-500/30 hover:shadow-glass">
+      <Icon className="h-5 w-5 text-blue-700" />
+      <h3 className="mt-4 text-lg font-black text-[rgb(var(--ink))]">{title}</h3>
+      <p className="mt-2 text-sm leading-6 text-[rgb(var(--muted))]">{text}</p>
+    </Link>
   );
 }

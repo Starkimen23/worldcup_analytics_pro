@@ -14,7 +14,7 @@ export function Tabs({
   className?: string;
 }) {
   return (
-    <div className={clsx("flex flex-wrap gap-2 rounded-xl border border-line bg-command-950/95 p-1 backdrop-blur-xl", className)} role="tablist">
+    <div className={clsx("flex flex-wrap gap-2 rounded-lg border border-line bg-command-850/90 p-1 shadow-sm backdrop-blur-xl", className)} role="tablist">
       {tabs.map((tab) => (
         <button
           key={tab}
@@ -24,8 +24,8 @@ export function Tabs({
           className={clsx(
             "rounded-xl px-3 py-2 text-sm font-semibold transition",
             active === tab
-              ? "bg-cyan-400/15 text-cyan-100 shadow-glow"
-              : "text-slate-400 hover:bg-white/5 hover:text-white"
+              ? "bg-blue-600 text-white shadow-glow"
+              : "text-[rgb(var(--muted))] hover:bg-command-900 hover:text-[rgb(var(--ink))]"
           )}
         >
           {tab}

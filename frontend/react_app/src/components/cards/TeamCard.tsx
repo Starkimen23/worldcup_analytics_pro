@@ -18,11 +18,11 @@ export function TeamCard({
   badges?: string[];
 }) {
   return (
-    <Card className="transition hover:-translate-y-1 hover:border-gold/40">
+    <Card className="transition hover:-translate-y-1 hover:border-gold/40 hover:shadow-glass">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xl font-black text-white">{team}</p>
-          <p className="mt-1 text-sm text-slate-400">{group || "Sin grupo cargado"}</p>
+          <p className="text-xl font-black text-[rgb(var(--ink))]">{team}</p>
+          <p className="mt-1 text-sm text-[rgb(var(--muted))]">{group || "Sin grupo cargado"}</p>
         </div>
         {badges.map((badge) => (
           <Badge key={badge} variant={badge.toLowerCase().includes("host") ? "gold" : "blue"}>
@@ -41,9 +41,9 @@ export function TeamCard({
 
 function MiniMetric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-line bg-white/[0.04] p-3">
-      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">{label}</p>
-      <p className="mt-1 data-mono text-sm font-bold text-white">{value}</p>
+    <div className="rounded-lg border border-line bg-command-900/70 p-3">
+      <p className="text-[10px] font-bold uppercase text-[rgb(var(--muted))]">{label}</p>
+      <p className="mt-1 text-sm font-bold text-[rgb(var(--ink))]">{value}</p>
     </div>
   );
 }

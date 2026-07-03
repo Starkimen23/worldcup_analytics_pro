@@ -111,7 +111,7 @@ export function MobileNavDrawer() {
     <div className="lg:hidden">
       <button
         onClick={() => setOpen(true)}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-white/[0.05] text-white transition hover:bg-white/[0.1]"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-command-900 text-[rgb(var(--ink))] shadow-sm transition hover:border-blue-500/30"
         aria-label="Abrir menu de navegacion"
         aria-expanded={open}
       >
@@ -131,16 +131,16 @@ export function MobileNavDrawer() {
             aria-modal="true"
             aria-label="Navegacion movil"
           >
-            <div className="sticky top-0 z-10 border-b border-line bg-command-950/96 p-5 backdrop-blur-xl">
+            <div className="sticky top-0 z-10 border-b border-line bg-command-850/95 p-5 backdrop-blur-xl">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-200">by {COMPANY_NAME}</p>
-                  <h2 className="mt-1 text-xl font-black leading-tight text-white">{PRODUCT_NAME}</h2>
-                  <p className="mt-1 text-xs text-slate-500">Especial Mundial 2026</p>
+                  <p className="text-xs font-bold uppercase text-blue-700">by {COMPANY_NAME}</p>
+                  <h2 className="mt-1 text-xl font-black leading-tight text-[rgb(var(--ink))]">{PRODUCT_NAME}</h2>
+                  <p className="mt-1 text-xs text-[rgb(var(--muted))]">Especial Mundial 2026</p>
                 </div>
                 <button
                   onClick={() => setOpen(false)}
-                  className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-line bg-white/[0.04] text-slate-300 transition hover:bg-white/[0.1] hover:text-white"
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-line bg-command-900 text-[rgb(var(--muted))] transition hover:text-[rgb(var(--ink))]"
                   aria-label="Cerrar menu de navegacion"
                 >
                   <X className="h-5 w-5" />
@@ -149,8 +149,8 @@ export function MobileNavDrawer() {
             </div>
 
             <div className="flex-1 overflow-y-auto px-5 py-4">
-              <div className="rounded-3xl border border-cyan-300/20 bg-gradient-to-br from-cyan-400/12 to-blue-600/10 p-4">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-200">Acciones rapidas</p>
+              <div className="rounded-lg border border-blue-500/20 bg-blue-50 p-4">
+                <p className="text-xs font-bold uppercase text-blue-700">Acciones rapidas</p>
                 <div className="mt-3 grid gap-2">
                   <QuickAction href="/simulator" icon={Trophy} label="Simulador Mundial 2026" onClose={() => setOpen(false)} />
                   <QuickAction href="/rankings" icon={BarChart3} label="Ver rankings" onClose={() => setOpen(false)} />
@@ -158,7 +158,7 @@ export function MobileNavDrawer() {
                   <QuickAction href="/pricing" icon={CreditCard} label="World Cup Pass" onClose={() => setOpen(false)} />
                   <button
                     onClick={openFeedback}
-                    className="flex min-h-12 items-center gap-3 rounded-2xl border border-line bg-white/[0.05] px-3 py-3 text-left text-sm font-bold text-slate-100 transition hover:bg-white/[0.1]"
+                    className="flex min-h-12 items-center gap-3 rounded-lg border border-line bg-command-850 px-3 py-3 text-left text-sm font-bold text-[rgb(var(--ink))] transition hover:border-blue-500/30"
                   >
                     <MessageSquare className="h-4 w-4 shrink-0 text-gold" />
                     Enviar feedback
@@ -180,14 +180,14 @@ export function MobileNavDrawer() {
               </div>
             </div>
 
-            <div className="sticky bottom-0 border-t border-line bg-command-950/96 p-5 backdrop-blur-xl">
+            <div className="sticky bottom-0 border-t border-line bg-command-850/95 p-5 backdrop-blur-xl">
               <div className="mb-3">
                 <LanguageToggle />
               </div>
               {user ? (
-                <div className="mb-3 rounded-2xl border border-line bg-white/[0.04] p-3">
-                  <p className="truncate text-sm font-bold text-white">{user.display_name || user.username}</p>
-                  <p className="mt-1 text-xs uppercase tracking-[0.16em] text-slate-500">
+                <div className="mb-3 rounded-lg border border-line bg-command-900 p-3">
+                  <p className="truncate text-sm font-bold text-[rgb(var(--ink))]">{user.display_name || user.username}</p>
+                  <p className="mt-1 text-xs uppercase text-[rgb(var(--muted))]">
                     {user.plan === "premium" || user.plan === "pro" || user.plan === "pro_world_cup_pass" || user.plan === "admin"
                       ? "Acceso completo activo"
                       : "World Cup Pass"}
@@ -224,9 +224,9 @@ function QuickAction({
     <Link
       href={href}
       onClick={onClose}
-      className="flex min-h-12 items-center gap-3 rounded-2xl border border-line bg-white/[0.05] px-3 py-3 text-sm font-bold text-slate-100 transition hover:bg-white/[0.1]"
+      className="flex min-h-12 items-center gap-3 rounded-lg border border-line bg-command-850 px-3 py-3 text-sm font-bold text-[rgb(var(--ink))] transition hover:border-blue-500/30"
     >
-      <Icon className="h-4 w-4 shrink-0 text-cyan-200" />
+      <Icon className="h-4 w-4 shrink-0 text-blue-700" />
       <span className="leading-5">{label}</span>
     </Link>
   );
@@ -246,8 +246,8 @@ function NavigationGroup({
   translateLabel: (key: string, fallback?: string) => string;
 }) {
   return (
-    <section className="rounded-3xl border border-line bg-white/[0.035] p-3">
-      <p className="px-2 pb-2 text-xs font-bold uppercase tracking-[0.18em] text-slate-500">{title}</p>
+    <section className="rounded-lg border border-line bg-command-850/80 p-3">
+      <p className="px-2 pb-2 text-xs font-bold uppercase text-[rgb(var(--muted))]">{title}</p>
       <div className="space-y-1">
         {items.map((item) => {
           const Icon = item.icon;
@@ -260,8 +260,8 @@ function NavigationGroup({
               className={clsx(
                 "flex min-h-11 items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-semibold transition",
                 active
-                  ? "border border-cyan-300/25 bg-cyan-400/12 text-cyan-100"
-                  : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                  ? "border border-blue-600 bg-blue-600 text-white"
+                  : "text-[rgb(var(--muted))] hover:bg-command-900 hover:text-[rgb(var(--ink))]"
               )}
             >
               <Icon className="h-4 w-4 shrink-0" />

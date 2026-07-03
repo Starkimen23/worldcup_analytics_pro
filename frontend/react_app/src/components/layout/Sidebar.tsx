@@ -64,14 +64,14 @@ export function Sidebar() {
   const hasFullAccess = user?.plan === "premium" || user?.plan === "pro" || user?.plan === "pro_world_cup_pass" || user?.plan === "admin";
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden h-[100dvh] w-72 flex-col border-r border-line bg-command-950/70 p-5 backdrop-blur-2xl lg:flex">
-      <Link href="/dashboard" className="mb-5 flex shrink-0 items-center gap-3 rounded-2xl border border-line bg-white/[0.04] p-3">
-        <div className="grid h-11 w-11 place-items-center rounded-xl border border-cyan-300/30 bg-cyan-400/12 font-black text-cyan-100 shadow-glow">
+    <aside className="fixed inset-y-0 left-0 z-40 hidden h-[100dvh] w-72 flex-col border-r border-line bg-command-850/90 p-5 shadow-sm backdrop-blur-2xl lg:flex">
+      <Link href="/dashboard" className="mb-5 flex shrink-0 items-center gap-3 rounded-lg border border-line bg-command-900/90 p-3 shadow-sm">
+        <div className="grid h-11 w-11 place-items-center rounded-lg border border-blue-500/20 bg-blue-600 font-black text-white shadow-glow">
           26
         </div>
         <div>
-          <p className="text-sm font-black uppercase tracking-[0.18em] text-white">{PRODUCT_NAME}</p>
-          <p className="text-xs text-slate-400">by {COMPANY_NAME}</p>
+          <p className="text-sm font-black uppercase text-[rgb(var(--ink))]">{PRODUCT_NAME}</p>
+          <p className="text-xs text-[rgb(var(--muted))]">by {COMPANY_NAME}</p>
         </div>
       </Link>
 
@@ -84,7 +84,7 @@ export function Sidebar() {
         <nav className="space-y-5">
           {Object.entries(NAV_SECTIONS).map(([section, title]) => (
             <section key={section}>
-              <p className="mb-2 px-2 text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">{t(`nav.sections.${section}`, title)}</p>
+              <p className="mb-2 px-2 text-[11px] font-bold uppercase text-[rgb(var(--muted))]">{t(`nav.sections.${section}`, title)}</p>
               <div className="space-y-1">
                 {NAV_ITEMS.filter((item) => item.section === section).map((item) => {
                   const Icon = iconMap[item.icon as keyof typeof iconMap];
@@ -96,8 +96,8 @@ export function Sidebar() {
                       className={clsx(
                         "flex min-h-10 items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold transition",
                         active
-                          ? "bg-cyan-400/12 text-cyan-100 shadow-glow"
-                          : "text-slate-400 hover:bg-white/[0.06] hover:text-white"
+                          ? "bg-blue-600 text-white shadow-glow"
+                          : "text-[rgb(var(--muted))] hover:bg-command-900 hover:text-[rgb(var(--ink))]"
                       )}
                     >
                       <Icon className="h-4 w-4 shrink-0" />
@@ -111,13 +111,13 @@ export function Sidebar() {
         </nav>
       </div>
 
-      <div className="mt-4 shrink-0 rounded-2xl border border-line bg-white/[0.04] p-4">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">World Cup Pass</p>
-        <p className="mt-2 flex items-center gap-2 font-semibold text-white">
+      <div className="mt-4 shrink-0 rounded-lg border border-line bg-command-900/90 p-4 shadow-sm">
+        <p className="text-xs font-bold uppercase text-[rgb(var(--muted))]">World Cup Pass</p>
+        <p className="mt-2 flex items-center gap-2 font-semibold text-[rgb(var(--ink))]">
           <Sparkles className="h-4 w-4 text-gold" />
           {COMPANY_NAME} / Mundial 2026
         </p>
-        <p className="mt-1 text-xs text-slate-400">
+        <p className="mt-1 text-xs text-[rgb(var(--muted))]">
           {hasFullAccess ? "Acceso completo activo." : "Explora gratis o desbloquea el World Cup Pass."}
         </p>
       </div>

@@ -28,17 +28,26 @@ const config: Config = {
         line: "rgb(var(--line) / <alpha-value>)"
       },
       fontFamily: {
-        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
-        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"]
+        sans: [
+          "Inter",
+          "SF Pro Display",
+          "SF Pro Text",
+          "Geist",
+          "Manrope",
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif"
+        ],
+        mono: ["SFMono-Regular", "Geist Mono", "ui-monospace", "monospace"]
       },
       boxShadow: {
-        glass: "0 24px 80px rgba(2, 8, 23, 0.32)",
-        glow: "0 0 34px rgba(34, 211, 238, 0.18)",
-        gold: "0 0 34px rgba(196, 168, 75, 0.18)"
+        glass: "0 22px 60px rgba(15, 23, 42, 0.10)",
+        glow: "0 18px 44px rgba(37, 99, 235, 0.16)",
+        gold: "0 18px 44px rgba(212, 175, 55, 0.18)"
       },
       backgroundImage: {
         "stadium-grid":
-          "radial-gradient(circle at 18% 18%, rgba(37, 99, 235, 0.20), transparent 28%), radial-gradient(circle at 82% 12%, rgba(34, 211, 238, 0.16), transparent 24%), radial-gradient(circle at 70% 82%, rgba(45, 212, 111, 0.12), transparent 26%), linear-gradient(135deg, #07111f 0%, #0b1628 52%, #101d32 100%)"
+          "linear-gradient(120deg, rgba(37, 99, 235, 0.10), rgba(6, 182, 212, 0.06) 42%, rgba(212, 175, 55, 0.10)), linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%)"
       }
     }
   },

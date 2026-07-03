@@ -118,28 +118,28 @@ export function LoginForm() {
   return (
     <form
       onSubmit={resetMode === "request" ? onResetRequest : resetMode === "confirm" ? onResetConfirm : onSubmit}
-      className="w-full max-w-md rounded-[2rem] border border-line bg-command-950/82 p-7 shadow-glow backdrop-blur-2xl"
+      className="w-full max-w-md rounded-lg border border-line bg-command-850 p-7 shadow-glass backdrop-blur-2xl"
     >
       <div className="mb-6 flex items-start justify-between gap-4">
-        <div className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-400 text-white shadow-glow">
+        <div className="grid h-14 w-14 place-items-center rounded-lg bg-blue-600 text-white shadow-glow">
           {resetMode === "login" ? <Lock className="h-6 w-6" /> : <KeyRound className="h-6 w-6" />}
         </div>
         <LanguageToggle compact />
       </div>
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-200">{t("auth.loginKicker")}</p>
-      <h1 className="mt-2 text-3xl font-black text-white">{PRODUCT_NAME}</h1>
-      <p className="mt-3 text-sm leading-6 text-slate-400">
+      <p className="text-xs font-bold uppercase text-blue-700">{t("auth.loginKicker")}</p>
+      <h1 className="mt-2 text-3xl font-black text-[rgb(var(--ink))]">{PRODUCT_NAME}</h1>
+      <p className="mt-3 text-sm leading-6 text-[rgb(var(--muted))]">
         {resetMode === "login"
           ? t("auth.loginHelp")
           : resetMode === "request"
             ? "Ingresa tu usuario o correo. Si existe una cuenta, enviaremos instrucciones seguras para restablecerla."
             : "Pega el codigo recibido y define una nueva contrasena de al menos 8 caracteres."}
       </p>
-      <div className="mt-3 flex items-center gap-2 rounded-xl border border-cyan-200/10 bg-cyan-200/[0.04] px-3 py-2 text-xs leading-5 text-slate-400">
+      <div className="mt-3 flex items-center gap-2 rounded-lg border border-blue-500/20 bg-blue-50 px-3 py-2 text-xs leading-5 text-blue-700">
         {loading ? (
-          <LoaderCircle className="h-3.5 w-3.5 shrink-0 animate-spin text-cyan-200" aria-hidden="true" />
+          <LoaderCircle className="h-3.5 w-3.5 shrink-0 animate-spin text-blue-700" aria-hidden="true" />
         ) : (
-          <span className="h-2 w-2 shrink-0 rounded-full bg-cyan-300/70 shadow-[0_0_12px_rgba(103,232,249,0.45)]" aria-hidden="true" />
+          <span className="h-2 w-2 shrink-0 rounded-full bg-pitch-500 shadow-[0_0_12px_rgba(22,163,74,0.35)]" aria-hidden="true" />
         )}
         <span>{loading ? t("auth.serverWaking") : t("auth.serverWakeHint")}</span>
       </div>
@@ -150,7 +150,7 @@ export function LoginForm() {
         <button
           type="button"
           onClick={() => router.push("/dashboard")}
-          className="mt-5 flex w-full items-center justify-between rounded-2xl border border-cyan-300/25 bg-cyan-400/10 px-4 py-3 text-sm font-bold text-cyan-100 transition hover:bg-cyan-400/16"
+          className="mt-5 flex w-full items-center justify-between rounded-lg border border-blue-500/20 bg-blue-50 px-4 py-3 text-sm font-bold text-blue-700 transition hover:bg-blue-100"
         >
           <span>{t("auth.continueDashboard")}</span>
           <ArrowRight className="h-4 w-4" />
@@ -159,7 +159,7 @@ export function LoginForm() {
       {resetMode === "login" ? (
         <div className="mt-6 space-y-4">
           <label className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">{t("auth.user")}</span>
+            <span className="text-xs font-bold uppercase text-[rgb(var(--muted))]">{t("auth.user")}</span>
             <Input
               value={identifier}
               onChange={(event) => setIdentifier(event.target.value)}
@@ -169,7 +169,7 @@ export function LoginForm() {
             />
           </label>
           <label className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">{t("auth.password")}</span>
+            <span className="text-xs font-bold uppercase text-[rgb(var(--muted))]">{t("auth.password")}</span>
             <Input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" disabled={loading} />
           </label>
         </div>
@@ -177,7 +177,7 @@ export function LoginForm() {
       {resetMode === "request" ? (
         <div className="mt-6 space-y-4">
           <label className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Usuario o correo</span>
+            <span className="text-xs font-bold uppercase text-[rgb(var(--muted))]">Usuario o correo</span>
             <Input
               value={resetIdentifier}
               onChange={(event) => setResetIdentifier(event.target.value)}
@@ -191,11 +191,11 @@ export function LoginForm() {
       {resetMode === "confirm" ? (
         <div className="mt-6 space-y-4">
           <label className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Codigo de recuperacion</span>
+            <span className="text-xs font-bold uppercase text-[rgb(var(--muted))]">Codigo de recuperacion</span>
             <Input value={resetToken} onChange={(event) => setResetToken(event.target.value)} autoComplete="one-time-code" disabled={loading} />
           </label>
           <label className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Nueva contrasena</span>
+            <span className="text-xs font-bold uppercase text-[rgb(var(--muted))]">Nueva contrasena</span>
             <Input type="password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} autoComplete="new-password" disabled={loading} />
           </label>
         </div>
@@ -217,7 +217,7 @@ export function LoginForm() {
             setSessionMessage(null);
             setResetMode(resetMode === "login" ? "request" : "login");
           }}
-          className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-line bg-white/[0.03] px-4 py-2 text-sm font-semibold text-slate-300 transition hover:bg-white/[0.08] hover:text-white"
+          className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-line bg-command-850 px-4 py-2 text-sm font-semibold text-[rgb(var(--ink))] transition hover:border-blue-500/30"
         >
           <Mail className="h-4 w-4" />
           {resetMode === "login" ? "Olvide mi contrasena" : "Volver al login"}
@@ -230,7 +230,7 @@ export function LoginForm() {
               setSessionMessage(null);
               setResetMode("confirm");
             }}
-            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-line bg-white/[0.03] px-4 py-2 text-sm font-semibold text-slate-300 transition hover:bg-white/[0.08] hover:text-white"
+            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-line bg-command-850 px-4 py-2 text-sm font-semibold text-[rgb(var(--ink))] transition hover:border-blue-500/30"
           >
             <KeyRound className="h-4 w-4" />
             Ya tengo codigo
@@ -244,14 +244,14 @@ export function LoginForm() {
           setValidUser(null);
           setSessionMessage(t("auth.sessionCleared"));
         }}
-        className="mt-3 w-full rounded-xl border border-line bg-white/[0.03] px-4 py-2 text-sm font-semibold text-slate-300 transition hover:bg-white/[0.08] hover:text-white"
+        className="mt-3 w-full rounded-lg border border-line bg-command-850 px-4 py-2 text-sm font-semibold text-[rgb(var(--ink))] transition hover:border-blue-500/30"
       >
         {t("auth.clearSession")}
       </button>
-      {sessionMessage ? <p className="mt-3 text-center text-xs text-cyan-200">{sessionMessage}</p> : null}
-      <p className="mt-4 text-center text-xs leading-5 text-slate-500">
+      {sessionMessage ? <p className="mt-3 text-center text-xs text-blue-700">{sessionMessage}</p> : null}
+      <p className="mt-4 text-center text-xs leading-5 text-[rgb(var(--muted))]">
         Soporte:{" "}
-        <a className="font-bold text-cyan-100 hover:text-white" href={SUPPORT_MAILTO}>
+        <a className="font-bold text-blue-700 hover:text-blue-900" href={SUPPORT_MAILTO}>
           {SUPPORT_EMAIL}
         </a>
       </p>

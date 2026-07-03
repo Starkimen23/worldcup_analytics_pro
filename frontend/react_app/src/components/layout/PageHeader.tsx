@@ -13,8 +13,8 @@ export function PageHeader({
     <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
       <div>
         {badge ? <Badge variant="blue">{badge}</Badge> : null}
-        <h2 className="mt-4 max-w-4xl text-3xl font-black tracking-tight text-white md:text-5xl">{title}</h2>
-        <p className="mt-3 max-w-3xl text-base leading-7 text-slate-400">{subtitle}</p>
+        <h2 className="mt-4 max-w-4xl text-3xl font-black text-[rgb(var(--ink))] md:text-5xl">{title}</h2>
+        <p className="mt-3 max-w-3xl text-base leading-7 text-[rgb(var(--muted))]">{subtitle}</p>
       </div>
     </div>
   );

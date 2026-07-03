@@ -14,13 +14,13 @@ export function ProbabilityBarChart({ data }: { data: { label: string; probabili
           <Tooltip
             formatter={(value) => pct(Number(value))}
             contentStyle={{
-              background: "rgba(7,17,31,0.94)",
-              border: "1px solid rgba(148,163,184,0.25)",
+              background: "rgb(var(--surface) / 0.96)",
+              border: "1px solid rgb(var(--line) / 0.80)",
               borderRadius: 14,
-              color: "#e5edf7"
+              color: "rgb(var(--ink))"
             }}
           />
-          <Bar dataKey="probability" fill="#22d3ee" radius={[10, 10, 0, 0]} />
+          <Bar dataKey="probability" fill="#2563EB" radius={[10, 10, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>

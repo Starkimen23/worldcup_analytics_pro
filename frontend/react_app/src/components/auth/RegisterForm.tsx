@@ -13,7 +13,7 @@ import { useI18n } from "@/lib/i18n";
 
 export function RegisterForm() {
   return (
-    <Suspense fallback={<div className="text-sm text-slate-400">Cargando registro...</div>}>
+    <Suspense fallback={<div className="text-sm text-[rgb(var(--muted))]">Cargando registro...</div>}>
       <RegisterFormInner />
     </Suspense>
   );
@@ -49,16 +49,16 @@ function RegisterFormInner() {
   }
 
   return (
-    <div className="w-full max-w-md rounded-[2rem] border border-white/10 bg-slate-950/80 p-6 shadow-2xl shadow-black/40 backdrop-blur">
+    <div className="w-full max-w-md rounded-lg border border-line bg-command-850 p-6 shadow-glass backdrop-blur">
       <div className="mb-6">
         <div className="flex items-start justify-between gap-4">
-          <p className="text-xs font-black uppercase tracking-[0.24em] text-cyan-200">
+          <p className="text-xs font-black uppercase text-blue-700">
             {PRODUCT_NAME}
           </p>
           <LanguageToggle compact />
         </div>
-        <h1 className="mt-3 text-3xl font-black text-white">{t("auth.registerTitle")}</h1>
-        <p className="mt-2 text-sm leading-6 text-slate-400">
+        <h1 className="mt-3 text-3xl font-black text-[rgb(var(--ink))]">{t("auth.registerTitle")}</h1>
+        <p className="mt-2 text-sm leading-6 text-[rgb(var(--muted))]">
           {t("auth.registerHelp")}
         </p>
       </div>
@@ -71,7 +71,7 @@ function RegisterFormInner() {
 
       <form className="space-y-4" onSubmit={onSubmit}>
         <label className="block">
-          <span className="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
+          <span className="mb-2 block text-xs font-bold uppercase text-[rgb(var(--muted))]">
             {t("auth.name")}
           </span>
           <Input
@@ -83,7 +83,7 @@ function RegisterFormInner() {
         </label>
 
         <label className="block">
-          <span className="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
+          <span className="mb-2 block text-xs font-bold uppercase text-[rgb(var(--muted))]">
             {t("auth.user")}
           </span>
           <Input
@@ -93,13 +93,13 @@ function RegisterFormInner() {
             autoComplete="username"
             required
           />
-          <p className="mt-2 text-xs text-slate-500">
+          <p className="mt-2 text-xs text-[rgb(var(--muted))]">
             Usa letras, números, punto, guion o guion bajo.
           </p>
         </label>
 
         <label className="block">
-          <span className="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
+          <span className="mb-2 block text-xs font-bold uppercase text-[rgb(var(--muted))]">
             {t("auth.email")}
           </span>
           <Input
@@ -113,7 +113,7 @@ function RegisterFormInner() {
         </label>
 
         <label className="block">
-          <span className="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
+          <span className="mb-2 block text-xs font-bold uppercase text-[rgb(var(--muted))]">
             {t("auth.password")}
           </span>
           <Input
@@ -133,20 +133,20 @@ function RegisterFormInner() {
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-slate-400">
+      <p className="mt-6 text-center text-sm text-[rgb(var(--muted))]">
         {t("auth.hasAccount")}{" "}
-        <Link href={`/login?next=${encodeURIComponent(next)}`} className="font-bold text-cyan-200 hover:text-white">
+        <Link href={`/login?next=${encodeURIComponent(next)}`} className="font-bold text-blue-700 hover:text-blue-900">
           {t("auth.signIn")}
         </Link>
       </p>
 
-      <p className="mt-5 text-center text-xs leading-5 text-slate-500">
+      <p className="mt-5 text-center text-xs leading-5 text-[rgb(var(--muted))]">
         Draft Analytica no ofrece servicios de apuestas. El pase da acceso a herramientas de análisis,
         visualización y comprensión del fútbol.
       </p>
-      <p className="mt-3 text-center text-xs leading-5 text-slate-500">
+      <p className="mt-3 text-center text-xs leading-5 text-[rgb(var(--muted))]">
         Soporte:{" "}
-        <a className="font-bold text-cyan-100 hover:text-white" href={SUPPORT_MAILTO}>
+        <a className="font-bold text-blue-700 hover:text-blue-900" href={SUPPORT_MAILTO}>
           {SUPPORT_EMAIL}
         </a>
       </p>

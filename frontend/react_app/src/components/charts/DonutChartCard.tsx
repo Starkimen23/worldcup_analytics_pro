@@ -3,7 +3,7 @@
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import { Card, CardHeader } from "@/components/ui/Card";
 
-const COLORS = ["#22d3ee", "#2563eb", "#C4A84B", "#2dd46f", "#94a3b8"];
+const COLORS = ["#2563EB", "#06B6D4", "#D4AF37", "#16A34A", "#94A3B8"];
 
 export function DonutChartCard({
   title,
@@ -27,10 +27,10 @@ export function DonutChartCard({
             </Pie>
             <Tooltip
               contentStyle={{
-                background: "rgba(7,17,31,0.94)",
-                border: "1px solid rgba(148,163,184,0.25)",
+                background: "rgb(var(--surface) / 0.96)",
+                border: "1px solid rgb(var(--line) / 0.80)",
                 borderRadius: 14,
-                color: "#e5edf7"
+                color: "rgb(var(--ink))"
               }}
             />
           </PieChart>

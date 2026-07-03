@@ -126,14 +126,14 @@ export default function DashboardPage() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35 }}
-        className="overflow-hidden rounded-lg border border-line bg-command-900/86 p-6 shadow-glass md:p-7"
+        className="overflow-hidden rounded-lg border border-line bg-command-850 p-6 shadow-glass md:p-7"
       >
         <div className="grid gap-6 xl:grid-cols-[1fr_0.9fr] xl:items-end">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-200">by {COMPANY_NAME}</p>
-            <h1 className="mt-2 text-3xl font-black leading-tight text-white sm:text-5xl">{PRODUCT_NAME}</h1>
-            <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-300 sm:text-base">
-              Centro de mando del Mundial 2026: cruces de 16avos, estado de partidos, ranking de fuerzas y accesos rapidos para simular.
+            <p className="text-xs font-bold uppercase text-blue-700">by {COMPANY_NAME}</p>
+            <h1 className="mt-2 text-3xl font-black leading-tight text-[rgb(var(--ink))] sm:text-5xl">{PRODUCT_NAME}</h1>
+            <p className="mt-4 max-w-3xl text-sm leading-7 text-[rgb(var(--muted))] sm:text-base">
+              Centro de inteligencia del Mundial 2026: cruces de 16avos, estado de partidos, ranking de fuerzas y accesos rapidos para simular escenarios.
             </p>
           </div>
           <div className="grid gap-3 sm:grid-cols-3">
@@ -176,7 +176,7 @@ export default function DashboardPage() {
           xKey="score"
           yKey="team"
           layout="vertical"
-          color="#22d3ee"
+          color="#2563EB"
         />
         <DonutChartCard
           title="Estado de partidos"
@@ -202,7 +202,7 @@ export default function DashboardPage() {
             ]}
             empty="No hay cruces cargados todavia."
           />
-          <Link href="/simulator" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-gold transition hover:text-white">
+          <Link href="/simulator" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-blue-700 transition hover:text-blue-900">
             Abrir bracket completo
             <ArrowRight className="h-4 w-4" />
           </Link>
@@ -225,18 +225,18 @@ export default function DashboardPage() {
       <section className="grid gap-5 lg:grid-cols-[0.8fr_1.2fr]">
         <Card>
           <CardHeader title="Lectura rapida" subtitle="Que revisar al entrar." />
-          <div className="space-y-3 text-sm leading-6 text-slate-300">
+          <div className="space-y-3 text-sm leading-6 text-[rgb(var(--muted))]">
             <DashboardNote icon={Network} text="Empieza por 16avos para ver el mapa del torneo." />
             <DashboardNote icon={Gauge} text="Usa rankings para detectar favoritos y focos de sorpresa." />
             <DashboardNote icon={BarChart3} text="Simula partido si quieres explicar un cruce puntual." />
           </div>
         </Card>
-        <div className="rounded-lg border border-cyan-300/25 bg-cyan-400/10 p-5">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-200">Soporte y metodologia</p>
-          <h2 className="mt-2 text-2xl font-black text-white">Probabilidad, no promesa.</h2>
-          <p className="mt-3 text-sm leading-6 text-slate-300">
+        <div className="rounded-lg border border-blue-500/20 bg-blue-50 p-5 shadow-sm">
+          <p className="text-xs font-bold uppercase text-blue-700">Soporte y metodologia</p>
+          <h2 className="mt-2 text-2xl font-black text-[rgb(var(--ink))]">Probabilidad, no promesa.</h2>
+          <p className="mt-3 text-sm leading-6 text-[rgb(var(--muted))]">
             Las probabilidades y simulaciones son estimaciones analiticas. Para dudas de acceso o reportes personalizados, escribe a{" "}
-            <a className="font-bold text-cyan-100 hover:text-white" href={SUPPORT_MAILTO}>{SUPPORT_EMAIL}</a>.
+            <a className="font-bold text-blue-700 hover:text-blue-900" href={SUPPORT_MAILTO}>{SUPPORT_EMAIL}</a>.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <LinkButton href="/methodology">Ver metodologia</LinkButton>
@@ -262,12 +262,12 @@ function QuickAction({
   return (
     <Link
       href={href}
-      className="group block h-full rounded-lg border border-line bg-white/[0.035] p-5 transition hover:border-cyan-300/45 hover:bg-white/[0.07]"
+      className="group block h-full rounded-lg border border-line bg-command-850/80 p-5 shadow-sm transition hover:-translate-y-1 hover:border-blue-500/30 hover:shadow-glass"
     >
-      <Icon className="h-5 w-5 text-cyan-200" />
-      <h2 className="mt-4 text-base font-black text-white">{title}</h2>
-      <p className="mt-2 min-h-12 text-sm leading-6 text-slate-400">{description}</p>
-      <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-gold transition group-hover:text-white">
+      <Icon className="h-5 w-5 text-blue-700" />
+      <h2 className="mt-4 text-base font-black text-[rgb(var(--ink))]">{title}</h2>
+      <p className="mt-2 min-h-12 text-sm leading-6 text-[rgb(var(--muted))]">{description}</p>
+      <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-blue-700 transition group-hover:translate-x-1">
         Abrir
         <ArrowRight className="h-4 w-4" />
       </span>
@@ -277,20 +277,20 @@ function QuickAction({
 
 function PulseStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-line bg-white/[0.04] p-3">
+    <div className="rounded-lg border border-line bg-command-900 p-3">
       <div className="flex items-center gap-2">
         <span className="h-2 w-2 rounded-full bg-pitch-500 shadow-[0_0_12px_rgba(45,212,111,0.45)]" />
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">{label}</p>
+        <p className="text-xs font-bold uppercase text-[rgb(var(--muted))]">{label}</p>
       </div>
-      <p className="mt-2 text-lg font-black text-white">{value}</p>
+      <p className="mt-2 text-lg font-black text-[rgb(var(--ink))]">{value}</p>
     </div>
   );
 }
 
 function DashboardNote({ icon: Icon, text }: { icon: LucideIcon; text: string }) {
   return (
-    <div className="flex items-start gap-3 rounded-lg border border-line bg-white/[0.03] p-3">
-      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-cyan-200" />
+    <div className="flex items-start gap-3 rounded-lg border border-line bg-command-900 p-3">
+      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" />
       <span>{text}</span>
     </div>
   );
@@ -300,7 +300,7 @@ function LinkButton({ href, children }: { href: string; children: React.ReactNod
   return (
     <Link
       href={href}
-      className="inline-flex min-h-10 items-center justify-center rounded-lg border border-line bg-white/[0.04] px-4 py-2 text-sm font-bold text-slate-100 transition hover:border-cyan-300/45 hover:bg-white/[0.08]"
+      className="inline-flex min-h-10 items-center justify-center rounded-lg border border-line bg-command-850 px-4 py-2 text-sm font-bold text-[rgb(var(--ink))] transition hover:border-blue-500/30"
     >
       {children}
     </Link>

@@ -28,13 +28,13 @@ export function Topbar() {
   const hasFullAccess = user?.plan === "premium" || user?.plan === "pro" || user?.plan === "pro_world_cup_pass" || user?.plan === "admin";
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-command-950/62 px-4 py-3 backdrop-blur-2xl lg:px-8">
+    <header className="sticky top-0 z-30 border-b border-line bg-command-850/90 px-4 py-3 shadow-sm backdrop-blur-2xl lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <MobileNavDrawer />
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-200">by {COMPANY_NAME}</p>
-            <h1 className="text-lg font-black text-white">{PRODUCT_NAME}</h1>
+            <p className="text-xs font-bold uppercase text-blue-700">by {COMPANY_NAME}</p>
+            <h1 className="text-lg font-black text-[rgb(var(--ink))]">{PRODUCT_NAME}</h1>
           </div>
         </div>
         <div className="flex min-w-0 flex-wrap items-center justify-end gap-3">
@@ -47,13 +47,13 @@ export function Topbar() {
           {!hasFullAccess ? (
             <Link
               href="/pricing"
-              className="hidden rounded-xl border border-gold/50 bg-gold/10 px-4 py-2 text-sm font-bold text-gold transition hover:bg-gold/15 md:inline-flex"
+              className="hidden rounded-lg border border-gold/50 bg-gold/10 px-4 py-2 text-sm font-bold text-slate-950 transition hover:bg-gold/20 md:inline-flex"
             >
               World Cup Pass
             </Link>
           ) : null}
           {user ? (
-            <div className="hidden max-w-56 truncate rounded-xl border border-line bg-white/[0.04] px-3 py-2 text-sm text-slate-200 md:block">
+            <div className="hidden max-w-56 truncate rounded-lg border border-line bg-command-900 px-3 py-2 text-sm text-[rgb(var(--ink))] md:block">
               {user.display_name || user.username}
             </div>
           ) : null}

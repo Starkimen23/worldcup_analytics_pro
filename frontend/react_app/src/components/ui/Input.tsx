@@ -5,7 +5,7 @@ export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElem
   return (
     <input
       className={clsx(
-        "w-full rounded-lg border border-line bg-command-950/70 px-3 py-2 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20",
+        "w-full rounded-lg border border-line bg-command-850/90 px-3 py-2 text-sm text-[rgb(var(--ink))] outline-none shadow-sm transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20",
         className
       )}
       {...props}
@@ -17,7 +17,7 @@ export function Select({ className, children, ...props }: SelectHTMLAttributes<H
   return (
     <select
       className={clsx(
-        "w-full rounded-lg border border-line bg-command-950/80 px-3 py-2 text-sm text-white outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20",
+        "w-full rounded-lg border border-line bg-command-850/90 px-3 py-2 text-sm text-[rgb(var(--ink))] outline-none shadow-sm transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20",
         className
       )}
       {...props}

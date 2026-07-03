@@ -49,10 +49,10 @@ export function BarChartCard({
             <Bar dataKey={yKey} fill={color} radius={[8, 8, 0, 0]} />
             <Tooltip
               contentStyle={{
-                background: "rgba(7,17,31,0.94)",
-                border: "1px solid rgba(148,163,184,0.25)",
+                background: "rgb(var(--surface) / 0.96)",
+                border: "1px solid rgb(var(--line) / 0.80)",
                 borderRadius: 14,
-                color: "#e5edf7"
+                color: "rgb(var(--ink))"
               }}
             />
           </BarChart>
