@@ -64,9 +64,9 @@ export function Sidebar() {
   const hasFullAccess = user?.plan === "premium" || user?.plan === "pro" || user?.plan === "pro_world_cup_pass" || user?.plan === "admin";
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden h-[100dvh] w-72 flex-col border-r border-line bg-command-850/90 p-5 shadow-sm backdrop-blur-2xl lg:flex">
-      <Link href="/dashboard" className="mb-5 flex shrink-0 items-center gap-3 rounded-lg border border-line bg-command-900/90 p-3 shadow-sm">
-        <div className="grid h-11 w-11 place-items-center rounded-lg border border-blue-500/20 bg-blue-600 font-black text-white shadow-glow">
+    <aside className="fixed inset-y-0 left-0 z-40 hidden h-[100dvh] w-72 flex-col border-r border-line bg-command-900/90 p-5 shadow-glass backdrop-blur-2xl lg:flex">
+      <Link href="/dashboard" className="mb-5 flex shrink-0 items-center gap-3 rounded-lg border border-line bg-command-850/90 p-3 shadow-sm">
+        <div className="grid h-11 w-11 place-items-center rounded-lg border border-cyan-400/25 bg-cyan-500 font-black text-command-950 shadow-glow">
           26
         </div>
         <div>
@@ -96,8 +96,8 @@ export function Sidebar() {
                       className={clsx(
                         "flex min-h-10 items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold transition",
                         active
-                          ? "bg-blue-600 text-white shadow-glow"
-                          : "text-[rgb(var(--muted))] hover:bg-command-900 hover:text-[rgb(var(--ink))]"
+                          ? "bg-cyan-500 text-command-950 shadow-glow"
+                          : "text-[rgb(var(--muted))] hover:bg-command-850 hover:text-[rgb(var(--ink))]"
                       )}
                     >
                       <Icon className="h-4 w-4 shrink-0" />

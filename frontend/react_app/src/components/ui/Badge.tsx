@@ -12,11 +12,11 @@ export function Badge({
   className?: string;
 }) {
   const variants = {
-    blue: "border-blue-500/20 bg-blue-50 text-blue-700",
-    gold: "border-gold/40 bg-gold/10 text-slate-950",
-    green: "border-pitch-500/25 bg-pitch-500/10 text-pitch-600",
-    slate: "border-line bg-command-850/80 text-[rgb(var(--muted))]",
-    red: "border-red-500/25 bg-red-50 text-red-700"
+    blue: "border-blue-400/30 bg-blue-500/10 text-cyan-400",
+    gold: "border-gold/45 bg-gold/10 text-gold",
+    green: "border-pitch-500/30 bg-pitch-500/10 text-pitch-500",
+    slate: "border-line bg-command-900/80 text-[rgb(var(--muted))]",
+    red: "border-red-400/30 bg-red-500/10 text-red-300"
   };
   return (
     <span

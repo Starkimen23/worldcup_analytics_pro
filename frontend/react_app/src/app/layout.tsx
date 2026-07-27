@@ -14,7 +14,7 @@ const accessibilityBootstrap = `
     var theme = localStorage.getItem("draft_analytica_theme");
     var contrast = localStorage.getItem("draft_analytica_high_contrast");
     var fontSize = localStorage.getItem("draft_analytica_font_size");
-    root.dataset.theme = theme === "dark" ? "dark" : "light";
+    root.dataset.theme = theme === "light" ? "light" : "dark";
     root.dataset.contrast = contrast === "true" ? "high" : "normal";
     root.dataset.fontSize = fontSize === "large" ? "large" : "normal";
   } catch (_) {}

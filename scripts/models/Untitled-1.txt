@@ -1,0 +1,2174 @@
+# Capítulo 1 — Análisis exploratorio de datos
+
+## Parte 4.1 — Exploración de la distribución de los datos: percentiles y diagramas de caja
+
+**Sección original:** *Percentiles and Boxplots*  
+**Ubicación en el libro:** páginas impresas 20–21  
+**Ubicación aproximada en el archivo PDF:** páginas 38–39
+
+> **Convención utilizada en esta traducción didáctica**
+>
+> - Los apartados marcados como **Contenido del libro — traducción didáctica** presentan las ideas del texto original, traducidas y reorganizadas de forma natural en español.
+> - Los apartados titulados **Nota didáctica** contienen ampliaciones, explicaciones, ejemplos o advertencias añadidas para facilitar el aprendizaje.
+> - Los resultados numéricos del ejemplo original se conservan.
+
+---
+
+## 1. Punto de partida: de un número resumen a la distribución completa
+
+### Contenido del libro — traducción didáctica
+
+Hasta ahora hemos utilizado estimaciones como la media, la mediana, la desviación estándar y el rango intercuartílico para resumir una variable mediante uno o varios números.
+
+Estas medidas son útiles, pero no describen por completo cómo están distribuidos los datos.
+
+Dos conjuntos de datos pueden tener:
+
+- la misma media;
+- la misma mediana;
+- una desviación estándar parecida;
+
+y, aun así, presentar distribuciones muy distintas.
+
+Por ello, además de calcular medidas de localización y variabilidad, conviene examinar la distribución de los datos utilizando percentiles y representaciones gráficas.
+
+La primera herramienta estudiada en esta sección es el diagrama de caja (*boxplot*), construido principalmente a partir de percentiles.
+
+---
+
+## 2. Percentiles como resumen de una distribución
+
+### 2.1. Definición
+
+### Contenido del libro — traducción didáctica
+
+Los percentiles (*percentiles*) no solo sirven para medir la dispersión. También son útiles para resumir la distribución completa de una variable.
+
+Es habitual reportar:
+
+- los cuartiles (*quartiles*): percentiles 25, 50 y 75;
+- los deciles (*deciles*): percentiles 10, 20, 30, ..., 90;
+- percentiles cercanos a los extremos, como el 5 y el 95, para estudiar las colas de la distribución.
+
+Los percentiles son especialmente valiosos para resumir las colas (*tails*), es decir, las zonas inferior y superior de una distribución.
+
+En el lenguaje popular, por ejemplo, se utiliza la expresión “el 1 % más rico” para referirse a las personas situadas a partir del percentil 99 de riqueza.
+
+---
+
+### 2.2. Intuición
+
+Un percentil responde una pregunta de posición:
+
+> ¿Por debajo de qué valor se encuentra aproximadamente cierto porcentaje de las observaciones?
+
+Por ejemplo:
+
+- percentil 25: aproximadamente el 25 % de los valores se encuentra en ese valor o por debajo;
+- percentil 50: aproximadamente el 50 % se encuentra por debajo; este percentil es la mediana;
+- percentil 75: aproximadamente el 75 % se encuentra en ese valor o por debajo;
+- percentil 95: aproximadamente el 95 % se encuentra en ese valor o por debajo.
+
+Otra forma de interpretarlo es desde la cola superior:
+
+- si una observación está por encima del percentil 95, pertenece aproximadamente al 5 % superior;
+- si está por encima del percentil 99, pertenece aproximadamente al 1 % superior.
+
+---
+
+## 3. Cuartiles, deciles y colas
+
+### 3.1. Cuartiles
+
+Los cuartiles dividen los datos ordenados en cuatro regiones.
+
+| Cuartil | Percentil equivalente | Interpretación |
+|---|---:|---|
+| Primer cuartil, \(Q_1\) | 25 | El 25 % de los datos queda aproximadamente por debajo |
+| Segundo cuartil, \(Q_2\) | 50 | Es la mediana |
+| Tercer cuartil, \(Q_3\) | 75 | El 75 % de los datos queda aproximadamente por debajo |
+
+El intervalo comprendido entre \(Q_1\) y \(Q_3\) contiene el 50 % central de los datos.
+
+---
+
+### 3.2. Deciles
+
+Los deciles dividen los datos ordenados en diez regiones.
+
+Por ejemplo:
+
+- el primer decil corresponde al percentil 10;
+- el segundo decil corresponde al percentil 20;
+- el quinto decil corresponde al percentil 50;
+- el noveno decil corresponde al percentil 90.
+
+Los deciles permiten describir una distribución con mayor detalle que los cuartiles.
+
+---
+
+### 3.3. Colas de la distribución
+
+Las colas son las regiones más alejadas del centro.
+
+- La **cola inferior** contiene los valores particularmente pequeños.
+- La **cola superior** contiene los valores particularmente grandes.
+
+Los percentiles 5 y 95 son útiles porque delimitan aproximadamente el 90 % central de las observaciones:
+
+\[
+P_5 \leq x \leq P_{95}
+\]
+
+Aproximadamente:
+
+- el 5 % de los datos queda por debajo de \(P_5\);
+- el 90 % queda entre \(P_5\) y \(P_{95}\);
+- el 5 % queda por encima de \(P_{95}\).
+
+---
+
+## 4. Ejemplo del libro: percentiles de la tasa de homicidios
+
+### Contenido del libro — traducción didáctica
+
+El libro utiliza un conjunto de datos que contiene la población y la tasa de homicidios de cada estado de Estados Unidos.
+
+La tasa de homicidios está medida como:
+
+\[
+\text{homicidios por cada 100\,000 habitantes por año}
+\]
+
+En R, los percentiles se calculan mediante la función `quantile`:
+
+```r
+quantile(
+  state[['Murder.Rate']],
+  p = c(.05, .25, .5, .75, .95)
+)
+```
+
+El resultado mostrado en el libro es:
+
+```text
+   5%    25%    50%    75%    95%
+1.600  2.425  4.000  5.550  6.510
+```
+
+En Python, el método `quantile` de pandas produce los mismos percentiles:
+
+```python
+state["Murder.Rate"].quantile(
+    [0.05, 0.25, 0.50, 0.75, 0.95]
+)
+```
+
+### Tabla de percentiles
+
+| Percentil | Tasa de homicidios |
+|---:|---:|
+| 5 % | 1.60 |
+| 25 % | 2.425 |
+| 50 % | 4.00 |
+| 75 % | 5.55 |
+| 95 % | 6.51 |
+
+En la tabla impresa, algunos valores se muestran redondeados a dos decimales; por ejemplo, 2.425 puede aparecer como 2.42.
+
+---
+
+## 5. Interpretación paso a paso de los resultados
+
+### 5.1. Percentil 5: 1.60
+
+\[
+P_5 = 1.60
+\]
+
+Esto significa que aproximadamente el 5 % de los estados tiene una tasa de homicidios igual o inferior a 1.60 por cada 100 000 habitantes.
+
+También puede decirse que aproximadamente el 95 % de los estados tiene una tasa mayor o igual que ese valor.
+
+---
+
+### 5.2. Percentil 25: 2.425
+
+\[
+Q_1 = P_{25} = 2.425
+\]
+
+Aproximadamente una cuarta parte de los estados tiene una tasa de homicidios igual o inferior a 2.425.
+
+El 75 % restante tiene una tasa igual o superior a ese punto.
+
+---
+
+### 5.3. Percentil 50: 4.00
+
+\[
+Q_2 = P_{50} = 4.00
+\]
+
+El percentil 50 es la mediana.
+
+Aproximadamente:
+
+- la mitad de los estados tiene una tasa igual o inferior a 4;
+- la otra mitad tiene una tasa igual o superior a 4.
+
+### Contenido del libro — traducción didáctica
+
+La tasa mediana es de 4 homicidios por cada 100 000 habitantes.
+
+---
+
+### 5.4. Percentil 75: 5.55
+
+\[
+Q_3 = P_{75} = 5.55
+\]
+
+Aproximadamente el 75 % de los estados tiene una tasa igual o inferior a 5.55.
+
+El 25 % de los estados se encuentra por encima de este valor.
+
+---
+
+### 5.5. Percentil 95: 6.51
+
+\[
+P_{95} = 6.51
+\]
+
+Aproximadamente el 95 % de los estados tiene una tasa igual o inferior a 6.51.
+
+Solamente alrededor del 5 % de los estados se encuentra por encima de ese valor.
+
+---
+
+### 5.6. Qué revelan conjuntamente los percentiles
+
+### Contenido del libro — traducción didáctica
+
+Aunque la mediana es de 4 homicidios por cada 100 000 habitantes, existe una variabilidad considerable:
+
+- el percentil 5 es solamente 1.60;
+- el percentil 95 es 6.51.
+
+La distancia entre esos valores es:
+
+\[
+6.51 - 1.60 = 4.91
+\]
+
+Esto muestra que las tasas varían de manera importante entre los estados.
+
+---
+
+## 6. Nota didáctica: el nivel de agregación importa
+
+Los datos del ejemplo representan estados, no individuos.
+
+Cada estado constituye una observación y recibe el mismo peso al calcular los percentiles.
+
+Por tanto, la afirmación:
+
+> “La mediana estatal es de 4 homicidios por cada 100 000 habitantes”
+
+no significa necesariamente:
+
+> “La mediana de la tasa experimentada por un habitante estadounidense es 4”.
+
+Un estado con una población pequeña pesa lo mismo en el cálculo que un estado con decenas de millones de habitantes.
+
+Esta diferencia es relevante en análisis de negocio.
+
+Por ejemplo, si calculamos percentiles de cancelación por sucursal:
+
+- una sucursal con 100 clientes;
+- una sucursal con 100 000 clientes;
+
+aparecen como dos observaciones equivalentes, a menos que se utilice alguna ponderación.
+
+Antes de interpretar percentiles debemos identificar claramente la unidad de análisis:
+
+- personas;
+- estados;
+- clientes;
+- transacciones;
+- sucursales;
+- días;
+- productos;
+- partidos;
+- hospitales.
+
+---
+
+## 7. Cálculo formal de un percentil
+
+### Nota didáctica
+
+Supongamos que tenemos los valores ordenados:
+
+\[
+x_{(0)}, x_{(1)}, x_{(2)}, \ldots, x_{(n-1)}
+\]
+
+donde:
+
+- \(n\) es el número total de observaciones;
+- \(x_{(0)}\) es el valor más pequeño;
+- \(x_{(n-1)}\) es el valor más grande;
+- \(q\) es el cuantil expresado como proporción entre 0 y 1.
+
+Por ejemplo:
+
+- percentil 25: \(q=0.25\);
+- percentil 50: \(q=0.50\);
+- percentil 95: \(q=0.95\).
+
+Una implementación común utiliza la posición:
+
+\[
+h=(n-1)q
+\]
+
+Si \(h\) no es un número entero, se realiza una interpolación entre los dos valores vecinos.
+
+Definimos:
+
+\[
+j=\lfloor h \rfloor
+\]
+
+y:
+
+\[
+\gamma=h-j
+\]
+
+Entonces:
+
+\[
+Q(q)=(1-\gamma)x_{(j)}+\gamma x_{(j+1)}
+\]
+
+donde:
+
+- \(Q(q)\) es el cuantil buscado;
+- \(j\) identifica el valor inferior;
+- \(j+1\) identifica el valor superior;
+- \(\gamma\) determina cuánto peso recibe cada uno.
+
+---
+
+### 7.1. Por qué distintos programas pueden producir resultados ligeramente diferentes
+
+No existe una única convención universal para interpolar percentiles en muestras pequeñas.
+
+R, NumPy, pandas, Excel y otros programas pueden ofrecer varios métodos, como:
+
+- interpolación lineal;
+- valor inferior;
+- valor superior;
+- valor más cercano;
+- punto medio.
+
+En conjuntos de datos grandes, las diferencias suelen ser pequeñas.
+
+En conjuntos pequeños, pueden ser visibles.
+
+Por ello, en un análisis reproducible conviene registrar:
+
+- la librería utilizada;
+- su versión;
+- el método de cuantiles;
+- el tratamiento de valores faltantes;
+- si se utilizaron o no ponderaciones.
+
+---
+
+## 8. Diagrama de caja
+
+### 8.1. Definición
+
+### Contenido del libro — traducción didáctica
+
+El diagrama de caja (*boxplot*), introducido por John Tukey, utiliza percentiles para proporcionar una visualización rápida de la distribución de una variable.
+
+También se conoce como:
+
+- gráfico de caja;
+- diagrama de caja y bigotes;
+- gráfico de caja y bigotes (*box-and-whisker plot*).
+
+El diagrama resume visualmente:
+
+- el primer cuartil;
+- la mediana;
+- el tercer cuartil;
+- el rango intercuartílico;
+- la extensión principal de los datos;
+- las observaciones potencialmente atípicas.
+
+---
+
+## 9. Anatomía de un diagrama de caja
+
+Un diagrama de caja contiene los siguientes elementos:
+
+```text
+       observación potencialmente atípica
+                     ○
+
+             ────────  extremo del bigote superior
+                 │
+                 │
+        ┌────────────────┐  Q3: percentil 75
+        │                │
+        │────────────────│  Q2: mediana
+        │                │
+        └────────────────┘  Q1: percentil 25
+                 │
+                 │
+             ────────  extremo del bigote inferior
+```
+
+---
+
+### 9.1. Parte inferior de la caja
+
+La parte inferior representa el primer cuartil:
+
+\[
+Q_1=P_{25}
+\]
+
+Aproximadamente el 25 % de los datos está por debajo de este valor.
+
+---
+
+### 9.2. Línea central de la caja
+
+La línea dibujada dentro de la caja representa la mediana:
+
+\[
+Q_2=P_{50}
+\]
+
+Aproximadamente la mitad de los valores está por debajo y la otra mitad por encima.
+
+---
+
+### 9.3. Parte superior de la caja
+
+La parte superior representa el tercer cuartil:
+
+\[
+Q_3=P_{75}
+\]
+
+Aproximadamente el 75 % de los valores está por debajo de este punto.
+
+---
+
+### 9.4. Altura de la caja
+
+La altura de la caja corresponde al rango intercuartílico:
+
+\[
+IQR=Q_3-Q_1
+\]
+
+El IQR representa la amplitud ocupada por el 50 % central de los datos.
+
+Una caja estrecha indica que el centro de la distribución está relativamente concentrado.
+
+Una caja amplia indica que el centro de la distribución presenta mayor dispersión.
+
+---
+
+### 9.5. Bigotes
+
+Las líneas que se extienden desde la caja reciben el nombre de bigotes (*whiskers*).
+
+### Contenido del libro — traducción didáctica
+
+Los bigotes indican el rango ocupado por la mayor parte de los datos.
+
+En la implementación predeterminada de R, los bigotes se extienden hasta la observación más alejada de la caja que no supere 1.5 veces el rango intercuartílico.
+
+Matplotlib utiliza la misma regla de forma predeterminada.
+
+Otros programas pueden utilizar convenciones diferentes.
+
+---
+
+## 10. Regla de 1.5 veces el IQR
+
+Para construir un diagrama de caja según la convención de Tukey, primero se calcula:
+
+\[
+IQR=Q_3-Q_1
+\]
+
+Después se establecen dos límites teóricos.
+
+### Límite inferior
+
+\[
+L_{\text{inferior}}=Q_1-1.5(IQR)
+\]
+
+### Límite superior
+
+\[
+L_{\text{superior}}=Q_3+1.5(IQR)
+\]
+
+Los valores situados fuera de estos límites se representan habitualmente como puntos individuales.
+
+---
+
+### 10.1. Significado de los símbolos
+
+- \(Q_1\): percentil 25.
+- \(Q_3\): percentil 75.
+- \(IQR\): rango intercuartílico.
+- \(1.5\): constante convencional propuesta para identificar observaciones alejadas.
+- \(L_{\text{inferior}}\): límite inferior para detectar valores potencialmente atípicos.
+- \(L_{\text{superior}}\): límite superior para detectar valores potencialmente atípicos.
+
+---
+
+## 11. Diferencia entre límite y bigote
+
+### Nota didáctica
+
+Un error muy frecuente consiste en pensar que el bigote termina exactamente en:
+
+\[
+Q_3+1.5(IQR)
+\]
+
+o en:
+
+\[
+Q_1-1.5(IQR)
+\]
+
+Normalmente no es así.
+
+Los límites son umbrales teóricos.
+
+El bigote termina en la observación real más extrema que todavía se encuentre dentro del límite.
+
+Por ejemplo, supongamos que:
+
+\[
+L_{\text{superior}}=13
+\]
+
+y los mayores valores observados son:
+
+\[
+8,\ 9,\ 20
+\]
+
+El bigote superior terminará en 9, porque:
+
+- 9 es el mayor valor real menor o igual que 13;
+- 20 está fuera del límite y se dibujará como punto individual.
+
+El bigote no termina en 13 porque 13 no aparece necesariamente en los datos.
+
+---
+
+## 12. Ejemplo numérico completo
+
+Consideremos los datos ordenados:
+
+\[
+1,\ 2,\ 3,\ 4,\ 5,\ 6,\ 7,\ 8,\ 20
+\]
+
+### Paso 1. Calcular el primer cuartil
+
+\[
+Q_1=3
+\]
+
+### Paso 2. Calcular la mediana
+
+\[
+Q_2=5
+\]
+
+### Paso 3. Calcular el tercer cuartil
+
+\[
+Q_3=7
+\]
+
+### Paso 4. Calcular el rango intercuartílico
+
+\[
+IQR=Q_3-Q_1
+\]
+
+\[
+IQR=7-3=4
+\]
+
+### Paso 5. Calcular el límite inferior
+
+\[
+L_{\text{inferior}}=3-1.5(4)
+\]
+
+\[
+L_{\text{inferior}}=3-6=-3
+\]
+
+### Paso 6. Calcular el límite superior
+
+\[
+L_{\text{superior}}=7+1.5(4)
+\]
+
+\[
+L_{\text{superior}}=7+6=13
+\]
+
+### Paso 7. Identificar observaciones potencialmente atípicas
+
+Todos los valores menores que \(-3\) o mayores que \(13\) son candidatos a valores atípicos.
+
+El valor:
+
+\[
+20
+\]
+
+supera el límite superior, por lo que se representará como un punto separado.
+
+### Paso 8. Localizar los bigotes
+
+- El menor valor dentro de los límites es 1.
+- El mayor valor dentro de los límites es 8.
+
+Por tanto:
+
+- bigote inferior: 1;
+- bigote superior: 8;
+- punto potencialmente atípico: 20.
+
+---
+
+## 13. El término “outlier” debe interpretarse con cuidado
+
+### Contenido del libro — traducción didáctica
+
+Cualquier observación situada fuera de los bigotes se representa mediante un punto o círculo individual y suele considerarse un valor atípico (*outlier*).
+
+### Nota didáctica
+
+La regla de 1.5 veces el IQR no demuestra que un valor sea:
+
+- incorrecto;
+- imposible;
+- fraudulento;
+- irrelevante;
+- producto de un error.
+
+Solamente indica que está alejado del 50 % central de la distribución de acuerdo con una convención estadística.
+
+Un punto fuera de los bigotes debe interpretarse como:
+
+> una observación que merece revisión.
+
+Puede corresponder a:
+
+1. **Un error de captura**
+
+   Ejemplo: registrar 5000 minutos de entrega en lugar de 50.
+
+2. **Una unidad incorrecta**
+
+   Ejemplo: mezclar metros con kilómetros.
+
+3. **Un evento real poco frecuente**
+
+   Ejemplo: una compra empresarial mucho mayor que las compras habituales.
+
+4. **Un segmento diferente**
+
+   Ejemplo: clientes mayoristas mezclados con clientes minoristas.
+
+5. **Un caso crítico de negocio**
+
+   Ejemplo: una transacción potencialmente fraudulenta.
+
+6. **Una distribución naturalmente asimétrica**
+
+   Ejemplo: ingresos, riqueza, precios inmobiliarios o número de seguidores.
+
+---
+
+## 14. Ejemplo del libro: diagrama de caja de la población estatal
+
+### Contenido del libro — traducción didáctica
+
+El libro construye un diagrama de caja de las poblaciones de los estados de Estados Unidos.
+
+Para facilitar la lectura, la población se divide entre un millón.
+
+### Código original en R
+
+```r
+boxplot(
+  state[['Population']] / 1000000,
+  ylab = 'Population (millions)'
+)
+```
+
+### Código original en Python
+
+```python
+ax = (state["Population"] / 1_000_000).plot.box()
+ax.set_ylabel("Population (millions)")
+```
+
+El uso de guiones bajos en:
+
+```python
+1_000_000
+```
+
+es solamente una ayuda visual de Python.
+
+El número es exactamente equivalente a:
+
+```python
+1000000
+```
+
+---
+
+## 15. Interpretación de la figura del libro
+
+### Contenido del libro — traducción didáctica
+
+Al observar el diagrama de caja de la población estatal puede verse inmediatamente que:
+
+- la población mediana de los estados es de aproximadamente 5 millones;
+- la mitad de los estados tiene una población situada aproximadamente entre 2 y 7 millones;
+- existen varios estados con poblaciones considerablemente mayores, representados como puntos separados.
+
+La parte inferior de la caja representa el percentil 25.
+
+La parte superior representa el percentil 75.
+
+La línea horizontal dentro de la caja representa la mediana.
+
+Los bigotes se extienden hacia la parte inferior y superior para mostrar el rango principal de los datos.
+
+Los puntos que quedan fuera de los bigotes se muestran individualmente.
+
+---
+
+### Nota didáctica: qué puede inferirse de la figura
+
+El bigote superior es más largo y existen varios puntos alejados en la parte alta.
+
+Esto sugiere una distribución asimétrica hacia la derecha:
+
+- muchos estados tienen poblaciones pequeñas o medianas;
+- pocos estados tienen poblaciones extremadamente grandes.
+
+Este patrón es habitual en variables como:
+
+- población;
+- ingresos;
+- ventas por cliente;
+- tamaño de empresas;
+- precios inmobiliarios;
+- número de visualizaciones;
+- seguidores en redes sociales.
+
+Sin embargo, un diagrama de caja no permite observar todos los detalles de la forma de una distribución. Por ejemplo, puede ocultar la existencia de varios grupos o picos. Más adelante se estudiarán histogramas y gráficas de densidad.
+
+---
+
+## 16. Implementación completa y ejecutable en Python
+
+El siguiente código reproduce los cálculos de percentiles y el diagrama de caja del libro.
+
+Se supone que el archivo `state.csv` se encuentra en la misma carpeta que el notebook o script.
+
+```python
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import pandas as pd
+
+
+# ---------------------------------------------------------
+# 1. Definir y validar la ubicación del archivo
+# ---------------------------------------------------------
+
+data_path = Path("state.csv")
+
+if not data_path.exists():
+    raise FileNotFoundError(
+        "No se encontró el archivo 'state.csv'. "
+        "Colócalo en la misma carpeta que este notebook o "
+        "modifica la variable data_path."
+    )
+
+
+# ---------------------------------------------------------
+# 2. Cargar los datos
+# ---------------------------------------------------------
+
+state = pd.read_csv(data_path)
+
+
+# ---------------------------------------------------------
+# 3. Validar las columnas necesarias
+# ---------------------------------------------------------
+
+required_columns = {"Population", "Murder.Rate"}
+missing_columns = required_columns.difference(state.columns)
+
+if missing_columns:
+    raise ValueError(
+        f"Faltan columnas requeridas en el archivo: {missing_columns}"
+    )
+
+
+# ---------------------------------------------------------
+# 4. Calcular los percentiles de la tasa de homicidios
+# ---------------------------------------------------------
+
+percentile_levels = [0.05, 0.25, 0.50, 0.75, 0.95]
+
+murder_rate_percentiles = state["Murder.Rate"].quantile(
+    percentile_levels
+)
+
+print("Percentiles de la tasa de homicidios:")
+print(murder_rate_percentiles)
+
+
+# ---------------------------------------------------------
+# 5. Convertir la población a millones
+# ---------------------------------------------------------
+
+population_millions = state["Population"] / 1_000_000
+
+
+# ---------------------------------------------------------
+# 6. Crear el diagrama de caja
+# ---------------------------------------------------------
+
+ax = population_millions.plot.box(
+    figsize=(5, 6),
+    whis=1.5
+)
+
+ax.set_ylabel("Población, en millones")
+ax.set_title("Distribución de la población estatal")
+
+plt.tight_layout()
+plt.show()
+```
+
+---
+
+## 17. Explicación del código de Python
+
+### 17.1. `Path`
+
+```python
+from pathlib import Path
+```
+
+`Path` permite trabajar con rutas de archivos de una forma más clara y segura.
+
+```python
+data_path = Path("state.csv")
+```
+
+representa la ruta del archivo.
+
+---
+
+### 17.2. `exists()`
+
+```python
+data_path.exists()
+```
+
+comprueba si el archivo existe.
+
+La validación evita que el programa falle posteriormente con un mensaje poco claro.
+
+---
+
+### 17.3. `pd.read_csv`
+
+```python
+state = pd.read_csv(data_path)
+```
+
+`pd.read_csv` lee el archivo CSV y devuelve un `DataFrame`.
+
+Un `DataFrame` es una estructura rectangular con:
+
+- filas: observaciones;
+- columnas: variables.
+
+---
+
+### 17.4. Validación de columnas
+
+```python
+required_columns = {"Population", "Murder.Rate"}
+missing_columns = required_columns.difference(state.columns)
+```
+
+Se comprueba que las columnas necesarias estén presentes.
+
+Esto es útil porque un archivo puede:
+
+- tener nombres de columnas diferentes;
+- haber sido modificado;
+- utilizar espacios en lugar de puntos;
+- no contener todas las variables esperadas.
+
+---
+
+### 17.5. `quantile`
+
+```python
+state["Murder.Rate"].quantile(
+    [0.05, 0.25, 0.50, 0.75, 0.95]
+)
+```
+
+Primero:
+
+```python
+state["Murder.Rate"]
+```
+
+selecciona una columna del `DataFrame` y devuelve una `Series`.
+
+Después, `quantile` calcula los cuantiles solicitados.
+
+Los valores deben proporcionarse entre 0 y 1:
+
+| Percentil | Valor utilizado en Python |
+|---:|---:|
+| 5 | 0.05 |
+| 25 | 0.25 |
+| 50 | 0.50 |
+| 75 | 0.75 |
+| 95 | 0.95 |
+
+---
+
+### 17.6. División vectorizada
+
+```python
+population_millions = state["Population"] / 1_000_000
+```
+
+pandas divide cada elemento de la columna entre un millón.
+
+No es necesario escribir un ciclo `for`.
+
+La operación es vectorizada:
+
+```text
+4 779 736 → 4.779736
+710 231   → 0.710231
+37 253 956 → 37.253956
+```
+
+La transformación solamente cambia la escala visual. No modifica la forma estadística de la distribución.
+
+---
+
+### 17.7. `plot.box`
+
+```python
+population_millions.plot.box()
+```
+
+crea un diagrama de caja utilizando Matplotlib internamente.
+
+El argumento:
+
+```python
+whis=1.5
+```
+
+indica que se utilice la regla de 1.5 veces el IQR.
+
+Aunque ese es el valor predeterminado, escribirlo explícitamente mejora la claridad del código.
+
+---
+
+### 17.8. Objeto `ax`
+
+```python
+ax = population_millions.plot.box()
+```
+
+La función devuelve un objeto de tipo `Axes`.
+
+Este objeto representa el área de la gráfica y permite modificar:
+
+- etiquetas;
+- título;
+- límites;
+- cuadrícula;
+- anotaciones;
+- formato.
+
+Por ejemplo:
+
+```python
+ax.set_ylabel("Población, en millones")
+```
+
+establece la etiqueta del eje vertical.
+
+---
+
+### 17.9. `plt.tight_layout`
+
+```python
+plt.tight_layout()
+```
+
+ajusta automáticamente los márgenes para reducir el riesgo de que títulos o etiquetas queden cortados.
+
+---
+
+### 17.10. `plt.show`
+
+```python
+plt.show()
+```
+
+muestra la gráfica.
+
+En algunos entornos de Jupyter puede mostrarse automáticamente, pero incluir `plt.show()` hace que el código sea más explícito y portable.
+
+---
+
+## 18. Obtener numéricamente todos los componentes del boxplot
+
+### Nota didáctica
+
+Además de visualizar el diagrama, conviene calcular sus componentes.
+
+```python
+population = state["Population"]
+
+q1 = population.quantile(0.25)
+median = population.quantile(0.50)
+q3 = population.quantile(0.75)
+
+iqr = q3 - q1
+
+lower_fence = q1 - 1.5 * iqr
+upper_fence = q3 + 1.5 * iqr
+
+potential_outliers = state.loc[
+    (population < lower_fence) |
+    (population > upper_fence)
+].copy()
+
+summary = pd.Series(
+    {
+        "Q1": q1,
+        "Mediana": median,
+        "Q3": q3,
+        "IQR": iqr,
+        "Límite inferior": lower_fence,
+        "Límite superior": upper_fence,
+        "Número de posibles outliers": len(potential_outliers),
+    }
+)
+
+print(summary)
+
+print("\nEstados fuera de los límites de 1.5 × IQR:")
+print(
+    potential_outliers.sort_values(
+        "Population",
+        ascending=False
+    )
+)
+```
+
+### Explicación
+
+La condición:
+
+```python
+population < lower_fence
+```
+
+identifica valores por debajo del límite inferior.
+
+La condición:
+
+```python
+population > upper_fence
+```
+
+identifica valores por encima del límite superior.
+
+El operador:
+
+```python
+|
+```
+
+significa “o” elemento por elemento.
+
+Los paréntesis son obligatorios al combinar condiciones de pandas.
+
+---
+
+## 19. Ejemplo cotidiano: tiempos de traslado
+
+Supongamos que una persona registra la duración de nueve trayectos:
+
+\[
+24,\ 25,\ 26,\ 27,\ 28,\ 29,\ 30,\ 31,\ 90
+\]
+
+Los cuartiles son:
+
+\[
+Q_1=26
+\]
+
+\[
+Q_2=28
+\]
+
+\[
+Q_3=30
+\]
+
+El rango intercuartílico es:
+
+\[
+IQR=30-26=4
+\]
+
+El límite inferior es:
+
+\[
+26-1.5(4)=20
+\]
+
+El límite superior es:
+
+\[
+30+1.5(4)=36
+\]
+
+El trayecto de 90 minutos queda fuera del límite superior.
+
+No debemos eliminarlo inmediatamente.
+
+Primero debemos investigar:
+
+- ¿hubo un accidente?
+- ¿se registró incorrectamente?
+- ¿fue un recorrido diferente?
+- ¿hubo una protesta o cierre vial?
+- ¿se utilizó otra unidad?
+- ¿es un evento real poco frecuente?
+
+El diagrama de caja detecta el caso inusual, pero no explica su causa.
+
+---
+
+## 20. Ejemplo aplicado a negocio: tiempos de entrega
+
+Una empresa de comercio electrónico registra el tiempo de entrega de cada pedido.
+
+Un análisis mediante boxplot puede revelar:
+
+- el tiempo de entrega mediano;
+- el rango donde se encuentra el 50 % central de los pedidos;
+- entregas extremadamente lentas;
+- asimetría hacia tiempos elevados;
+- diferencias entre zonas logísticas;
+- posible incumplimiento de acuerdos de nivel de servicio.
+
+Supongamos:
+
+\[
+Q_1=1.8\ \text{días}
+\]
+
+\[
+Q_2=2.4\ \text{días}
+\]
+
+\[
+Q_3=3.1\ \text{días}
+\]
+
+Entonces:
+
+\[
+IQR=3.1-1.8=1.3
+\]
+
+El límite superior sería:
+
+\[
+3.1+1.5(1.3)
+\]
+
+\[
+3.1+1.95=5.05
+\]
+
+Los pedidos con más de 5.05 días aparecerían como observaciones potencialmente atípicas.
+
+Sin embargo, el negocio no debería concluir automáticamente que todas esas entregas son errores.
+
+Podrían concentrarse en:
+
+- códigos postales remotos;
+- productos de gran tamaño;
+- fines de semana;
+- proveedores específicos;
+- periodos de alta demanda;
+- incidencias de última milla.
+
+El siguiente paso profesional sería segmentar los datos y buscar la causa.
+
+---
+
+## 21. Aplicaciones en ciencia de datos
+
+### 21.1. Calidad de datos
+
+Los diagramas de caja permiten detectar:
+
+- errores de captura;
+- unidades inconsistentes;
+- valores físicamente imposibles;
+- sensores defectuosos;
+- importes con decimales mal colocados.
+
+---
+
+### 21.2. Ingeniería de variables
+
+Una variable con valores extremos puede requerir:
+
+- transformación logarítmica;
+- recorte o *clipping*;
+- winsorización;
+- segmentación;
+- escaladores robustos;
+- creación de indicadores de valores extremos.
+
+Estas decisiones no deben tomarse automáticamente. Dependen del significado de la variable y del objetivo del modelo.
+
+---
+
+### 21.3. Monitoreo de modelos
+
+Los boxplots pueden utilizarse para comparar distribuciones de:
+
+- errores residuales;
+- probabilidades predichas;
+- latencia de inferencia;
+- valores de una característica entre entrenamiento y producción;
+- resultados por grupo o segmento.
+
+Un desplazamiento notable puede indicar deriva de datos (*data drift*).
+
+---
+
+### 21.4. Riesgo crediticio
+
+Puede estudiarse la distribución de:
+
+- ingresos;
+- deuda;
+- utilización de crédito;
+- monto solicitado;
+- días de atraso.
+
+Los puntos extremos pueden representar:
+
+- clientes de alto patrimonio;
+- errores de declaración;
+- fraude;
+- segmentos empresariales mezclados con personas físicas.
+
+---
+
+### 21.5. Predicción deportiva
+
+Puede estudiarse la distribución de:
+
+- goles;
+- tiros;
+- posesión;
+- xG;
+- diferencia de Elo;
+- valor de mercado;
+- días de descanso.
+
+Un partido con un xG extraordinariamente alto puede ser:
+
+- un error de datos;
+- una goleada real;
+- un enfrentamiento muy desigual;
+- un partido con tiempo extra;
+- una observación perteneciente a otra competición.
+
+---
+
+## 22. Cómo interpretar profesionalmente un boxplot
+
+Al observar un diagrama de caja conviene seguir este orden.
+
+### 22.1. Revisar la mediana
+
+Preguntar:
+
+- ¿cuál es el valor central típico?
+- ¿la mediana está cerca de un extremo de la caja?
+- ¿cambia entre periodos o grupos?
+
+---
+
+### 22.2. Revisar el IQR
+
+Preguntar:
+
+- ¿qué tan disperso está el 50 % central?
+- ¿la variabilidad central es pequeña o grande?
+- ¿la dispersión tiene relevancia práctica?
+
+---
+
+### 22.3. Comparar ambos lados de la caja
+
+Si la mediana no está centrada dentro de la caja, puede existir asimetría.
+
+Por ejemplo:
+
+- mediana cerca de \(Q_1\): mayor dispersión hacia valores altos;
+- mediana cerca de \(Q_3\): mayor dispersión hacia valores bajos.
+
+Esto es una señal visual, no una prueba definitiva.
+
+---
+
+### 22.4. Comparar los bigotes
+
+Un bigote mucho más largo que el otro puede indicar una cola más extensa.
+
+---
+
+### 22.5. Examinar los puntos separados
+
+Preguntar:
+
+- ¿cuántos existen?
+- ¿aparecen solamente en una dirección?
+- ¿son errores?
+- ¿pertenecen a otro segmento?
+- ¿son importantes para el negocio?
+- ¿pueden afectar el modelado?
+
+---
+
+### 22.6. Revisar la unidad de medida
+
+Un boxplot sin unidades puede ser engañoso.
+
+No es suficiente decir:
+
+> “El IQR es 5”.
+
+Debe aclararse si se trata de:
+
+- 5 pesos;
+- 5 millones de pesos;
+- 5 días;
+- 5 puntos porcentuales;
+- 5 goles;
+- 5 milisegundos.
+
+---
+
+## 23. Limitaciones del diagrama de caja
+
+### Nota didáctica
+
+El boxplot es compacto y robusto, pero omite información.
+
+No muestra claramente:
+
+1. **El tamaño de la muestra**
+
+   Dos boxplots pueden parecer iguales aunque uno se construya con 20 observaciones y otro con 2 millones.
+
+2. **La multimodalidad**
+
+   Una distribución con dos grupos distintos puede producir una caja aparentemente normal.
+
+3. **La forma detallada de la distribución**
+
+   No muestra picos, huecos ni acumulaciones específicas.
+
+4. **La densidad exacta de observaciones**
+
+   La caja indica posiciones, pero no cuántos datos se concentran en regiones internas.
+
+5. **La causa de los valores extremos**
+
+   Solamente señala que existen.
+
+Por ello, suele complementarse con:
+
+- histogramas;
+- gráficas de densidad;
+- diagramas de violín;
+- gráficos de puntos;
+- análisis segmentados.
+
+---
+
+## 24. Errores frecuentes
+
+### Error 1. Confundir percentil con porcentaje
+
+Incorrecto:
+
+> “El percentil 95 de 6.51 significa que 6.51 % de los estados tiene esa tasa”.
+
+Correcto:
+
+> “Aproximadamente el 95 % de los estados tiene una tasa igual o inferior a 6.51”.
+
+---
+
+### Error 2. Interpretar el percentil 95 como el máximo
+
+El percentil 95 no suele ser el valor máximo.
+
+Todavía puede existir aproximadamente un 5 % de observaciones superiores.
+
+---
+
+### Error 3. Pensar que los bigotes siempre son el mínimo y el máximo
+
+En la convención de Tukey, los bigotes terminan en las observaciones más extremas que permanecen dentro de los límites de 1.5 veces el IQR.
+
+Los valores que superan esos límites se dibujan por separado.
+
+---
+
+### Error 4. Afirmar que todos los puntos separados son errores
+
+Un punto fuera de los bigotes puede ser completamente válido.
+
+Debe investigarse antes de:
+
+- eliminarlo;
+- reemplazarlo;
+- recortarlo;
+- transformarlo.
+
+---
+
+### Error 5. Confundir un candidato a outlier con una anomalía confirmada
+
+La regla del IQR es un procedimiento exploratorio.
+
+No sustituye:
+
+- conocimiento del dominio;
+- reglas operativas;
+- modelos de detección de anomalías;
+- validaciones de integridad;
+- investigación causal.
+
+---
+
+### Error 6. Ignorar la unidad de análisis
+
+Los percentiles por estado no son iguales a los percentiles por habitante.
+
+Los percentiles por cliente no son iguales a los percentiles por transacción.
+
+---
+
+### Error 7. Comparar boxplots con escalas distintas
+
+Dos diagramas pueden parecer similares o diferentes únicamente por los límites del eje.
+
+---
+
+### Error 8. No considerar distribuciones naturalmente asimétricas
+
+En variables como ingresos o ventas, es común encontrar muchos puntos superiores según la regla de 1.5 veces el IQR.
+
+Eso no implica necesariamente mala calidad de datos.
+
+---
+
+### Error 9. Utilizar solamente el boxplot
+
+El boxplot puede ocultar varios grupos.
+
+Debe complementarse con otras visualizaciones cuando la forma de la distribución sea importante.
+
+---
+
+### Error 10. Eliminar outliers antes de separar entrenamiento y prueba
+
+En Machine Learning, utilizar todo el conjunto de datos para determinar límites o transformaciones antes de la partición puede producir fuga de información (*data leakage*).
+
+Los parámetros de preprocesamiento deben aprenderse con los datos de entrenamiento.
+
+---
+
+## 25. Buenas prácticas profesionales
+
+1. **Registrar el método de cálculo de percentiles.**
+
+2. **Conservar la unidad original y documentar cualquier transformación.**
+
+3. **Calcular numéricamente \(Q_1\), mediana, \(Q_3\), IQR y límites.**
+
+4. **No eliminar observaciones únicamente porque aparezcan fuera de los bigotes.**
+
+5. **Revisar los registros originales asociados con los valores extremos.**
+
+6. **Comparar distribuciones por periodo, producto, región o segmento.**
+
+7. **Combinar el boxplot con histogramas o gráficas de densidad.**
+
+8. **Comprobar valores faltantes antes de calcular percentiles.**
+
+9. **Evitar conclusiones basadas únicamente en la apariencia visual.**
+
+10. **Traducir los hallazgos a unidades de negocio.**
+
+En lugar de comunicar:
+
+> “El IQR es 1.3”.
+
+es preferible comunicar:
+
+> “La mitad central de los pedidos se entrega en un intervalo de 1.3 días, mientras que los casos superiores a aproximadamente 5 días requieren investigación operativa”.
+
+---
+
+## 26. Preguntas tipo entrevista
+
+### Pregunta 1. ¿Qué representa la caja de un boxplot?
+
+**Respuesta:**
+
+La caja se extiende desde el primer cuartil \(Q_1\) hasta el tercer cuartil \(Q_3\). Contiene el 50 % central de las observaciones y su longitud corresponde al rango intercuartílico:
+
+\[
+IQR=Q_3-Q_1
+\]
+
+---
+
+### Pregunta 2. ¿Qué representa la línea dentro de la caja?
+
+**Respuesta:**
+
+Representa la mediana o percentil 50.
+
+Aproximadamente la mitad de las observaciones se encuentra por debajo y la otra mitad por encima.
+
+---
+
+### Pregunta 3. ¿Cómo detecta un boxplot posibles outliers?
+
+**Respuesta:**
+
+Primero calcula:
+
+\[
+IQR=Q_3-Q_1
+\]
+
+Luego establece los límites:
+
+\[
+Q_1-1.5(IQR)
+\]
+
+y:
+
+\[
+Q_3+1.5(IQR)
+\]
+
+Las observaciones fuera de esos límites se muestran normalmente como puntos separados.
+
+---
+
+### Pregunta 4. ¿Todos los valores fuera de los bigotes deben eliminarse?
+
+**Respuesta:**
+
+No.
+
+Son observaciones potencialmente atípicas, no errores confirmados. Deben investigarse con conocimiento del dominio y validaciones de calidad.
+
+---
+
+### Pregunta 5. ¿Cuál es la diferencia entre un bigote y un límite de 1.5 veces el IQR?
+
+**Respuesta:**
+
+El límite es un umbral teórico.
+
+El bigote termina en la observación real más extrema que todavía permanece dentro de ese umbral.
+
+---
+
+### Pregunta 6. ¿Por qué los percentiles son robustos ante valores extremos?
+
+**Respuesta:**
+
+Porque dependen principalmente de la posición de los valores ordenados, no de la magnitud exacta de todos ellos.
+
+Un valor extremadamente grande puede modificar la media de forma considerable, pero no necesariamente cambia la mediana ni los cuartiles.
+
+---
+
+### Pregunta 7. ¿Qué información puede ocultar un boxplot?
+
+**Respuesta:**
+
+Puede ocultar:
+
+- multimodalidad;
+- huecos en la distribución;
+- tamaño de muestra;
+- acumulaciones específicas;
+- detalles de densidad.
+
+Por eso suele complementarse con histogramas o gráficas de densidad.
+
+---
+
+### Pregunta 8. ¿Qué indica un bigote superior mucho más largo?
+
+**Respuesta:**
+
+Puede indicar una cola más extensa hacia valores altos y posible asimetría positiva. Sin embargo, debe confirmarse con otras visualizaciones.
+
+---
+
+### Pregunta 9. ¿Qué significa que el percentil 95 sea 6.51?
+
+**Respuesta:**
+
+Significa que aproximadamente el 95 % de las observaciones tiene un valor igual o inferior a 6.51 y que aproximadamente el 5 % lo supera.
+
+---
+
+### Pregunta 10. ¿Cuál es la diferencia entre percentil y porcentaje?
+
+**Respuesta:**
+
+Un porcentaje expresa una proporción de un total.
+
+Un percentil expresa una posición dentro de una distribución ordenada.
+
+---
+
+## 27. Ejercicios
+
+### Ejercicio 1. Interpretación de percentiles
+
+En un conjunto de clientes, el percentil 90 del gasto mensual es de 8 500 pesos.
+
+Explica qué significa.
+
+---
+
+### Ejercicio 2. Cálculo manual
+
+Considera los datos:
+
+\[
+1,\ 2,\ 3,\ 4,\ 5,\ 6,\ 7,\ 8,\ 20
+\]
+
+Calcula:
+
+1. \(Q_1\);
+2. mediana;
+3. \(Q_3\);
+4. IQR;
+5. límite inferior;
+6. límite superior;
+7. posibles outliers.
+
+---
+
+### Ejercicio 3. Interpretación de negocio
+
+Una empresa obtiene los siguientes resultados para los tiempos de resolución de tickets:
+
+\[
+Q_1=2,\quad Q_2=4,\quad Q_3=7
+\]
+
+Calcula el IQR y los límites de 1.5 veces el IQR.
+
+Después explica qué debería hacer la empresa con los tickets que superen el límite superior.
+
+---
+
+### Ejercicio 4. Python
+
+Crea una `Series` con los siguientes tiempos de entrega:
+
+```text
+1.5, 2.0, 2.1, 2.2, 2.4, 2.6, 2.8, 3.0, 3.2, 8.5
+```
+
+Calcula:
+
+- percentil 5;
+- \(Q_1\);
+- mediana;
+- \(Q_3\);
+- percentil 95;
+- IQR;
+- límites;
+- posibles valores atípicos.
+
+Crea también un boxplot.
+
+---
+
+### Ejercicio 5. Reflexión estadística
+
+Dos empresas tienen la misma mediana de tiempo de entrega: 3 días.
+
+La empresa A tiene:
+
+\[
+Q_1=2.8,\quad Q_3=3.2
+\]
+
+La empresa B tiene:
+
+\[
+Q_1=1.5,\quad Q_3=5.5
+\]
+
+¿Cuál ofrece una experiencia más consistente?
+
+---
+
+### Ejercicio 6. Pregunta crítica
+
+¿Por qué los percentiles de la tasa de homicidios calculados por estado no describen necesariamente la experiencia de un ciudadano promedio de Estados Unidos?
+
+---
+
+## 28. Soluciones explicadas
+
+### Solución 1
+
+El percentil 90 es de 8 500 pesos.
+
+Esto significa que aproximadamente el 90 % de los clientes gasta 8 500 pesos o menos al mes.
+
+Aproximadamente el 10 % de los clientes gasta más de 8 500 pesos.
+
+No significa que el 90 % de los clientes gaste exactamente 8 500 pesos.
+
+---
+
+### Solución 2
+
+Datos:
+
+\[
+1,\ 2,\ 3,\ 4,\ 5,\ 6,\ 7,\ 8,\ 20
+\]
+
+Los cuartiles son:
+
+\[
+Q_1=3
+\]
+
+\[
+Q_2=5
+\]
+
+\[
+Q_3=7
+\]
+
+El rango intercuartílico es:
+
+\[
+IQR=7-3=4
+\]
+
+Límite inferior:
+
+\[
+3-1.5(4)=-3
+\]
+
+Límite superior:
+
+\[
+7+1.5(4)=13
+\]
+
+El valor 20 supera el límite superior.
+
+Por tanto:
+
+- posible outlier inferior: ninguno;
+- posible outlier superior: 20.
+
+El bigote superior terminaría en 8, no en 13.
+
+---
+
+### Solución 3
+
+Tenemos:
+
+\[
+Q_1=2
+\]
+
+\[
+Q_3=7
+\]
+
+Entonces:
+
+\[
+IQR=7-2=5
+\]
+
+Límite inferior:
+
+\[
+2-1.5(5)=2-7.5=-5.5
+\]
+
+Límite superior:
+
+\[
+7+1.5(5)=7+7.5=14.5
+\]
+
+Los tickets con más de 14.5 unidades de tiempo serían candidatos a valores atípicos.
+
+La empresa no debería eliminarlos del análisis.
+
+Debería revisar:
+
+- tipo de problema;
+- equipo responsable;
+- prioridad;
+- cliente;
+- producto;
+- periodo;
+- reaperturas;
+- dependencias externas;
+- errores de captura.
+
+Estos tickets pueden revelar cuellos de botella importantes.
+
+---
+
+### Solución 4
+
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+
+delivery_times = pd.Series(
+    [1.5, 2.0, 2.1, 2.2, 2.4, 2.6, 2.8, 3.0, 3.2, 8.5],
+    name="delivery_time"
+)
+
+percentiles = delivery_times.quantile(
+    [0.05, 0.25, 0.50, 0.75, 0.95]
+)
+
+q1 = delivery_times.quantile(0.25)
+median = delivery_times.quantile(0.50)
+q3 = delivery_times.quantile(0.75)
+
+iqr = q3 - q1
+
+lower_fence = q1 - 1.5 * iqr
+upper_fence = q3 + 1.5 * iqr
+
+potential_outliers = delivery_times[
+    (delivery_times < lower_fence) |
+    (delivery_times > upper_fence)
+]
+
+print("Percentiles:")
+print(percentiles)
+
+print(f"\nQ1: {q1}")
+print(f"Mediana: {median}")
+print(f"Q3: {q3}")
+print(f"IQR: {iqr}")
+print(f"Límite inferior: {lower_fence}")
+print(f"Límite superior: {upper_fence}")
+
+print("\nPosibles outliers:")
+print(potential_outliers)
+
+ax = delivery_times.plot.box(
+    figsize=(5, 5),
+    whis=1.5
+)
+
+ax.set_ylabel("Tiempo de entrega")
+ax.set_title("Distribución de tiempos de entrega")
+
+plt.tight_layout()
+plt.show()
+```
+
+El valor 8.5 aparecerá previsiblemente separado del resto porque está muy alejado de la región central.
+
+La conclusión profesional no sería eliminarlo automáticamente, sino investigar el pedido correspondiente.
+
+---
+
+### Solución 5
+
+Empresa A:
+
+\[
+IQR_A=3.2-2.8=0.4
+\]
+
+Empresa B:
+
+\[
+IQR_B=5.5-1.5=4
+\]
+
+Ambas tienen una mediana de 3 días, pero la empresa A tiene una variabilidad central mucho menor.
+
+Por tanto, la empresa A ofrece una experiencia más consistente.
+
+La mediana informa sobre el centro, pero no sobre la dispersión.
+
+---
+
+### Solución 6
+
+Cada estado recibe el mismo peso en el cálculo, independientemente de su población.
+
+Un estado pequeño y uno muy poblado cuentan como una observación cada uno.
+
+Para describir la experiencia de la población sería necesario considerar el tamaño poblacional o trabajar con datos individuales.
+
+---
+
+## 29. Resumen conceptual
+
+### Contenido del libro — traducción didáctica
+
+- Los percentiles permiten resumir la distribución completa de una variable.
+- Los cuartiles corresponden a los percentiles 25, 50 y 75.
+- Los deciles corresponden a los percentiles 10, 20, ..., 90.
+- Los percentiles extremos ayudan a estudiar las colas de la distribución.
+- Un boxplot proporciona una representación rápida basada en percentiles.
+- La parte inferior y superior de la caja representan \(Q_1\) y \(Q_3\).
+- La línea dentro de la caja representa la mediana.
+- Los bigotes muestran la extensión principal de los datos.
+- En la convención habitual, los bigotes no se extienden más allá de 1.5 veces el IQR.
+- Los valores fuera de los bigotes se dibujan como puntos individuales.
+
+---
+
+## 30. Conceptos que debes recordar
+
+1. El percentil indica posición, no frecuencia exacta.
+
+2. La mediana es el percentil 50.
+
+3. La caja contiene el 50 % central de los datos.
+
+4. El rango intercuartílico es:
+
+\[
+IQR=Q_3-Q_1
+\]
+
+5. Los límites convencionales son:
+
+\[
+Q_1-1.5(IQR)
+\]
+
+y:
+
+\[
+Q_3+1.5(IQR)
+\]
+
+6. Los bigotes terminan en observaciones reales, no necesariamente en los límites teóricos.
+
+7. Un punto fuera de los bigotes no es automáticamente un error.
+
+8. Los percentiles y boxplots son resistentes a la influencia de magnitudes extremas.
+
+9. Un boxplot resume la distribución, pero no muestra toda su forma.
+
+10. La interpretación depende de la unidad de análisis y del contexto del negocio.
+
+---
+
+## 31. Comprobación de aprendizaje
+
+### Afirmación 1
+
+“El percentil 75 es el valor que contiene exactamente al 75 % de las observaciones”.
+
+**Evaluación:** imprecisa.
+
+Una interpretación más correcta es que aproximadamente el 75 % de las observaciones se encuentra en ese valor o por debajo, dependiendo del método utilizado para calcular cuantiles.
+
+---
+
+### Afirmación 2
+
+“La mediana es la línea central del boxplot”.
+
+**Evaluación:** correcta.
+
+La línea interna representa el percentil 50.
+
+---
+
+### Afirmación 3
+
+“Los bigotes siempre representan el mínimo y el máximo”.
+
+**Evaluación:** incorrecta.
+
+Con la regla de Tukey, los valores fuera de 1.5 veces el IQR se muestran por separado.
+
+---
+
+### Afirmación 4
+
+“Todo valor fuera del boxplot debe eliminarse”.
+
+**Evaluación:** incorrecta.
+
+Debe investigarse primero.
+
+---
+
+### Afirmación 5
+
+“Dos distribuciones con la misma mediana pueden tener niveles de variabilidad muy diferentes”.
+
+**Evaluación:** correcta.
+
+El IQR y los bigotes permiten estudiar esa diferencia.
+
+---
+
+## 32. Glosario técnico inglés-español
+
+| Inglés | Español |
+|---|---|
+| Percentile | Percentil |
+| Quantile | Cuantil |
+| Quartile | Cuartil |
+| Decile | Decil |
+| Distribution | Distribución |
+| Tail | Cola |
+| Lower tail | Cola inferior |
+| Upper tail | Cola superior |
+| Boxplot | Diagrama de caja |
+| Box-and-whisker plot | Diagrama de caja y bigotes |
+| Box | Caja |
+| Whisker | Bigote |
+| Interquartile range | Rango intercuartílico |
+| IQR | Rango intercuartílico |
+| Median | Mediana |
+| Outlier | Valor atípico |
+| Potential outlier | Posible valor atípico |
+| Lower fence | Límite inferior |
+| Upper fence | Límite superior |
+| Skewness | Asimetría o sesgo de la distribución |
+| Right-skewed | Asimétrica hacia la derecha |
+
+---
+
+## 33. Punto exacto para continuar
+
+La sección **“Percentiles and Boxplots”** queda cubierta.
+
+La siguiente entrega debe continuar en:
+
+# Frequency Tables and Histograms
+
+Traducción consistente:
+
+# Tablas de frecuencia e histogramas
+
+**Página impresa:** 22  
+**Página aproximada del archivo PDF:** 40
+
+La siguiente parte deberá cubrir, en el orden del libro:
+
+1. definición de tabla de frecuencia (*frequency table*);
+2. división del rango en intervalos o clases (*bins*);
+3. ejemplo de población estatal;
+4. intervalos vacíos;
+5. elección del número y anchura de intervalos;
+6. diferencia entre intervalos de igual amplitud y grupos de igual frecuencia;
+7. construcción e interpretación de histogramas;
+8. código original en R y Python;
+9. explicación completa de `pd.cut`, `value_counts` y `plot.hist`.

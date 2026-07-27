@@ -24,7 +24,7 @@ export function MetricCard({
           {subtitle ? <p className="mt-2 text-sm text-[rgb(var(--muted))]">{subtitle}</p> : null}
         </div>
         {Icon ? (
-          <div className="rounded-lg border border-blue-500/20 bg-blue-50 p-2 text-blue-700">
+          <div className="rounded-lg border border-cyan-400/25 bg-cyan-500/10 p-2 text-cyan-400">
             <Icon className="h-5 w-5" />
           </div>
         ) : null}

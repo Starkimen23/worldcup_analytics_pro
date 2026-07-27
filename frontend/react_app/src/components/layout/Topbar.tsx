@@ -28,12 +28,12 @@ export function Topbar() {
   const hasFullAccess = user?.plan === "premium" || user?.plan === "pro" || user?.plan === "pro_world_cup_pass" || user?.plan === "admin";
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-command-850/90 px-4 py-3 shadow-sm backdrop-blur-2xl lg:px-8">
+    <header className="sticky top-0 z-30 border-b border-line bg-command-900/90 px-4 py-3 shadow-sm backdrop-blur-2xl lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <MobileNavDrawer />
           <div>
-            <p className="text-xs font-bold uppercase text-blue-700">by {COMPANY_NAME}</p>
+            <p className="text-xs font-bold uppercase text-cyan-400">by {COMPANY_NAME}</p>
             <h1 className="text-lg font-black text-[rgb(var(--ink))]">{PRODUCT_NAME}</h1>
           </div>
         </div>
@@ -47,7 +47,7 @@ export function Topbar() {
           {!hasFullAccess ? (
             <Link
               href="/pricing"
-              className="hidden rounded-lg border border-gold/50 bg-gold/10 px-4 py-2 text-sm font-bold text-slate-950 transition hover:bg-gold/20 md:inline-flex"
+              className="hidden rounded-lg border border-gold/50 bg-gold/10 px-4 py-2 text-sm font-bold text-gold transition hover:bg-gold/20 md:inline-flex"
             >
               World Cup Pass
             </Link>

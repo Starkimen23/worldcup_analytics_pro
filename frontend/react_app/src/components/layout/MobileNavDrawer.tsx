@@ -134,7 +134,7 @@ export function MobileNavDrawer() {
             <div className="sticky top-0 z-10 border-b border-line bg-command-850/95 p-5 backdrop-blur-xl">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="text-xs font-bold uppercase text-blue-700">by {COMPANY_NAME}</p>
+                  <p className="text-xs font-bold uppercase text-cyan-400">by {COMPANY_NAME}</p>
                   <h2 className="mt-1 text-xl font-black leading-tight text-[rgb(var(--ink))]">{PRODUCT_NAME}</h2>
                   <p className="mt-1 text-xs text-[rgb(var(--muted))]">Especial Mundial 2026</p>
                 </div>
@@ -149,8 +149,8 @@ export function MobileNavDrawer() {
             </div>
 
             <div className="flex-1 overflow-y-auto px-5 py-4">
-              <div className="rounded-lg border border-blue-500/20 bg-blue-50 p-4">
-                <p className="text-xs font-bold uppercase text-blue-700">Acciones rapidas</p>
+              <div className="rounded-lg border border-cyan-400/20 bg-command-900/90 p-4">
+                <p className="text-xs font-bold uppercase text-cyan-400">Acciones rapidas</p>
                 <div className="mt-3 grid gap-2">
                   <QuickAction href="/simulator" icon={Trophy} label="Simulador Mundial 2026" onClose={() => setOpen(false)} />
                   <QuickAction href="/rankings" icon={BarChart3} label="Ver rankings" onClose={() => setOpen(false)} />
@@ -226,7 +226,7 @@ function QuickAction({
       onClick={onClose}
       className="flex min-h-12 items-center gap-3 rounded-lg border border-line bg-command-850 px-3 py-3 text-sm font-bold text-[rgb(var(--ink))] transition hover:border-blue-500/30"
     >
-      <Icon className="h-4 w-4 shrink-0 text-blue-700" />
+      <Icon className="h-4 w-4 shrink-0 text-cyan-400" />
       <span className="leading-5">{label}</span>
     </Link>
   );
@@ -260,7 +260,7 @@ function NavigationGroup({
               className={clsx(
                 "flex min-h-11 items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-semibold transition",
                 active
-                  ? "border border-blue-600 bg-blue-600 text-white"
+                  ? "border border-cyan-500 bg-cyan-500 text-command-950"
                   : "text-[rgb(var(--muted))] hover:bg-command-900 hover:text-[rgb(var(--ink))]"
               )}
             >

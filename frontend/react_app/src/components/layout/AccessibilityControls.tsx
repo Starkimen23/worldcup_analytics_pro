@@ -14,12 +14,12 @@ const FONT_SIZE_KEY = "draft_analytica_font_size";
 
 export function AccessibilityControls({ compact = false }: { compact?: boolean }) {
   const { t } = useI18n();
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
   const [highContrast, setHighContrast] = useState(false);
   const [fontSize, setFontSize] = useState<FontSize>("normal");
 
   useEffect(() => {
-    const storedTheme = window.localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
+    const storedTheme = window.localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark";
     const storedContrast = window.localStorage.getItem(CONTRAST_KEY) === "true";
     const storedFontSize = window.localStorage.getItem(FONT_SIZE_KEY) === "large" ? "large" : "normal";
     setTheme(storedTheme);
@@ -47,7 +47,7 @@ export function AccessibilityControls({ compact = false }: { compact?: boolean }
   }
 
   const buttonClass = clsx(
-    "inline-flex shrink-0 items-center justify-center border border-line bg-command-850/90 text-slate-600 shadow-sm transition hover:border-blue-500/30 hover:text-blue-700",
+    "inline-flex shrink-0 items-center justify-center border border-line bg-command-850/90 text-[rgb(var(--muted))] shadow-sm transition hover:border-blue-500/30 hover:text-[rgb(var(--ink))]",
     compact ? "h-8 w-8 rounded-lg" : "h-9 w-9 rounded-xl"
   );
 

@@ -3,24 +3,24 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: light;
-  --command-950: 245 245 247;
-  --command-900: 250 250 250;
-  --command-850: 255 255 255;
-  --command-800: 229 231 235;
-  --command-700: 100 116 139;
-  --pitch-500: 22 163 74;
-  --pitch-600: 21 128 61;
-  --cyan-400: 6 182 212;
-  --cyan-500: 8 145 178;
-  --gold: 212 175 55;
-  --line: 226 232 240;
-  --ink: 15 23 42;
-  --muted: 100 116 139;
-  --surface: 255 255 255;
-  --surface-soft: 248 250 252;
-  --field-line: 15 23 42;
-  --shadow-soft: 15 23 42;
+  color-scheme: dark;
+  --command-950: 6 10 15;
+  --command-900: 12 18 27;
+  --command-850: 18 27 39;
+  --command-800: 30 42 56;
+  --command-700: 91 107 127;
+  --pitch-500: 34 197 94;
+  --pitch-600: 22 163 74;
+  --cyan-400: 34 211 238;
+  --cyan-500: 6 182 212;
+  --gold: 226 184 71;
+  --line: 96 112 132;
+  --ink: 242 246 250;
+  --muted: 151 164 184;
+  --surface: 18 27 39;
+  --surface-soft: 12 18 27;
+  --field-line: 96 165 250;
+  --shadow-soft: 0 0 0;
 }
 
 * {
@@ -39,24 +39,45 @@ html[data-font-size="large"] {
   font-size: 18px;
 }
 
+html[data-theme="light"] {
+  color-scheme: light;
+  --command-950: 229 235 242;
+  --command-900: 238 243 248;
+  --command-850: 248 250 252;
+  --command-800: 204 214 226;
+  --command-700: 85 99 116;
+  --pitch-500: 22 163 74;
+  --pitch-600: 21 128 61;
+  --cyan-400: 6 182 212;
+  --cyan-500: 8 145 178;
+  --gold: 212 175 55;
+  --line: 174 188 204;
+  --ink: 15 23 42;
+  --muted: 71 85 105;
+  --surface: 248 250 252;
+  --surface-soft: 238 243 248;
+  --field-line: 15 23 42;
+  --shadow-soft: 15 23 42;
+}
+
 html[data-theme="dark"] {
   color-scheme: dark;
-  --command-950: 11 13 16;
-  --command-900: 17 20 24;
-  --command-850: 23 27 33;
-  --command-800: 32 39 49;
-  --command-700: 71 85 105;
+  --command-950: 6 10 15;
+  --command-900: 12 18 27;
+  --command-850: 18 27 39;
+  --command-800: 30 42 56;
+  --command-700: 91 107 127;
   --pitch-500: 34 197 94;
   --pitch-600: 22 163 74;
   --cyan-400: 34 211 238;
   --cyan-500: 6 182 212;
-  --gold: 212 175 55;
-  --line: 255 255 255;
+  --gold: 226 184 71;
+  --line: 96 112 132;
   --ink: 248 250 252;
   --muted: 148 163 184;
-  --surface: 23 27 33;
-  --surface-soft: 17 20 24;
-  --field-line: 255 255 255;
+  --surface: 18 27 39;
+  --surface-soft: 12 18 27;
+  --field-line: 96 165 250;
   --shadow-soft: 0 0 0;
 }
 
@@ -77,10 +98,11 @@ body::before {
   z-index: -2;
   content: "";
   background:
-    linear-gradient(rgba(var(--field-line), 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(var(--field-line), 0.035) 1px, transparent 1px),
+    linear-gradient(rgba(var(--field-line), 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--field-line), 0.05) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(34, 197, 94, 0.08), transparent 34%),
     linear-gradient(180deg, rgb(var(--command-950)), rgb(var(--command-900)));
-  background-size: 72px 72px, 72px 72px, auto;
+  background-size: 72px 72px, 72px 72px, auto, auto;
 }
 
 body::after {
@@ -90,9 +112,9 @@ body::after {
   pointer-events: none;
   content: "";
   background:
-    linear-gradient(90deg, transparent 0 49.8%, rgba(var(--field-line), 0.055) 49.8% 50.2%, transparent 50.2% 100%),
-    linear-gradient(180deg, rgba(var(--command-950), 0), rgba(var(--command-950), 0.82));
-  opacity: 0.62;
+    linear-gradient(90deg, transparent 0 49.82%, rgba(var(--field-line), 0.08) 49.82% 50.18%, transparent 50.18% 100%),
+    linear-gradient(180deg, rgba(var(--command-950), 0.08), rgba(var(--command-950), 0.86));
+  opacity: 0.82;
 }
 
 html[data-theme="light"] body {
@@ -198,14 +220,14 @@ html[data-contrast="high"] .border-line {
 }
 
 .glass-card {
-  border: 1px solid rgba(var(--line), 0.86);
-  background: linear-gradient(145deg, rgba(var(--surface), 0.92), rgba(var(--surface-soft), 0.88));
-  box-shadow: 0 18px 54px rgba(var(--shadow-soft), 0.10);
+  border: 1px solid rgba(var(--line), 0.34);
+  background: linear-gradient(145deg, rgba(var(--surface), 0.94), rgba(var(--surface-soft), 0.86));
+  box-shadow: 0 22px 64px rgba(var(--shadow-soft), 0.26);
   backdrop-filter: blur(18px);
 }
 
 .premium-ring {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.76), 0 0 0 1px rgba(148, 163, 184, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(148, 163, 184, 0.08);
 }
 
 .data-mono {
@@ -247,13 +269,31 @@ html[data-theme="dark"] body::after {
 }
 
 html[data-theme="dark"] .glass-card {
-  border-color: rgba(var(--line), 0.08);
-  background: linear-gradient(145deg, rgba(var(--command-850), 0.82), rgba(var(--command-900), 0.74));
-  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.24);
+  border-color: rgba(var(--line), 0.24);
+  background: linear-gradient(145deg, rgba(var(--command-850), 0.9), rgba(var(--command-900), 0.8));
+  box-shadow: 0 22px 64px rgba(0, 0, 0, 0.32);
 }
 
 html[data-theme="dark"] .premium-ring {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(148, 163, 184, 0.10);
+}
+
+html[data-theme="dark"] .bg-blue-50 {
+  background-color: rgba(var(--cyan-400), 0.10) !important;
+}
+
+html[data-theme="dark"] .text-blue-700,
+html[data-theme="dark"] .text-blue-900 {
+  color: rgb(var(--cyan-400)) !important;
+}
+
+html[data-theme="dark"] .hover\:bg-blue-50:hover {
+  background-color: rgba(var(--cyan-400), 0.12) !important;
+}
+
+html[data-theme="dark"] .border-blue-500\/20,
+html[data-theme="dark"] .border-blue-600 {
+  border-color: rgba(var(--cyan-400), 0.28) !important;
 }
 
 @keyframes tactical-scan {

@@ -10,11 +10,11 @@ export function Button({
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: ButtonVariant }) {
   const variants = {
     primary:
-      "bg-blue-600 text-white shadow-glow hover:bg-blue-700",
+      "bg-cyan-500 text-command-950 shadow-glow hover:bg-cyan-400",
     secondary:
-      "border border-line bg-command-850/80 text-[rgb(var(--ink))] shadow-sm hover:border-blue-500/30 hover:bg-command-850",
-    ghost: "text-[rgb(var(--muted))] hover:bg-command-850 hover:text-[rgb(var(--ink))]",
-    gold: "border border-gold/50 bg-gold/10 text-slate-950 shadow-gold hover:bg-gold/20"
+      "border border-line bg-command-900/80 text-[rgb(var(--ink))] shadow-sm hover:border-cyan-400/30 hover:bg-command-850",
+    ghost: "text-[rgb(var(--muted))] hover:bg-command-900 hover:text-[rgb(var(--ink))]",
+    gold: "border border-gold/50 bg-gold/10 text-gold shadow-gold hover:bg-gold/20"
   };
   return (
     <button
