@@ -22,6 +22,7 @@ import { ThreeDataManifold } from "@/components/portfolio/ThreeDataManifold";
 import { DataPipelineReel } from "@/components/portfolio/DataPipelineReel";
 import { InteractiveWorkLab } from "@/components/portfolio/InteractiveWorkLab";
 import { ExperienceTimeline } from "@/components/portfolio/ExperienceTimeline";
+import { AntigravityCursorField } from "@/components/portfolio/AntigravityCursorField";
 import {
   AUTHOR_NAME,
   AUTHOR_ROLE,
@@ -112,13 +113,14 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div ref={rootRef} className="min-h-screen bg-white text-slate-900">
+    <div ref={rootRef} className="relative min-h-screen bg-white text-slate-900">
+      <AntigravityCursorField />
       <div
         ref={progressRef}
         className="fixed inset-x-0 top-0 z-[60] h-1 origin-left scale-x-0 bg-gradient-to-r from-blue-600 via-sky-500 to-emerald-500"
       />
 
-      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 px-5 py-3.5 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/85 px-5 py-3.5 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-3">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-blue-600 text-xs font-black text-white shadow-sm">
@@ -179,7 +181,7 @@ export default function HomePage() {
         </div>
       </header>
 
-      <section className="relative overflow-hidden border-b border-slate-200/80 bg-[radial-gradient(circle_at_14%_18%,rgba(37,99,235,0.08),transparent_42%),radial-gradient(circle_at_88%_12%,rgba(14,165,233,0.08),transparent_38%),#ffffff]">
+      <section className="relative z-10 overflow-hidden border-b border-slate-200/80 bg-[radial-gradient(circle_at_14%_18%,rgba(37,99,235,0.06),transparent_42%),radial-gradient(circle_at_88%_12%,rgba(14,165,233,0.06),transparent_38%)]">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:py-20">
           <div>
             <div className="gsap-hero flex flex-wrap items-center gap-2">
@@ -246,15 +248,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="reel-interactivo" className="gsap-reveal mx-auto max-w-7xl px-5 pt-16">
+      <section id="reel-interactivo" className="gsap-reveal relative z-10 mx-auto max-w-7xl px-5 pt-16">
         <DataPipelineReel />
       </section>
 
-      <div className="gsap-reveal">
+      <div className="gsap-reveal relative z-10">
         <InteractiveWorkLab />
       </div>
 
-      <section className="gsap-reveal border-y border-slate-200 bg-slate-50/70 py-16">
+      <section className="gsap-reveal relative z-10 border-y border-slate-200 bg-slate-50/75 py-16 backdrop-blur-[2px]">
         <div className="mx-auto max-w-7xl px-5">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
@@ -304,11 +306,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="gsap-reveal">
+      <div className="gsap-reveal relative z-10">
         <ExperienceTimeline />
       </div>
 
-      <footer className="border-t border-slate-200 bg-white px-5 py-10">
+      <footer className="relative z-10 border-t border-slate-200 bg-white/90 px-5 py-10 backdrop-blur-sm">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
             <p className="text-base font-black text-slate-900">{AUTHOR_NAME}</p>
