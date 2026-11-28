@@ -1,5 +1,5 @@
 param(
-    [string]$FrontendOrigin = "https://wc2026.draftanalytica.com",
+    [string]$FrontendOrigin = "https://harold.draftanalytica.com",
     [string]$BackendUrl = "https://api-wc2026.draftanalytica.com"
 )
 
@@ -40,7 +40,7 @@ if (Test-Path $RootEnvPath) {
 
 $rootLines = Set-EnvLine $rootLines "CORS_ALLOWED_ORIGINS" $CorsOrigins
 $rootLines = Set-EnvLine $rootLines "CORS_ORIGINS" $CorsOrigins
-$rootLines = Set-EnvLine $rootLines "BETA_AUTH_ENABLED" "true"
+$rootLines = Set-EnvLine $rootLines "BETA_AUTH_ENABLED" "false"
 $rootLines = Set-EnvLine $rootLines "JWT_EXPIRE_MINUTES" "1440"
 $rootLines | Set-Content $RootEnvPath -Encoding UTF8
 

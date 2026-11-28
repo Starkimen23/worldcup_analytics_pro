@@ -1,12 +1,17 @@
-export const PRODUCT_NAME = "Copa del Mundo 2026";
-export const COMPANY_NAME = "Draft Analytica";
 export const AUTHOR_NAME = "Harold Castro Chavez";
-export const BRAND_SIGNATURE = "Copa del Mundo 2026 by Draft Analytica";
-export const SUPPORT_EMAIL = "support@draftanalytica.com";
-export const SUPPORT_MAILTO = `mailto:${SUPPORT_EMAIL}`;
+export const AUTHOR_ROLE = "Data Analyst | Associate Data Scientist";
+export const AUTHOR_STACK_LINE = "SQL, Python, BigQuery & Business Intelligence";
+export const PRODUCT_NAME = "Harold Castro";
+export const COMPANY_NAME = "Data Science & BI Portfolio";
+export const BRAND_SIGNATURE = "Harold Castro Chavez — Data Analyst & Associate Data Scientist";
+
+export const PORTFOLIO_URL = "https://harold.draftanalytica.com";
+export const GITHUB_URL = "https://github.com/Starkimen23";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/haroldcc/";
+export const AUDIO_FOREIGNER_URL = "https://audioforeigner.com";
 
 export const MISSION_STATEMENT =
-  "Democratizar la analitica futbolistica para que aficionados, creadores, periodistas, estudiantes y analistas puedan entender el juego con mas contexto, datos y transparencia.";
+  "Transformar millones de registros transaccionales, operativos y digitales en modelos predictivos explicables, pipelines automatizados y dashboards ejecutivos listos para tomar decisiones.";
 
 export const VISION_STATEMENT =
-  "Construir desde Latinoamerica una empresa global de inteligencia futbolistica: modelos predictivos, scouting, APIs deportivas, visualizaciones, inteligencia de jugadores y productos para medios, clubes, creadores y aficionados.";
+  "Construir productos de datos y analitica avanzada de alto rigor tecnico desde Latinoamerica, uniendo Ciencia de Datos, Ingenieria ETL/ELT y Business Intelligence.";

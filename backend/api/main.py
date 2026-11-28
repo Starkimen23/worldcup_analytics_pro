@@ -12,9 +12,10 @@ from src.config import APP_VERSION, PROJECT_NAME
 
 
 def _cors_allowed_origins() -> list[str]:
-    """Return configured CORS origins for local, tunnel and beta domains."""
+    """Return configured CORS origins for portfolio, local, and tunnel domains."""
     configured = os.getenv("CORS_ALLOWED_ORIGINS") or os.getenv("CORS_ORIGINS")
     default = (
+        "https://harold.draftanalytica.com,"
         "https://wc2026.draftanalytica.com,"
         "http://localhost:3000,"
         "http://127.0.0.1:3000,"
@@ -24,11 +25,11 @@ def _cors_allowed_origins() -> list[str]:
     return [origin.strip() for origin in (configured or default).split(",") if origin.strip()]
 
 app = FastAPI(
-    title="Copa del Mundo 2026 API",
+    title="Harold Castro Chavez — Data Science & WC2026 Analytics API",
     version=APP_VERSION,
     description=(
-        "API for Draft Analytica v4.1/P2F match probabilities, P3H scorelines "
-        "and World Cup 2026 tournament simulations."
+        "Public analytics API powering Harold Castro Chavez's Data Science portfolio "
+        "and the WC2026 v4.1/P2F match probabilities, P3H scorelines, and Monte Carlo simulations."
     ),
 )
 

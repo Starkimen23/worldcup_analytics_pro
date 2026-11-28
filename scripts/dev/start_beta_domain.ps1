@@ -4,9 +4,9 @@ $ProjectRoot = Resolve-Path (Join-Path $PSScriptRoot "..\..")
 $BackendPython = Join-Path $ProjectRoot ".venv\Scripts\python.exe"
 $ReactRoot = Join-Path $ProjectRoot "frontend\react_app"
 
-Write-Host "Starting WC2026 beta services for DraftAnalytica domain..."
-Write-Host "Frontend tunnel should route: https://wc2026.draftanalytica.com -> http://localhost:3000"
-Write-Host "Backend tunnel should route:  https://api-wc2026.draftanalytica.com -> http://localhost:8000"
+Write-Host "Starting portfolio & WC2026 services for harold.draftanalytica.com..."
+Write-Host "Frontend (Vercel / local): https://harold.draftanalytica.com -> http://localhost:3000"
+Write-Host "Backend API:               https://api-wc2026.draftanalytica.com -> http://localhost:8000"
 
 Start-Process powershell -ArgumentList @(
     "-NoExit",

@@ -12,7 +12,7 @@ export function BarChartCard({
   data,
   xKey,
   yKey,
-  color = "#22d3ee",
+  color = "#2563eb",
   layout = "horizontal"
 }: {
   title: string;
@@ -43,16 +43,16 @@ export function BarChartCard({
       <div className="h-72">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} layout="horizontal" margin={{ left: 8, right: 18, top: 10, bottom: 6 }}>
-            <CartesianGrid stroke="rgba(148,163,184,0.13)" vertical />
-            <XAxis dataKey={xKey} stroke="#94a3b8" fontSize={12} />
-            <YAxis stroke="#94a3b8" fontSize={12} />
+            <CartesianGrid stroke="rgba(148,163,184,0.22)" vertical />
+            <XAxis dataKey={xKey} stroke="#64748b" fontSize={12} />
+            <YAxis stroke="#64748b" fontSize={12} />
             <Bar dataKey={yKey} fill={color} radius={[8, 8, 0, 0]} />
             <Tooltip
               contentStyle={{
-                background: "rgb(var(--surface) / 0.96)",
-                border: "1px solid rgb(var(--line) / 0.80)",
-                borderRadius: 14,
-                color: "rgb(var(--ink))"
+                background: "#ffffff",
+                border: "1px solid #cbd5e1",
+                borderRadius: 12,
+                color: "#0f172a"
               }}
             />
           </BarChart>

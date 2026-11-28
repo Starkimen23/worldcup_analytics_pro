@@ -14,11 +14,14 @@ const STORAGE_KEY = "draft_analytica_language";
 
 const translations: Record<Language, Record<string, string>> = {
   es: {
-    "nav.sections.platform": "Experiencia",
-    "nav.sections.tournament": "Mundial 2026",
+    "nav.sections.portfolio": "Portafolio",
+    "nav.sections.platform": "WC2026 Live Lab",
+    "nav.sections.tournament": "Simulación & Datos",
     "nav.sections.data": "Archivo y datos",
     "nav.sections.product": "Acceso",
-    "nav.home": "Inicio",
+    "nav.portfolio": "Presentación",
+    "nav.cv": "Currículum Vitae",
+    "nav.home": "Dashboard WC2026",
     "nav.rankings": "Rankings",
     "nav.teams": "Selecciones",
     "nav.matchCenter": "Simulador de Partido",
@@ -135,11 +138,14 @@ const translations: Record<Language, Record<string, string>> = {
     "signals.title": "Señales y Contexto"
   },
   en: {
-    "nav.sections.platform": "Experience",
-    "nav.sections.tournament": "World Cup 2026",
+    "nav.sections.portfolio": "Portfolio",
+    "nav.sections.platform": "WC2026 Live Lab",
+    "nav.sections.tournament": "Simulation & Data",
     "nav.sections.data": "Archive & Data",
     "nav.sections.product": "Access",
-    "nav.home": "Home",
+    "nav.portfolio": "Overview",
+    "nav.cv": "Resume / CV",
+    "nav.home": "WC2026 Dashboard",
     "nav.rankings": "Rankings",
     "nav.teams": "Teams",
     "nav.matchCenter": "Match Simulator",

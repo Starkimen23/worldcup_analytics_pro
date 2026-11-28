@@ -4,14 +4,14 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_draftanalytica_brand_constants_exist() -> None:
+def test_portfolio_brand_constants_exist() -> None:
     source = (PROJECT_ROOT / "frontend" / "react_app" / "src" / "lib" / "brand.ts").read_text(encoding="utf-8")
 
-    assert 'PRODUCT_NAME = "Copa del Mundo 2026"' in source
-    assert 'COMPANY_NAME = "Draft Analytica"' in source
     assert 'AUTHOR_NAME = "Harold Castro Chavez"' in source
-    assert 'BRAND_SIGNATURE = "Copa del Mundo 2026 by Draft Analytica"' in source
-    assert 'SUPPORT_EMAIL = "support@draftanalytica.com"' in source
+    assert 'PORTFOLIO_URL = "https://harold.draftanalytica.com"' in source
+    assert 'GITHUB_URL = "https://github.com/Starkimen23"' in source
+    assert 'LINKEDIN_URL = "https://www.linkedin.com/in/haroldcc/"' in source
+    assert "SUPPORT_EMAIL" not in source
     assert "MISSION_STATEMENT" in source
     assert "VISION_STATEMENT" in source
 

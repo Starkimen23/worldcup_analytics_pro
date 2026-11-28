@@ -14,7 +14,13 @@ export function Tabs({
   className?: string;
 }) {
   return (
-    <div className={clsx("flex flex-wrap gap-2 rounded-lg border border-line bg-command-850/90 p-1 shadow-sm backdrop-blur-xl", className)} role="tablist">
+    <div
+      className={clsx(
+        "flex flex-wrap gap-1.5 rounded-2xl border border-slate-200 bg-slate-100/80 p-1.5 shadow-sm",
+        className
+      )}
+      role="tablist"
+    >
       {tabs.map((tab) => (
         <button
           key={tab}
@@ -22,10 +28,10 @@ export function Tabs({
           role="tab"
           aria-selected={active === tab}
           className={clsx(
-            "rounded-xl px-3 py-2 text-sm font-semibold transition",
+            "rounded-xl px-3.5 py-2 text-sm font-semibold transition",
             active === tab
-              ? "bg-blue-600 text-white shadow-glow"
-              : "text-[rgb(var(--muted))] hover:bg-command-900 hover:text-[rgb(var(--ink))]"
+              ? "bg-white text-blue-700 shadow-sm ring-1 ring-slate-200"
+              : "text-slate-600 hover:bg-white/60 hover:text-slate-900"
           )}
         >
           {tab}

@@ -1,5 +1,5 @@
 import { MODEL_DESCRIPTIONS, MODEL_LABELS } from "@/lib/displayLabels";
-import { AUTHOR_NAME, PRODUCT_NAME, SUPPORT_EMAIL } from "@/lib/brand";
+import { AUTHOR_NAME, GITHUB_URL, LINKEDIN_URL, PORTFOLIO_URL, PRODUCT_NAME } from "@/lib/brand";
 import { API_BASE_URL } from "@/lib/apiConfig";
 
 export { API_BASE_URL };
@@ -37,26 +37,27 @@ export const TOURNAMENT_SIMULATION_MODE = "remaining_conditional";
 export const BRAND = {
   name: PRODUCT_NAME,
   author: AUTHOR_NAME,
-  supportEmail: SUPPORT_EMAIL,
+  portfolioUrl: PORTFOLIO_URL,
+  githubUrl: GITHUB_URL,
+  linkedinUrl: LINKEDIN_URL,
   disclaimer:
-    "Analisis probabilistico. No garantiza resultados deportivos y no constituye asesoria financiera ni recomendacion de apuestas."
+    "Caso de estudio interactivo en Ciencia de Datos. Las probabilidades y simulaciones se generan con modelos estadisticos para analisis tecnico."
 };
 
 export const NAV_SECTIONS = {
-  platform: "Experiencia",
-  tournament: "Mundial 2026",
-  product: "Acceso"
+  portfolio: "Portafolio",
+  platform: "WC2026 Live Lab",
+  tournament: "Simulacion & Datos"
 } as const;
 
 export const NAV_ITEMS = [
-  { href: "/dashboard", label: "Inicio", labelKey: "nav.home", icon: "Home", section: "platform", feature: "home" },
-  { href: "/rankings", label: "Rankings", labelKey: "nav.rankings", icon: "ListOrdered", section: "platform", feature: "rankings_limited" },
+  { href: "/", label: "Presentacion", labelKey: "nav.portfolio", icon: "Home", section: "portfolio", feature: "home" },
+  { href: "/cv", label: "Curriculum Vitae", labelKey: "nav.cv", icon: "BookOpen", section: "portfolio", feature: "home" },
+  { href: "/dashboard", label: "Dashboard WC2026", labelKey: "nav.home", icon: "LayoutDashboard", section: "platform", feature: "home" },
   { href: "/match-center", label: "Simulador de Partido", labelKey: "nav.matchCenter", icon: "Swords", section: "platform", feature: "match_center" },
+  { href: "/rankings", label: "Rankings Elo / FIFA", labelKey: "nav.rankings", icon: "ListOrdered", section: "platform", feature: "rankings_limited" },
   { href: "/simulator", label: "Simulador Mundial 2026", labelKey: "nav.simulator", icon: "Trophy", section: "tournament", feature: "simulator_full" },
   { href: "/results", label: "Resultados", labelKey: "nav.results", icon: "CalendarCheck", section: "tournament", feature: "rankings_limited" },
   { href: "/groups", label: "Grupos Oficiales", labelKey: "nav.groups", icon: "Network", section: "tournament", feature: "rankings_limited" },
-  { href: "/methodology", label: "Metodologia", labelKey: "nav.methodology", icon: "BookOpen", section: "product", feature: "methodology" },
-  { href: "/pricing", label: "World Cup Pass", labelKey: "nav.pricing", icon: "CreditCard", section: "product", feature: "home" },
-  { href: "/account", label: "Cuenta", labelKey: "nav.account", icon: "UserCircle", section: "product", feature: "home" },
-  { href: "/admin/feedback", label: "Sugerencias", labelKey: "nav.feedback", icon: "MessageSquare", section: "product", feature: "home" }
+  { href: "/methodology", label: "Metodologia ML", labelKey: "nav.methodology", icon: "Database", section: "tournament", feature: "methodology" }
 ] as const;

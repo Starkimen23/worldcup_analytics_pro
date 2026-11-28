@@ -22,7 +22,7 @@ import { adaptOfficialGroups, adaptPrediction, adaptRankings, type UiOfficialGro
 import { MATCH_PREDICTOR_MODEL_VERSION, SCORELINE_FALLBACK_MODEL_VERSION } from "@/lib/constants";
 import { eurCompact, formatRank, num, pct } from "@/lib/formatters";
 import { buildComparisonRadar, coverageBadges, findRankingByTeam, profileFromRanking, profilesFromRankings, type TeamSignalProfile } from "@/lib/teamSignals";
-import { SUPPORT_EMAIL, SUPPORT_MAILTO } from "@/lib/brand";
+
 
 type MatchCenterPayload = (MatchPrediction & Partial<SimulationSummary>) | (SimulationSummary & Partial<MatchPrediction>);
 type MatchTeam = { displayName: string; apiTeamName: string; groupLabel: string; aliases: string[] };
@@ -246,8 +246,8 @@ export default function MatchCenterPage() {
             <CardHeader title="Lectura del modelo" subtitle="Interpretacion automatica, no afirmacion absoluta" />
             <ModelReading active={active} teamAProfile={activeTeamAProfile} teamBProfile={activeTeamBProfile} />
             <p className="mt-5 text-xs leading-5 text-slate-500">
-              Para soporte o analisis personalizados:{" "}
-              <a className="font-bold text-cyan-100 hover:text-white" href={SUPPORT_MAILTO}>{SUPPORT_EMAIL}</a>
+              Modelo v4.1/P2F (1X2) + P3H (scorelines) servido en abierto para demostracion tecnica.
+
             </p>
           </Card>
         </>

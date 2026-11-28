@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CheckCircle2, CircleAlert, CircleStop, Download, Mail, Network, Play, Shuffle, Trophy, Users } from "lucide-react";
+import { CheckCircle2, CircleAlert, CircleStop, Download, Network, Play, Shuffle, Trophy, Users } from "lucide-react";
 import { FeatureGate } from "@/components/auth/FeatureGate";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardHeader } from "@/components/ui/Card";
@@ -35,7 +35,7 @@ import {
   type UiBracketMatch
 } from "@/lib/adapters";
 import { csvFromRows, downloadText, safeValue, topEntries } from "@/lib/formatters";
-import { SUPPORT_EMAIL, SUPPORT_MAILTO } from "@/lib/brand";
+
 
 const tabs = ["16avos", "Probabilidades", "Final", "Detalle"];
 const PUBLIC_FAST_TOURNAMENTS = 1000;
@@ -375,11 +375,11 @@ export default function SimulatorPage() {
             </Card>
             <Alert title="Analisis personalizado" kind="info">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <span>Para reportes con mas corridas o cortes editoriales, contactanos.</span>
-                <a className="inline-flex items-center gap-2 font-bold text-blue-700 hover:text-blue-900" href={SUPPORT_MAILTO}>
-                  <Mail className="h-4 w-4" />
-                  {SUPPORT_EMAIL}
-                </a>
+                <span>Motor rapido analitico + Monte Carlo ejecutado con artefactos compactos v4.1 y P3H.</span>
+                <a className="inline-flex items-center gap-2 font-bold text-blue-700 hover:text-blue-900" href="/methodology">Ver metodologia ML</a>
+
+
+
               </div>
             </Alert>
           </div>

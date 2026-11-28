@@ -13,19 +13,19 @@ export function Alert({
   kind?: AlertKind;
 }) {
   const styles = {
-    info: "border-blue-500/20 bg-blue-50 text-blue-800",
-    success: "border-pitch-500/25 bg-pitch-500/10 text-pitch-600",
-    warning: "border-gold/40 bg-gold/10 text-slate-950",
-    error: "border-red-500/25 bg-red-50 text-red-700"
+    info: "border-blue-200 bg-blue-50/80 text-blue-950",
+    success: "border-emerald-200 bg-emerald-50/80 text-emerald-950",
+    warning: "border-amber-200 bg-amber-50/80 text-amber-950",
+    error: "border-rose-200 bg-rose-50/80 text-rose-950"
   };
   const Icon = kind === "success" ? CheckCircle2 : kind === "info" ? Info : AlertTriangle;
   return (
-    <div className={clsx("rounded-lg border p-4 shadow-sm", styles[kind])}>
+    <div className={clsx("rounded-2xl border p-4 shadow-sm", styles[kind])}>
       <div className="flex items-start gap-3">
         <Icon className="mt-0.5 h-5 w-5 shrink-0" />
         <div>
           <p className="font-semibold">{title}</p>
-          {children ? <div className="mt-1 text-sm text-current/80">{children}</div> : null}
+          {children ? <div className="mt-1 text-sm opacity-85">{children}</div> : null}
         </div>
       </div>
     </div>

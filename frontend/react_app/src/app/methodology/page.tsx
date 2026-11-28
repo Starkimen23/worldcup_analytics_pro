@@ -39,7 +39,7 @@ export default function MethodologyPage() {
                 <a
                   key={heading.id}
                   href={`#${heading.id}`}
-                  className="block rounded-lg border border-line bg-white/[0.03] px-3 py-2 text-sm font-semibold text-slate-300 transition hover:border-cyan-300/40 hover:text-white"
+                  className="block rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
                 >
                   {heading.text}
                 </a>
@@ -54,12 +54,12 @@ export default function MethodologyPage() {
         <Card className="overflow-hidden">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
             <div className="flex items-center gap-3">
-              <div className="grid h-11 w-11 place-items-center rounded-lg border border-cyan-300/30 bg-cyan-400/10 text-cyan-200">
+              <div className="grid h-11 w-11 place-items-center rounded-xl border border-blue-200 bg-blue-50 text-blue-700">
                 <BookOpen className="h-5 w-5" />
               </div>
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Reporte tecnico</p>
-                <h2 className="text-xl font-black text-white">Pipeline productivo y capas de modelo</h2>
+                <h2 className="text-xl font-black text-slate-900">Pipeline productivo y capas de modelo</h2>
               </div>
             </div>
             <Badge variant="gold">

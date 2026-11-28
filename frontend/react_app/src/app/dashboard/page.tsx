@@ -32,7 +32,7 @@ import {
   type Wc2026ResultsResponse
 } from "@/lib/api";
 import { adaptBracketRound, adaptRankings } from "@/lib/adapters";
-import { COMPANY_NAME, PRODUCT_NAME, SUPPORT_EMAIL, SUPPORT_MAILTO } from "@/lib/brand";
+import { AUTHOR_NAME, GITHUB_URL, LINKEDIN_URL } from "@/lib/brand";
 import { num, safeValue } from "@/lib/formatters";
 
 const quickActions: Array<{
@@ -130,8 +130,8 @@ export default function DashboardPage() {
       >
         <div className="grid gap-6 xl:grid-cols-[1fr_0.9fr] xl:items-end">
           <div>
-            <p className="text-xs font-bold uppercase text-cyan-400">by {COMPANY_NAME}</p>
-            <h1 className="mt-2 text-3xl font-black leading-tight text-[rgb(var(--ink))] sm:text-5xl">{PRODUCT_NAME}</h1>
+            <p className="text-xs font-bold uppercase text-blue-600">{AUTHOR_NAME} — Caso de Estudio</p>
+            <h1 className="mt-2 text-3xl font-black leading-tight text-slate-900 sm:text-5xl">WC2026 Analytics Lab</h1>
             <p className="mt-4 max-w-3xl text-sm leading-7 text-[rgb(var(--muted))] sm:text-base">
               Centro de inteligencia del Mundial 2026: cruces de 16avos, estado de partidos, ranking de fuerzas y accesos rapidos para simular escenarios.
             </p>
@@ -235,8 +235,9 @@ export default function DashboardPage() {
           <p className="text-xs font-bold uppercase text-cyan-400">Soporte y metodologia</p>
           <h2 className="mt-2 text-2xl font-black text-[rgb(var(--ink))]">Probabilidad, no promesa.</h2>
           <p className="mt-3 text-sm leading-6 text-[rgb(var(--muted))]">
-            Las probabilidades y simulaciones son estimaciones analiticas. Para dudas de acceso o reportes personalizados, escribe a{" "}
-            <a className="font-bold text-cyan-400 hover:text-cyan-200" href={SUPPORT_MAILTO}>{SUPPORT_EMAIL}</a>.
+            Las probabilidades y simulaciones se generan con modelos v4.1 (Softmax Elo/Forma) y P3H (scorelines Poisson). Explora la metodologia o revisa el repositorio en{" "}
+            <a className="font-bold text-blue-700 hover:text-blue-900" href={GITHUB_URL} target="_blank" rel="noreferrer">GitHub</a>{" "}y{" "}
+            <a className="font-bold text-blue-700 hover:text-blue-900" href={LINKEDIN_URL} target="_blank" rel="noreferrer">LinkedIn</a>.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <LinkButton href="/methodology">Ver metodologia</LinkButton>

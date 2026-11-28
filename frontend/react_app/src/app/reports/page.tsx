@@ -11,7 +11,6 @@ import { getDataCatalog, getOfficialGroups, getRankings, type RankingRow } from 
 import { adaptOfficialGroups, adaptRankings, type UiOfficialGroup } from "@/lib/adapters";
 import { csvFromRows, downloadText } from "@/lib/formatters";
 import { BrandWatermark } from "@/components/brand/BrandWatermark";
-import { SUPPORT_EMAIL, SUPPORT_MAILTO } from "@/lib/brand";
 
 export default function ReportsPage() {
   const [rankings, setRankings] = useState<RankingRow[]>([]);
@@ -60,15 +59,11 @@ export default function ReportsPage() {
       <PageHeader
         badge="Exportaciones"
         title="Exportaciones ligeras"
-        subtitle="Descargas reales desde el navegador en CSV UTF-8 compatible con Excel y JSON. Los PDF pesados se mantienen desactivados para proteger el servidor."
+        subtitle="Descargas reales desde el navegador en CSV UTF-8 compatible con Excel y JSON para analisis de datos."
       />
       <BrandWatermark variant="badge" />
-      <Alert title="PDF pesados desactivados" kind="info">
-        Para analisis personalizados escribe a{" "}
-        <a className="font-bold text-cyan-100 hover:text-white" href={SUPPORT_MAILTO}>
-          {SUPPORT_EMAIL}
-        </a>
-        . La plataforma mantiene CSV y JSON para analisis rapido sin cargar el generador PDF en el backend.
+      <Alert title="Exportaciones directas en navegador" kind="info">
+        Las exportaciones en CSV y JSON se generan directamente con la informacion consultada desde FastAPI para mantener el servidor ligero y rapido.
       </Alert>
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {reportCards.map((report) => (
@@ -79,7 +74,7 @@ export default function ReportsPage() {
               action={<Badge variant={report.available ? "green" : "slate"}>{report.format}</Badge>}
             />
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-sm text-slate-400">
+              <div className="flex items-center gap-2 text-sm text-slate-600">
                 {report.format === "JSON" ? <FileJson className="h-4 w-4" /> : <Table2 className="h-4 w-4" />}
                 {report.available ? "Listo para descargar" : "No disponible todavia"}
               </div>
