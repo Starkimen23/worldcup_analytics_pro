@@ -4,23 +4,9 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BarChart3,
-  BookOpen,
-  FileText,
-  Film,
-  ListOrdered,
-  Play,
-  Sparkles,
-  Swords,
-  Trophy
-} from "lucide-react";
-import { AccessibilityControls } from "@/components/layout/AccessibilityControls";
+import { ArrowRight, ArrowUpRight, FileText, Film, Play, Sparkles } from "lucide-react";
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
 import { ThreeDataManifold } from "@/components/portfolio/ThreeDataManifold";
-import { DataPipelineReel } from "@/components/portfolio/DataPipelineReel";
 import { CreativeShowcaseBento } from "@/components/portfolio/CreativeShowcaseBento";
 import { InteractiveWorkLab } from "@/components/portfolio/InteractiveWorkLab";
 import { ExperienceTimeline } from "@/components/portfolio/ExperienceTimeline";
@@ -29,7 +15,6 @@ import {
   AUTHOR_NAME,
   AUTHOR_ROLE,
   AUTHOR_STACK_LINE,
-  AUTHOR_TECH_STACK,
   GITHUB_URL,
   LINKEDIN_URL,
   MISSION_STATEMENT,
@@ -40,37 +25,6 @@ import { SfxToggle, useSfx } from "@/lib/sfx";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const LIVE_LAB_CARDS = [
-  {
-    title: "Dashboard Ejecutivo WC2026",
-    description: "Vista de producto conectada a FastAPI con top rankings v3.1, estado de partidos y cruces de 16avos.",
-    href: "/dashboard",
-    icon: BarChart3,
-    tags: ["FastAPI", "Recharts", "Live API"]
-  },
-  {
-    title: "Match Intelligence Center",
-    description: "Predicción 1X2 con v4_1_weighted_softmax_elo_form, goles esperados P3H, radar comparativo y heatmap.",
-    href: "/match-center",
-    icon: Swords,
-    tags: ["Softmax v4.1", "Poisson P3H", "Radar"]
-  },
-  {
-    title: "Simulador Mundial 48 Equipos",
-    description: "Motor rápido analítico + Monte Carlo sobre grupos oficiales A-L, mejores terceros y bracket completo.",
-    href: "/simulator",
-    icon: Trophy,
-    tags: ["Monte Carlo", "10k+ corridas", "Bracket"]
-  },
-  {
-    title: "Metodología & Model Card",
-    description: "Documentación técnica end-to-end de features as-of, validación temporal leakage-free y calibración.",
-    href: "/methodology",
-    icon: BookOpen,
-    tags: ["Whitepaper", "Leakage-free", "MLOps"]
-  }
-];
-
 export default function HomePage() {
   const { playClick } = useSfx();
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -79,10 +33,10 @@ export default function HomePage() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from(".gsap-hero", {
-        y: 24,
+        y: 18,
         opacity: 0,
-        duration: 0.72,
-        stagger: 0.08,
+        duration: 0.62,
+        stagger: 0.06,
         ease: "power3.out"
       });
 
@@ -94,20 +48,20 @@ export default function HomePage() {
             trigger: rootRef.current,
             start: "top top",
             end: "bottom bottom",
-            scrub: 0.25
+            scrub: 0.2
           }
         });
       }
 
       gsap.utils.toArray<HTMLElement>(".gsap-reveal").forEach((el) => {
         gsap.from(el, {
-          y: 24,
+          y: 20,
           opacity: 0,
-          duration: 0.68,
+          duration: 0.55,
           ease: "power2.out",
           scrollTrigger: {
             trigger: el,
-            start: "top 86%",
+            start: "top 90%",
             once: true
           }
         });
@@ -125,45 +79,39 @@ export default function HomePage() {
         className="fixed inset-x-0 top-0 z-[60] h-1 origin-left scale-x-0 bg-gradient-to-r from-blue-600 via-sky-500 to-emerald-500"
       />
 
-      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/85 px-5 py-3.5 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-slate-900 text-xs font-black text-white shadow-sm">
+      {/* Compact Sticky Header */}
+      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/88 px-5 py-2.5 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+          <Link href="/" className="flex items-center gap-2.5">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-slate-900 text-xs font-black text-white shadow-sm">
               HC
             </span>
             <div className="min-w-0">
               <p className="truncate text-sm font-black text-slate-900">{AUTHOR_NAME}</p>
-              <p className="truncate text-[11px] font-semibold text-slate-500">{PORTFOLIO_URL.replace("https://", "")}</p>
+              <p className="truncate text-[10px] font-semibold text-slate-500">{PORTFOLIO_URL.replace("https://", "")}</p>
             </div>
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Navegación del portafolio">
-            <a href="#showcase-creativo" className="rounded-xl px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
-              Showcase Creativo
+            <a href="#work-lab" className="rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
+              Showreel &amp; Data Lab
             </a>
-            <a href="#reel-interactivo" className="rounded-xl px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
-              Pipeline Video
+            <a href="#experiencia" className="rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
+              Trayectoria &amp; Contacto
             </a>
-            <a href="#lab-modelos" className="rounded-xl px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
-              Modelos & BI
-            </a>
-            <a href="#experiencia" className="rounded-xl px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
-              Experiencia
-            </a>
-            <Link href="/dashboard" className="rounded-xl px-3 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">
-              WC2026 Live Lab
+            <Link href="/dashboard" className="rounded-xl px-3 py-1.5 text-xs font-bold text-blue-700 transition hover:bg-blue-50">
+              WC2026 App
             </Link>
           </nav>
 
           <div className="flex items-center gap-2">
             <SfxToggle />
             <div className="hidden sm:block">
-              <AccessibilityControls compact />
+              <LanguageToggle compact />
             </div>
-            <LanguageToggle compact />
             <Link
               href="/cv"
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 transition hover:border-blue-300 hover:text-blue-700"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 transition hover:border-blue-300 hover:text-blue-700"
             >
               <FileText className="h-3.5 w-3.5" />
               CV
@@ -172,7 +120,7 @@ export default function HomePage() {
               href={LINKEDIN_URL}
               target="_blank"
               rel="noreferrer"
-              className="hidden min-h-9 items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-800 transition hover:border-blue-300 hover:text-blue-700 sm:inline-flex"
+              className="hidden min-h-9 items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 transition hover:border-blue-300 hover:text-blue-700 sm:inline-flex"
             >
               LinkedIn
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -181,7 +129,7 @@ export default function HomePage() {
               href={GITHUB_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-9 items-center gap-1 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-blue-700"
+              className="inline-flex min-h-9 items-center gap-1 rounded-xl bg-blue-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-blue-700"
             >
               GitHub
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -190,186 +138,120 @@ export default function HomePage() {
         </div>
       </header>
 
-      <section className="relative z-10 overflow-hidden border-b border-slate-200/80">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 lg:grid-cols-[0.98fr_1.02fr] lg:items-center lg:py-20">
-          <div>
-            <div className="gsap-hero flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
-                <Sparkles className="h-3.5 w-3.5" />
-                {AUTHOR_ROLE}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
-                Ciudad de México · Disponible
-              </span>
-            </div>
-
-            <h1 className="editorial-display gsap-hero mt-5 text-4xl font-black tracking-tight text-slate-900 sm:text-6xl">
-              {AUTHOR_NAME}
-            </h1>
-            <p className="gsap-hero mt-3 text-lg font-extrabold tracking-tight text-blue-700 sm:text-2xl">
-              {AUTHOR_STACK_LINE}
-            </p>
-            <p className="gsap-hero mt-3 max-w-2xl text-base leading-7 text-slate-600">
-              {MISSION_STATEMENT}
-            </p>
-            <p className="gsap-hero mt-2.5 data-mono text-xs font-semibold text-slate-500">
-              {AUTHOR_TECH_STACK}
-            </p>
-
-            <div className="gsap-hero mt-7 flex flex-wrap gap-2.5">
-              <a
-                href="#lab-modelos"
-                onClick={playClick}
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-[0_14px_30px_rgba(37,99,235,0.22)] transition hover:-translate-y-0.5 hover:bg-blue-700"
-              >
-                <Play className="h-4 w-4" />
-                Explorar Modelos & Gráficos
-              </a>
-              <a
-                href="#showcase-creativo"
-                onClick={playClick}
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-900 bg-slate-900 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-slate-800"
-              >
-                <Film className="h-4 w-4 text-sky-400" />
-                Portafolio Creativo / Showreel
-              </a>
-              <Link
-                href="/cv"
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold text-slate-800 transition hover:border-blue-300"
-              >
-                <FileText className="h-4 w-4 text-blue-600" />
-                Currículum / PDF
-              </Link>
-              <Link
-                href="/dashboard"
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-700"
-              >
-                App WC2026 en Vivo
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-
-            <div className="gsap-hero mt-8 grid gap-3 sm:grid-cols-2">
-              {HERO_METRICS.map((metric) => (
-                <div
-                  key={metric.label}
-                  className="rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-sm transition hover:border-blue-200"
-                >
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{metric.label}</p>
-                  <p className="mt-1 data-mono tabular-nums text-2xl font-black text-slate-900">{metric.value}</p>
-                  <p className="mt-0.5 text-xs text-slate-600">{metric.detail}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div id="hero-manifold" className="gsap-hero">
-            <ThreeDataManifold />
-          </div>
-        </div>
-      </section>
-
-      <div className="gsap-reveal relative z-10">
-        <CreativeShowcaseBento />
-      </div>
-
-      <section id="reel-interactivo" className="gsap-reveal relative z-10 mx-auto max-w-7xl px-5 pt-4">
-        <DataPipelineReel />
-      </section>
-
-      <div className="gsap-reveal relative z-10">
-        <InteractiveWorkLab />
-      </div>
-
-      <section className="gsap-reveal relative z-10 border-y border-slate-200 bg-slate-50/75 py-16 backdrop-blur-[2px]">
-        <div className="mx-auto max-w-7xl px-5">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      {/* Band 0: Above-the-Fold Hero + 3D Manifold */}
+      <section className="relative z-10 border-b border-slate-200/80">
+        <div className="mx-auto max-w-7xl px-5 py-7 lg:py-10">
+          <div className="grid gap-7 lg:grid-cols-[1.04fr_0.96fr] lg:items-center">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-700">
-                Producto Completo Abierto al Público
-              </span>
-              <h2 className="editorial-display mt-3 text-3xl font-black tracking-tight text-slate-900 md:text-5xl">
-                Caso insignia en vivo: WC2026 Analytics Lab.
-              </h2>
+              <div className="gsap-hero flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[11px] font-bold text-blue-700">
+                  <Sparkles className="h-3 w-3" />
+                  {AUTHOR_ROLE}
+                </span>
+                <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700">
+                  CDMX · Disponible
+                </span>
+              </div>
+
+              <h1 className="editorial-display gsap-hero mt-3.5 text-3xl font-black tracking-tight text-slate-900 sm:text-5xl">
+                {AUTHOR_NAME}
+              </h1>
+              <p className="gsap-hero mt-2 text-base font-extrabold tracking-tight text-blue-700 sm:text-xl">
+                {AUTHOR_STACK_LINE}
+              </p>
+              <p className="gsap-hero mt-2.5 max-w-xl text-sm leading-6 text-slate-600">
+                {MISSION_STATEMENT}
+              </p>
+
+              <div className="gsap-hero mt-5 flex flex-wrap gap-2">
+                <a
+                  href="#work-lab"
+                  onClick={playClick}
+                  className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-[0_10px_24px_rgba(37,99,235,0.2)] transition hover:-translate-y-0.5 hover:bg-blue-700 sm:text-sm"
+                >
+                  <Play className="h-3.5 w-3.5" />
+                  Explorar Showreel &amp; Data Lab
+                </a>
+                <a
+                  href="#showcase-creativo"
+                  onClick={playClick}
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white transition hover:-translate-y-0.5 hover:bg-slate-800 sm:text-sm"
+                >
+                  <Film className="h-3.5 w-3.5 text-sky-400" />
+                  Motion / 3D
+                </a>
+                <Link
+                  href="/cv"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-800 transition hover:border-blue-300 sm:text-sm"
+                >
+                  <FileText className="h-3.5 w-3.5 text-blue-600" />
+                  Currículum / PDF
+                </Link>
+                <Link
+                  href="/dashboard"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-900 transition hover:border-blue-300 hover:text-blue-700 sm:text-sm"
+                >
+                  WC2026 en Vivo
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
             </div>
-            <p className="max-w-xl text-sm leading-7 text-slate-600">
-              Todos los módulos interactivos de mi plataforma predictiva ahora están abiertos sin registro ni paywall para que evalúes el código y los modelos en acción.
-            </p>
+
+            <div id="hero-manifold" className="gsap-hero">
+              <ThreeDataManifold />
+            </div>
           </div>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            {LIVE_LAB_CARDS.map((card) => {
-              const Icon = card.icon;
-              return (
-                <Link
-                  key={card.href}
-                  href={card.href}
-                  className="group flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-[0_18px_40px_rgba(37,99,235,0.08)]"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="grid h-11 w-11 place-items-center rounded-2xl bg-blue-50 text-blue-600">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <ArrowRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-1 group-hover:text-blue-600" />
-                  </div>
-                  <h3 className="mt-5 text-lg font-black text-slate-900">{card.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{card.description}</p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {card.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-bold text-slate-600"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </Link>
-              );
-            })}
+          {/* Single-Row 4-KPI Strip */}
+          <div className="gsap-hero mt-6 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+            {HERO_METRICS.map((metric) => (
+              <div
+                key={metric.label}
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white/95 px-4 py-3 shadow-sm transition hover:border-blue-200"
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">{metric.label}</p>
+                  <p className="data-mono tabular-nums text-lg font-black text-blue-700 sm:text-xl">{metric.value}</p>
+                </div>
+                <p className="mt-1 truncate text-[11px] text-slate-600">{metric.detail}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
+      {/* Scroll 1: Unified Motion/3D Studio + Data Science & Data Art Lab */}
+      <section id="work-lab" className="gsap-reveal relative z-10 mx-auto max-w-7xl px-5 py-8">
+        <div className="grid gap-5 lg:grid-cols-2 lg:items-stretch">
+          <CreativeShowcaseBento />
+          <InteractiveWorkLab />
+        </div>
+      </section>
+
+      {/* Scroll 2: Executive Trajectory + Dual Stack + Direct Contact */}
       <div className="gsap-reveal relative z-10">
         <ExperienceTimeline />
       </div>
 
-      <footer className="relative z-10 border-t border-slate-200 bg-white/90 px-5 py-10 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="text-base font-black text-slate-900">{AUTHOR_NAME}</p>
-            <p className="mt-1 text-sm text-slate-600">
-              {AUTHOR_ROLE} · {PORTFOLIO_URL.replace("https://", "")}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 text-sm font-bold">
-            <a
-              href={LINKEDIN_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3.5 py-2 text-slate-800 transition hover:border-blue-300 hover:text-blue-700"
-            >
+      {/* Minimal 1-line Footer */}
+      <footer className="relative z-10 border-t border-slate-200 bg-white/90 px-5 py-5 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 text-xs">
+          <p className="font-bold text-slate-700">
+            {AUTHOR_NAME} · <span className="font-normal text-slate-500">{AUTHOR_ROLE}</span>
+          </p>
+          <div className="flex items-center gap-3 font-bold">
+            <Link href="/cv" className="text-slate-700 hover:text-blue-700">
+              CV Completo
+            </Link>
+            <Link href="/dashboard" className="text-slate-700 hover:text-blue-700">
+              WC2026 Lab
+            </Link>
+            <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="text-slate-700 hover:text-blue-700">
               LinkedIn
-              <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
-            <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3.5 py-2 text-slate-800 transition hover:border-blue-300 hover:text-blue-700"
-            >
+            <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="text-blue-700 hover:underline">
               GitHub
-              <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
-            <Link href="/cv" className="rounded-xl border border-slate-200 px-3.5 py-2 text-slate-800 transition hover:border-blue-300 hover:text-blue-700">
-              CV
-            </Link>
-            <Link href="/rankings" className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3.5 py-2 text-slate-800 transition hover:bg-blue-50 hover:text-blue-700">
-              <ListOrdered className="h-3.5 w-3.5" />
-              Rankings
-            </Link>
           </div>
         </div>
       </footer>

@@ -10,7 +10,6 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
-  Legend,
   Line,
   LineChart,
   PolarAngleAxis,
@@ -28,15 +27,16 @@ import {
 } from "recharts";
 import {
   ArrowRight,
-  ArrowUpRight,
   BarChart3,
+  BookOpen,
   BrainCircuit,
   Database,
   LineChart as LineChartIcon,
   Play,
-  Sparkles
+  Sparkles,
+  Swords,
+  Trophy
 } from "lucide-react";
-import { AUDIO_FOREIGNER_URL } from "@/lib/brand";
 import {
   BBVA_CLUSTER_SEGMENTS,
   BBVA_FEATURE_IMPORTANCE,
@@ -62,29 +62,35 @@ const TEAM_THEMES: Record<string, { primary: string; softBg: string; border: str
   Colombia: { primary: "#d97706", softBg: "from-yellow-50/85", border: "border-yellow-300", badge: "bg-yellow-100 text-yellow-900" }
 };
 
-const TEAM_BASE_RATINGS: Record<string, { attack: number; defense: number; elo: number; form: number }> = {
-  Argentina: { attack: 88, defense: 86, elo: 94, form: 90 },
-  France: { attack: 90, defense: 84, elo: 93, form: 86 },
-  Spain: { attack: 87, defense: 85, elo: 92, form: 91 },
-  Brazil: { attack: 85, defense: 80, elo: 88, form: 79 },
-  Mexico: { attack: 73, defense: 74, elo: 77, form: 76 },
-  Germany: { attack: 86, defense: 81, elo: 89, form: 84 },
-  England: { attack: 85, defense: 83, elo: 90, form: 85 },
-  Colombia: { attack: 82, defense: 79, elo: 84, form: 87 }
+const TEAM_BASE_RATINGS: Record<string, { defense: number; elo: number; form: number }> = {
+  Argentina: { defense: 86, elo: 94, form: 90 },
+  France: { defense: 84, elo: 93, form: 86 },
+  Spain: { defense: 85, elo: 92, form: 91 },
+  Brazil: { defense: 80, elo: 88, form: 79 },
+  Mexico: { defense: 74, elo: 77, form: 76 },
+  Germany: { defense: 81, elo: 89, form: 84 },
+  England: { defense: 83, elo: 90, form: 85 },
+  Colombia: { defense: 79, elo: 84, form: 87 }
 };
 
 const GROWTH_CHANNEL_DATA = [
-  { canal: "Orgánico", sesiones: 4200, conversion: 4.8 },
-  { canal: "Directo", sesiones: 3100, conversion: 6.2 },
-  { canal: "Social / LinkedIn", sesiones: 2450, conversion: 5.4 },
-  { canal: "Referido", sesiones: 1380, conversion: 7.1 }
+  { canal: "Orgánico", sesiones: 4200 },
+  { canal: "Directo", sesiones: 3100 },
+  { canal: "Social", sesiones: 2450 },
+  { canal: "Referido", sesiones: 1380 }
 ];
+
+const QUICK_WC_LINKS = [
+  { label: "Dashboard", href: "/dashboard", icon: BarChart3 },
+  { label: "Match Center", href: "/match-center", icon: Swords },
+  { label: "Simulador 48", href: "/simulator", icon: Trophy },
+  { label: "Whitepaper", href: "/methodology", icon: BookOpen }
+] as const;
 
 export function InteractiveWorkLab() {
   const { playTabSwitch, playSimulatePulse, playSimulateResolve } = useSfx();
   const [activeTab, setActiveTab] = useState<LabTab>("ml_wc2026");
   const [cliviMode, setCliviMode] = useState<"cohorts" | "forecast">("forecast");
-  const [selectedSegment, setSelectedSegment] = useState<string>("Todos");
 
   // Live WC2026 model demo state
   const [teamA, setTeamA] = useState("France");
@@ -100,8 +106,8 @@ export function InteractiveWorkLab() {
     if (!dataArtCardRef.current) return;
     gsap.fromTo(
       dataArtCardRef.current.querySelectorAll(".data-art-animate"),
-      { y: 10, opacity: 0.45, scale: 0.98 },
-      { y: 0, opacity: 1, scale: 1, duration: 0.52, stagger: 0.06, ease: "power3.out" }
+      { y: 8, opacity: 0.45, scale: 0.985 },
+      { y: 0, opacity: 1, scale: 1, duration: 0.48, stagger: 0.05, ease: "power3.out" }
     );
   }
 
@@ -123,9 +129,7 @@ export function InteractiveWorkLab() {
       playSimulateResolve(fav);
       animateDataArtCard();
     } catch {
-      setLiveNote(
-        "API FastAPI en reposo o sin conexión en este entorno; se muestra vista previa calibrada y puedes probar los módulos completos en /match-center."
-      );
+      setLiveNote("API en reposo; vista calibrada local activa. Módulos completos en /match-center.");
       playSimulateResolve("teamA");
       animateDataArtCard();
     } finally {
@@ -157,575 +161,358 @@ export function InteractiveWorkLab() {
       : (TEAM_THEMES[teamB] || TEAM_THEMES.Mexico).primary;
 
   const favoriteLabel =
-    favoredSide === "teamA" ? `Favorito: ${teamA}` : favoredSide === "teamB" ? `Favorito: ${teamB}` : "Tendencia: Empate";
+    favoredSide === "teamA" ? `Favorito: ${teamA}` : favoredSide === "teamB" ? `Favorito: ${teamB}` : "Empate probable";
 
   const radarComparisonData = useMemo(() => {
-    const baseA = TEAM_BASE_RATINGS[teamA] || { attack: 80, defense: 78, elo: 84, form: 82 };
-    const baseB = TEAM_BASE_RATINGS[teamB] || { attack: 78, defense: 76, elo: 80, form: 78 };
+    const baseA = TEAM_BASE_RATINGS[teamA] || { defense: 78, elo: 84, form: 82 };
+    const baseB = TEAM_BASE_RATINGS[teamB] || { defense: 76, elo: 80, form: 78 };
 
     return [
       { metric: "Ataque xG", teamA: Math.min(98, Math.round(xgA * 38 + 20)), teamB: Math.min(98, Math.round(xgB * 38 + 20)) },
       { metric: "Prob. 1X2", teamA: Math.min(98, Math.max(15, probA + 18)), teamB: Math.min(98, Math.max(15, probB + 18)) },
-      { metric: "Elo Dinámico", teamA: baseA.elo, teamB: baseB.elo },
+      { metric: "Elo", teamA: baseA.elo, teamB: baseB.elo },
       { metric: "Forma", teamA: baseA.form, teamB: baseB.form },
-      { metric: "Solidez Def.", teamA: baseA.defense, teamB: baseB.defense }
+      { metric: "Defensa", teamA: baseA.defense, teamB: baseB.defense }
     ];
   }, [teamA, teamB, xgA, xgB, probA, probB]);
 
-  const filteredClusters = useMemo(
-    () =>
-      selectedSegment === "Todos"
-        ? BBVA_CLUSTER_SEGMENTS
-        : BBVA_CLUSTER_SEGMENTS.filter((item) => item.segment === selectedSegment),
-    [selectedSegment]
-  );
-
   return (
-    <section id="lab-modelos" className="mx-auto max-w-7xl px-5 py-16">
-      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-blue-700">
-            <BrainCircuit className="h-3.5 w-3.5" />
-            Evidencia Explícita: Gráficos, Modelos & Data Art
-          </span>
-          <h2 className="editorial-display mt-3 text-3xl font-black tracking-tight text-slate-900 md:text-5xl">
-            Qué he construido y cómo funcionan los modelos.
-          </h2>
-        </div>
-        <p className="max-w-xl text-sm leading-7 text-slate-600">
-          Explora de forma interactiva las arquitecturas, métricas reales de validación y visualizaciones de los proyectos que he liderado y desplegado.
-        </p>
-      </div>
-
-      <div className="mt-8 flex flex-wrap gap-2 rounded-2xl border border-slate-200 bg-slate-100/75 p-2">
-        {(
-          [
-            ["ml_wc2026", "ML Predictivo & Data Art (WC2026)", Sparkles],
-            ["bbva_spark", "Big Data & K-Means / XGBoost (BBVA)", Database],
-            ["clivi_bi", "BI, Cohortes & Forecasting (Clivi)", LineChartIcon],
-            ["growth_ga4", "Analítica Digital GA4 + BigQuery", BarChart3]
-          ] as const
-        ).map(([id, label, Icon]) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => {
-              playTabSwitch();
-              setActiveTab(id);
-            }}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition ${
-              activeTab === id
-                ? "bg-white text-blue-700 shadow-sm ring-1 ring-slate-200"
-                : "text-slate-600 hover:bg-white/70 hover:text-slate-900"
-            }`}
-          >
-            <Icon className="h-4 w-4" />
-            {label}
-          </button>
-        ))}
-      </div>
-
-      {activeTab === "ml_wc2026" ? (
-        <div className="mt-6 grid gap-6 lg:grid-cols-[1.08fr_0.92fr]">
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-blue-600">Validación temporal leakage-free</p>
-                <h3 className="mt-1 text-xl font-black text-slate-900">Benchmark real: Softmax v4 vs Baseline v3.1</h3>
-                <p className="mt-1 text-xs text-slate-500">Datos auditados en docs/V4_MODEL_CARD.md (49,339 partidos históricos)</p>
-              </div>
-              <Link
-                href="/methodology"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 transition hover:border-blue-300 hover:text-blue-700"
-              >
-                Ver Whitepaper
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-
-            <div className="mt-5 h-72">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={[...WC2026_BENCHMARK_MODELS]} margin={{ top: 10, right: 16, left: 0, bottom: 10 }}>
-                  <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" />
-                  <XAxis dataKey="model" tick={{ fill: "#475569", fontSize: 11 }} />
-                  <YAxis tick={{ fill: "#475569", fontSize: 12 }} />
-                  <Tooltip
-                    contentStyle={{
-                      background: "#ffffff",
-                      border: "1px solid #cbd5e1",
-                      borderRadius: 12,
-                      color: "#0f172a"
-                    }}
-                  />
-                  <Legend />
-                  <Bar dataKey="accuracy" name="Accuracy (%)" fill="#2563eb" radius={[8, 8, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-
-            <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-200">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 font-bold uppercase text-slate-500">
-                  <tr>
-                    <th className="px-3 py-2.5">Modelo</th>
-                    <th className="px-3 py-2.5">Muestra</th>
-                    <th className="px-3 py-2.5">Acc</th>
-                    <th className="px-3 py-2.5">Log Loss</th>
-                    <th className="px-3 py-2.5">Brier</th>
-                    <th className="px-3 py-2.5">ECE</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 text-slate-700">
-                  {WC2026_BENCHMARK_MODELS.map((row) => (
-                    <tr key={row.model} className="hover:bg-slate-50/70">
-                      <td className="px-3 py-2.5 font-bold text-slate-900">{row.model}</td>
-                      <td className="px-3 py-2.5 data-mono">{row.matches}</td>
-                      <td className="px-3 py-2.5 data-mono font-bold text-blue-700">{row.accuracy.toFixed(2)}%</td>
-                      <td className="px-3 py-2.5 data-mono">{row.logLoss.toFixed(4)}</td>
-                      <td className="px-3 py-2.5 data-mono">{row.brier.toFixed(4)}</td>
-                      <td className="px-3 py-2.5 data-mono">{row.ece.toFixed(4)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+    <section
+      id="lab-modelos"
+      className="flex h-full flex-col justify-between rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_20px_50px_rgba(15,23,42,0.06)]"
+    >
+      <div>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+          <div>
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-blue-700">
+              <BrainCircuit className="h-3.5 w-3.5" />
+              Data Science, BI &amp; ML Lab en Vivo
+            </span>
+            <h2 className="editorial-display mt-0.5 text-xl font-black text-slate-900">
+              Modelos Predictivos, PySpark &amp; Data Art
+            </h2>
           </div>
+          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">
+            WC2026 Abierto
+          </span>
+        </div>
 
-          {/* WC2026 Data Art Piece */}
+        <div className="mt-3.5 grid grid-cols-2 gap-1.5 rounded-2xl border border-slate-200 bg-slate-100/80 p-1 sm:grid-cols-4">
+          {(
+            [
+              ["ml_wc2026", "WC2026 Data Art", Sparkles],
+              ["bbva_spark", "BBVA PySpark", Database],
+              ["clivi_bi", "Clivi BI", LineChartIcon],
+              ["growth_ga4", "GA4 BigQuery", BarChart3]
+            ] as const
+          ).map(([id, label, Icon]) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => {
+                playTabSwitch();
+                setActiveTab(id);
+              }}
+              className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-[11px] font-bold transition ${
+                activeTab === id
+                  ? "bg-white text-blue-700 shadow-sm ring-1 ring-slate-200"
+                  : "text-slate-600 hover:bg-white/70 hover:text-slate-900"
+              }`}
+            >
+              <Icon className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">{label}</span>
+            </button>
+          ))}
+        </div>
+
+        {/* TAB 1: WC2026 Data Art */}
+        {activeTab === "ml_wc2026" ? (
           <div
             ref={dataArtCardRef}
-            className={`flex flex-col justify-between rounded-3xl border bg-gradient-to-b ${activeTheme.softBg} to-white p-6 shadow-sm transition-colors duration-500 ${activeTheme.border}`}
+            className={`mt-4 rounded-2xl border bg-gradient-to-b ${activeTheme.softBg} to-white p-4 transition-colors duration-500 ${activeTheme.border}`}
           >
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs font-bold uppercase tracking-wider" style={{ color: activeTheme.primary }}>
-                  Data Art · Demo conectada a FastAPI
-                </p>
-                <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold transition-colors duration-500 ${activeTheme.badge}`}>
-                  {favoriteLabel}
-                </span>
-              </div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: activeTheme.primary }}>
+                FastAPI Softmax v4.1 · 59.99% Acc (49k+ partidos)
+              </span>
+              <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold transition-colors duration-500 ${activeTheme.badge}`}>
+                {favoriteLabel}
+              </span>
+            </div>
 
-              <h3 className="mt-1 text-xl font-black text-slate-900">Simulador WC2026 v4.1 en vivo</h3>
-              <p className="mt-1 text-sm text-slate-600">
-                Ejecuta inferencia real 1X2 (`v4_1_weighted_softmax_elo_form`) + goles esperados (`P3H`) con radar táctico y transición cromática dinámica.
-              </p>
+            <div className="mt-3 grid grid-cols-[1fr_1fr_auto] items-end gap-2">
+              <label className="block">
+                <span className="text-[10px] font-bold uppercase text-slate-500">Selección A</span>
+                <select
+                  value={teamA}
+                  onChange={(e) => {
+                    playTabSwitch();
+                    setTeamA(e.target.value);
+                  }}
+                  className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-900"
+                >
+                  {SAMPLE_TEAMS.map((team) => (
+                    <option key={team} value={team}>
+                      {team}
+                    </option>
+                  ))}
+                </select>
+              </label>
 
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                <label className="block">
-                  <span className="text-xs font-bold uppercase text-slate-500">Selección A</span>
-                  <select
-                    value={teamA}
-                    onChange={(e) => {
-                      playTabSwitch();
-                      setTeamA(e.target.value);
-                    }}
-                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900"
-                  >
-                    {SAMPLE_TEAMS.map((team) => (
-                      <option key={team} value={team}>
-                        {team}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="block">
-                  <span className="text-xs font-bold uppercase text-slate-500">Selección B</span>
-                  <select
-                    value={teamB}
-                    onChange={(e) => {
-                      playTabSwitch();
-                      setTeamB(e.target.value);
-                    }}
-                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900"
-                  >
-                    {SAMPLE_TEAMS.map((team) => (
-                      <option key={team} value={team}>
-                        {team}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
+              <label className="block">
+                <span className="text-[10px] font-bold uppercase text-slate-500">Selección B</span>
+                <select
+                  value={teamB}
+                  onChange={(e) => {
+                    playTabSwitch();
+                    setTeamB(e.target.value);
+                  }}
+                  className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-900"
+                >
+                  {SAMPLE_TEAMS.map((team) => (
+                    <option key={team} value={team}>
+                      {team}
+                    </option>
+                  ))}
+                </select>
+              </label>
 
               <button
                 type="button"
                 onClick={runLivePrediction}
                 disabled={liveLoading}
                 style={{ backgroundColor: activeTheme.primary }}
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:brightness-110 disabled:opacity-60"
+                className="inline-flex h-[34px] items-center justify-center gap-1.5 rounded-xl px-3.5 text-xs font-bold text-white shadow-sm transition hover:brightness-110 disabled:opacity-60"
               >
-                <Play className="h-4 w-4" />
-                {liveLoading ? "Consultando modelo FastAPI..." : "Calcular probabilidades 1X2 + xG"}
+                <Play className="h-3.5 w-3.5" />
+                {liveLoading ? "..." : "Calcular 1X2"}
               </button>
+            </div>
 
-              {liveNote ? (
-                <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs font-medium text-amber-900">
-                  {liveNote}
-                </p>
-              ) : null}
+            {liveNote ? (
+              <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11px] font-medium text-amber-900">
+                {liveNote}
+              </p>
+            ) : null}
 
-              <div className="mt-4 rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-sm">
-                <div className="flex items-center justify-between text-xs font-bold uppercase text-slate-500">
+            <div className="mt-3 grid gap-3 rounded-2xl border border-slate-200 bg-white/95 p-3.5 sm:grid-cols-[0.95fr_1.05fr] sm:items-center">
+              <div className="data-art-animate space-y-2">
+                <div className="flex items-center justify-between text-[10px] font-bold uppercase text-slate-500">
                   <span>
                     {teamA} vs {teamB}
                   </span>
-                  <span style={{ color: activeTheme.primary }}>
-                    {liveResult ? "Respuesta API real (FastAPI)" : "Vista previa calibrada"}
-                  </span>
+                  <span style={{ color: activeTheme.primary }}>{liveResult ? "API FastAPI" : "Calibrado"}</span>
                 </div>
 
-                {/* Probability bars */}
-                <div className="data-art-animate mt-3 space-y-2.5">
-                  {[
-                    { label: `${teamA} gana`, val: probA, color: teamAColor },
-                    { label: "Empate", val: probDraw, color: "#10b981" },
-                    { label: `${teamB} gana`, val: probB, color: teamBColor }
-                  ].map((bar) => (
-                    <div key={bar.label}>
-                      <div className="mb-1 flex justify-between text-xs font-bold text-slate-700">
-                        <span>{bar.label}</span>
-                        <span className="data-mono">{bar.val}%</span>
-                      </div>
-                      <div className="h-2 overflow-hidden rounded-full bg-slate-100">
-                        <div
-                          className="h-full rounded-full transition-all duration-700 ease-out"
-                          style={{ width: `${bar.val}%`, backgroundColor: bar.color }}
-                        />
-                      </div>
+                {[
+                  { label: `${teamA}`, val: probA, color: teamAColor },
+                  { label: "Empate", val: probDraw, color: "#10b981" },
+                  { label: `${teamB}`, val: probB, color: teamBColor }
+                ].map((bar) => (
+                  <div key={bar.label}>
+                    <div className="mb-0.5 flex justify-between text-[11px] font-bold text-slate-700">
+                      <span>{bar.label}</span>
+                      <span className="data-mono">{bar.val}%</span>
                     </div>
-                  ))}
-                </div>
-
-                {/* xG P3H telemetry */}
-                <div className="data-art-animate mt-3 grid grid-cols-2 gap-2 text-xs">
-                  <div className="rounded-xl bg-slate-50 p-2.5">
-                    <span className="text-slate-500">xG P3H {teamA}</span>
-                    <p className="data-mono text-base font-black text-slate-900">{xgA.toFixed(2)}</p>
-                  </div>
-                  <div className="rounded-xl bg-slate-50 p-2.5">
-                    <span className="text-slate-500">xG P3H {teamB}</span>
-                    <p className="data-mono text-base font-black text-slate-900">{xgB.toFixed(2)}</p>
-                  </div>
-                </div>
-
-                {/* Animated Data Art Radar Chart */}
-                <div className="data-art-animate mt-3 border-t border-slate-100 pt-3">
-                  <div className="flex items-center justify-between text-[11px] font-bold uppercase text-slate-500">
-                    <span>Radar Comparativo Data Art</span>
-                    <div className="flex items-center gap-3">
-                      <span className="inline-flex items-center gap-1" style={{ color: teamAColor }}>
-                        <span className="h-2 w-2 rounded-full" style={{ backgroundColor: teamAColor }} />
-                        {teamA}
-                      </span>
-                      <span className="inline-flex items-center gap-1" style={{ color: teamBColor }}>
-                        <span className="h-2 w-2 rounded-full" style={{ backgroundColor: teamBColor }} />
-                        {teamB}
-                      </span>
+                    <div className="h-1.5 overflow-hidden rounded-full bg-slate-100">
+                      <div
+                        className="h-full rounded-full transition-all duration-700 ease-out"
+                        style={{ width: `${bar.val}%`, backgroundColor: bar.color }}
+                      />
                     </div>
                   </div>
-                  <div className="mt-1 h-48 w-full">
-                    <ResponsiveContainer width="100%" height="100%" key={simPulseKey}>
-                      <RadarChart data={radarComparisonData} margin={{ top: 10, right: 24, bottom: 10, left: 24 }}>
-                        <PolarGrid stroke="#e2e8f0" />
-                        <PolarAngleAxis dataKey="metric" tick={{ fill: "#475569", fontSize: 10, fontWeight: 700 }} />
-                        <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />
-                        <Radar
-                          name={teamA}
-                          dataKey="teamA"
-                          stroke={teamAColor}
-                          fill={teamAColor}
-                          fillOpacity={0.24}
-                          strokeWidth={2}
-                          animationDuration={650}
-                        />
-                        <Radar
-                          name={teamB}
-                          dataKey="teamB"
-                          stroke={teamBColor}
-                          fill={teamBColor}
-                          fillOpacity={0.18}
-                          strokeWidth={2}
-                          animationDuration={650}
-                        />
-                        <Tooltip
-                          contentStyle={{
-                            background: "#ffffff",
-                            border: "1px solid #cbd5e1",
-                            borderRadius: 12,
-                            fontSize: 12
-                          }}
-                        />
-                      </RadarChart>
-                    </ResponsiveContainer>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-4 grid grid-cols-2 gap-2.5">
-              <Link
-                href="/match-center"
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-900 transition hover:border-blue-300 hover:text-blue-700"
-              >
-                Abrir Match Center
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-              <Link
-                href="/simulator"
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-900 transition hover:border-blue-300 hover:text-blue-700"
-              >
-                Simulador 48 Equipos
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      ) : null}
-
-      {activeTab === "bbva_spark" ? (
-        <div className="mt-6 grid gap-6 lg:grid-cols-2">
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-blue-600">Bluetab / BBVA — PySpark + K-Means</p>
-                <h3 className="mt-1 text-xl font-black text-slate-900">Mapa de Segmentos TPV (+100M registros/día)</h3>
-              </div>
-              <select
-                value={selectedSegment}
-                onChange={(e) => {
-                  playTabSwitch();
-                  setSelectedSegment(e.target.value);
-                }}
-                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800"
-                aria-label="Filtrar segmento TPV"
-              >
-                <option value="Todos">Todos los giros</option>
-                {BBVA_CLUSTER_SEGMENTS.map((s) => (
-                  <option key={s.segment} value={s.segment}>
-                    {s.segment}
-                  </option>
                 ))}
-              </select>
-            </div>
-            <p className="mt-3 text-xs text-slate-500">
-              Representación ilustrativa de la metodología aplicada: índice de ticket promedio (X), score relativo de riesgo (Y) y volumen transaccional (tamaño).
-            </p>
-            <div className="mt-4 h-72">
-              <ResponsiveContainer width="100%" height="100%">
-                <ScatterChart margin={{ top: 15, right: 20, bottom: 15, left: 0 }}>
-                  <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" />
-                  <XAxis type="number" dataKey="ticketIdx" name="Índice Ticket" domain={[0, 100]} tick={{ fill: "#475569", fontSize: 12 }} />
-                  <YAxis type="number" dataKey="riesgo" name="Índice Riesgo" domain={[0, 45]} tick={{ fill: "#475569", fontSize: 12 }} />
-                  <ZAxis type="number" dataKey="volumenM" range={[220, 950]} name="Volumen (M)" />
-                  <Tooltip
-                    cursor={{ strokeDasharray: "3 3" }}
-                    contentStyle={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 12 }}
-                  />
-                  <Scatter data={filteredClusters} fill="#2563eb">
-                    {filteredClusters.map((entry, idx) => (
-                      <Cell key={entry.segment} fill={["#2563eb", "#0ea5e9", "#10b981", "#f59e0b"][idx % 4]} />
-                    ))}
-                  </Scatter>
-                </ScatterChart>
-              </ResponsiveContainer>
-            </div>
-            <div className="mt-3 grid gap-2 sm:grid-cols-2">
-              {filteredClusters.map((item) => (
-                <div key={item.segment} className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
-                  <p className="font-black text-slate-900">{item.segment}</p>
-                  <p className="mt-0.5 text-slate-600">
-                    {item.cluster} · Volumen rel. <span className="data-mono">{item.volumenM}M</span>
-                  </p>
+
+                <div className="grid grid-cols-2 gap-1.5 pt-1 text-[11px]">
+                  <div className="rounded-lg bg-slate-50 px-2 py-1.5">
+                    <span className="text-[10px] text-slate-500">xG {teamA}</span>
+                    <p className="data-mono font-black text-slate-900">{xgA.toFixed(2)}</p>
+                  </div>
+                  <div className="rounded-lg bg-slate-50 px-2 py-1.5">
+                    <span className="text-[10px] text-slate-500">xG {teamB}</span>
+                    <p className="data-mono font-black text-slate-900">{xgB.toFixed(2)}</p>
+                  </div>
                 </div>
-              ))}
+              </div>
+
+              <div className="data-art-animate h-44 w-full">
+                <ResponsiveContainer width="100%" height="100%" key={simPulseKey}>
+                  <RadarChart data={radarComparisonData} margin={{ top: 8, right: 16, bottom: 8, left: 16 }}>
+                    <PolarGrid stroke="#e2e8f0" />
+                    <PolarAngleAxis dataKey="metric" tick={{ fill: "#475569", fontSize: 10, fontWeight: 700 }} />
+                    <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />
+                    <Radar name={teamA} dataKey="teamA" stroke={teamAColor} fill={teamAColor} fillOpacity={0.24} strokeWidth={2} animationDuration={600} />
+                    <Radar name={teamB} dataKey="teamB" stroke={teamBColor} fill={teamBColor} fillOpacity={0.18} strokeWidth={2} animationDuration={600} />
+                    <Tooltip contentStyle={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 11 }} />
+                  </RadarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+              <span className="data-mono">
+                Benchmark v4: Acc <strong>{WC2026_BENCHMARK_MODELS[0].accuracy}%</strong> · LogLoss{" "}
+                <strong>{WC2026_BENCHMARK_MODELS[0].logLoss}</strong> · ECE <strong>{WC2026_BENCHMARK_MODELS[0].ece}</strong>
+              </span>
             </div>
           </div>
+        ) : null}
 
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-            <div className="border-b border-slate-100 pb-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-blue-600">Feature Engineering & XGBoost</p>
-              <h3 className="mt-1 text-xl font-black text-slate-900">Señales clave en modelos de riesgo y comportamiento</h3>
-              <p className="mt-1 text-xs text-slate-500">
-                Pipeline PySpark → EDA → Feature Engineering → Árboles de Decisión & XGBoost bajo estándares bancarios.
-              </p>
+        {/* TAB 2: BBVA PySpark */}
+        {activeTab === "bbva_spark" ? (
+          <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50/50 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs font-black text-slate-900">Bluetab / BBVA — 100M+ registros TPV diarios</p>
+              <span className="rounded-full bg-blue-100 px-2.5 py-0.5 text-[10px] font-bold text-blue-800">
+                PySpark · K-Means · XGBoost
+              </span>
             </div>
-            <div className="mt-4 h-72">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={BBVA_FEATURE_IMPORTANCE} layout="vertical" margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
-                  <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" />
-                  <XAxis type="number" domain={[0, 100]} tick={{ fill: "#475569", fontSize: 12 }} />
-                  <YAxis type="category" dataKey="feature" width={155} tick={{ fill: "#0f172a", fontSize: 11 }} />
-                  <Tooltip contentStyle={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 12 }} />
-                  <Bar dataKey="importance" name="Peso de señal (índice)" fill="#0284c7" radius={[0, 8, 8, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <div className="h-52 rounded-xl border border-slate-200 bg-white p-2">
+                <ResponsiveContainer width="100%" height="100%">
+                  <ScatterChart margin={{ top: 10, right: 12, bottom: 8, left: -12 }}>
+                    <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" />
+                    <XAxis type="number" dataKey="ticketIdx" name="Ticket" domain={[0, 100]} tick={{ fill: "#475569", fontSize: 10 }} />
+                    <YAxis type="number" dataKey="riesgo" name="Riesgo" domain={[0, 40]} tick={{ fill: "#475569", fontSize: 10 }} />
+                    <ZAxis type="number" dataKey="volumenM" range={[140, 580]} name="Volumen (M)" />
+                    <Tooltip contentStyle={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 11 }} />
+                    <Scatter data={BBVA_CLUSTER_SEGMENTS} fill="#2563eb">
+                      {BBVA_CLUSTER_SEGMENTS.map((entry, idx) => (
+                        <Cell key={entry.segment} fill={["#2563eb", "#0ea5e9", "#10b981", "#f59e0b"][idx % 4]} />
+                      ))}
+                    </Scatter>
+                  </ScatterChart>
+                </ResponsiveContainer>
+              </div>
+
+              <div className="h-52 rounded-xl border border-slate-200 bg-white p-2">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={BBVA_FEATURE_IMPORTANCE} layout="vertical" margin={{ top: 5, right: 10, left: 10, bottom: 5 }}>
+                    <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" />
+                    <XAxis type="number" domain={[0, 100]} tick={{ fill: "#475569", fontSize: 10 }} />
+                    <YAxis type="category" dataKey="feature" width={112} tick={{ fill: "#0f172a", fontSize: 10 }} />
+                    <Tooltip contentStyle={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 11 }} />
+                    <Bar dataKey="importance" name="Peso señal" fill="#0284c7" radius={[0, 6, 6, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
             </div>
-            <div className="mt-4 rounded-2xl border border-blue-100 bg-blue-50/70 p-4 text-xs leading-6 text-slate-700">
-              <strong className="text-slate-900">Impacto comprobado:</strong> Validación de calidad, consistencia y seguridad informática diaria sobre +100M transacciones, logrando reconocimiento por excelencia y rol como evaluador técnico de nuevos ingresos en Bluetab.
-            </div>
+            <p className="mt-2.5 text-xs text-slate-600">
+              Pipelines ETL/ELT bancarios diarios, EDA y modelos de riesgo/segmentación con reconocimiento como Tech Reviewer.
+            </p>
           </div>
-        </div>
-      ) : null}
+        ) : null}
 
-      {activeTab === "clivi_bi" ? (
-        <div className="mt-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
-                Clivi — Responsable de BI & Data Storytelling (BigQuery + Looker + Python)
-              </p>
-              <h3 className="mt-1 text-xl font-black text-slate-900">
-                {cliviMode === "forecast"
-                  ? "Modelo de Forecasting de Revenue vs Real (Índice Base 100)"
-                  : "Retención por Cohortes Mensuales (%)"}
-              </h3>
+        {/* TAB 3: Clivi BI */}
+        {activeTab === "clivi_bi" ? (
+          <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50/50 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs font-black text-slate-900">Clivi — BI, BigQuery, Looker &amp; Due Diligence</p>
+              <div className="flex gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    playTabSwitch();
+                    setCliviMode("forecast");
+                  }}
+                  className={`rounded-lg px-2.5 py-1 text-[10px] font-bold ${
+                    cliviMode === "forecast" ? "bg-blue-600 text-white" : "border border-slate-200 bg-white text-slate-700"
+                  }`}
+                >
+                  Forecast
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    playTabSwitch();
+                    setCliviMode("cohorts");
+                  }}
+                  className={`rounded-lg px-2.5 py-1 text-[10px] font-bold ${
+                    cliviMode === "cohorts" ? "bg-blue-600 text-white" : "border border-slate-200 bg-white text-slate-700"
+                  }`}
+                >
+                  Cohortes
+                </button>
+              </div>
             </div>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  playTabSwitch();
-                  setCliviMode("forecast");
-                }}
-                className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
-                  cliviMode === "forecast" ? "bg-blue-600 text-white" : "border border-slate-200 bg-slate-50 text-slate-700"
-                }`}
-              >
-                Revenue Forecasting
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  playTabSwitch();
-                  setCliviMode("cohorts");
-                }}
-                className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
-                  cliviMode === "cohorts" ? "bg-blue-600 text-white" : "border border-slate-200 bg-slate-50 text-slate-700"
-                }`}
-              >
-                Cohortes & Churn
-              </button>
-            </div>
-          </div>
 
-          <div className="mt-6 grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
-            <div className="h-80">
+            <div className="mt-3 h-52 rounded-xl border border-slate-200 bg-white p-2">
               <ResponsiveContainer width="100%" height="100%">
                 {cliviMode === "forecast" ? (
-                  <AreaChart data={CLIVI_REVENUE_FORECAST} margin={{ top: 10, right: 20, left: 0, bottom: 5 }}>
+                  <AreaChart data={CLIVI_REVENUE_FORECAST} margin={{ top: 10, right: 16, left: -10, bottom: 5 }}>
                     <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" />
-                    <XAxis dataKey="periodo" tick={{ fill: "#475569", fontSize: 12 }} />
-                    <YAxis tick={{ fill: "#475569", fontSize: 12 }} />
-                    <Tooltip contentStyle={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 12 }} />
-                    <Legend />
-                    <Area type="monotone" dataKey="forecast" name="Proyección Forecasting" stroke="#2563eb" fill="#dbeafe" strokeWidth={2.5} />
-                    <Line type="monotone" dataKey="real" name="Revenue Observado" stroke="#059669" strokeWidth={3} dot={{ r: 4 }} />
+                    <XAxis dataKey="periodo" tick={{ fill: "#475569", fontSize: 10 }} />
+                    <YAxis tick={{ fill: "#475569", fontSize: 10 }} />
+                    <Tooltip contentStyle={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 11 }} />
+                    <Area type="monotone" dataKey="forecast" name="Forecast" stroke="#2563eb" fill="#dbeafe" strokeWidth={2} />
+                    <Line type="monotone" dataKey="real" name="Real" stroke="#059669" strokeWidth={2.5} dot={{ r: 3 }} />
                   </AreaChart>
                 ) : (
-                  <LineChart data={CLIVI_COHORT_DATA} margin={{ top: 10, right: 20, left: 0, bottom: 5 }}>
+                  <LineChart data={CLIVI_COHORT_DATA} margin={{ top: 10, right: 16, left: -10, bottom: 5 }}>
                     <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" />
-                    <XAxis dataKey="mes" tick={{ fill: "#475569", fontSize: 12 }} />
-                    <YAxis domain={[50, 105]} tick={{ fill: "#475569", fontSize: 12 }} />
-                    <Tooltip contentStyle={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 12 }} />
-                    <Legend />
-                    <Line type="monotone" dataKey="cohorteQ3" name="Cohorte Q3 (%)" stroke="#94a3b8" strokeWidth={2.5} />
-                    <Line type="monotone" dataKey="cohorteQ4" name="Cohorte Q4 (%)" stroke="#0284c7" strokeWidth={2.5} />
-                    <Line type="monotone" dataKey="cohorteQ1" name="Cohorte Q1 (%)" stroke="#059669" strokeWidth={3} />
+                    <XAxis dataKey="mes" tick={{ fill: "#475569", fontSize: 10 }} />
+                    <YAxis domain={[50, 105]} tick={{ fill: "#475569", fontSize: 10 }} />
+                    <Tooltip contentStyle={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 11 }} />
+                    <Line type="monotone" dataKey="cohorteQ3" name="Q3 (%)" stroke="#94a3b8" strokeWidth={2} />
+                    <Line type="monotone" dataKey="cohorteQ4" name="Q4 (%)" stroke="#0284c7" strokeWidth={2} />
+                    <Line type="monotone" dataKey="cohorteQ1" name="Q1 (%)" stroke="#059669" strokeWidth={2.5} />
                   </LineChart>
                 )}
               </ResponsiveContainer>
             </div>
-
-            <div className="space-y-3">
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-bold uppercase text-blue-600">Gobernanza SQL en BigQuery</p>
-                <p className="mt-1 text-sm font-semibold text-slate-900">Monitoreo diario de KPIs</p>
-                <p className="mt-1 text-xs leading-5 text-slate-600">
-                  Consultas estructuradas para MRR, revenue, churn, retención por cohortes y desempeño operativo alimentando Looker.
-                </p>
-              </div>
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-bold uppercase text-emerald-600">Automatización Python + SQL</p>
-                <p className="mt-1 text-sm font-semibold text-slate-900">Auditorías de medicamentos Día 1</p>
-                <p className="mt-1 text-xs leading-5 text-slate-600">
-                  Reducción del error operativo a 0% en cierres mensuales, asegurando entregables puntuales el primer día de cada mes.
-                </p>
-              </div>
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-bold uppercase text-amber-700">Due Diligence Internacional</p>
-                <p className="mt-1 text-sm font-semibold text-slate-900">Validación ante inversionistas</p>
-                <p className="mt-1 text-xs leading-5 text-slate-600">
-                  Consolidación y depuración auditable de métricas financieras, comerciales y operativas clave.
-                </p>
-              </div>
-            </div>
+            <p className="mt-2.5 text-xs text-slate-600">
+              Gobernanza en BigQuery y Looker (MRR, Churn, Cohortes) para Due Diligence internacional y auditorías Día 1 con 0% error.
+            </p>
           </div>
-        </div>
-      ) : null}
+        ) : null}
 
-      {activeTab === "growth_ga4" ? (
-        <div className="mt-6 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
-                  Audio Foreigner — Brand Identity, Motion & Growth Analytics
-                </p>
-                <h3 className="mt-1 text-xl font-black text-slate-900">Esquema de eventos GA4 + Clarity hacia BigQuery</h3>
-              </div>
-              <a
-                href={AUDIO_FOREIGNER_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 transition hover:border-blue-300 hover:text-blue-700"
-              >
-                audioforeigner.com
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
+        {/* TAB 4: Audio Foreigner GA4 + BigQuery */}
+        {activeTab === "growth_ga4" ? (
+          <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50/50 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs font-black text-slate-900">Audio Foreigner — GA4 + Microsoft Clarity → BigQuery</p>
+              <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800">
+                Brand + Growth
+              </span>
             </div>
-            <div className="mt-5 h-72">
+            <div className="mt-3 h-52 rounded-xl border border-slate-200 bg-white p-2">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={GROWTH_CHANNEL_DATA} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
+                <BarChart data={GROWTH_CHANNEL_DATA} margin={{ top: 10, right: 12, left: -10, bottom: 5 }}>
                   <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" />
-                  <XAxis dataKey="canal" tick={{ fill: "#475569", fontSize: 12 }} />
-                  <YAxis tick={{ fill: "#475569", fontSize: 12 }} />
-                  <Tooltip contentStyle={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 12 }} />
-                  <Bar dataKey="sesiones" name="Sesiones (muestra arquitectura)" fill="#2563eb" radius={[8, 8, 0, 0]} />
+                  <XAxis dataKey="canal" tick={{ fill: "#475569", fontSize: 10 }} />
+                  <YAxis tick={{ fill: "#475569", fontSize: 10 }} />
+                  <Tooltip contentStyle={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 10, fontSize: 11 }} />
+                  <Bar dataKey="sesiones" name="Sesiones" fill="#2563eb" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
+            <p className="mt-2.5 text-xs text-slate-600">
+              Identidad visual, Motion + SFX y captura conductual en BigQuery/Looker Studio para optimizar conversión y alcance.
+            </p>
           </div>
+        ) : null}
+      </div>
 
-          <div className="space-y-3 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-            <p className="text-xs font-bold uppercase tracking-wider text-blue-600">Flujo creativo & datos en producción</p>
-            <h3 className="text-xl font-black text-slate-900">Identidad visual lista para Machine Learning</h3>
-            {[
-              [
-                "01. Identidad & Motion + SFX",
-                "Ecosistema Visual de Marca",
-                "Dirección de arte, cartelería tipográfica y piezas audiovisuales con diseño sonoro para eventos y campañas."
-              ],
-              [
-                "02. Captura & Modelado SQL",
-                "GA4 + Microsoft Clarity + BigQuery",
-                "Eventos de sesión, retención, mapas de calor y tablas normalizadas para modelos de propensión y segmentación."
-              ],
-              [
-                "03. Visualización & Deploy",
-                "Looker Studio + Vercel + Cloudflare",
-                "Monitoreo ejecutivo de tráfico, atribución y conversión en tiempo real sobre audioforeigner.com."
-              ]
-            ].map(([step, title, desc]) => (
-              <div key={step} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                <span className="text-[11px] font-black uppercase text-blue-600">{step}</span>
-                <p className="mt-1 text-sm font-bold text-slate-900">{title}</p>
-                <p className="mt-1 text-xs leading-5 text-slate-600">{desc}</p>
-              </div>
-            ))}
-          </div>
+      {/* Compact WC2026 Live Modules Strip */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+        <span className="text-[11px] font-bold text-slate-500">Explorar plataforma WC2026:</span>
+        <div className="flex flex-wrap gap-1.5">
+          {QUICK_WC_LINKS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-800 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
+              >
+                <Icon className="h-3 w-3 text-blue-600" />
+                {item.label}
+                <ArrowRight className="h-2.5 w-2.5 text-slate-400" />
+              </Link>
+            );
+          })}
         </div>
-      ) : null}
+      </div>
     </section>
   );
 }

@@ -292,83 +292,83 @@ export function ThreeDataManifold() {
   const info = MODE_INFO[mode];
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_24px_60px_rgba(15,23,42,0.08)]">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+    <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-4 shadow-[0_20px_50px_rgba(15,23,42,0.07)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-wider text-blue-600">Three.js WebGL Manifold</p>
-          <h3 className="mt-0.5 text-base font-black text-slate-900">{info.title}</h3>
+          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-600">Three.js WebGL Manifold</p>
+          <h3 className="mt-0.5 text-sm font-black text-slate-900 sm:text-base">{info.title}</h3>
         </div>
-        <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[11px] font-bold text-blue-700">
+        <span className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[10px] font-bold text-blue-700">
           {info.badge}
         </span>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap gap-1.5">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap gap-1">
           {(
             [
-              ["kmeans", "Clusters K-Means"],
+              ["kmeans", "K-Means"],
               ["softmax", "Softmax v4.1"],
               ["montecarlo", "Monte Carlo"]
             ] as const
           ).map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => {
-                  playManifoldMode(key);
-                  setMode(key);
-                }}
-                className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
-                  mode === key
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-300 hover:text-slate-900"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-1.5">
             <button
+              key={key}
               type="button"
               onClick={() => {
-                playClick();
-                setPaused((prev) => !prev);
+                playManifoldMode(key);
+                setMode(key);
               }}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:border-blue-300"
-              aria-label={paused ? "Reanudar rotación 3D" : "Pausar rotación 3D"}
-              title={paused ? "Reanudar" : "Pausar"}
+              className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
+                mode === key
+                  ? "bg-blue-600 text-white shadow-sm"
+                  : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-300 hover:text-slate-900"
+              }`}
             >
-              {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+              {label}
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                playClick();
-                pointerRef.current.rotX = 0.25;
-                pointerRef.current.rotY = 0.4;
-              }}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:border-blue-300"
-              aria-label="Restablecer cámara 3D"
-              title="Restablecer vista"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-            </button>
-          </div>
+          ))}
         </div>
 
-        <div
-          ref={containerRef}
-          className="mt-3 h-[330px] w-full cursor-grab rounded-2xl border border-slate-100 bg-[radial-gradient(circle_at_50%_40%,#f8fafc_0%,#ffffff_75%)] active:cursor-grabbing sm:h-[360px]"
-          aria-label="Visualización 3D interactiva de modelos de ciencia de datos"
-        />
-
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <span>{info.caption}</span>
-          <span className="font-semibold text-blue-600">Arrastra para rotar 3D</span>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => {
+              playClick();
+              setPaused((prev) => !prev);
+            }}
+            className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition hover:border-blue-300"
+            aria-label={paused ? "Reanudar rotación 3D" : "Pausar rotación 3D"}
+            title={paused ? "Reanudar" : "Pausar"}
+          >
+            {paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              playClick();
+              pointerRef.current.rotX = 0.25;
+              pointerRef.current.rotY = 0.4;
+            }}
+            className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition hover:border-blue-300"
+            aria-label="Restablecer cámara 3D"
+            title="Restablecer vista"
+          >
+            <RotateCcw className="h-3 w-3" />
+          </button>
         </div>
+      </div>
+
+      <div
+        ref={containerRef}
+        className="mt-2.5 h-[245px] w-full cursor-grab rounded-2xl border border-slate-100 bg-[radial-gradient(circle_at_50%_40%,#f8fafc_0%,#ffffff_75%)] active:cursor-grabbing sm:h-[275px]"
+        aria-label="Visualización 3D interactiva de modelos de ciencia de datos"
+      />
+
+      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+        <span className="truncate">{info.caption}</span>
+        <span className="font-semibold text-blue-600">Arrastra para rotar 3D</span>
+      </div>
     </div>
   );
 }

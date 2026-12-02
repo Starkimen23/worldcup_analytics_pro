@@ -6,14 +6,14 @@ import { Player, type PlayerRef } from "@remotion/player";
 import { Film, Pause, Play } from "lucide-react";
 import { useSfx } from "@/lib/sfx";
 
-const CHAPTERS = [
+export const PIPELINE_CHAPTERS = [
   { label: "01. Ingesta Big Data", frame: 0, tag: "PySpark + BigQuery" },
-  { label: "02. Feature Engineering & ML", frame: 95, tag: "K-Means + XGBoost + Softmax" },
+  { label: "02. Feature Eng. & ML", frame: 95, tag: "K-Means + XGBoost + Softmax" },
   { label: "03. Validación & BI", frame: 185, tag: "Backtesting + Looker" },
   { label: "04. Producción Cloud", frame: 275, tag: "FastAPI + Next.js + R2" }
 ] as const;
 
-function CareerPipelineComposition() {
+export function CareerPipelineComposition() {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -227,7 +227,7 @@ export function DataPipelineReel() {
       </div>
 
       <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {CHAPTERS.map((ch, idx) => (
+        {PIPELINE_CHAPTERS.map((ch, idx) => (
           <button
             key={ch.label}
             type="button"

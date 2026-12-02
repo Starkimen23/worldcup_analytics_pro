@@ -11,13 +11,14 @@ def read(path: Path) -> str:
 
 def test_root_route_renders_light_portfolio_with_interactive_stack() -> None:
     page = read(REACT_SRC / "app" / "page.tsx")
+    creative = read(REACT_SRC / "components" / "portfolio" / "CreativeShowcaseBento.tsx")
     shell = read(REACT_SRC / "components" / "layout" / "AppShell.tsx")
 
     assert "ThreeDataManifold" in page
     assert "ArchitecturalGridField" in page
     assert "CreativeShowcaseBento" in page
     assert "SfxToggle" in page
-    assert "DataPipelineReel" in page
+    assert "DataPipelineReel" in creative
     assert "InteractiveWorkLab" in page
     assert "ExperienceTimeline" in page
     assert "gsap" in page
