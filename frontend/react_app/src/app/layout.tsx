@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import "@/styles/globals.css";
 import { AppShell } from "@/components/layout/AppShell";
 import { LanguageProvider } from "@/lib/i18n";
+import { SfxProvider } from "@/lib/sfx";
 
 export const metadata: Metadata = {
-  title: "Harold Castro Chavez | Data Analyst & Associate Data Scientist",
+  title: "Harold Castro Chávez | Data Analyst · Associate Data Scientist · Motion & 3D Designer",
   description:
-    "Portafolio profesional de Harold Castro Chavez: Data Science, Machine Learning (XGBoost, K-Means, Softmax, Poisson), PySpark, SQL BigQuery, Looker y sistemas analiticos en produccion.",
+    "Portafolio híbrido de Harold Castro Chávez: Ciencia de Datos, Machine Learning (XGBoost, K-Means, Softmax, Poisson), BigQuery y experiencias visuales interactivas en Three.js, Remotion, Motion Design y SFX.",
   metadataBase: new URL("https://harold.draftanalytica.com")
 };
 
@@ -29,7 +30,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="bg-white text-slate-900 antialiased">
         <LanguageProvider>
-          <AppShell>{children}</AppShell>
+          <SfxProvider>
+            <AppShell>{children}</AppShell>
+          </SfxProvider>
         </LanguageProvider>
       </body>
     </html>

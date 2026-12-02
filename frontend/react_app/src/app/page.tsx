@@ -10,6 +10,7 @@ import {
   BarChart3,
   BookOpen,
   FileText,
+  Film,
   ListOrdered,
   Play,
   Sparkles,
@@ -20,19 +21,22 @@ import { AccessibilityControls } from "@/components/layout/AccessibilityControls
 import { LanguageToggle } from "@/components/layout/LanguageToggle";
 import { ThreeDataManifold } from "@/components/portfolio/ThreeDataManifold";
 import { DataPipelineReel } from "@/components/portfolio/DataPipelineReel";
+import { CreativeShowcaseBento } from "@/components/portfolio/CreativeShowcaseBento";
 import { InteractiveWorkLab } from "@/components/portfolio/InteractiveWorkLab";
 import { ExperienceTimeline } from "@/components/portfolio/ExperienceTimeline";
-import { AntigravityCursorField } from "@/components/portfolio/AntigravityCursorField";
+import { ArchitecturalGridField } from "@/components/portfolio/ArchitecturalGridField";
 import {
   AUTHOR_NAME,
   AUTHOR_ROLE,
   AUTHOR_STACK_LINE,
+  AUTHOR_TECH_STACK,
   GITHUB_URL,
   LINKEDIN_URL,
   MISSION_STATEMENT,
   PORTFOLIO_URL
 } from "@/lib/brand";
 import { HERO_METRICS } from "@/lib/portfolioData";
+import { SfxToggle, useSfx } from "@/lib/sfx";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -46,21 +50,21 @@ const LIVE_LAB_CARDS = [
   },
   {
     title: "Match Intelligence Center",
-    description: "Prediccion 1X2 con v4_1_weighted_softmax_elo_form, goles esperados P3H, radar comparativo y heatmap.",
+    description: "Predicción 1X2 con v4_1_weighted_softmax_elo_form, goles esperados P3H, radar comparativo y heatmap.",
     href: "/match-center",
     icon: Swords,
     tags: ["Softmax v4.1", "Poisson P3H", "Radar"]
   },
   {
     title: "Simulador Mundial 48 Equipos",
-    description: "Motor rapido analitico + Monte Carlo sobre grupos oficiales A-L, mejores terceros y bracket completo.",
+    description: "Motor rápido analítico + Monte Carlo sobre grupos oficiales A-L, mejores terceros y bracket completo.",
     href: "/simulator",
     icon: Trophy,
     tags: ["Monte Carlo", "10k+ corridas", "Bracket"]
   },
   {
-    title: "Metodologia & Model Card",
-    description: "Documentacion tecnica end-to-end de features as-of, validacion temporal leakage-free y calibracion.",
+    title: "Metodología & Model Card",
+    description: "Documentación técnica end-to-end de features as-of, validación temporal leakage-free y calibración.",
     href: "/methodology",
     icon: BookOpen,
     tags: ["Whitepaper", "Leakage-free", "MLOps"]
@@ -68,15 +72,16 @@ const LIVE_LAB_CARDS = [
 ];
 
 export default function HomePage() {
+  const { playClick } = useSfx();
   const rootRef = useRef<HTMLDivElement | null>(null);
   const progressRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from(".gsap-hero", {
-        y: 26,
+        y: 24,
         opacity: 0,
-        duration: 0.75,
+        duration: 0.72,
         stagger: 0.08,
         ease: "power3.out"
       });
@@ -96,9 +101,9 @@ export default function HomePage() {
 
       gsap.utils.toArray<HTMLElement>(".gsap-reveal").forEach((el) => {
         gsap.from(el, {
-          y: 28,
+          y: 24,
           opacity: 0,
-          duration: 0.7,
+          duration: 0.68,
           ease: "power2.out",
           scrollTrigger: {
             trigger: el,
@@ -114,7 +119,7 @@ export default function HomePage() {
 
   return (
     <div ref={rootRef} className="relative min-h-screen bg-white text-slate-900">
-      <AntigravityCursorField />
+      <ArchitecturalGridField />
       <div
         ref={progressRef}
         className="fixed inset-x-0 top-0 z-[60] h-1 origin-left scale-x-0 bg-gradient-to-r from-blue-600 via-sky-500 to-emerald-500"
@@ -123,7 +128,7 @@ export default function HomePage() {
       <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/85 px-5 py-3.5 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-blue-600 text-xs font-black text-white shadow-sm">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-slate-900 text-xs font-black text-white shadow-sm">
               HC
             </span>
             <div className="min-w-0">
@@ -132,7 +137,10 @@ export default function HomePage() {
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Navegacion del portafolio">
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Navegación del portafolio">
+            <a href="#showcase-creativo" className="rounded-xl px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
+              Showcase Creativo
+            </a>
             <a href="#reel-interactivo" className="rounded-xl px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
               Pipeline Video
             </a>
@@ -148,6 +156,7 @@ export default function HomePage() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <SfxToggle />
             <div className="hidden sm:block">
               <AccessibilityControls compact />
             </div>
@@ -181,8 +190,8 @@ export default function HomePage() {
         </div>
       </header>
 
-      <section className="relative z-10 overflow-hidden border-b border-slate-200/80 bg-[radial-gradient(circle_at_14%_18%,rgba(37,99,235,0.06),transparent_42%),radial-gradient(circle_at_88%_12%,rgba(14,165,233,0.06),transparent_38%)]">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:py-20">
+      <section className="relative z-10 overflow-hidden border-b border-slate-200/80">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 lg:grid-cols-[0.98fr_1.02fr] lg:items-center lg:py-20">
           <div>
             <div className="gsap-hero flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
@@ -190,41 +199,53 @@ export default function HomePage() {
                 {AUTHOR_ROLE}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
-                Ciudad de Mexico · Disponible
+                Ciudad de México · Disponible
               </span>
             </div>
 
-            <h1 className="gsap-hero mt-5 text-4xl font-black tracking-tight text-slate-900 sm:text-6xl">
+            <h1 className="editorial-display gsap-hero mt-5 text-4xl font-black tracking-tight text-slate-900 sm:text-6xl">
               {AUTHOR_NAME}
             </h1>
-            <p className="gsap-hero mt-3 text-lg font-bold text-blue-700 sm:text-xl">
+            <p className="gsap-hero mt-3 text-lg font-extrabold tracking-tight text-blue-700 sm:text-2xl">
               {AUTHOR_STACK_LINE}
             </p>
-            <p className="gsap-hero mt-4 max-w-2xl text-base leading-7 text-slate-600">
+            <p className="gsap-hero mt-3 max-w-2xl text-base leading-7 text-slate-600">
               {MISSION_STATEMENT}
             </p>
+            <p className="gsap-hero mt-2.5 data-mono text-xs font-semibold text-slate-500">
+              {AUTHOR_TECH_STACK}
+            </p>
 
-            <div className="gsap-hero mt-7 flex flex-wrap gap-3">
+            <div className="gsap-hero mt-7 flex flex-wrap gap-2.5">
               <a
                 href="#lab-modelos"
+                onClick={playClick}
                 className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-[0_14px_30px_rgba(37,99,235,0.22)] transition hover:-translate-y-0.5 hover:bg-blue-700"
               >
                 <Play className="h-4 w-4" />
-                Explorar Modelos & Graficos
+                Explorar Modelos & Gráficos
+              </a>
+              <a
+                href="#showcase-creativo"
+                onClick={playClick}
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-900 bg-slate-900 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-slate-800"
+              >
+                <Film className="h-4 w-4 text-sky-400" />
+                Portafolio Creativo / Showreel
               </a>
               <Link
-                href="/dashboard"
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-700"
-              >
-                Abrir App WC2026 en Vivo
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
                 href="/cv"
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-5 py-3 text-sm font-bold text-slate-800 transition hover:border-blue-300"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold text-slate-800 transition hover:border-blue-300"
               >
                 <FileText className="h-4 w-4 text-blue-600" />
-                Curriculum / PDF
+                Currículum / PDF
+              </Link>
+              <Link
+                href="/dashboard"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-700"
+              >
+                App WC2026 en Vivo
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
 
@@ -235,20 +256,24 @@ export default function HomePage() {
                   className="rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-sm transition hover:border-blue-200"
                 >
                   <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{metric.label}</p>
-                  <p className="mt-1 data-mono text-2xl font-black text-slate-900">{metric.value}</p>
+                  <p className="mt-1 data-mono tabular-nums text-2xl font-black text-slate-900">{metric.value}</p>
                   <p className="mt-0.5 text-xs text-slate-600">{metric.detail}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="gsap-hero">
+          <div id="hero-manifold" className="gsap-hero">
             <ThreeDataManifold />
           </div>
         </div>
       </section>
 
-      <section id="reel-interactivo" className="gsap-reveal relative z-10 mx-auto max-w-7xl px-5 pt-16">
+      <div className="gsap-reveal relative z-10">
+        <CreativeShowcaseBento />
+      </div>
+
+      <section id="reel-interactivo" className="gsap-reveal relative z-10 mx-auto max-w-7xl px-5 pt-4">
         <DataPipelineReel />
       </section>
 
@@ -261,14 +286,14 @@ export default function HomePage() {
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-700">
-                Producto Completo Abierto al Publico
+                Producto Completo Abierto al Público
               </span>
-              <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 md:text-5xl">
+              <h2 className="editorial-display mt-3 text-3xl font-black tracking-tight text-slate-900 md:text-5xl">
                 Caso insignia en vivo: WC2026 Analytics Lab.
               </h2>
             </div>
             <p className="max-w-xl text-sm leading-7 text-slate-600">
-              Todos los modulos interactivos de mi plataforma predictiva ahora estan abiertos sin registro ni paywall para que evalues el codigo y los modelos en accion.
+              Todos los módulos interactivos de mi plataforma predictiva ahora están abiertos sin registro ni paywall para que evalúes el código y los modelos en acción.
             </p>
           </div>
 

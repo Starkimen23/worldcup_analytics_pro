@@ -3,14 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { Pause, Play, RotateCcw } from "lucide-react";
+import { useSfx } from "@/lib/sfx";
 
 type ManifoldMode = "kmeans" | "softmax" | "montecarlo";
 
 const MODE_INFO: Record<ManifoldMode, { title: string; badge: string; caption: string }> = {
   kmeans: {
-    title: "Segmentacion K-Means (100M+ TPV/dia)",
+    title: "Segmentación K-Means (100M+ TPV/día)",
     badge: "4 Clusters",
-    caption: "Proyeccion 3D de centroides de ticket, recurrencia y riesgo transaccional."
+    caption: "Proyección 3D de centroides de ticket, recurrencia y riesgo transaccional."
   },
   softmax: {
     title: "Espacio Latente Softmax v4.1 + Elo",
@@ -20,15 +21,18 @@ const MODE_INFO: Record<ManifoldMode, { title: string; badge: string; caption: s
   montecarlo: {
     title: "Trayectorias Monte Carlo (48 Selecciones)",
     badge: "10k+ Corridas",
-    caption: "Distribucion estocastica de cruces desde fase de grupos hasta la final."
+    caption: "Distribución estocástica de cruces desde fase de grupos hasta la final."
   }
 };
 
 export function ThreeDataManifold() {
+  const { playManifoldMode, playManifoldDrag, playClick } = useSfx();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const modeRef = useRef<ManifoldMode>("kmeans");
   const pausedRef = useRef(false);
   const pointerRef = useRef({ x: 0, y: 0, dragging: false, rotX: 0.25, rotY: 0.4 });
+  const dragSfxRef = useRef(playManifoldDrag);
+  dragSfxRef.current = playManifoldDrag;
 
   const [mode, setMode] = useState<ManifoldMode>("kmeans");
   const [paused, setPaused] = useState(false);
@@ -212,6 +216,9 @@ export function ThreeDataManifold() {
         pointerRef.current.rotX = Math.max(-1.1, Math.min(1.1, pointerRef.current.rotX + dy * 0.008));
         pointerRef.current.x = e.clientX;
         pointerRef.current.y = e.clientY;
+        if (Math.hypot(dx, dy) > 2) {
+          dragSfxRef.current();
+        }
       } else {
         pointerRef.current.rotX += (0.25 + ny - pointerRef.current.rotX) * 0.04;
       }
@@ -305,56 +312,63 @@ export function ThreeDataManifold() {
               ["montecarlo", "Monte Carlo"]
             ] as const
           ).map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => {
+                  playManifoldMode(key);
+                  setMode(key);
+                }}
+                className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+                  mode === key
+                    ? "bg-blue-600 text-white shadow-sm"
+                    : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-300 hover:text-slate-900"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-1.5">
             <button
-              key={key}
               type="button"
-              onClick={() => setMode(key)}
-              className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
-                mode === key
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-300 hover:text-slate-900"
-              }`}
+              onClick={() => {
+                playClick();
+                setPaused((prev) => !prev);
+              }}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:border-blue-300"
+              aria-label={paused ? "Reanudar rotación 3D" : "Pausar rotación 3D"}
+              title={paused ? "Reanudar" : "Pausar"}
             >
-              {label}
+              {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
             </button>
-          ))}
+            <button
+              type="button"
+              onClick={() => {
+                playClick();
+                pointerRef.current.rotX = 0.25;
+                pointerRef.current.rotY = 0.4;
+              }}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:border-blue-300"
+              aria-label="Restablecer cámara 3D"
+              title="Restablecer vista"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+            </button>
+          </div>
         </div>
 
-        <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => setPaused((prev) => !prev)}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:border-blue-300"
-            aria-label={paused ? "Reanudar rotacion 3D" : "Pausar rotacion 3D"}
-            title={paused ? "Reanudar" : "Pausar"}
-          >
-            {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              pointerRef.current.rotX = 0.25;
-              pointerRef.current.rotY = 0.4;
-            }}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:border-blue-300"
-            aria-label="Restablecer camara 3D"
-            title="Restablecer vista"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-          </button>
+        <div
+          ref={containerRef}
+          className="mt-3 h-[330px] w-full cursor-grab rounded-2xl border border-slate-100 bg-[radial-gradient(circle_at_50%_40%,#f8fafc_0%,#ffffff_75%)] active:cursor-grabbing sm:h-[360px]"
+          aria-label="Visualización 3D interactiva de modelos de ciencia de datos"
+        />
+
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <span>{info.caption}</span>
+          <span className="font-semibold text-blue-600">Arrastra para rotar 3D</span>
         </div>
-      </div>
-
-      <div
-        ref={containerRef}
-        className="mt-3 h-[330px] w-full cursor-grab rounded-2xl border border-slate-100 bg-[radial-gradient(circle_at_50%_40%,#f8fafc_0%,#ffffff_75%)] active:cursor-grabbing sm:h-[360px]"
-        aria-label="Visualizacion 3D interactiva de modelos de ciencia de datos"
-      />
-
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-        <span>{info.caption}</span>
-        <span className="font-semibold text-blue-600">Arrastra para rotar 3D</span>
-      </div>
     </div>
   );
 }

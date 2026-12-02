@@ -20,7 +20,7 @@ export function BrandWatermark({
   if (variant === "footer") {
     return (
       <div className={clsx("rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs text-slate-600 shadow-sm", className)}>
-        {BRAND_SIGNATURE}. Caso de estudio interactivo en Ciencia de Datos desplegado en harold.draftanalytica.com.
+        {BRAND_SIGNATURE}. Caso de estudio interactivo en Ciencia de Datos y Diseño Visual desplegado en harold.draftanalytica.com.
       </div>
     );
   }

@@ -14,7 +14,9 @@ def test_root_route_renders_light_portfolio_with_interactive_stack() -> None:
     shell = read(REACT_SRC / "components" / "layout" / "AppShell.tsx")
 
     assert "ThreeDataManifold" in page
-    assert "AntigravityCursorField" in page
+    assert "ArchitecturalGridField" in page
+    assert "CreativeShowcaseBento" in page
+    assert "SfxToggle" in page
     assert "DataPipelineReel" in page
     assert "InteractiveWorkLab" in page
     assert "ExperienceTimeline" in page

@@ -2,8 +2,21 @@
 
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Printer } from "lucide-react";
-import { AUTHOR_NAME, AUTHOR_ROLE, AUTHOR_STACK_LINE, GITHUB_URL, LINKEDIN_URL, PORTFOLIO_URL } from "@/lib/brand";
-import { COMPLEMENTARY_EXPERIENCE, EDUCATION_AND_CERTS, EXPERIENCE_CASES, SKILL_GROUPS } from "@/lib/portfolioData";
+import {
+  AUTHOR_NAME,
+  AUTHOR_ROLE,
+  AUTHOR_TECH_STACK,
+  GITHUB_URL,
+  LINKEDIN_URL,
+  PORTFOLIO_URL
+} from "@/lib/brand";
+import {
+  COMPLEMENTARY_EXPERIENCE,
+  EDUCATION_AND_CERTS,
+  EXPERIENCE_CASES,
+  SKILL_GROUPS,
+  TIMELINE_CLARITY_SUMMARY
+} from "@/lib/portfolioData";
 
 export default function CurriculumPage() {
   return (
@@ -49,12 +62,12 @@ export default function CurriculumPage() {
 
       <article className="mx-auto max-w-4xl rounded-3xl border border-slate-200 bg-white p-8 shadow-sm sm:p-12">
         <header className="border-b border-slate-200 pb-6 text-center">
-          <h1 className="text-3xl font-black uppercase tracking-tight text-slate-900">{AUTHOR_NAME}</h1>
-          <p className="mt-1.5 text-base font-bold text-blue-700">
-            {AUTHOR_ROLE} | {AUTHOR_STACK_LINE}
-          </p>
+          <h1 className="editorial-display text-3xl font-black uppercase tracking-tight text-slate-900">{AUTHOR_NAME}</h1>
+          <p className="mt-1.5 text-sm font-bold text-blue-700 sm:text-base">{AUTHOR_ROLE}</p>
+          <p className="mt-1 data-mono text-[11px] font-semibold text-slate-600">{AUTHOR_TECH_STACK}</p>
           <p className="mt-2 text-xs font-medium text-slate-600">
-            Ciudad de Mexico, Mexico · Portafolio: {PORTFOLIO_URL.replace("https://", "")} · LinkedIn: linkedin.com/in/haroldcc · GitHub: github.com/Starkimen23
+            Ciudad de México, México · +52 56 1004 6428 · haroldcastro2301@hotmail.com · Portafolio:{" "}
+            {PORTFOLIO_URL.replace("https://", "")} · LinkedIn: linkedin.com/in/haroldcc · GitHub: github.com/Starkimen23
           </p>
         </header>
 
@@ -63,20 +76,22 @@ export default function CurriculumPage() {
             Perfil Profesional
           </h2>
           <p className="mt-3 text-sm leading-6 text-slate-700">
-            Data Analyst y Associate Data Scientist con mas de 3.5 anos de experiencia en analitica de datos, Business Intelligence, inteligencia artificial y desarrollo tecnologico en los sectores financiero (banca), salud, tecnologia y sector publico. Experiencia comprobada en limpieza, validacion y modelado de datos procesando mas de 100 millones de registros diarios con Python, SQL, BigQuery y PySpark, automatizacion de pipelines ETL/ELT, visualizacion de KPIs en Looker y Power BI, y desarrollo de modelos de Machine Learning (XGBoost, arboles de decision, K-Means, clasificacion de texto) y forecasting orientados a revenue, churn, cohortes y eficiencia operativa.
+            Data Analyst, Associate Data Scientist y Motion &amp; 3D Designer con más de 3.5 años de experiencia continua (Agosto 2022 – 2026) en analítica de datos, Business Intelligence, inteligencia artificial y narrativa visual en los sectores financiero (banca), salud, tecnología y sector público. Transformo millones de registros transaccionales y operativos (Python, SQL, Google BigQuery, PySpark) en modelos predictivos explicables (XGBoost, K-Means, Softmax, Poisson) y experiencias visuales de alto impacto (Looker, Three.js, Remotion, GSAP &amp; SFX) diseñadas para explicar lo complejo y mover decisiones.
           </p>
         </section>
 
         <section className="mt-7">
           <h2 className="border-b border-slate-200 pb-1.5 text-xs font-black uppercase tracking-wider text-slate-900">
-            Experiencia Profesional en Datos, BI e IA
+            Experiencia Profesional en Datos, BI e IA (Tiempo Completo)
           </h2>
           <div className="mt-4 space-y-5">
             {EXPERIENCE_CASES.filter((c) => c.id === "clivi" || c.id === "bluetab").map((exp) => (
               <div key={exp.id}>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-sm font-black text-slate-900">{exp.company}</h3>
-                  <span className="text-xs font-semibold text-slate-600">{exp.period}</span>
+                  <span className="text-xs font-semibold text-slate-600">
+                    {exp.period} · {exp.modality}
+                  </span>
                 </div>
                 <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs italic text-slate-700">
                   <span>{exp.role}</span>
@@ -94,14 +109,16 @@ export default function CurriculumPage() {
 
         <section className="mt-7">
           <h2 className="border-b border-slate-200 pb-1.5 text-xs font-black uppercase tracking-wider text-slate-900">
-            Proyectos de Analitica y Ciencia de Datos en Produccion
+            Productos, Dirección Creativa &amp; Motion Engineering en Producción
           </h2>
           <div className="mt-4 space-y-4">
             {EXPERIENCE_CASES.filter((c) => c.id === "wc2026" || c.id === "audioforeigner").map((proj) => (
               <div key={proj.id}>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-sm font-black text-slate-900">{proj.company}</h3>
-                  <span className="text-xs font-semibold text-slate-600">{proj.period}</span>
+                  <span className="text-xs font-semibold text-slate-600">
+                    {proj.period} · {proj.modality}
+                  </span>
                 </div>
                 <p className="text-xs italic text-slate-700">{proj.role}</p>
                 <ul className="mt-1.5 list-disc space-y-1 pl-5 text-xs leading-5 text-slate-700">
@@ -116,14 +133,19 @@ export default function CurriculumPage() {
 
         <section className="mt-7">
           <h2 className="border-b border-slate-200 pb-1.5 text-xs font-black uppercase tracking-wider text-slate-900">
-            Experiencia Complementaria y Automatizacion
+            Experiencia Complementaria y Asignaciones 2022–2023 (Modalidad Explícita)
           </h2>
+          <p className="mt-2 text-[11px] leading-5 text-slate-500">{TIMELINE_CLARITY_SUMMARY.explanation}</p>
           <div className="mt-3 space-y-3">
             {COMPLEMENTARY_EXPERIENCE.map((item) => (
               <div key={item.org} className="text-xs leading-5 text-slate-700">
-                <div className="flex flex-wrap justify-between font-bold text-slate-900">
-                  <span>{item.org} — {item.role}</span>
-                  <span className="font-semibold text-slate-600">{item.period}</span>
+                <div className="flex flex-wrap justify-between gap-2 font-bold text-slate-900">
+                  <span>
+                    {item.org} — {item.role}
+                  </span>
+                  <span className="font-semibold text-slate-600">
+                    {item.period} · {item.modality}
+                  </span>
                 </div>
                 <p className="mt-0.5">{item.detail}</p>
               </div>
@@ -133,7 +155,7 @@ export default function CurriculumPage() {
 
         <section className="mt-7">
           <h2 className="border-b border-slate-200 pb-1.5 text-xs font-black uppercase tracking-wider text-slate-900">
-            Habilidades Tecnicas
+            Habilidades Técnicas &amp; Creativas
           </h2>
           <div className="mt-3 space-y-2 text-xs leading-5 text-slate-700">
             {SKILL_GROUPS.map((g) => (
@@ -147,7 +169,7 @@ export default function CurriculumPage() {
 
         <section className="mt-7">
           <h2 className="border-b border-slate-200 pb-1.5 text-xs font-black uppercase tracking-wider text-slate-900">
-            Educacion, Certificaciones e Idiomas
+            Educación, Certificaciones e Idiomas
           </h2>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-xs leading-5 text-slate-700">
             {EDUCATION_AND_CERTS.map((edu) => (
@@ -156,7 +178,7 @@ export default function CurriculumPage() {
               </li>
             ))}
             <li>
-              <strong className="text-slate-900">Idiomas:</strong> Espanol (Nativo) | Ingles (Comprension escrita intermedia).
+              <strong className="text-slate-900">Idiomas:</strong> Español (Nativo) | Inglés (Comprensión escrita intermedia).
             </li>
           </ul>
         </section>

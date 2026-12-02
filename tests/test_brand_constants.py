@@ -7,7 +7,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 def test_portfolio_brand_constants_exist() -> None:
     source = (PROJECT_ROOT / "frontend" / "react_app" / "src" / "lib" / "brand.ts").read_text(encoding="utf-8")
 
-    assert 'AUTHOR_NAME = "Harold Castro Chavez"' in source
+    assert 'AUTHOR_NAME = "Harold Castro Chávez"' in source
     assert 'PORTFOLIO_URL = "https://harold.draftanalytica.com"' in source
     assert 'GITHUB_URL = "https://github.com/Starkimen23"' in source
     assert 'LINKEDIN_URL = "https://www.linkedin.com/in/haroldcc/"' in source

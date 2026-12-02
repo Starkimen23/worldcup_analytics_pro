@@ -4,12 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { Player, type PlayerRef } from "@remotion/player";
 import { Film, Pause, Play } from "lucide-react";
+import { useSfx } from "@/lib/sfx";
 
 const CHAPTERS = [
   { label: "01. Ingesta Big Data", frame: 0, tag: "PySpark + BigQuery" },
   { label: "02. Feature Engineering & ML", frame: 95, tag: "K-Means + XGBoost + Softmax" },
-  { label: "03. Validacion & BI", frame: 185, tag: "Backtesting + Looker" },
-  { label: "04. Produccion Cloud", frame: 275, tag: "FastAPI + Next.js + R2" }
+  { label: "03. Validación & BI", frame: 185, tag: "Backtesting + Looker" },
+  { label: "04. Producción Cloud", frame: 275, tag: "FastAPI + Next.js + R2" }
 ] as const;
 
 function CareerPipelineComposition() {
@@ -29,42 +30,42 @@ function CareerPipelineComposition() {
       title: "+100M Registros Transaccionales Diarios",
       subtitle: "Limpieza, calidad bancaria y tablas maestras en PySpark, Google BigQuery y SQL.",
       cards: [
-        { label: "BBVA / Bluetab", metric: "100M+ TPV/dia", desc: "Pipelines ETL/ELT en PySpark" },
+        { label: "BBVA / Bluetab", metric: "100M+ TPV/día", desc: "Pipelines ETL/ELT en PySpark" },
         { label: "Clivi BI", metric: "BigQuery SQL", desc: "Gobernanza comercial y financiera" },
-        { label: "Auditorias", metric: "Entrega Dia 1", desc: "Automatizacion mensual Python + SQL" }
+        { label: "Auditorías", metric: "Entrega Día 1", desc: "Automatización mensual Python + SQL" }
       ],
       accent: "#2563eb"
     },
     {
       kicker: "FASE 02 · MACHINE LEARNING & MODELADO",
-      title: "Modelos Predictivos & Segmentacion",
+      title: "Modelos Predictivos & Segmentación",
       subtitle: "Feature engineering orientado a riesgo, churn, forecasting y probabilidades deportivas.",
       cards: [
         { label: "Clustering & Riesgo", metric: "K-Means + XGBoost", desc: "Retail, e-commerce y PyMEs" },
-        { label: "WC2026 1X2", metric: "Softmax v4.1", desc: "Elo dinamico as-of y forma reciente" },
-        { label: "Scorelines", metric: "Poisson P3H", desc: "Lambdas estabilizadas y Monte Carlo" }
+        { label: "WC2026 1X2", metric: "Softmax v4.1", desc: "Elo dinámico as-of y forma reciente" },
+        { label: "Marcadores", metric: "Poisson P3H", desc: "Lambdas estabilizadas y Monte Carlo" }
       ],
       accent: "#0284c7"
     },
     {
-      kicker: "FASE 03 · VALIDACION TEMPORAL & BUSINESS INTELLIGENCE",
-      title: "Metricas Auditables y Dashboards Ejecutivos",
-      subtitle: "Sin fuga temporal: backtesting historico riguroso y lectura ejecutiva en Looker.",
+      kicker: "FASE 03 · VALIDACIÓN TEMPORAL & BUSINESS INTELLIGENCE",
+      title: "Métricas Auditables y Dashboards Ejecutivos",
+      subtitle: "Sin fuga temporal: backtesting histórico riguroso y lectura ejecutiva en Looker.",
       cards: [
-        { label: "Backtesting v4", metric: "49,339 partidos", desc: "Test Acc 59.99% | Log Loss 0.8747" },
-        { label: "Calibracion", metric: "ECE 0.0243", desc: "Brier Score 0.5146 leakage-free" },
-        { label: "Executive BI", metric: "Looker + Cohortes", desc: "Revenue, Churn y Due Diligence" }
+        { label: "Backtesting v4", metric: "49,339 partidos", desc: "Test Acc 59.99% · Log Loss 0.8747" },
+        { label: "Calibración", metric: "ECE 0.0243", desc: "Brier Score 0.5146 leakage-free" },
+        { label: "Executive BI", metric: "Looker + Cohortes", desc: "MRR, Churn y Due Diligence" }
       ],
       accent: "#059669"
     },
     {
-      kicker: "FASE 04 · PRODUCTO END-TO-END EN PRODUCCION",
-      title: "De Datos Crudos a APIs y Apps Interactivas",
-      subtitle: "Arquitectura cloud automatizada con GitHub Actions, Cloudflare R2, Render y Vercel.",
+      kicker: "FASE 04 · PRODUCTO END-TO-END & MOTION EN PRODUCCIÓN",
+      title: "De Datos Crudos a APIs, Three.js y Motion Design",
+      subtitle: "Arquitectura cloud automatizada con GitHub Actions, Cloudflare R2, Render y Next.js.",
       cards: [
         { label: "Serving API", metric: "FastAPI + R2", desc: "Artefactos .json.gz de baja latencia" },
-        { label: "Frontend", metric: "Next.js + TS", desc: "Visualizaciones interactivas abiertas" },
-        { label: "Growth Stack", metric: "GA4 + Clarity", desc: "Pipeline digital en audioforeigner.com" }
+        { label: "Frontend & 3D", metric: "Next.js + Three.js", desc: "Visualizaciones Data Art & Remotion" },
+        { label: "Brand & Growth", metric: "Motion + GA4", desc: "Identidad y analítica en audioforeigner.com" }
       ],
       accent: "#2563eb"
     }
@@ -105,8 +106,10 @@ function CareerPipelineComposition() {
             HC
           </div>
           <div>
-            <div style={{ fontSize: 14, fontWeight: 800, color: "#0f172a" }}>HAROLD CASTRO CHAVEZ</div>
-            <div style={{ fontSize: 13, fontWeight: 600, color: "#64748b" }}>Data Analyst & Associate Data Scientist</div>
+            <div style={{ fontSize: 14, fontWeight: 800, color: "#0f172a" }}>HAROLD CASTRO CHÁVEZ</div>
+            <div style={{ fontSize: 13, fontWeight: 600, color: "#64748b" }}>
+              Data Analyst · Associate Data Scientist · Motion & 3D Designer
+            </div>
           </div>
         </div>
         <div
@@ -159,8 +162,8 @@ function CareerPipelineComposition() {
 
       <div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, fontWeight: 700, color: "#64748b", marginBottom: 10 }}>
-          <span>PIPELINE DE EVIDENCIA TECNICA (REMOTION)</span>
-          <span>Stage {stage + 1} / 4</span>
+          <span>PIPELINE DE EVIDENCIA TÉCNICA (REMOTION)</span>
+          <span>Fase {stage + 1} / 4</span>
         </div>
         <div style={{ height: 8, borderRadius: 999, backgroundColor: "#e2e8f0", overflow: "hidden" }}>
           <div style={{ height: "100%", width: `${progressPct}%`, backgroundColor: current.accent, borderRadius: 999 }} />
@@ -171,6 +174,7 @@ function CareerPipelineComposition() {
 }
 
 export function DataPipelineReel() {
+  const { playPhaseShift, playClick } = useSfx();
   const playerRef = useRef<PlayerRef | null>(null);
   const [mounted, setMounted] = useState(false);
   const [playing, setPlaying] = useState(true);
@@ -179,13 +183,15 @@ export function DataPipelineReel() {
     setMounted(true);
   }, []);
 
-  function jumpTo(frame: number) {
+  function jumpTo(frame: number, index: number) {
+    playPhaseShift(index);
     playerRef.current?.seekTo(frame);
     playerRef.current?.play();
     setPlaying(true);
   }
 
   function togglePlayback() {
+    playClick();
     if (!playerRef.current) return;
     if (playing) {
       playerRef.current.pause();
@@ -204,9 +210,9 @@ export function DataPipelineReel() {
             <Film className="h-3.5 w-3.5" />
             Remotion Interactive Architecture Reel
           </div>
-          <h3 className="mt-2 text-2xl font-black text-slate-900">Como trabajo de punta a punta</h3>
+          <h3 className="mt-2 text-2xl font-black text-slate-900">Cómo trabajo de punta a punta</h3>
           <p className="mt-1 text-sm text-slate-600">
-            Video programatico interactivo en React + Remotion. Haz clic en cualquier etapa para saltar al detalle.
+            Video programático interactivo en React + Remotion. Haz clic en cualquier etapa para saltar al detalle.
           </p>
         </div>
 
@@ -221,11 +227,11 @@ export function DataPipelineReel() {
       </div>
 
       <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {CHAPTERS.map((ch) => (
+        {CHAPTERS.map((ch, idx) => (
           <button
             key={ch.label}
             type="button"
-            onClick={() => jumpTo(ch.frame)}
+            onClick={() => jumpTo(ch.frame, idx)}
             className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 text-left transition hover:border-blue-300 hover:bg-blue-50/60"
           >
             <p className="text-xs font-black text-slate-900">{ch.label}</p>
