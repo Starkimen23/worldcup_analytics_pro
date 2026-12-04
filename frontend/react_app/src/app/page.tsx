@@ -93,11 +93,14 @@ export default function HomePage() {
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Navegación del portafolio">
-            <a href="#work-lab" className="rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
-              Showreel &amp; Data Lab
-            </a>
             <a href="#experiencia" className="rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
-              Trayectoria &amp; Contacto
+              Trayectoria
+            </a>
+            <a href="#lab-modelos" className="rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
+              Data &amp; ML Lab
+            </a>
+            <a href="#showcase-creativo" className="rounded-xl px-3 py-1.5 text-xs font-bold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
+              Showreel &amp; 3D
             </a>
             <Link href="/dashboard" className="rounded-xl px-3 py-1.5 text-xs font-bold text-blue-700 transition hover:bg-blue-50">
               WC2026 App
@@ -109,13 +112,15 @@ export default function HomePage() {
             <div className="hidden sm:block">
               <LanguageToggle compact />
             </div>
-            <Link
-              href="/cv"
+            <a
+              href="/Harold_Castro_Chavez_CV.pdf"
+              target="_blank"
+              rel="noreferrer"
               className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 transition hover:border-blue-300 hover:text-blue-700"
             >
               <FileText className="h-3.5 w-3.5" />
-              CV
-            </Link>
+              CV / PDF
+            </a>
             <a
               href={LINKEDIN_URL}
               target="_blank"
@@ -165,28 +170,23 @@ export default function HomePage() {
 
               <div className="gsap-hero mt-5 flex flex-wrap gap-2">
                 <a
-                  href="#work-lab"
+                  href="#experiencia"
                   onClick={playClick}
                   className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-[0_10px_24px_rgba(37,99,235,0.2)] transition hover:-translate-y-0.5 hover:bg-blue-700 sm:text-sm"
                 >
                   <Play className="h-3.5 w-3.5" />
-                  Explorar Showreel &amp; Data Lab
+                  Trayectoria &amp; Data Lab
                 </a>
                 <a
-                  href="#showcase-creativo"
+                  href="/Harold_Castro_Chavez_CV.pdf"
+                  target="_blank"
+                  rel="noreferrer"
                   onClick={playClick}
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white transition hover:-translate-y-0.5 hover:bg-slate-800 sm:text-sm"
-                >
-                  <Film className="h-3.5 w-3.5 text-sky-400" />
-                  Motion / 3D
-                </a>
-                <Link
-                  href="/cv"
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-800 transition hover:border-blue-300 sm:text-sm"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-800 transition hover:border-blue-300 hover:text-blue-700 sm:text-sm"
                 >
                   <FileText className="h-3.5 w-3.5 text-blue-600" />
                   Currículum / PDF
-                </Link>
+                </a>
                 <Link
                   href="/dashboard"
                   className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-900 transition hover:border-blue-300 hover:text-blue-700 sm:text-sm"
@@ -194,6 +194,14 @@ export default function HomePage() {
                   WC2026 en Vivo
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
+                <a
+                  href="#showcase-creativo"
+                  onClick={playClick}
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white transition hover:-translate-y-0.5 hover:bg-slate-800 sm:text-sm"
+                >
+                  <Film className="h-3.5 w-3.5 text-sky-400" />
+                  Showreel 3D
+                </a>
               </div>
             </div>
 
@@ -220,18 +228,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Scroll 1: Unified Motion/3D Studio + Data Science & Data Art Lab */}
-      <section id="work-lab" className="gsap-reveal relative z-10 mx-auto max-w-7xl px-5 py-8">
-        <div className="grid gap-5 lg:grid-cols-2 lg:items-stretch">
-          <CreativeShowcaseBento />
-          <InteractiveWorkLab />
-        </div>
-      </section>
-
-      {/* Scroll 2: Executive Trajectory + Dual Stack + Direct Contact */}
+      {/* Scroll 1: Verifiable Corporate Trajectory (Clivi, Bluetab/BBVA) + Hybrid Stack */}
       <div className="gsap-reveal relative z-10">
         <ExperienceTimeline />
       </div>
+
+      {/* Scroll 2: Live Data Science, BI & ML Lab ABOVE Programmatic Showreel */}
+      <section id="work-lab" className="gsap-reveal relative z-10 mx-auto max-w-7xl space-y-6 px-5 py-8">
+        <InteractiveWorkLab />
+        <CreativeShowcaseBento />
+      </section>
 
       {/* Minimal 1-line Footer */}
       <footer className="relative z-10 border-t border-slate-200 bg-white/90 px-5 py-5 backdrop-blur-sm">
@@ -240,8 +246,11 @@ export default function HomePage() {
             {AUTHOR_NAME} · <span className="font-normal text-slate-500">{AUTHOR_ROLE}</span>
           </p>
           <div className="flex items-center gap-3 font-bold">
+            <a href="/Harold_Castro_Chavez_CV.pdf" target="_blank" rel="noreferrer" className="text-slate-700 hover:text-blue-700">
+              CV PDF (3 págs.)
+            </a>
             <Link href="/cv" className="text-slate-700 hover:text-blue-700">
-              CV Completo
+              CV Web
             </Link>
             <Link href="/dashboard" className="text-slate-700 hover:text-blue-700">
               WC2026 Lab

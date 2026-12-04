@@ -22,7 +22,7 @@ const STORAGE_KEY = "harold_portfolio_sfx_enabled";
 const SfxContext = createContext<SfxContextValue | null>(null);
 
 export function SfxProvider({ children }: { children: React.ReactNode }) {
-  const [enabled, setEnabledState] = useState<boolean>(true);
+  const [enabled, setEnabledState] = useState<boolean>(false);
   const ctxRef = useRef<AudioContext | null>(null);
   const masterOutRef = useRef<AudioNode | null>(null);
   const lastDragAtRef = useRef<number>(0);
@@ -30,8 +30,8 @@ export function SfxProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const stored = window.localStorage.getItem(STORAGE_KEY);
-      if (stored === "false") {
-        setEnabledState(false);
+      if (stored === "true") {
+        setEnabledState(true);
       }
     } catch {
       // Ignore storage errors

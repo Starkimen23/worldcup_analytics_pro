@@ -1,11 +1,11 @@
 export const AUTHOR_NAME = "Harold Castro Chávez";
-export const AUTHOR_ROLE = "Data Analyst · Associate Data Scientist · Motion & 3D Designer";
+export const AUTHOR_ROLE = "Data Analyst · Associate Data Scientist · BI & Data Storytelling";
 export const AUTHOR_STACK_LINE = "Datos con rigor estadístico. Narrativas con impacto visual.";
-export const AUTHOR_TECH_STACK = "SQL · Python · BigQuery · PySpark · Three.js · Remotion · GSAP · SFX";
+export const AUTHOR_TECH_STACK = "SQL · Python · BigQuery · PySpark · Looker · XGBoost · Three.js · Remotion";
 export const PRODUCT_NAME = "Harold Castro Chávez";
-export const COMPANY_NAME = "Data Science, BI & Motion Design Portfolio";
+export const COMPANY_NAME = "Data Science, BI & Data Storytelling Portfolio";
 export const BRAND_SIGNATURE =
-  "Harold Castro Chávez — Data Analyst · Associate Data Scientist · Motion & 3D Designer";
+  "Harold Castro Chávez — Data Analyst · Associate Data Scientist · BI & Data Storytelling";
 
 export const PORTFOLIO_URL = "https://harold.draftanalytica.com";
 export const GITHUB_URL = "https://github.com/Starkimen23";

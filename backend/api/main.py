@@ -1,6 +1,7 @@
 """FastAPI application entrypoint."""
 
 import os
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -8,7 +9,20 @@ from fastapi.middleware.cors import CORSMiddleware
 from backend.api.routes import billing, data, email, health, predictions, rankings, reports, simulations, system, world_cup_2026
 from backend.auth import routes as auth_routes
 from backend.feedback import routes as feedback_routes
+from backend.services.v4_prediction_service import _load_v4_lite_state
 from src.config import APP_VERSION, PROJECT_NAME
+from src.lite_model import load_lite_model_payload
+
+
+@asynccontextmanager
+async def _lifespan(_app: FastAPI):
+    # Pre-warm the ~80 KB lite model snapshot on boot (<2 ms) so inference is active immediately.
+    try:
+        load_lite_model_payload()
+        _load_v4_lite_state()
+    except Exception:
+        pass
+    yield
 
 
 def _cors_allowed_origins() -> list[str]:
@@ -31,6 +45,7 @@ app = FastAPI(
         "Public analytics API powering Harold Castro Chavez's Data Science portfolio "
         "and the WC2026 v4.1/P2F match probabilities, P3H scorelines, and Monte Carlo simulations."
     ),
+    lifespan=_lifespan,
 )
 
 app.add_middleware(

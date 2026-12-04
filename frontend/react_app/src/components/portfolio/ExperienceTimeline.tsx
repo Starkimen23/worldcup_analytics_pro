@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, Briefcase, FileText, GraduationCap, Mail } from "lucide-react";
 import { GITHUB_URL, LINKEDIN_URL } from "@/lib/brand";
@@ -33,15 +32,17 @@ export function ExperienceTimeline() {
                     Impacto Comprobado (Detalle completo en CV)
                   </h2>
                 </div>
-                <Link
-                  href="/cv"
+                <a
+                  href="/Harold_Castro_Chavez_CV.pdf"
+                  target="_blank"
+                  rel="noreferrer"
                   onClick={playClick}
                   className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-blue-700"
                 >
                   <FileText className="h-3.5 w-3.5" />
                   Abrir CV / PDF
                   <ArrowRight className="h-3 w-3" />
-                </Link>
+                </a>
               </div>
 
               {/* 4 Core Cases as Compact Interactive Pills */}
@@ -110,7 +111,7 @@ export function ExperienceTimeline() {
               <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600">
                 <GraduationCap className="h-3.5 w-3.5 shrink-0 text-blue-600" />
                 <span>
-                  <strong className="text-slate-800">UNAM:</strong> Diplomado Ciencia de Datos (concluido) · MAC 5.º sem. (transición a industria) · SAFe 6 · PySpark · AWS.
+                  <strong className="text-slate-800">UNAM:</strong> Diplomado Ciencia de Datos (concluido) · MAC 4.º sem. (2020–2022 · transición a industria) · SAFe 6 · PySpark · AWS.
                 </span>
               </div>
             </div>
@@ -183,14 +184,16 @@ export function ExperienceTimeline() {
                   <Mail className="h-3.5 w-3.5" />
                   Contactar ahora
                 </a>
-                <Link
-                  href="/cv"
+                <a
+                  href="/Harold_Castro_Chavez_CV.pdf"
+                  target="_blank"
+                  rel="noreferrer"
                   onClick={playClick}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-bold text-white transition hover:border-sky-400"
                 >
                   <FileText className="h-3.5 w-3.5 text-sky-400" />
                   CV / PDF
-                </Link>
+                </a>
                 <a
                   href={LINKEDIN_URL}
                   target="_blank"

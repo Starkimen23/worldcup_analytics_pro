@@ -44,12 +44,17 @@ import {
   CLIVI_REVENUE_FORECAST,
   WC2026_BENCHMARK_MODELS
 } from "@/lib/portfolioData";
-import { predictMatch, type MatchPrediction } from "@/lib/api";
+import { LITE_SELECTABLE_TEAMS, predictMatchLite } from "@/lib/wc2026LiteModel";
 import { useSfx } from "@/lib/sfx";
 
 type LabTab = "ml_wc2026" | "bbva_spark" | "clivi_bi" | "growth_ga4";
 
-const SAMPLE_TEAMS = ["Argentina", "France", "Spain", "Brazil", "Mexico", "Germany", "England", "Colombia"];
+const DEFAULT_THEME = {
+  primary: "#2563eb",
+  softBg: "from-blue-50/85",
+  border: "border-blue-300",
+  badge: "bg-blue-100 text-blue-800"
+};
 
 const TEAM_THEMES: Record<string, { primary: string; softBg: string; border: string; badge: string }> = {
   Argentina: { primary: "#0284c7", softBg: "from-sky-50/85", border: "border-sky-300", badge: "bg-sky-100 text-sky-800" },
@@ -60,17 +65,6 @@ const TEAM_THEMES: Record<string, { primary: string; softBg: string; border: str
   Germany: { primary: "#0f172a", softBg: "from-slate-100/85", border: "border-slate-300", badge: "bg-slate-200 text-slate-900" },
   England: { primary: "#2563eb", softBg: "from-indigo-50/80", border: "border-indigo-300", badge: "bg-indigo-100 text-indigo-800" },
   Colombia: { primary: "#d97706", softBg: "from-yellow-50/85", border: "border-yellow-300", badge: "bg-yellow-100 text-yellow-900" }
-};
-
-const TEAM_BASE_RATINGS: Record<string, { defense: number; elo: number; form: number }> = {
-  Argentina: { defense: 86, elo: 94, form: 90 },
-  France: { defense: 84, elo: 93, form: 86 },
-  Spain: { defense: 85, elo: 92, form: 91 },
-  Brazil: { defense: 80, elo: 88, form: 79 },
-  Mexico: { defense: 74, elo: 77, form: 76 },
-  Germany: { defense: 81, elo: 89, form: 84 },
-  England: { defense: 83, elo: 90, form: 85 },
-  Colombia: { defense: 79, elo: 84, form: 87 }
 };
 
 const GROWTH_CHANNEL_DATA = [
@@ -92,11 +86,10 @@ export function InteractiveWorkLab() {
   const [activeTab, setActiveTab] = useState<LabTab>("ml_wc2026");
   const [cliviMode, setCliviMode] = useState<"cohorts" | "forecast">("forecast");
 
-  // Live WC2026 model demo state
+  // Instant in-browser WC2026 Lite model state (always active, <1ms inference)
   const [teamA, setTeamA] = useState("France");
   const [teamB, setTeamB] = useState("Mexico");
-  const [liveResult, setLiveResult] = useState<MatchPrediction | null>(null);
-  const [liveLoading, setLiveLoading] = useState(false);
+  const [liveResult, setLiveResult] = useState(() => predictMatchLite("France", "Mexico"));
   const [liveNote, setLiveNote] = useState<string | null>(null);
   const [simPulseKey, setSimPulseKey] = useState(0);
   const dataArtCardRef = useRef<HTMLDivElement | null>(null);
@@ -111,50 +104,43 @@ export function InteractiveWorkLab() {
     );
   }
 
-  async function runLivePrediction() {
-    if (teamA === teamB) {
+  function runLitePrediction(nextA: string, nextB: string, withSfx = true) {
+    if (nextA === nextB) {
       setLiveNote("Selecciona dos selecciones distintas.");
       return;
     }
-    playSimulatePulse();
-    setLiveLoading(true);
     setLiveNote(null);
-    try {
-      const result = await predictMatch({ team_a: teamA, team_b: teamB });
-      setLiveResult(result);
+    if (withSfx) playSimulatePulse();
+    const result = predictMatchLite(nextA, nextB);
+    setLiveResult(result);
+    if (withSfx) {
       const pA = result.prob_team_a_win || 0;
       const pD = result.prob_draw || 0;
       const pB = result.prob_team_b_win || 0;
       const fav = pA >= pB && pA >= pD ? "teamA" : pB >= pA && pB >= pD ? "teamB" : "draw";
       playSimulateResolve(fav);
-      animateDataArtCard();
-    } catch {
-      setLiveNote("API en reposo; vista calibrada local activa. Módulos completos en /match-center.");
-      playSimulateResolve("teamA");
-      animateDataArtCard();
-    } finally {
-      setLiveLoading(false);
     }
+    animateDataArtCard();
   }
 
-  const probA = liveResult ? Math.round((liveResult.prob_team_a_win || 0) * 100) : 49;
-  const probDraw = liveResult ? Math.round((liveResult.prob_draw || 0) * 100) : 27;
-  const probB = liveResult ? Math.round((liveResult.prob_team_b_win || 0) * 100) : 24;
+  const probA = Math.round((liveResult.prob_team_a_win || 0) * 100);
+  const probDraw = Math.round((liveResult.prob_draw || 0) * 100);
+  const probB = Math.round((liveResult.prob_team_b_win || 0) * 100);
 
-  const xgA = liveResult ? Number(liveResult.expected_goals_team_a ?? 1.68) : 1.68;
-  const xgB = liveResult ? Number(liveResult.expected_goals_team_b ?? 0.96) : 0.96;
+  const xgA = Number(liveResult.expected_goals_team_a ?? 1.68);
+  const xgB = Number(liveResult.expected_goals_team_b ?? 0.96);
 
   const favoredSide: "teamA" | "draw" | "teamB" =
     probA >= probB && probA >= probDraw ? "teamA" : probB >= probA && probB >= probDraw ? "teamB" : "draw";
 
   const activeTheme =
     favoredSide === "teamA"
-      ? TEAM_THEMES[teamA] || TEAM_THEMES.France
+      ? TEAM_THEMES[teamA] || DEFAULT_THEME
       : favoredSide === "teamB"
         ? TEAM_THEMES[teamB] || TEAM_THEMES.Mexico
         : { primary: "#059669", softBg: "from-emerald-50/85", border: "border-emerald-300", badge: "bg-emerald-100 text-emerald-800" };
 
-  const teamAColor = (TEAM_THEMES[teamA] || TEAM_THEMES.France).primary;
+  const teamAColor = (TEAM_THEMES[teamA] || DEFAULT_THEME).primary;
   const teamBColor =
     (TEAM_THEMES[teamB] || TEAM_THEMES.Mexico).primary === teamAColor
       ? "#d97706"
@@ -164,17 +150,14 @@ export function InteractiveWorkLab() {
     favoredSide === "teamA" ? `Favorito: ${teamA}` : favoredSide === "teamB" ? `Favorito: ${teamB}` : "Empate probable";
 
   const radarComparisonData = useMemo(() => {
-    const baseA = TEAM_BASE_RATINGS[teamA] || { defense: 78, elo: 84, form: 82 };
-    const baseB = TEAM_BASE_RATINGS[teamB] || { defense: 76, elo: 80, form: 78 };
-
     return [
-      { metric: "Ataque xG", teamA: Math.min(98, Math.round(xgA * 38 + 20)), teamB: Math.min(98, Math.round(xgB * 38 + 20)) },
+      { metric: "Ataque xG", teamA: Math.min(98, Math.round(xgA * 34 + 18)), teamB: Math.min(98, Math.round(xgB * 34 + 18)) },
       { metric: "Prob. 1X2", teamA: Math.min(98, Math.max(15, probA + 18)), teamB: Math.min(98, Math.max(15, probB + 18)) },
-      { metric: "Elo", teamA: baseA.elo, teamB: baseB.elo },
-      { metric: "Forma", teamA: baseA.form, teamB: baseB.form },
-      { metric: "Defensa", teamA: baseA.defense, teamB: baseB.defense }
+      { metric: "Elo", teamA: liveResult.elo_score_a, teamB: liveResult.elo_score_b },
+      { metric: "Forma 10J", teamA: liveResult.form_score_a, teamB: liveResult.form_score_b },
+      { metric: "Defensa", teamA: liveResult.defense_score_a, teamB: liveResult.defense_score_b }
     ];
-  }, [teamA, teamB, xgA, xgB, probA, probB]);
+  }, [xgA, xgB, probA, probB, liveResult]);
 
   return (
     <section
@@ -233,7 +216,7 @@ export function InteractiveWorkLab() {
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: activeTheme.primary }}>
-                FastAPI Softmax v4.1 · 59.99% Acc (49k+ partidos)
+                Softmax v4.1 Lite (82 KB) · 59.99% Acc (49k+ partidos)
               </span>
               <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold transition-colors duration-500 ${activeTheme.badge}`}>
                 {favoriteLabel}
@@ -246,12 +229,14 @@ export function InteractiveWorkLab() {
                 <select
                   value={teamA}
                   onChange={(e) => {
+                    const nextA = e.target.value;
                     playTabSwitch();
-                    setTeamA(e.target.value);
+                    setTeamA(nextA);
+                    runLitePrediction(nextA, teamB, false);
                   }}
                   className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-900"
                 >
-                  {SAMPLE_TEAMS.map((team) => (
+                  {LITE_SELECTABLE_TEAMS.map((team) => (
                     <option key={team} value={team}>
                       {team}
                     </option>
@@ -264,12 +249,14 @@ export function InteractiveWorkLab() {
                 <select
                   value={teamB}
                   onChange={(e) => {
+                    const nextB = e.target.value;
                     playTabSwitch();
-                    setTeamB(e.target.value);
+                    setTeamB(nextB);
+                    runLitePrediction(teamA, nextB, false);
                   }}
                   className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-900"
                 >
-                  {SAMPLE_TEAMS.map((team) => (
+                  {LITE_SELECTABLE_TEAMS.map((team) => (
                     <option key={team} value={team}>
                       {team}
                     </option>
@@ -279,13 +266,12 @@ export function InteractiveWorkLab() {
 
               <button
                 type="button"
-                onClick={runLivePrediction}
-                disabled={liveLoading}
+                onClick={() => runLitePrediction(teamA, teamB, true)}
                 style={{ backgroundColor: activeTheme.primary }}
-                className="inline-flex h-[34px] items-center justify-center gap-1.5 rounded-xl px-3.5 text-xs font-bold text-white shadow-sm transition hover:brightness-110 disabled:opacity-60"
+                className="inline-flex h-[34px] items-center justify-center gap-1.5 rounded-xl px-3.5 text-xs font-bold text-white shadow-sm transition hover:brightness-110"
               >
                 <Play className="h-3.5 w-3.5" />
-                {liveLoading ? "..." : "Calcular 1X2"}
+                Calcular 1X2
               </button>
             </div>
 
@@ -301,7 +287,7 @@ export function InteractiveWorkLab() {
                   <span>
                     {teamA} vs {teamB}
                   </span>
-                  <span style={{ color: activeTheme.primary }}>{liveResult ? "API FastAPI" : "Calibrado"}</span>
+                  <span style={{ color: activeTheme.primary }}>Activo · {liveResult.latency_ms} ms</span>
                 </div>
 
                 {[
@@ -323,7 +309,7 @@ export function InteractiveWorkLab() {
                   </div>
                 ))}
 
-                <div className="grid grid-cols-2 gap-1.5 pt-1 text-[11px]">
+                <div className="grid grid-cols-3 gap-1.5 pt-1 text-[11px]">
                   <div className="rounded-lg bg-slate-50 px-2 py-1.5">
                     <span className="text-[10px] text-slate-500">xG {teamA}</span>
                     <p className="data-mono font-black text-slate-900">{xgA.toFixed(2)}</p>
@@ -331,6 +317,10 @@ export function InteractiveWorkLab() {
                   <div className="rounded-lg bg-slate-50 px-2 py-1.5">
                     <span className="text-[10px] text-slate-500">xG {teamB}</span>
                     <p className="data-mono font-black text-slate-900">{xgB.toFixed(2)}</p>
+                  </div>
+                  <div className="rounded-lg bg-slate-50 px-2 py-1.5">
+                    <span className="text-[10px] text-slate-500">Marcador</span>
+                    <p className="data-mono font-black text-blue-700">{liveResult.most_likely_score}</p>
                   </div>
                 </div>
               </div>

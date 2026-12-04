@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Printer } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, FileDown, Printer } from "lucide-react";
 import {
   AUTHOR_NAME,
   AUTHOR_ROLE,
@@ -49,13 +49,22 @@ export default function CurriculumPage() {
             GitHub
             <ArrowUpRight className="h-4 w-4" />
           </a>
+          <a
+            href="/Harold_Castro_Chavez_CV.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700"
+          >
+            <FileDown className="h-4 w-4" />
+            Abrir PDF (3 págs.)
+          </a>
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-800 shadow-sm transition hover:border-blue-300"
           >
             <Printer className="h-4 w-4" />
-            Imprimir / Guardar PDF
+            Imprimir
           </button>
         </div>
       </div>
@@ -76,7 +85,7 @@ export default function CurriculumPage() {
             Perfil Profesional
           </h2>
           <p className="mt-3 text-sm leading-6 text-slate-700">
-            Data Analyst, Associate Data Scientist y Motion &amp; 3D Designer con más de 3.5 años de experiencia continua (Agosto 2022 – 2026) en analítica de datos, Business Intelligence, inteligencia artificial y narrativa visual en los sectores financiero (banca), salud, tecnología y sector público. Transformo millones de registros transaccionales y operativos (Python, SQL, Google BigQuery, PySpark) en modelos predictivos explicables (XGBoost, K-Means, Softmax, Poisson) y experiencias visuales de alto impacto (Looker, Three.js, Remotion, GSAP &amp; SFX) diseñadas para explicar lo complejo y mover decisiones.
+            Data Analyst, Associate Data Scientist y Especialista en BI &amp; Data Storytelling con más de 3.5 años de experiencia continua (Agosto 2022 – 2026) en analítica de datos, Business Intelligence, inteligencia artificial y narrativa visual en los sectores financiero (banca), salud, tecnología y sector público. Transformo millones de registros transaccionales y operativos (Python, SQL, Google BigQuery, PySpark) en modelos predictivos explicables (XGBoost, K-Means, Softmax, Poisson) y experiencias visuales de alto impacto (Looker, Three.js, Remotion, GSAP &amp; SFX) diseñadas para explicar lo complejo y mover decisiones.
           </p>
         </section>
 

@@ -356,7 +356,7 @@ export const EDUCATION_AND_CERTS = [
   {
     title: "Licenciatura en Matemáticas Aplicadas y Computación",
     institution: "UNAM — FES Acatlán",
-    status: "Estudios cursados hasta 5.º semestre (Gen. 2021 · Transición a industria tiempo completo)"
+    status: "Estudios cursados hasta 4.º semestre (2020–2022 · Transición a industria tiempo completo)"
   },
   {
     title: "Big Data y Spark: Ingeniería de Datos con Python y PySpark",

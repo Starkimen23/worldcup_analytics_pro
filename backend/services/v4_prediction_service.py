@@ -19,7 +19,11 @@ import unicodedata
 import numpy as np
 import pandas as pd
 
-from backend.services.runtime_artifact_loader import load_runtime_payload_if_available
+from backend.services.runtime_artifact_loader import (
+    load_runtime_manifest_if_available,
+    load_runtime_payload_if_available,
+)
+from src.lite_model import load_lite_model_payload
 from src.prediction_modes import PredictionMode, parse_prediction_mode, resolve_as_of
 
 
@@ -87,8 +91,22 @@ def predict_match_v4(
 
     resolved_model_version = _resolve_v4_model_version(model_version)
     mode = parse_prediction_mode(prediction_mode)
-    state = _load_v4_state(resolved_model_version)
     forecast_ts = resolve_as_of(mode, forecast_date)
+    lite_state = (
+        _load_v4_lite_state()
+        if resolved_model_version == V4_MODEL_VERSION
+        and mode == PredictionMode.PRE_MATCH
+        and forecast_date is None
+        else None
+    )
+    if (
+        lite_state is not None
+        and lite_state.get("feature_store_cutoff")
+        and forecast_ts > pd.Timestamp(lite_state["feature_store_cutoff"])
+    ):
+        state = lite_state
+    else:
+        state = _load_v4_state(resolved_model_version)
 
     probs_ab, features_ab = _predict_ordered(
         state,
@@ -263,6 +281,41 @@ def _predict_ordered(
     }
 
     return probs, features
+
+
+@lru_cache(maxsize=1)
+def _load_v4_lite_state() -> dict[str, Any] | None:
+    lite = load_lite_model_payload()
+    if not lite:
+        return None
+    manifest = load_runtime_manifest_if_available()
+    manifest_version = manifest.get("content_version")
+    lite_version = lite.get("runtime_artifact_content_version")
+    if manifest_version and lite_version and manifest_version != lite_version:
+        return None
+    lite_teams: dict[str, dict[str, Any]] = {}
+    for team_key, info in lite.get("teams", {}).items():
+        last_date = pd.Timestamp(info["last_date"]) if info.get("last_date") else None
+        lite_teams[team_key] = {
+            "elo": float(info.get("elo", 1500.0)),
+            "last_date": last_date,
+            "last_10_points": float(info.get("pts10", 0.0)),
+            "goal_diff_last_10": float(info.get("gd10", 0.0)),
+            "average_opponent_elo_last_10": float(info.get("opp_elo10", 1500.0)),
+            "matches_available": int(info.get("matches", 0)),
+        }
+    return {
+        "lite_teams": lite_teams,
+        "means": np.asarray(lite["means"], dtype=float),
+        "stds": np.asarray(lite["stds"], dtype=float),
+        "weights_matrix": np.asarray(lite["weights_matrix"], dtype=float),
+        "temperature": float(lite.get("temperature") or 1.0),
+        "model_name": str(lite.get("model_name") or V4_MODEL_NAME),
+        "feature_store_cutoff": lite.get("feature_store_cutoff"),
+        "live_feature_cutoff": lite.get("live_feature_cutoff"),
+        "live_feature_count": int(lite.get("live_feature_count") or 0),
+        "runtime_artifact_content_version": lite_version,
+    }
 
 
 @lru_cache(maxsize=2)
@@ -473,11 +526,62 @@ def get_team_state_asof(
 ) -> dict[str, Any]:
     """Return team state using only events strictly older than ``as_of``."""
     team_key = _norm(team)
-    history = state["history"].get(team_key, [])
-    dates = state.get("history_dates", {}).get(team_key, [])
     cutoff = pd.Timestamp(as_of)
     if cutoff.tzinfo is not None:
         cutoff = cutoff.tz_convert("UTC").tz_localize(None)
+
+    if "lite_teams" in state:
+        lite_entry = state["lite_teams"].get(team_key)
+        latest_date = lite_entry.get("last_date") if lite_entry else None
+        if lite_entry is not None and (latest_date is None or latest_date < cutoff):
+            matches_avail = int(lite_entry["matches_available"])
+            recent_window = min(10, matches_avail)
+            fallback_used = matches_avail == 0
+            return {
+                "elo": float(lite_entry["elo"]),
+                "last_10_points": float(lite_entry["last_10_points"]),
+                "goals_for_last_10": 0.0,
+                "goals_against_last_10": 0.0,
+                "attack_form_last_10": 0.0,
+                "defense_form_last_10": 0.0,
+                "goal_diff_last_10": float(lite_entry["goal_diff_last_10"]),
+                "average_opponent_elo_last_10": float(lite_entry["average_opponent_elo_last_10"]),
+                "days_since_last_match": max(0, int((cutoff - latest_date).days)) if latest_date is not None else 30,
+                "matches_available": matches_avail,
+                "data_cutoff": _timestamp_iso(latest_date),
+                "data_quality": {
+                    "team": team,
+                    "matches_available_before_as_of": matches_avail,
+                    "recent_window_matches": recent_window,
+                    "coverage": "full" if matches_avail >= 10 else "limited" if matches_avail else "fallback",
+                    "fallback_used": fallback_used,
+                    "fallback": "neutral_elo_1500_zero_form_rest_30" if fallback_used else None,
+                },
+            }
+        return {
+            "elo": 1500.0,
+            "last_10_points": 0.0,
+            "goals_for_last_10": 0.0,
+            "goals_against_last_10": 0.0,
+            "attack_form_last_10": 0.0,
+            "defense_form_last_10": 0.0,
+            "goal_diff_last_10": 0.0,
+            "average_opponent_elo_last_10": 1500.0,
+            "days_since_last_match": 30,
+            "matches_available": 0,
+            "data_cutoff": None,
+            "data_quality": {
+                "team": team,
+                "matches_available_before_as_of": 0,
+                "recent_window_matches": 0,
+                "coverage": "fallback",
+                "fallback_used": True,
+                "fallback": "neutral_elo_1500_zero_form_rest_30",
+            },
+        }
+
+    history = state["history"].get(team_key, [])
+    dates = state.get("history_dates", {}).get(team_key, [])
     end = bisect_left(dates, cutoff)
     available = history[:end]
     last_10 = available[-10:]
